@@ -437,6 +437,14 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .gt-barra:focus-visible{outline:2px solid var(--color-focus);outline-offset:1px}
 .gt-barra.arrasta{cursor:grabbing;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .gt-barra.vaz{background:transparent!important;border:1px dashed var(--color-text-muted);color:var(--color-text-muted);font-weight:400}
+.gt-proj .gt-rot{position:relative;padding:3px 26px 3px 4px;white-space:normal;overflow:visible}
+.gt-proj .ta-ed{padding:2px 6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt-proj .ta-ed:focus{white-space:pre-wrap}
+.gt .ta-ed{user-select:text;-webkit-user-select:text}
+.gt-proj .gt-ed-marco{font-size:11px;font-style:italic;color:var(--color-text-muted)}
+.gt-proj .gt-del{position:absolute;right:4px;top:50%;transform:translateY(-50%);opacity:0}
+.gt-proj:hover .gt-del,.gt-proj .gt-del:focus-visible{opacity:.6}
+.gt-marco[hidden],.gt-vline[hidden]{display:none}
 .gt-alca{position:absolute;top:0;bottom:0;width:8px;cursor:ew-resize}
 .gt-alca.e{left:0}.gt-alca.d{right:0}
 .gt-marco{position:absolute;top:50%;display:flex;align-items:center;gap:6px;transform:translate(-6px,-50%);font-size:11px;font-weight:700;white-space:nowrap;z-index:3;pointer-events:none}
@@ -918,6 +926,72 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
 
 @media (max-width:1000px){.cols{grid-template-columns:1fr}}
 @media (max-width:560px){.stat-grid{grid-template-columns:1fr}.setting .cnt{display:none}}
+
+/* ---------- Notas (mesmo bloco de notas do AES Factory: .aes/notes/*.md) ---------- */
+.notes__erro{margin:var(--space-3) 0;padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);background:var(--bad-soft);color:var(--bad);font-size:var(--text-sm)}
+.notes__erro[hidden]{display:none}
+.notes{margin-top:var(--space-4)}
+.md .md__mermaid.is-rendered{background:var(--color-bg);text-align:center;overflow-x:auto}
+.md .md__mermaid.is-rendered svg{max-width:100%;height:auto}
+dialog.modal{position:relative;width:min(512px,calc(100vw - 32px));height:fit-content;max-height:85vh;margin:auto;padding:var(--space-6);border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+dialog.modal::backdrop{background:rgba(0,0,0,.6)}
+.modal__close{position:absolute;top:var(--space-4);right:var(--space-4);background:none;border:0;color:var(--color-text-muted);cursor:pointer;font-size:14px}
+.modal__close:hover{color:var(--color-text)}
+.modal__form{display:flex;flex-direction:column;gap:var(--space-2)}
+.modal__title{font-size:18px;font-weight:600;margin-bottom:var(--space-2)}
+.modal__form label{font-size:var(--text-sm);font-weight:500;margin-top:var(--space-2)}
+.modal__input{padding:9px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);color:inherit;font:inherit}
+.modal__input:focus{outline:2px solid var(--color-focus);outline-offset:-1px}
+.modal__row{display:flex;justify-content:flex-end;margin-top:var(--space-3)}
+.md { font-size: var(--text-sm); line-height: 1.6; max-height: 520px; overflow-y: auto; }
+.md h1, .md h2, .md h3, .md h4 { margin: var(--space-4) 0 var(--space-2); font-weight: 600; line-height: 1.3; }
+.md h1 { font-size: 20px; } .md h2 { font-size: 16px; } .md h3 { font-size: var(--text-md); } .md h4 { font-size: var(--text-sm); }
+.md > :first-child { margin-top: 0; }
+.md p, .md ul, .md ol, .md blockquote, .md table, .md pre { margin: 0 0 var(--space-3); }
+.md ul, .md ol { padding-left: var(--space-6); } .md ul { list-style: disc; } .md ol { list-style: decimal; }
+.md li + li { margin-top: 2px; }
+.md a { text-decoration: underline; }
+.md hr { border: 0; border-top: 1px solid var(--color-border); margin: var(--space-4) 0; }
+.md blockquote { border-left: 3px solid var(--color-border); padding-left: var(--space-3); color: var(--color-text-muted); }
+.md code { font: 12px ui-monospace, Menlo, monospace; background: var(--color-active); padding: 1px 5px; border-radius: var(--radius-sm); }
+.md pre code { background: none; padding: 0; }
+.md table { border-collapse: collapse; display: block; overflow-x: auto; }
+.md th, .md td { border: 1px solid var(--color-border); padding: 4px 10px; text-align: left; vertical-align: top; }
+.md th { background: var(--color-surface); font-weight: 600; }
+.md details { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); margin-bottom: var(--space-2); }
+.md summary { cursor: pointer; font-weight: 500; }
+.notes { display: flex; height: calc(100vh - 230px); min-height: 460px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg); }
+.notes__side { width: 256px; flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--color-border); }
+.notes__new { padding: var(--space-3); border-bottom: 1px solid var(--color-border); }
+.notes__new .btn { width: 100%; }
+.notes__list { flex: 1; overflow-y: auto; }
+.notes__empty { padding: var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); }
+.note-item { display: flex; align-items: flex-start; gap: var(--space-2); padding: 10px var(--space-3); border-bottom: 1px solid var(--color-border); cursor: pointer; font-size: var(--text-sm); }
+.note-item:hover, .note-item.is-active { background: var(--color-hover); }
+.note-item__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.note-item__text strong, .note-item__text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-item__text small { color: var(--color-text-muted); font-size: var(--text-xs); }
+.note-item__del { background: none; border: 0; border-radius: var(--radius-sm); cursor: pointer; opacity: 0; padding: 2px 4px; }
+.note-item:hover .note-item__del, .note-item__del:focus-visible { opacity: 1; }
+.note-item__del:hover { background: rgba(220, 38, 38, .15); }
+.notes__editor { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.notes__placeholder { margin: auto; padding: var(--space-6); text-align: center; color: var(--color-text-muted); font-size: var(--text-sm); }
+.note-editor__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 10px var(--space-4); border-bottom: 1px solid var(--color-border); }
+.note-editor__titles { min-width: 0; display: flex; flex-direction: column; }
+.note-editor__titles strong, .note-editor__titles small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-editor__titles small { color: var(--color-text-muted); font-size: var(--text-xs); }
+.note-editor__actions { display: flex; gap: var(--space-2); flex: none; }
+.note-editor__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--color-border); }
+.md-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.md-tools__group { display: inline-flex; gap: 2px; padding-right: var(--space-2); border-right: 1px solid var(--color-border); }
+.md-tools__group:last-child { border-right: 0; }
+.md-tools__btn { min-width: 28px; height: 28px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-text-muted); font: 600 12px var(--font-sans); cursor: pointer; }
+.md-tools__btn:hover { background: var(--color-hover); color: var(--color-text); }
+.note-editor__text { flex: 1; width: 100%; resize: none; border: 0; outline: 0; padding: var(--space-4); background: var(--color-bg); color: var(--color-text); font: 13px/1.6 ui-monospace, Menlo, monospace; }
+.note-editor__view { flex: 1; overflow-y: auto; padding: var(--space-4); }
+.note-editor__view .md { max-height: none; }
+.note-editor__text[hidden], .note-editor__view[hidden], .md-tools[hidden] { display: none; }
+@media (max-width: 720px) { .notes { flex-direction: column; height: auto; } .notes__side { width: auto; border-right: 0; border-bottom: 1px solid var(--color-border); } .notes__list { max-height: 200px; } .notes__editor { min-height: 480px; } }
 </style>
 </head>
 <body>
@@ -953,6 +1027,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     <symbol id="i-matriz" viewBox="0 0 24 24"><path d="M4 3v17h17"/><rect x="7" y="5" width="6" height="6" rx="1"/><rect x="14" y="5" width="6" height="6" rx="1"/><rect x="7" y="12" width="6" height="5" rx="1"/><rect x="14" y="12" width="6" height="5" rx="1"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-notas" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
     <symbol id="i-steps" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
   </defs>
 </svg>
@@ -1379,9 +1454,22 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     <section class="page" data-page="projetos" data-title="Projetos" hidden>
       <div class="page__head">
         <div><div class="page__eyebrow">Carteira</div><h1 class="page__title">Projetos</h1><p class="page__subtitle">Cada projeto passa pelas 6 etapas e tem suas iniciativas (as dores levantadas). Escolha um para trabalhar ou cadastre um novo.</p></div>
-        <div class="actions"><button class="btn btn--primary" type="button" data-proj-novo><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Novo projeto</button></div>
+        <div class="actions"><a class="btn" href="#/notas" title="Bloco de notas em Markdown, salvo em .aes/notes"><svg class="icon" width="14" height="14"><use href="#i-notas"/></svg>Notas</a><button class="btn btn--primary" type="button" data-proj-novo><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Novo projeto</button></div>
       </div>
       <div data-proj-lista></div>
+    </section>
+    <section class="page" data-page="notas" data-title="Notas" hidden>
+      <div class="page__head">
+        <div><div class="page__eyebrow"><a href="#/projetos">Projetos</a></div><h1 class="page__title">Notas</h1><p class="page__subtitle">Notas em Markdown do projeto, salvas em <code>.aes/notes</code> na pasta escolhida.</p></div>
+      </div>
+      <p class="notes__erro" data-notes-error hidden></p>
+      <div class="notes">
+        <aside class="notes__side">
+          <div class="notes__new"><button class="btn btn--primary" type="button" data-notes-new>+ Nova nota</button></div>
+          <div class="notes__list" data-notes-list></div>
+        </aside>
+        <div class="notes__editor" data-notes-editor></div>
+      </div>
     </section>
     <section class="page" data-page="report" data-title="Status report" hidden>
       <div class="page__head">
@@ -3659,17 +3747,25 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       function marco(trilho,col,txt){
         var m=document.createElement('div');m.className='gt-marco';m.style.left=pos(col);
         if(txt){var t=document.createElement('span');t.textContent=txt;m.appendChild(t)}
-        if(col>N*0.7&&txt){m.style.flexDirection='row-reverse';m.style.transform='translate(calc(-100% + 6px),-50%)'}
-        trilho.appendChild(m);
+        if(col>N*0.7){m.style.flexDirection='row-reverse';m.style.transform='translate(calc(-100% + 6px),-50%)'}
+        trilho.appendChild(m);return m;
       }
       var vlines=[];
       /* linhas do projeto (Ativar, Diagnóstico…) em barras escuras; o marco vira losango e linha vertical */
       TERMO.crono.forEach(function(c,ci){
         var on=[];c.m.forEach(function(v,j){if(v)on.push(j)});
         var ini=on.length?on[0]:-1,fim=on.length?on[on.length-1]:-1,nome=c.etapa.trim()||'Etapa '+(ci+1);
-        var t=linha('',nome,'');
+        var t=linha('gt-proj','',''),rot=t.previousSibling;rot.textContent='';rot.removeAttribute('title');
+        /* nome e marco editáveis aqui mesmo; o losango e a linha laranja acompanham o texto do marco */
+        var mk=null,vl=null;
+        var en=ed(c.etapa,'Nome da etapa','Etapa '+(ci+1),function(v){c.etapa=v});en.classList.add('gt-ed-nome');
+        var em=ed(c.marco,'Marco (opcional)','Marco da etapa '+(ci+1),function(v){c.marco=v;
+          if(mk){mk.hidden=!v.trim();mk.firstChild.textContent=v.trim()}if(vl)vl.hidden=!v.trim()});em.classList.add('gt-ed-marco');
+        var x=delBtn('Excluir esta etapa',function(){TERMO.crono.splice(ci,1);mudou();redesenharMantendo()});x.classList.add('gt-del');
+        rot.appendChild(en);rot.appendChild(em);rot.appendChild(x);
         barra(t,'p'+ci,ini,fim,'proj',null,nome,function(a,z){for(var j=0;j<N;j++)c.m[j]=j>=a&&j<=z?1:0});
-        if(fim>=0&&c.marco.trim()){vlines.push(fim+1);marco(t,fim+1,c.marco.trim())}
+        if(fim>=0){mk=marco(t,fim+1,' ');mk.firstChild.textContent=c.marco.trim();mk.hidden=!c.marco.trim();
+          if(fim+1<N){vl=document.createElement('div');vl.className='gt-vline';vl.style.left=pos(fim+1);vl.hidden=!c.marco.trim();vlines.push(vl)}}
       });
       /* dores agrupadas por fase */
       var ds=doresEscopo();
@@ -3697,13 +3793,13 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       /* grade de fundo e linhas verticais dos marcos do projeto */
       var gr=document.createElement('div');gr.className='gt-grade';gr.style.gridTemplateColumns='repeat('+N+',minmax(0,1fr))';
       for(var j=0;j<N;j++)gr.appendChild(document.createElement('i'));
-      vlines.forEach(function(c){if(c>=N)return;var v=document.createElement('div');v.className='gt-vline';v.style.left=pos(c);gr.appendChild(v)});
+      vlines.forEach(function(v){gr.appendChild(v)});
       g.insertBefore(gr,g.firstChild);
       var marcosProj=TERMO.crono.filter(function(c){return c.marco.trim()&&c.m.some(Boolean)});
       var w=document.createElement('div');
       w.appendChild(g);
       var dica=document.createElement('p');dica.className='gt-dica';
-      dica.textContent='Arraste uma barra para mover a etapa; puxe as pontas para mudar início ou fim. Fases sem barra (ou células avulsas) se marcam na visão Grade.'+(marcosProj.length?' Losango e linha laranja = marco.':'');
+      dica.textContent='Clique no nome ou no marco de uma etapa do projeto para editar. Arraste uma barra para mover; puxe as pontas para mudar início ou fim. Fases sem barra (ou células avulsas) se marcam na visão Grade.'+(marcosProj.length?' Losango e linha laranja = marco.':'');
       w.appendChild(dica);return w;
     }
     function desenhar(focoEm){
@@ -3789,7 +3885,9 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       });
       cb.appendChild(TA_VISTA==='gantt'?gantt(U):tab);
       var rc=document.createElement('div');rc.className='ta-crono-rod';
-      rc.appendChild(addBtn('Adicionar linha do projeto',function(){var m=[];for(var i=0;i<TERMO.meses;i++)m.push(0);TERMO.crono.push({etapa:'',marco:'',m:m});mudou();desenhar('Cronograma')}));
+      rc.appendChild(addBtn('Adicionar linha do projeto',function(){var m=[];for(var i=0;i<TERMO.meses;i++)m.push(0);TERMO.crono.push({etapa:'',marco:'',m:m});mudou();
+        if(TA_VISTA!=='gantt'){desenhar('Cronograma');return}
+        redesenharMantendo();var ns=corpo.querySelectorAll('.gt-proj .gt-ed-nome');if(ns.length)ns[ns.length-1].focus()}));
       var leg=document.createElement('div');leg.className='ta-leg';
       leg.innerHTML=FASES.map(function(k){return '<span><i style="background:'+FASE_COR[k]+'"></i><b>'+FASE_ROT[k].charAt(0)+'</b>'+FASE_ROT[k]+'</span>'}).join('');rc.appendChild(leg);
       cb.appendChild(rc);
@@ -5090,6 +5188,412 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   })();
   atualizarResumo(false);desenharProjetos();
   window.addEventListener('hashchange',function(){if(location.hash==='#/projetos')desenharProjetos()});
+
+  /* ===== Notas: bloco de notas em Markdown (.aes/notes/*.md), igual ao do AES Factory ===== */
+  var renderMarkdown;
+// Renderizador de Markdown mínimo (sem dependências, funciona em file://).
+// Uso: window.renderMarkdown(texto) -> HTMLElement (<div class="md">).
+// Suporta: títulos, parágrafos, negrito/itálico, `código`, blocos ```, tabelas, listas, citações,
+// links, <hr>, <details>/<summary> e blocos ```mermaid (carregados sob demanda do CDN).
+// Todo HTML é escapado, exceto as tags permitidas: details, summary, code, br.
+(function () {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  function inline(text) {
+    const codes = [];
+    // 1. protege `código`
+    text = text.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+    text = esc(text);
+    // 2. libera só as tags permitidas
+    text = text.replace(/&lt;(\/?)(details|summary|code)&gt;/g, "<$1$2>").replace(/&lt;br\s*\/?&gt;/g, "<br>");
+    // 3. links (só http(s), mailto, âncoras e caminhos relativos), negrito, itálico
+    text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) =>
+      /^(https?:|mailto:|#|\.{0,2}\/|[\w.-]+(\/|$))/i.test(url) && !/^javascript:/i.test(url)
+        ? '<a href="' + url + '" target="_blank" rel="noopener">' + label + "</a>" : m);
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+    // 4. devolve os códigos
+    return text.replace(/\u0000(\d+)\u0000/g, (_, i) => "<code>" + esc(codes[i]) + "</code>");
+  }
+
+  const isTableSep = (l) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l) && l.includes("-") && l.includes("|");
+  const cells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+  const isBlockStart = (l) => /^(#{1,6}\s|```|>\s?|\s*([-*]|\d+\.)\s|\s*<\/?(details|summary)|-{3,}\s*$)/.test(l);
+
+  function toHtml(src) {
+    const lines = src.replace(/\r\n?/g, "\n").split("\n");
+    const out = [];
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      const t = line.trim();
+      if (!t) { i++; continue; }
+
+      // bloco de código
+      const fence = t.match(/^```\s*([\w-]*)/);
+      if (fence) {
+        const buf = []; i++;
+        while (i < lines.length && !lines[i].trim().startsWith("```")) buf.push(lines[i++]);
+        i++;
+        const code = buf.join("\n");
+        out.push(fence[1] === "mermaid"
+          ? '<pre class="md__mermaid">' + esc(code) + "</pre>"
+          : "<pre><code>" + esc(code) + "</code></pre>");
+        continue;
+      }
+
+      // título
+      const h = t.match(/^(#{1,6})\s+(.*)$/);
+      if (h) { out.push("<h" + h[1].length + ">" + inline(h[2]) + "</h" + h[1].length + ">"); i++; continue; }
+
+      // linha horizontal
+      if (/^-{3,}$/.test(t)) { out.push("<hr>"); i++; continue; }
+
+      // tabela
+      if (t.includes("|") && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+        const head = cells(line); i += 2;
+        let html = "<table><thead><tr>" + head.map((c) => "<th>" + inline(c) + "</th>").join("") + "</tr></thead><tbody>";
+        while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+          html += "<tr>" + cells(lines[i]).map((c) => "<td>" + inline(c) + "</td>").join("") + "</tr>"; i++;
+        }
+        out.push(html + "</tbody></table>");
+        continue;
+      }
+
+      // citação
+      if (/^>\s?/.test(t)) {
+        const buf = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, ""));
+        out.push("<blockquote>" + inline(buf.join(" ")) + "</blockquote>");
+        continue;
+      }
+
+      // lista (um nível; itens recuados entram na mesma lista)
+      const li = line.match(/^\s*([-*]|\d+\.)\s+(.*)$/);
+      if (li) {
+        const ordered = /\d/.test(li[1]);
+        const items = [];
+        while (i < lines.length) {
+          const m = lines[i].match(/^\s*([-*]|\d+\.)\s+(.*)$/);
+          if (m) { items.push(m[2]); i++; }
+          else if (lines[i].trim() && /^\s{2,}\S/.test(lines[i]) && !lines[i].trim().startsWith("```")) items[items.length - 1] += " " + lines[i++].trim();
+          else break;
+        }
+        const tag = ordered ? "ol" : "ul";
+        out.push("<" + tag + ">" + items.map((x) => "<li>" + inline(x) + "</li>").join("") + "</" + tag + ">");
+        continue;
+      }
+
+      // <details>/<summary> em linha própria: passa pelo filtro de tags permitidas
+      if (/^<\/?(details|summary)/.test(t)) { out.push(inline(t)); i++; continue; }
+
+      // parágrafo
+      const buf = [];
+      while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i]) && !(lines[i].includes("|") && isTableSep(lines[i + 1] || ""))) buf.push(lines[i++].trim());
+      if (!buf.length) { buf.push(lines[i++].trim()); }
+      out.push("<p>" + inline(buf.join(" ")) + "</p>");
+    }
+    return out.join("\n");
+  }
+
+  // ---- Mermaid (opcional, carregado só se houver diagrama) ----
+  let mermaidLoad = null;
+  function loadMermaid() {
+    if (window.mermaid) return Promise.resolve(window.mermaid);
+    if (!mermaidLoad) {
+      mermaidLoad = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js";
+        s.onload = () => resolve(window.mermaid);
+        s.onerror = () => { mermaidLoad = null; reject(new Error("mermaid indisponível")); };
+        document.head.append(s);
+      });
+    }
+    return mermaidLoad;
+  }
+  const isDark = () => {
+    const t = document.documentElement.getAttribute("data-theme");
+    return t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  };
+  let seq = 0;
+  async function drawDiagrams(root) {
+    const nodes = root.querySelectorAll(".md__mermaid");
+    if (!nodes.length) return;
+    try {
+      const mermaid = await loadMermaid();
+      mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: isDark() ? "dark" : "default" });
+      for (const n of nodes) {
+        const code = n.textContent;
+        try {
+          const { svg } = await mermaid.render("md-mermaid-" + ++seq, code);
+          n.innerHTML = svg;
+          n.classList.add("is-rendered");
+        } catch (e) { n.title = "Diagrama inválido: " + e.message; } // mantém o código visível
+      }
+    } catch (e) { /* sem rede: o código do diagrama continua visível */ }
+  }
+
+  renderMarkdown = function (text) {
+    const box = document.createElement("div");
+    box.className = "md";
+    box.innerHTML = toHtml(text);
+    drawDiagrams(box);
+    return box;
+  };
+})();
+
+// Página "Notas": notas em Markdown do projeto, salvas em .aes/notes/*.md (mesmo desenho do aes-ai-sofware-factory).
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const listBox = $("[data-notes-list]");
+  if (!listBox) return;
+  const errorBox = $("[data-notes-error]");
+  const editorBox = $("[data-notes-editor]");
+  const DIR = ".aes/notes";
+
+  const PROMPT = (path) => `Na raiz do projeto existe o arquivo:\`${path}\`
+Regras:
+- Edite somente o arquivo informado.
+- Preserve a estrutura, formatação e conteúdo não relacionado.
+- Faça apenas as alterações necessárias para atender à solicitação.
+- Mantenha o Markdown válido.
+- Não renomeie nem mova o arquivo.
+- Salve o arquivo após a edição.
+Após concluir a edição, informe ao usuário exatamente a seguinte mensagem:
+"Alterações concluídas. Clique em **Atualizar** para visualizar as alterações."
+O usuário deseja realizar a seguinte alteração:`;
+
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const showError = (m) => { errorBox.textContent = m || ""; errorBox.hidden = !m; };
+
+  // a mesma pasta usada para salvar dados.json (escolhida no menu lateral)
+  function getHandle() { return Promise.resolve(pasta || null); }
+  async function dir(handle, create) {
+    let d = handle;
+    for (const p of DIR.split("/")) d = await d.getDirectoryHandle(p, { create: !!create });
+    return d;
+  }
+  async function canWrite(handle) {
+    if ((await handle.requestPermission({ mode: "readwrite" })) !== "granted") throw new Error("permissão de escrita negada");
+  }
+  const slugify = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "nota";
+  const titleOf = (content, file) => {
+    const h = content.split("\n").find((l) => l.trimStart().startsWith("# "));
+    return (h && h.trimStart().slice(2).trim()) || file.replace(/\.md$/, "").replace(/-/g, " ");
+  };
+
+  // ---------- estado ----------
+  let selected = null; // nome do arquivo
+
+  async function listNotes(handle) {
+    let d;
+    try { d = await dir(handle); } catch (e) { return []; }
+    const out = [];
+    for await (const entry of d.values()) {
+      if (entry.kind !== "file" || !entry.name.endsWith(".md")) continue;
+      const f = await entry.getFile();
+      out.push({ file: entry.name, title: titleOf(await f.text(), entry.name), updated: f.lastModified });
+    }
+    return out.sort((a, b) => b.updated - a.updated);
+  }
+
+  async function loadList() {
+    listBox.replaceChildren();
+    const handle = await getHandle();
+    if (!handle) { showError("Nenhuma pasta escolhida. Escolha a pasta do projeto no menu lateral para criar e ler as notas."); return; }
+    try {
+      if ((await handle.queryPermission({ mode: "read" })) !== "granted" &&
+          (await handle.requestPermission({ mode: "read" })) !== "granted") { showError("Sem permissão de leitura na pasta do projeto."); return; }
+      showError("");
+      const notes = await listNotes(handle);
+      if (!notes.length) listBox.append(el("p", "notes__empty", "Nenhuma nota ainda. Crie a primeira."));
+      notes.forEach((n) => {
+        const row = el("div", "note-item" + (n.file === selected ? " is-active" : ""));
+        row.tabIndex = 0; row.setAttribute("role", "button");
+        const txt = el("span", "note-item__text");
+        txt.append(el("strong", null, n.title), el("small", null, new Date(n.updated).toLocaleString("pt-BR")));
+        const del = el("button", "note-item__del", "🗑"); del.type = "button"; del.title = "Excluir nota";
+        del.addEventListener("click", (e) => { e.stopPropagation(); removeNote(n); });
+        row.append(el("span", null, "📄"), txt, del);
+        const open = () => openNote(n.file);
+        row.addEventListener("click", open);
+        row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+        listBox.append(row);
+      });
+    } catch (e) { showError("Não foi possível carregar as notas: " + e.message); }
+  }
+
+  // ---------- nova nota ----------
+  function openCreate() {
+    const dlg = el("dialog", "modal");
+    const form = el("form", "modal__form");
+    const close = el("button", "modal__close", "✕"); close.type = "button";
+    const input = el("input", "modal__input"); input.id = "note-title"; input.placeholder = "Ex: Decisões de arquitetura"; input.autofocus = true;
+    const label = el("label", null, "Título"); label.htmlFor = "note-title";
+    const ok = el("button", "btn btn--primary", "Criar"); ok.type = "submit"; ok.disabled = true;
+    const row = el("div", "modal__row"); row.append(ok);
+    form.append(el("h2", "modal__title", "Nova nota"), label, input, row);
+    dlg.append(close, form);
+    document.body.append(dlg);
+    input.addEventListener("input", () => { ok.disabled = !input.value.trim(); });
+    const end = () => { dlg.close(); dlg.remove(); };
+    close.addEventListener("click", end);
+    dlg.addEventListener("cancel", (e) => { e.preventDefault(); end(); });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) end(); });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = input.value.trim().slice(0, 200);
+      if (!title) return;
+      end();
+      try {
+        const handle = await getHandle();
+        await canWrite(handle);
+        const d = await dir(handle, true);
+        const have = new Set(); for await (const x of d.values()) have.add(x.name);
+        const slug = slugify(title); let file = slug + ".md", i = 2;
+        while (have.has(file)) file = slug + "-" + i++ + ".md";
+        const w = await (await d.getFileHandle(file, { create: true })).createWritable();
+        await w.write("# " + title + "\n\n"); await w.close();
+        
+        selected = file; await loadList(); openNote(file);
+      } catch (err) { showError("Não foi possível criar a nota: " + err.message); }
+    });
+    dlg.showModal();
+  }
+
+  async function removeNote(n) {
+    if (!confirm('Excluir a nota "' + n.title + '"?')) return;
+    try {
+      const handle = await getHandle(); await canWrite(handle);
+      await (await dir(handle)).removeEntry(n.file);
+      
+      if (selected === n.file) { selected = null; showPlaceholder(); }
+      loadList();
+    } catch (e) { showError("Não foi possível excluir: " + e.message); }
+  }
+
+  // ---------- editor ----------
+  function showPlaceholder() {
+    editorBox.replaceChildren(el("div", "notes__placeholder", "Selecione uma nota ou crie uma nova para começar a escrever."));
+  }
+
+  // Formatação da toolbar: devolve { value, start, end }
+  function format(value, s, e, action) {
+    const sel = value.slice(s, e);
+    const wrap = (a, b, ph) => { const t = sel || ph; return { value: value.slice(0, s) + a + t + b + value.slice(e), start: s + a.length, end: s + a.length + t.length }; };
+    const lineStart = value.lastIndexOf("\n", s - 1) + 1;
+    const prefix = (p) => { const block = value.slice(lineStart, e); const out = block.split("\n").map((l, i) => (typeof p === "function" ? p(i) : p) + l).join("\n");
+      return { value: value.slice(0, lineStart) + out + value.slice(e), start: lineStart, end: lineStart + out.length }; };
+    const insert = (t) => ({ value: value.slice(0, s) + t + value.slice(e), start: s + t.length, end: s + t.length });
+    switch (action) {
+      case "h1": return prefix("# "); case "h2": return prefix("## "); case "h3": return prefix("### ");
+      case "bold": return wrap("**", "**", "negrito"); case "italic": return wrap("*", "*", "itálico"); case "strike": return wrap("~~", "~~", "riscado");
+      case "ul": return prefix("- "); case "ol": return prefix((i) => (i + 1) + ". "); case "task": return prefix("- [ ] "); case "quote": return prefix("> ");
+      case "code": return wrap("`", "`", "código"); case "codeblock": return wrap("```\n", "\n```", "código");
+      case "link": { const t = sel || "texto"; const r = value.slice(0, s) + "[" + t + "](url)" + value.slice(e); return { value: r, start: s + t.length + 3, end: s + t.length + 6 }; }
+      case "table": return insert("\n| Coluna 1 | Coluna 2 |\n| --- | --- |\n|  |  |\n");
+      case "hr": return insert("\n---\n");
+    }
+    return { value, start: s, end: e };
+  }
+  const TOOLS = [
+    [["h1", "H1", "Título 1"], ["h2", "H2", "Título 2"], ["h3", "H3", "Título 3"]],
+    [["bold", "B", "Negrito"], ["italic", "I", "Itálico"], ["strike", "S", "Riscado"]],
+    [["ul", "•", "Lista"], ["ol", "1.", "Lista numerada"], ["task", "☑", "Lista de tarefas"], ["quote", "❝", "Citação"]],
+    [["code", "</>", "Código em linha"], ["codeblock", "```", "Bloco de código"], ["link", "🔗", "Link"], ["table", "▦", "Tabela"], ["hr", "—", "Linha horizontal"]],
+  ];
+
+  async function openNote(file) {
+    selected = file; showError("");
+    listBox.querySelectorAll(".note-item").forEach((r) => r.classList.remove("is-active"));
+    const handle = await getHandle();
+    let saved = "";
+    try { saved = await (await (await (await dir(handle)).getFileHandle(file)).getFile()).text(); }
+    catch (e) { showError("Não foi possível abrir a nota: " + e.message); return; }
+    loadList();
+
+    let current = saved, tab = "editar";
+    const path = DIR + "/" + file;
+    const head = el("div", "note-editor__head");
+    const titles = el("div", "note-editor__titles");
+    const h = el("strong", null, titleOf(saved, file)); const sub = el("small", null, file);
+    titles.append(h, sub);
+    const actions = el("div", "note-editor__actions");
+    const refresh = el("button", "btn", "Atualizar"); refresh.type = "button";
+    const prompt = el("button", "btn", "Prompt"); prompt.type = "button";
+    const save = el("button", "btn btn--primary", "Salvar"); save.type = "button"; save.disabled = true;
+    actions.append(refresh, prompt, save);
+    head.append(titles, actions);
+
+    const bar = el("div", "note-editor__bar");
+    const tabs = el("div", "note-tabs");
+    const tEdit = el("button", "is-active", "Editar"), tView = el("button", null, "Visualizar");
+    tEdit.type = tView.type = "button"; tabs.append(tEdit, tView);
+    const tools = el("div", "md-tools");
+    TOOLS.forEach((g) => { const grp = el("span", "md-tools__group");
+      g.forEach(([a, label, title]) => { const b = el("button", "md-tools__btn", label); b.type = "button"; b.title = title; b.dataset.action = a; grp.append(b); });
+      tools.append(grp); });
+    bar.append(tabs, tools);
+
+    const ta = el("textarea", "note-editor__text"); ta.value = current; ta.spellcheck = false;
+    const view = el("div", "note-editor__view"); view.hidden = true;
+    editorBox.replaceChildren(head, bar, ta, view);
+
+    const dirty = () => current !== saved;
+    const sync = () => { save.disabled = !dirty(); sub.textContent = file + (dirty() ? " · alterações não salvas" : ""); };
+    ta.addEventListener("input", () => { current = ta.value; sync(); });
+    ta.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); const s = ta.selectionStart;
+        ta.setRangeText("  ", s, ta.selectionEnd, "end"); current = ta.value; sync(); }
+    });
+    tools.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-action]"); if (!b) return;
+      const r = format(ta.value, ta.selectionStart, ta.selectionEnd, b.dataset.action);
+      ta.value = r.value; current = r.value; ta.focus(); ta.setSelectionRange(r.start, r.end); sync();
+    });
+    const setTab = (t) => {
+      tab = t; tEdit.classList.toggle("is-active", t === "editar"); tView.classList.toggle("is-active", t === "visualizar");
+      ta.hidden = t !== "editar"; tools.hidden = t !== "editar"; view.hidden = t !== "visualizar";
+      if (t === "visualizar") view.replaceChildren(renderMarkdown(current));
+    };
+    tEdit.addEventListener("click", () => setTab("editar"));
+    tView.addEventListener("click", () => setTab("visualizar"));
+
+    const doSave = async () => {
+      if (!dirty()) return;
+      save.disabled = true; save.textContent = "Salvando...";
+      try {
+        const hd = await getHandle(); await canWrite(hd);
+        const w = await (await (await dir(hd)).getFileHandle(file)).createWritable();
+        await w.write(current); await w.close();
+        saved = current; h.textContent = titleOf(saved, file); loadList();
+        
+      } catch (e) { showError("Erro ao salvar: " + e.message); }
+      save.textContent = "Salvar"; sync();
+    };
+    save.addEventListener("click", doSave);
+    editorBox.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); doSave(); } });
+    refresh.addEventListener("click", () => openNote(file));
+    prompt.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(PROMPT(path)); prompt.textContent = "Copiado!"; setTimeout(() => (prompt.textContent = "Prompt"), 2000); }
+      catch (e) { showError("Não foi possível copiar o prompt."); }
+    });
+    setTab(tab);
+  }
+
+  $("[data-notes-new]").addEventListener("click", async () => {
+    try { const h = await getHandle(); if (!h) return showError("Nenhuma pasta de projeto selecionada."); await canWrite(h); openCreate(); }
+    catch (e) { showError(e.message); }
+  });
+  window.addEventListener("hashchange", () => { if (location.hash === "#/notas") loadList(); });
+  showPlaceholder();
+  if (location.hash === "#/notas") loadList();
+})();
+
 
   /* Ao abrir: recupera a pasta escolhida antes. Se a permissão ainda vale, carrega o arquivo. */
   mostrarPasta();
