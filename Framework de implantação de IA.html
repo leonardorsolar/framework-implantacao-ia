@@ -431,6 +431,9 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .calor-proc.is-esc{box-shadow:inset 0 0 0 3px var(--color-text);font-weight:700}
 .calor-h{font-size:10px;opacity:.85;font-weight:500}
 .calor-sem{font-size:11px;color:var(--warn);padding:2px 4px}
+.ini-dores{font-size:12px;max-width:260px;color:var(--color-text-muted)}
+.esc-legado{margin-left:8px;text-decoration:underline}
+.ent-barra select{margin:0 4px}
 .ini-proc{font-size:12px;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
 .ini-proc .calor-cor,.esc-proc .calor-cor{margin-right:6px;vertical-align:-1px}
 .esc-proc{font-size:12px;color:var(--color-text-muted);padding:6px 10px;margin-bottom:8px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg)}
@@ -2643,13 +2646,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   function excluirMacro(m){
     if(m.procs.length&&!confirm('Excluir o macroprocesso "'+(m.nome.trim()||'sem nome')+'" e os '+m.procs.length+' processos dele?'))return;
-    m.procs.forEach(function(p){DORES.forEach(function(d){if(d.proc===p.id)delete d.proc})});
+    m.procs.forEach(function(p){devolverProc(p.id)});
     ARQ.macros.splice(ARQ.macros.indexOf(m),1);arqMudou();desenharArq();desenharDores();summarize();save();
   }
   function excluirProc(m,p){
     var n=DORES.filter(function(d){return d.proc===p.id}).length;
     if((p.nome.trim()||n)&&!confirm('Excluir o processo "'+(p.nome.trim()||'sem nome')+'"?'+(n?' '+n+(n===1?' dor deixa':' dores deixam')+' de ter processo.':'')))return;
-    DORES.forEach(function(d){if(d.proc===p.id)delete d.proc});
+    devolverProc(p.id);
     m.procs.splice(m.procs.indexOf(p),1);arqMudou();desenharArq();desenharDores();summarize();save();
   }
   function desenharArq(){
@@ -2754,7 +2757,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       ARQSUG.appendChild(g);
     };
     grupo('Atividades do Canvas',ativ,function(a){return a.nome},function(a){return 'Atividade de '+(a.quem||'alguém do setor')+'. Clique para incluir como processo.'},function(){});
-    grupo('Dores sem processo',dores,function(d){return d.dor.trim()},function(){return 'Dor do Diagnóstico. Clique para incluir como processo e ligar a dor a ele.'},function(d,p){d.proc=p.id});
+    grupo('Dores sem processo',dores,function(d){return d.dor.trim()},function(){return 'Dor do Diagnóstico. Clique para incluir como processo e ligar a dor a ele.'},function(d,p){var a=iniId(d);d.proc=p.id;religarDor(d,a)});
   }
 
   /* --- Passos do Ativar calculados a partir das atividades e da arquitetura (entram depois de "Escolher a área") --- */
@@ -2800,7 +2803,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     });
     s.value=d.proc&&achaProc(d.proc)?d.proc:'';
     s.disabled=!arqProcs().length;s.title=s.disabled?'Desenhe a arquitetura de processos no Ativar para ligar cada dor a um processo':'Processo onde esta dor acontece';
-    s.addEventListener('change',function(){if(s.value)d.proc=s.value;else delete d.proc;contarDoresArq();desenharSug();summarize();save()});
+    s.addEventListener('change',function(){var antes=iniId(d);if(s.value)d.proc=s.value;else delete d.proc;religarDor(d,antes);desenharEscopo();contarDoresArq();desenharSug();summarize();save()});
     td.appendChild(s);return td;
   }
 
@@ -3095,6 +3098,117 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var c=document.querySelector('[data-passo="dorproc"] .chip');if(c)c.title='Calculado a partir da coluna Processo da tabela de dores';
     return st==='c';
   }
+  /* ===== O processo é a iniciativa: escopo, jornada, TO-BE, monitoramento, pausa (AS-IS/TO-BE/Monitoramento) e cronograma
+     ficam guardados pelo id do processo. A dor é a oportunidade dentro dele, e cada dor é uma entrega na Implementação (IMPL por dor).
+     Dor sem processo vira uma iniciativa sozinha, guardada pelo id da dor, até ser ligada a um processo. ===== */
+  var X_CHAVE='';                       /* 'proc' depois da conversão do projeto */
+  var LEGADO={escopo:{},tobe:{},mon:{}}; /* diagramas de outras dores do mesmo processo, guardados na conversão */
+  var JORN={};                          /* id da iniciativa -> arquivo da jornada no Excalidraw (o da dor principal, na conversão) */
+  var ENT_DOR='';                       /* entrega aberta na Implementação */
+  var BACKUP_PEND=false;                /* copiar o dados.json antes de gravar o primeiro já convertido */
+  var copiaLegado=function(o){var r={escopo:{},tobe:{},mon:{}};if(o&&typeof o==='object'){
+    if(o.escopo&&typeof o.escopo==='object')r.escopo=copiaEsc(o.escopo);
+    if(o.tobe&&typeof o.tobe==='object')r.tobe=porDor(o.tobe,copiaTobe);
+    if(o.mon&&typeof o.mon==='object')r.mon=porDor(o.mon,copiaMon);}return r};
+  var copiaJorn=function(o){var r={};if(o&&typeof o==='object')Object.keys(o).forEach(function(k){if(typeof o[k]==='string')r[k]=o[k]});return r};
+  var RISCO_N={'Baixo':1,'Médio':2,'Alto':3};
+  function iniId(d){return d&&d.proc&&typeof ARQ==='object'&&ARQ&&achaProc(d.proc)?d.proc:(d?d.id:'')}
+  function montarIni(k,ds){
+    ds=ds.slice().sort(function(a,b){return posNum(a)-posNum(b)});
+    var x=achaProc(k),dec=dorP1(),main=dec&&ds.indexOf(dec)>=0?dec:ds[0];
+    var p=Math.min.apply(null,ds.map(posNum)),h=ds.reduce(function(s,d){return s+horasNum(d.horas)},0);
+    var r=ds.reduce(function(m,d){return (RISCO_N[d.risco]||0)>(RISCO_N[m]||0)?d.risco:m},'');
+    return {id:k,dor:x?(x.p.nome.trim()||'Processo sem nome'):main.dor,proc:x?k:'',prio:isFinite(p)?String(p):'',
+      horas:h?String(Math.round(h*10)/10).replace('.',','):'',risco:r,ret:main.ret,imp:main.imp,esf:main.esf,freq:main.freq,regra:main.regra,dado:main.dado,
+      win:ds.some(function(d){return d.win}),_dores:ds,_main:main,_macro:x?x.m.nome.trim():''};
+  }
+  function iniciativas(){
+    var g={},ord=[];
+    DORES.forEach(function(d){if(!d.dor.trim())return;var k=iniId(d);if(!g[k]){g[k]=[];ord.push(k)}g[k].push(d)});
+    return ord.map(function(k){return montarIni(k,g[k])}).sort(function(a,b){return posNum(a)-posNum(b)});
+  }
+  function achaIni(id){if(!id)return null;var l=iniciativas();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null}
+  function iniDaDor(d){return d?achaIni(iniId(d)):null}
+  function iniP1(){var pr=typeof procEscolhido==='function'?procEscolhido():null;if(pr){var i=achaIni(pr.p.id);if(i)return i}return iniDaDor(dorP1())}
+  /* fora do escopo: a iniciativa sai quando todas as dores dela estão fora (devolve o registro da 1ª) */
+  function foraDe(d){if(!d)return null;if(d._dores)return d._dores.every(function(x){return FORA[x.id]})?FORA[d._dores[0].id]:null;return FORA[d.id]||null}
+  var ehExemplo=function(d){return !!d&&(d.id==='d1'||!!(d._main&&d._main.id==='d1'))};
+  /* entrega aberta na Implementação: a escolhida, se for da iniciativa aberta; senão a dor principal dela */
+  function entAtual(){
+    var i=escAtual(),d=ENT_DOR&&achaDor(ENT_DOR);
+    if(d&&(!i||iniId(d)===i.id))return d;
+    return i?(i._main||achaDor(i.id)):null;
+  }
+  /* move os dados de uma chave para outra; se o destino já tem dados, a origem vai para o legado */
+  function moverChave(de,para){
+    if(!de||!para||de===para)return;
+    [['escopo',ESC],['tobe',TOBE],['mon',MON]].forEach(function(x){
+      var M=x[1];if(M[de]===undefined)return;
+      if(M[para]===undefined)M[para]=M[de];else LEGADO[x[0]][de]=M[de];
+      delete M[de];
+    });
+    ['asis','tobe','mon'].forEach(function(k){if(PARADO[k][de]){if(!PARADO[k][para])PARADO[k][para]=PARADO[k][de];delete PARADO[k][de]}});
+    if(TERMO&&TERMO.pd&&TERMO.pd[de]){if(!TERMO.pd[para]||!TERMO.pd[para].some(Boolean))TERMO.pd[para]=TERMO.pd[de];delete TERMO.pd[de]}
+    if(JORN[de]&&!JORN[para]){JORN[para]=JORN[de]}
+    if(!JORN[para]&&ESC[para])JORN[para]='jornada-'+String(de).replace(/[^\w-]/g,'_')+'.excalidraw';
+    delete JORN[de];
+    if(ESC_DOR===de)ESC_DOR=para;
+    Object.keys(MON).forEach(function(id){if(MON[id].proximo===de)MON[id].proximo=para});
+  }
+  /* processo com este nome em qualquer macroprocesso, ou um novo na coluna "A classificar" */
+  function procParaDor(d){
+    var k=normNome(d.dor),achou=null;
+    arqProcs().forEach(function(x){if(!achou&&normNome(x.p.nome)===k)achou=x.p});
+    if(achou)return achou;
+    var m=ARQ.macros.filter(function(x){return normNome(x.nome)==='a classificar'})[0];
+    if(!m){m={id:novoId('m'),nome:'A classificar',tipo:'ciclo',procs:[]};ARQ.macros.push(m)}
+    return novoProc(m,d.dor.trim());
+  }
+  /* Conversão (uma vez por projeto): cada dor ganha processo; os dados da dor principal de cada processo passam para ele */
+  function converterIni(o){
+    LEGADO=copiaLegado(o.legado);JORN=copiaJorn(o.jornadas);
+    if(o.chaveIni==='proc'){X_CHAVE='proc';return}
+    var temDado=Object.keys(ESC).length||Object.keys(TOBE).length||Object.keys(MON).length;
+    if(!DORES.some(function(d){return d.dor.trim()})&&!temDado){X_CHAVE='proc';return}
+    try{localStorage.setItem(KEY+':antes-processo',JSON.stringify(o))}catch(e){}
+    BACKUP_PEND=true;
+    DORES.forEach(function(d){if(d.dor.trim()&&!achaProc(d.proc))d.proc=procParaDor(d).id});
+    var g={};DORES.forEach(function(d){if(d.proc&&achaProc(d.proc))(g[d.proc]=g[d.proc]||[]).push(d)});
+    var dec=DEC_DOR&&achaDor(DEC_DOR);
+    Object.keys(g).forEach(function(pid){
+      var ds=g[pid].slice().sort(function(a,b){return posNum(a)-posNum(b)});
+      var main=dec&&ds.indexOf(dec)>=0?dec:ds[0];
+      if(ESC[main.id]&&!JORN[pid])JORN[pid]='jornada-'+String(main.id).replace(/[^\w-]/g,'_')+'.excalidraw';
+      moverChave(main.id,pid);
+      ds.forEach(function(d){if(d!==main)moverChave(d.id,pid)}); /* destino já ocupado: vão para o legado */
+    });
+    if(ESC_DOR&&achaDor(ESC_DOR))ESC_DOR=iniId(achaDor(ESC_DOR));
+    X_CHAVE='proc';
+  }
+  /* ligar (ou trocar) a dor a um processo: os dados da iniciativa antiga dela seguem junto, se ela andava sozinha */
+  function religarDor(d,antes){
+    var depois=iniId(d);if(antes===depois)return;
+    if(antes===d.id)moverChave(d.id,depois);
+  }
+  /* cópia do dados.json antes de gravar o primeiro já convertido (projetos/<id>/dados.antes-processo.json) */
+  function copiarBackup(id){
+    if(!BACKUP_PEND)return Promise.resolve();
+    BACKUP_PEND=false;
+    return pastaProjeto(true,id).then(function(dir){
+      return dir.getFileHandle('dados.antes-processo.json').then(function(){},function(){
+        return dir.getFileHandle('dados.json').then(function(h){return h.getFile()}).then(function(f){return f.text()})
+          .then(function(t){return escrever(dir.getFileHandle('dados.antes-processo.json',{create:true}),t)},function(){});
+      });
+    }).catch(function(){});
+  }
+  /* Implementação de uma iniciativa (processo): resumo das entregas dela */
+  function implIni(d,linha1){
+    var ls=d._dores.filter(function(x){return !FORA[x.id]}).map(function(x){return linha1(x)}).filter(Boolean);
+    if(!ls.length)return null;
+    var rot=ls.filter(function(l){return l.sit[0]==='ok'}).length,f=ls.map(function(l){return l.c[0]}).filter(function(t){return t&&t!=='—'});
+    var soma=function(i){return ls.reduce(function(s,l){return s+(Number(l.c[i])||0)},0)};
+    return {c:[f.length?f.join(', '):'—',soma(1),soma(2),soma(3)],sit:rot===ls.length?['ok',ls.length>1?'Todas em rotina':'Em rotina']:['and',rot?rot+' de '+ls.length+' em rotina':'Em piloto']};
+  }
   /* ===== Fase 3: o processo como contexto no Mapeamento e nas etapas seguintes (a dor continua sendo a iniciativa) ===== */
   function celIniProc(d){
     var td=ce('td','ini-proc'),x=typeof ARQ==='object'&&ARQ?achaProc(d.proc):null;
@@ -3103,24 +3217,53 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     td.title=(x.m.nome.trim()?x.m.nome.trim()+' › ':'')+(x.p.nome.trim()||'Processo')+' · '+CALOR_ROT[c.nivel]+(c.horas?' · '+fmtH(c.horas):'');
     return td;
   }
-  /* outra dor do mesmo processo que já tem diagrama de escopo (a escolhida na Decisão primeiro) */
-  function escIrmao(d){
-    if(typeof ARQ!=='object'||!ARQ||!d.proc||!achaProc(d.proc))return null;
-    var c=DORES.filter(function(x){return x.id!==d.id&&x.proc===d.proc&&ESC[x.id]}),dec=dorP1();
-    c.sort(function(a,b){return (dec&&b.id===dec.id?1:0)-(dec&&a.id===dec.id?1:0)});
-    return c[0]||null;
+  /* dores de uma iniciativa (processo), na coluna "Dores" das tabelas de iniciativas */
+  function celIniDores(d){
+    var ds=d._dores||[d],td=ce('td','ini-dores');
+    td.textContent=ds.map(function(x){return x.dor.trim()}).join(' · ');
+    td.title=ds.length+(ds.length===1?' dor':' dores')+': '+td.textContent;
+    return td;
+  }
+  /* processo excluído da arquitetura: os dados dele voltam para a dor principal, que passa a andar sozinha */
+  function devolverProc(pid){
+    var ds=DORES.filter(function(d){return d.proc===pid}).sort(function(a,b){return posNum(a)-posNum(b)});
+    ds.forEach(function(d){delete d.proc});
+    if(ds.length)moverChave(pid,ds[0].id);
   }
   function avisoEscProc(d){
-    var x=typeof ARQ==='object'&&ARQ?achaProc(d.proc):null;
-    var irs=x?DORES.filter(function(o){return o.id!==d.id&&o.proc===d.proc&&ESC[o.id]}):[];
-    var w=ce('div','esc-proc');
+    var x=d.proc?achaProc(d.proc):null,w=ce('div','esc-proc');
     if(x){
       w.appendChild(ce('i','calor-cor q-'+calorProc(x.p).nivel));
-      var b=ce('b',null,(x.m.nome.trim()?x.m.nome.trim()+' › ':'')+(x.p.nome.trim()||'Processo sem nome'));
-      w.appendChild(document.createTextNode('Processo da arquitetura: '));w.appendChild(b);
-      if(irs.length)w.appendChild(document.createTextNode(' · também tem diagrama na dor '+irs.map(function(o){return '"'+(o.dor.trim()||'sem nome')+'"'}).join(', ')+'. Os diagramas são separados: o novo começa como cópia, e mudanças aqui não alteram o outro.'));
+      w.appendChild(document.createTextNode('Processo: '));
+      w.appendChild(ce('b',null,(x.m.nome.trim()?x.m.nome.trim()+' › ':'')+(x.p.nome.trim()||'Processo sem nome')));
+      var ds=d._dores||[];
+      if(ds.length)w.appendChild(document.createTextNode(' · '+(ds.length===1?'dor: ':ds.length+' dores: ')+ds.map(function(o){return o.dor.trim()}).join(', ')));
+      ds.forEach(function(o){
+        if(!LEGADO.escopo[o.id])return;
+        var b=ce('button','arq-mini esc-legado','Recuperar o diagrama antigo da dor "'+(o.dor.trim()||'sem nome')+'"');b.type='button';
+        b.title='Na conversão para processo, este diagrama ficou guardado à parte. Recuperar troca o diagrama atual por ele (o atual fica guardado no lugar).';
+        b.addEventListener('click',function(){
+          if(!confirm('Trocar o diagrama deste processo pelo diagrama antigo da dor "'+(o.dor.trim()||'sem nome')+'"? O atual fica guardado e pode ser recuperado depois.'))return;
+          var atual=ESC[d.id];ESC[d.id]=LEGADO.escopo[o.id];if(atual)LEGADO.escopo[o.id]=atual;else delete LEGADO.escopo[o.id];
+          desenharEscopo();summarize();save();
+        });
+        w.appendChild(b);
+      });
     }else w.appendChild(document.createTextNode(arqProcs().length?'Esta dor não está ligada a um processo. Ligue-a na coluna Processo da tabela de dores (Diagnóstico).':'Sem arquitetura de processos: desenhe-a no Ativar para ligar esta dor a um processo.'));
     ESCW.appendChild(w);
+  }
+  /* Implementação: qual entrega (dor) do processo está aberta */
+  function barraEntrega(W,ini,d){
+    var w=ce('div','esc-proc ent-barra');
+    w.appendChild(document.createTextNode('Entrega: '));
+    if(ini._dores&&ini._dores.length>1){
+      var s=ce('select','sel-mini');s.setAttribute('aria-label','Entrega (dor) do processo');
+      ini._dores.forEach(function(x){var o=ce('option',null,x.dor.trim()||'Dor sem nome');o.value=x.id;s.appendChild(o)});
+      s.value=d.id;s.addEventListener('change',function(){ENT_DOR=s.value;desenharImpl();summarize();save()});
+      w.appendChild(s);
+    }else w.appendChild(ce('b',null,d.dor.trim()||'Dor sem nome'));
+    w.appendChild(document.createTextNode(' · processo '));w.appendChild(ce('b',null,ini.dor.trim()||'sem nome'));
+    W.appendChild(w);
   }
   desenharPerguntas();
   desenharDores();
@@ -3208,16 +3351,15 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       {nome:'Enviar para o dono',s:'g',ferr:'computador',modo:'manual',ent:[],sai:[{doc:'Relatório da conciliação',para:'Dono',tipo:'pessoa',s:'g'}]}],
     executores:[{t:'Financeiro (quem concilia)',s:'y'},{t:'Dono (recebe e aprova)',s:'g'}],
     sistemas:[{t:'Internet banking',s:'r'},{t:'ERP',s:'y'},{t:'Planilha de conciliação',s:'y'}]};
-  var escAtual=function(){return (ESC_DOR&&achaDor(ESC_DOR))||dorP1()||DORES[0]||null};
+  var escAtual=function(){return (ESC_DOR&&achaIni(ESC_DOR))||iniP1()||iniciativas()[0]||null}; /* iniciativa (processo) aberta */
   /* canvas novo: parte do que já existe no Diagnóstico (nome da dor, dona, horas, inventário) */
   function escNovo(d){
-    var ir=escIrmao(d);if(ir){var c=copiaEsc({x:ESC[ir.id]}).x;c.obs=[];return c} /* mesmo processo já mapeado: parte dele */
-    var dec=dorP1(),ehDec=!!dec&&dec.id===d.id,dn=document.querySelector('[data-x="dona"]');
+    var ds=d._dores||[d],dec=dorP1(),ehDec=!!dec&&ds.indexOf(dec)>=0,dn=document.querySelector('[data-x="dona"]');
     var dona=ehDec&&dn?dn.innerText.trim():'';
-    if(d.id==='d1'){var x=copiaEsc({x:ESC_EXEMPLO}).x;x.dono=dona||'Quem faz a conciliação hoje';return x}
-    var inv=INV.filter(function(v){return v.dor===d.id}),uniq=function(a){return a.filter(function(t,i){return t&&a.indexOf(t)===i})};
-    var prE=typeof ARQ==='object'&&ARQ?achaProc(d.proc):null;
-    return copiaEsc({x:{nome:(prE&&prE.p.nome.trim())||d.dor.trim(),dono:dona,
+    if(ehExemplo(d)){var x=copiaEsc({x:ESC_EXEMPLO}).x;x.dono=dona||'Quem faz a conciliação hoje';return x}
+    var ids=ds.map(function(o){return o.id});
+    var inv=INV.filter(function(v){return ids.indexOf(v.dor)>=0}),uniq=function(a){return a.filter(function(t,i){return t&&a.indexOf(t)===i})};
+    return copiaEsc({x:{nome:d.dor.trim(),dono:dona,
       indicadores:d.horas.trim()?[{t:'Horas por mês (hoje '+d.horas.trim()+' h)'}]:[],
       objetivo:d.ret.trim()?'Retorno esperado: '+d.ret.trim():'',
       executores:uniq(inv.map(function(v){return v.resp.trim()})).map(function(t){return {t:t}}),
@@ -3325,17 +3467,17 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var SELES=[].slice.call(document.querySelectorAll('[data-esc-dor]'));
   function desenharSelEsc(){
     if(!SELE)return;
-    var dec=dorP1(),d=escAtual();
+    var dec=iniP1(),d=escAtual();
     SELES.forEach(function(sel){
       sel.innerHTML='';
-      DORES.forEach(function(x,k){
-        var o=mk('option',null,(x.prio.trim()?x.prio.trim()+'º · ':'')+(x.dor.trim()||'Dor '+(k+1))+(dec&&dec.id===x.id?' (escolhida na Decisão)':''));
+      iniciativas().forEach(function(x){
+        var o=mk('option',null,(x.prio.trim()?x.prio.trim()+'º · ':'')+(x.dor.trim()||'Processo sem nome')+(dec&&dec.id===x.id?' (escolhido na Decisão)':''));
         o.value=x.id;sel.appendChild(o);
       });
       sel.value=d?d.id:'';
     });
     var fora=!!(d&&dec&&dec.id!==d.id);
-    [].slice.call(document.querySelectorAll('[data-esc-dica]')).forEach(function(av){av.hidden=!fora;av.textContent=fora?'Esta não é a dor escolhida na Decisão ('+(dec.dor.trim()||'sem nome')+').':''});
+    [].slice.call(document.querySelectorAll('[data-esc-dica]')).forEach(function(av){av.hidden=!fora;av.textContent=fora?'Este não é o processo escolhido na Decisão ('+(dec.dor.trim()||'sem nome')+').':''});
   }
   /* ===== Mapeamento: lista de iniciativas (todas as dores) e abertura do diagrama de escopo de cada uma ===== */
   /* ===== Lista de iniciativas (todas as dores) no topo do Mapeamento, Redesenho, Implementação e Monitoramento.
@@ -3376,6 +3518,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         return {c:[meses,nomeados(m.correcoes,'t'),dec||'—'],sit:dec?[m.decisao==='parar'?'par':'ok','Decisão: '+dec]:['and','Em acompanhamento']}}}
   };
   var INI={};
+  /* Implementação de um processo = resumo das entregas (dores) dele */
+  var IMPL_LINHA1=INI_CFG.impl.linha;INI_CFG.impl.linha=function(d){return d._dores?implIni(d,IMPL_LINHA1):IMPL_LINHA1(d)};
   /* Impedimentos: "Parado" marcado à mão, por etapa e por dor. {asis:{d1:{ativo,motivo,quem,desde,proximo,revisar,hist:[...]}}, tobe:{}, ...} */
   var PARADO={asis:{},tobe:{},impl:{},mon:{}};
   function copiaParado(o){
@@ -3399,11 +3543,12 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var FORA={};
   function copiaFora(o){var r={};if(o&&typeof o==='object')Object.keys(o).forEach(function(id){var e=o[id]||{};r[id]={motivo:sTxt(e.motivo),desde:/^\d{4}-\d{2}-\d{2}$/.test(sTxt(e.desde))?e.desde:''}});return r}
   function alternarFora(d){
-    if(FORA[d.id]){delete FORA[d.id]}
+    var ds=d._dores||[d];
+    if(foraDe(d)){ds.forEach(function(x){delete FORA[x.id]})}
     else{
-      var m=prompt('Por que "'+(d.dor.trim()||'esta dor')+'" fica fora do escopo deste projeto?\nEx.: vai para o projeto de Compras.','');
+      var m=prompt('Por que "'+(d.dor.trim()||'esta iniciativa')+'" fica fora do escopo deste projeto?\nEx.: vai para o projeto de Compras.','');
       if(m===null)return;
-      FORA[d.id]={motivo:m.trim(),desde:hojeISO()};
+      ds.forEach(function(x){if(!FORA[x.id])FORA[x.id]={motivo:m.trim(),desde:hojeISO()}});
     }
     save();desenharIniciativas();
   }
@@ -3416,8 +3561,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     SMENU.querySelector('[data-sit-op="auto"]').classList.toggle('on',!(p&&p.ativo));
     SMENU.querySelector('[data-sit-op="parado"]').classList.toggle('on',!!(p&&p.ativo));
     SMENU.querySelector('[data-sit-op="parado"]').firstChild.textContent=p&&p.ativo?'Ver pausa…':'Pausada…';
-    var fo=SMENU.querySelector('[data-sit-op="fora"]');fo.firstChild.textContent=FORA[d.id]?'Voltar ao escopo':'Fora do escopo…';fo.classList.toggle('on',!!FORA[d.id]);
-    SMENU.querySelector('[data-sit-op="parado"]').hidden=!!FORA[d.id];
+    var fo=SMENU.querySelector('[data-sit-op="fora"]');fo.firstChild.textContent=foraDe(d)?'Voltar ao escopo':'Fora do escopo…';fo.classList.toggle('on',!!foraDe(d));
+    SMENU.querySelector('[data-sit-op="parado"]').hidden=!!foraDe(d);
     SMENU.style.left=(r.left+window.scrollX)+'px';SMENU.style.top=(r.bottom+window.scrollY+4)+'px';
     SMENU.hidden=false;SMENU.querySelector('button').focus();
   }
@@ -3474,17 +3619,17 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   Object.keys(INI_CFG).forEach(function(k){
     var cfg=INI_CFG[k],alvo=document.querySelector('[data-ini-alvo="'+k+'"]');if(!alvo)return;
-    var card=mk('div','card info-larga ini-card'),h3=mk('h3',null,'Iniciativas: dores levantadas');card.appendChild(h3);
+    var card=mk('div','card info-larga ini-card'),h3=mk('h3',null,k==='impl'?'Entregas: uma por dor, agrupadas pelo processo':'Iniciativas: processos com dores');card.appendChild(h3);
     if(k==='asis'){h3.className='ini-tit';h3.insertAdjacentHTML('beforeend','<button type="button" class="btn btn--pequeno ini-reest" data-esc-reest title="Ilustra o que será feito: do processo atual (AS-IS), pelas oportunidades de melhoria, ao processo futuro (TO-BE)"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 2.5L10 10H3l2-2.5zM3 15h5l2 2.5L8 20H3l2-2.5zM14 15h7l-2 2.5 2 2.5h-7M17 10v3m-2-1.5 2 2 2-2"/></svg>Reestruturação</button>')}
-    card.appendChild(mk('span','cv__dica','Visão de ponta a ponta das dores do Diagnóstico, na ordem de prioridade. Abra cada uma para trabalhar nesta etapa.'));
+    card.appendChild(mk('span','cv__dica',k==='impl'?'Cada dor do Diagnóstico é uma entrega (uma automação) do processo dela. Abra cada uma para trabalhar no piloto.':'Visão de ponta a ponta dos processos com dores do Diagnóstico, na ordem de prioridade. Abra cada um para trabalhar nesta etapa.'));
     var tb=mk('table','ini'),th=mk('thead'),hr=mk('tr');
-    ['Posição','Dor','Processo','Horas/mês','Risco'].concat(cfg.cols,['Situação']).forEach(function(t){hr.appendChild(mk('th',null,t))});
+    (k==='impl'?['Posição','Dor','Processo']:['Posição','Processo','Dores']).concat(['Horas/mês','Risco'],cfg.cols,['Situação']).forEach(function(t){hr.appendChild(mk('th',null,t))});
     var ac=mk('th','ini-acao');ac.appendChild(mk('span','sr','Ações'));hr.appendChild(ac);th.appendChild(hr);tb.appendChild(th);
     var body=mk('tbody');tb.appendChild(body);card.appendChild(tb);
     var vazio=mk('p','inv-vazio','Cadastre as dores em Dores levantadas (Diagnóstico) para vê-las aqui.');vazio.hidden=true;card.appendChild(vazio);
     alvo.parentNode.insertBefore(card,alvo);alvo.hidden=true;
-    var topo=alvo.querySelector('.esc-topo'),bv=mk('button','btn btn--pequeno');bv.type='button';bv.title='Voltar à lista de dores';
-    bv.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Todas as dores';
+    var topo=alvo.querySelector('.esc-topo'),bv=mk('button','btn btn--pequeno');bv.type='button';bv.title=k==='impl'?'Voltar à lista de entregas':'Voltar à lista de processos';
+    bv.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>'+(k==='impl'?'Todas as entregas':'Todos os processos');
     bv.addEventListener('click',function(){mostrarIni(k,false)});
     if(topo)topo.insertBefore(bv,topo.firstChild);
     INI[k]={cfg:cfg,card:card,alvo:alvo,body:body,vazio:vazio};
@@ -3496,22 +3641,26 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   function desenharIni(k){
     var x=INI[k];if(!x||(k!=='asis'&&!CV_OK))return;
-    var dec=dorP1();x.body.innerHTML='';x.vazio.hidden=DORES.length>0;
-    DORES.slice().sort(function(a,b){return posNum(a)-posNum(b)}).forEach(function(d){
+    var imp=k==='impl',decI=iniP1(),decD=dorP1(),lista=[];x.body.innerHTML='';
+    if(imp)iniciativas().forEach(function(i){i._dores.forEach(function(d){lista.push(d)})});else lista=iniciativas();
+    x.vazio.hidden=lista.length>0;
+    lista.forEach(function(d){
       var l=x.cfg.linha(d),sit=l?l.sit:['','Não iniciado'];
-      var tr=mk('tr');if(dec&&dec.id===d.id)tr.className='ini-dec';
+      var ehDec=imp?!!(decD&&decD.id===d.id):!!(decI&&decI.id===d.id);
+      var tr=mk('tr');if(ehDec)tr.className='ini-dec';
       tr.appendChild(mk('td','ini-num',d.prio.trim()?d.prio.trim()+'º':'—'));
-      var td=mk('td',null,d.dor.trim()||'Dor sem nome');
-      if(dec&&dec.id===d.id)td.appendChild(mk('span','cv__dica',' · escolhida na Decisão'));
+      var td=mk('td',null,d.dor.trim()||(imp?'Dor sem nome':'Processo sem nome'));
+      if(!imp&&d._macro)td.title=d._macro+' › '+d.dor.trim();
+      if(ehDec)td.appendChild(mk('span','cv__dica',imp?' · escolhida na Decisão':' · escolhido na Decisão'));
       var par=PARADO[k][d.id];if(!(par&&par.ativo))par=null;
-      var fora=FORA[d.id];if(fora){par=null;tr.classList.add('ini-fora');var fm=mk('span','ini-imp ini-imp--fora');fm.appendChild(mk('em',null,'Fora do escopo'+(fora.motivo?': ':'')));if(fora.motivo)fm.appendChild(document.createTextNode(fora.motivo));td.appendChild(fm)}
+      var fora=foraDe(d);if(fora){par=null;tr.classList.add('ini-fora');var fm=mk('span','ini-imp ini-imp--fora');fm.appendChild(mk('em',null,'Fora do escopo'+(fora.motivo?': ':'')));if(fora.motivo)fm.appendChild(document.createTextNode(fora.motivo));td.appendChild(fm)}
       if(par){
         var im=mk('span','ini-imp');im.appendChild(mk('em',null,'Pausada: '));im.appendChild(document.createTextNode(par.motivo+(par.quem?' · destrava: '+par.quem:'')));
         if(par.revisar&&par.revisar<hojeISO())im.appendChild(mk('em',null,' · revisão atrasada ('+dBR(par.revisar)+')'));
         td.appendChild(im);
       }
       tr.appendChild(td);
-      tr.appendChild(celIniProc(d));
+      tr.appendChild(imp?celIniProc(d):celIniDores(d));
       tr.appendChild(mk('td','ini-num',d.horas.trim()?d.horas.trim()+' h':'—'));
       td=mk('td');var rk=mk('i','ini-rk');rk.setAttribute('data-r',d.risco);td.appendChild(rk);td.appendChild(document.createTextNode(d.risco||'—'));tr.appendChild(td);
       x.cfg.cols.forEach(function(_,i){tr.appendChild(mk('td','ini-num',l?String(l.c[i]):'—'))});
@@ -3520,11 +3669,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       td=mk('td');var sp=mk('button','ini-sit',sit[1]);sp.type='button';if(sit[0])sp.setAttribute('data-s',sit[0]);
       sp.title=fora?'Fora do escopo: clique para voltar ao escopo':par?'Pausada: clique para ver o motivo ou retomar':'Situação automática: clique para pausar ou tirar do escopo';
       sp.setAttribute('aria-haspopup','menu');
-      sp.addEventListener('click',function(ev){ev.stopPropagation();if(SMENU_ALVO&&SMENU_ALVO.d===d&&SMENU_ALVO.k===k)fecharMenuSit();else abrirMenuSit(sp,k,d)});
+      sp.addEventListener('click',function(ev){ev.stopPropagation();if(SMENU_ALVO&&SMENU_ALVO.d.id===d.id&&SMENU_ALVO.k===k)fecharMenuSit();else abrirMenuSit(sp,k,d)});
       td.appendChild(sp);tr.appendChild(td);
       td=mk('td','ini-acao');
       var b=mk('button','btn btn--pequeno',x.cfg.abrir);b.type='button';
-      b.addEventListener('click',function(){ESC_DOR=d.id;desenharEscopo();summarize();save();mostrarIni(k,true)});
+      b.addEventListener('click',function(){if(imp){ENT_DOR=d.id;ESC_DOR=iniId(d)}else ESC_DOR=d.id;desenharEscopo();summarize();save();mostrarIni(k,true)});
       td.appendChild(b);tr.appendChild(td);
       x.body.appendChild(tr);
     });
@@ -3810,14 +3959,14 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var asisDe=function(d){return ESC[d.id]||escNovo(d)};
   /* TO-BE novo: parte do AS-IS (etapas e indicadores com o valor de hoje) */
   function tobeNovo(d){
-    if(d.id==='d1')return copiaTobe(TOBE_EXEMPLO);
+    if(ehExemplo(d))return copiaTobe(TOBE_EXEMPLO);
     var a=asisDe(d);
     return copiaTobe({nome:a.nome,dono:a.dono,
       etapas:a.etapas.filter(function(p){return tem(p.nome)}).map(function(p){return {nome:p.nome}}),
       kpis:a.indicadores.filter(function(i){return tem(i.t)}).map(function(i){var m=i.t.match(/\(\s*hoje\s+([^)]*)\)/i);return {t:i.t.replace(/\s*\(\s*hoje[^)]*\)/i,'').trim(),base:m?m[1].trim():''}})});
   }
   var implNovo=function(d){return copiaImpl(d.id==='d1'?IMPL_EXEMPLO:{ciclos:[{nome:'1º ciclo'}]})};
-  var monNovo=function(d){return copiaMon(d.id==='d1'?MON_EXEMPLO:{})};
+  var monNovo=function(d){var m=copiaMon(ehExemplo(d)?MON_EXEMPLO:{});var px=m.proximo&&achaDor(m.proximo);if(px)m.proximo=iniId(px);return m};
   function cvDe(M,novo,d){if(!M[d.id])M[d.id]=novo(d);return M[d.id]}
   /* KPI: número do texto ("16 h" -> 16) e situação de um valor contra baseline e meta */
   var num=function(t){var m=String(t||'').replace(/(\d)\.(\d{3})/g,'$1$2').replace(',','.').match(/-?\d+(?:\.\d+)?/);return m?parseFloat(m[0]):null};
@@ -3935,8 +4084,9 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   /* ----- Implementação: piloto ----- */
   function desenharImpl(foco){
     var W=CVW.impl;if(!W)return;W.innerHTML='';
-    var d=escAtual();if(!d)return semDor(W,'o piloto');
-    var m=cvDe(IMPL,implNovo,d),t=cvDe(TOBE,tobeNovo,d),re=function(f){desenharImpl(f)};
+    var ini=escAtual(),d=entAtual();if(!d||!ini)return semDor(W,'o piloto');
+    var m=cvDe(IMPL,implNovo,d),t=cvDe(TOBE,tobeNovo,ini),re=function(f){desenharImpl(f)};
+    barraEntrega(W,ini,d);
     var b1=mk('div','esc-bl esc-4');
     valor(b1,'ferramenta','Ferramenta',m,'ferramenta','Escolhida depois do TO-BE');
     valor(b1,'conta','Conta e acesso',m,'conta','Ex.: conta corporativa, nada em conta pessoal');
@@ -4018,8 +4168,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       b.addEventListener('click',function(){if(m.decisao===x[0]){m.decisao='';m.data=''}else{m.decisao=x[0];m.data=new Date().toISOString()}re('.cv-seg [data-v="'+x[0]+'"]');save();summarize()});seg.appendChild(b)});
     var ps=mk('select','dec__sel');ps.setAttribute('aria-label','Próximo processo');
     var o0=mk('option',null,'Escolher…');o0.value='';ps.appendChild(o0);
-    DORES.forEach(function(x,k){if(x.id===d.id)return;var o=mk('option',null,(x.prio.trim()?x.prio.trim()+'º · ':'')+(x.dor.trim()||'Dor '+(k+1))+(x.horas.trim()?' ('+x.horas.trim()+' h/mês)':''));o.value=x.id;ps.appendChild(o)});
-    ps.value=m.proximo&&m.proximo!==d.id&&achaDor(m.proximo)?m.proximo:'';
+    iniciativas().forEach(function(x){if(x.id===d.id)return;var o=mk('option',null,(x.prio.trim()?x.prio.trim()+'º · ':'')+(x.dor.trim()||'Processo sem nome')+(x.horas.trim()?' ('+x.horas.trim()+' h/mês)':''));o.value=x.id;ps.appendChild(o)});
+    ps.value=m.proximo&&m.proximo!==d.id&&achaIni(m.proximo)?m.proximo:'';
     ps.addEventListener('change',function(){m.proximo=ps.value;save();summarize()});
     b3.appendChild(celula('decisao','Decisão e próximo processo',[rotCampo('Decisão',seg),mk('span','cv-data',m.data?'Registrada em '+new Date(m.data).toLocaleDateString('pt-BR')+'.':'Ainda não decidida.'),
       rotCampo('Por quê',edt(m,'porque','O que os números mostraram',true)),rotCampo('Próximo processo',ps),
@@ -4059,7 +4209,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var d=escAtual();
     if(!d){['tb-remover','tb-marcar','tb-revisao','tb-pausar','tb-kpis','tb-teste','tb-entregavel','tb-avancar','im-ferramenta','im-config','saida','paralelo','revisao','treino','piloto','im-entregavel','im-avancar',
       'mo-kpis','mo-correcoes','rotina','decisao','mo-atualizar','proximo','mo-entregavel','mo-avancar'].forEach(function(k){marcaCv(k,'f','Sem dor cadastrada no Diagnóstico.')});botaoTobe(null,false);return}
-    var t=cvDe(TOBE,tobeNovo,d),a=asisDe(d),im=cvDe(IMPL,implNovo,d),mo=cvDe(MON,monNovo,d),st,nota,falta;
+    var t=cvDe(TOBE,tobeNovo,d),a=asisDe(d),im=cvDe(IMPL,implNovo,entAtual()||d),mo=cvDe(MON,monNovo,d),st,nota,falta;
     /* Redesenho */
     var asis=nomes(a.etapas.filter(function(p){return tem(p.nome)}));
     var dest=asis.map(function(n){return (t.destino[n]||{}).d||''}),dec=dest.filter(Boolean).length;
@@ -4128,7 +4278,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var gs=mo.gatilhos.filter(function(g){return tem(g.t)}),gR=gs.filter(function(g){return tem(g.resp)});
     marcaCv('mo-atualizar',!gs.length?'f':gR.length<gs.length?'p':'c',!gs.length?'Nenhuma mudança prevista nem responsável pela atualização.'
       :gR.length<gs.length?(gs.length-gR.length)+' de '+nN(gs.length,'mudança','mudanças')+' sem quem atualiza.':juntar(gs.map(function(g){return g.t.trim()+' ('+g.resp.trim()+')'}))+'.');
-    var pd=mo.proximo&&mo.proximo!==d.id?achaDor(mo.proximo):null;
+    var pd=mo.proximo&&mo.proximo!==d.id?achaIni(mo.proximo):null;
     marcaCv('proximo',!pd?'f':tem(mo.proxPorque)?'c':'p',!pd?'Próximo processo não escolhido.':'Próximo: '+(pd.dor.trim()||'sem nome')+(tem(mo.condicao)?' ('+mo.condicao.trim().replace(/\.$/,'').toLowerCase()+')':'')
       +(tem(mo.proxPorque)?'.':'; falta registrar por que vem antes dos outros.'));
     marcaCv('mo-entregavel',comV.length&&mo.decisao?'c':!comV.length&&!mo.decisao?'f':'p',comV.length&&mo.decisao?'Painel com valores e decisão registrada.':'Falta: '+juntar([comV.length?null:'valores no painel de KPIs',mo.decisao?null:'decisão registrada'].filter(Boolean))+'.');
@@ -4183,7 +4333,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     return itens;
   }
   /* ----- plano por dor ----- */
-  function doresEscopo(){return DORES.filter(function(d){return d.dor.trim()&&!FORA[d.id]}).sort(function(a,b){return posNum(a)-posNum(b)})}
+  function doresEscopo(){return iniciativas().filter(function(d){return !foraDe(d)})} /* iniciativas (processos) no escopo, na ordem de prioridade */
   function fasesCel(v){return v?String(v).split(',').filter(Boolean):[]}
   function pdDe(id){var a=TERMO.pd[id]||[],r=[];for(var i=0;i<TERMO.meses;i++)r.push(a[i]||'');return r}
   function temPlano(){return doresEscopo().some(function(d){return pdDe(d.id).some(Boolean)})}
@@ -4273,7 +4423,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var FOCO=null,SUG_MSG='';
     function mostrarMetas(){
       var mg=corpo.querySelector('[data-ta-metas]');if(!mg)return;
-      if(!temPlano()){mg.innerHTML='<p class="ta-metas__dica">Marque as fases das dores no cronograma (ou use Sugerir cronograma) para calcular quantas dores serão mapeadas, redesenhadas, implantadas e monitoradas.</p>';return}
+      if(!temPlano()){mg.innerHTML='<p class="ta-metas__dica">Marque as fases dos processos no cronograma (ou use Sugerir cronograma) para calcular quantas dores serão mapeadas, redesenhadas, implantadas e monitoradas.</p>';return}
       var n=doresEscopo().length;
       mg.innerHTML=[['asis','Mapear'],['tobe','Redesenhar'],['impl','Implantar'],['mon','Monitorar']].map(function(m){
         return '<div class="ta-meta"><b>'+metaPlano(m[0])+'</b> de '+n+'<span>'+m[1]+'</span></div>'}).join('');
@@ -4407,7 +4557,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
           var a=pdDe(d.id),on=[];a.forEach(function(v,j){if(fasesCel(v).indexOf(k)>=0)on.push(j)});
           return {d:d,ini:on.length?on[0]:-1,fim:on.length?on[on.length-1]:-1,buraco:on.length&&on.length!==on[on.length-1]-on[0]+1};
         }).filter(function(x){return x.ini>=0});
-        var gt=linha('gt-grupo',FASE_ROT[k]+' · '+itens.length+' de '+ds.length+' dores');
+        var gt=linha('gt-grupo',FASE_ROT[k]+' · '+itens.length+' de '+ds.length+(ds.length===1?' processo':' processos'));
         var ic=document.createElement('i');ic.style.background=FASE_COR[k];gt.previousSibling.insertBefore(ic,gt.previousSibling.firstChild);
         if(!itens.length)return;
         var fimF=Math.max.apply(null,itens.map(function(x){return x.fim}));
@@ -4581,8 +4731,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     dlg.addEventListener('mousedown',function(ev){taFundo=ev.target===dlg});
     dlg.addEventListener('click',function(ev){if(ev.target===dlg&&taFundo)dlg.close();taFundo=false});
   })();
-  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.termo=copiaTermo(TERMO);o.fora=copiaFora(FORA);o.report=copiaReport(REPORT);o.perguntas=copiaPerguntas(PERGUNTAS);o.decisaoProc=DEC_PROC;o.arquitetura=copiaArq(ARQ);o.roteiros=copiaRot(ROT);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;
-    var so=function(M,fn){var r={};Object.keys(M).forEach(function(id){if(achaDor(id))r[id]=fn(M[id])});return r};o.tobe=so(TOBE,copiaTobe);o.impl=so(IMPL,copiaImpl);o.mon=so(MON,copiaMon);var pa=copiaParado(PARADO);Object.keys(pa).forEach(function(k){pa[k]=so(pa[k],function(x){return x})});o.parado=pa;return o}
+  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.termo=copiaTermo(TERMO);o.fora=copiaFora(FORA);o.report=copiaReport(REPORT);o.perguntas=copiaPerguntas(PERGUNTAS);o.decisaoProc=DEC_PROC;o.arquitetura=copiaArq(ARQ);o.roteiros=copiaRot(ROT);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id)||achaProc(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;o.chaveIni=X_CHAVE;o.legado=copiaLegado(LEGADO);o.jornadas=copiaJorn(JORN);
+    var so=function(M,fn){var r={};Object.keys(M).forEach(function(id){if(achaDor(id)||achaProc(id))r[id]=fn(M[id])});return r}; /* chave: dor ou processo */o.tobe=so(TOBE,copiaTobe);o.impl=so(IMPL,copiaImpl);o.mon=so(MON,copiaMon);var pa=copiaParado(PARADO);Object.keys(pa).forEach(function(k){pa[k]=so(pa[k],function(x){return x})});o.parado=pa;return o}
   function aplicarX(o){
     XS.forEach(function(e){var k=e.getAttribute('data-x');if(typeof o[k]==='string')e.innerText=o[k]});
     DEC_DOR=typeof o.decisaoDor==='string'?o.decisaoDor:'';DEC_PROC=typeof o.decisaoProc==='string'?o.decisaoProc:'';
@@ -4612,6 +4762,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     }
     Object.keys(ESC).forEach(function(id){if(!ESC[id].obs)ESC[id].obs=id==='d1'?copiaObs(OBS_PADRAO):[]});
     TOBE=porDor(o.tobe,copiaTobe);IMPL=porDor(o.impl,copiaImpl);MON=porDor(o.mon,copiaMon);PARADO=copiaParado(o.parado);FORA=copiaFora(o.fora);
+    converterIni(o);
     desenharDores();desenharEscopo();desenharArq();
   }
   /* Aprovações do patrocinador (portão para avançar), guardadas à parte: {ativar:'data ISO'} */
@@ -4801,7 +4952,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   function gravarArquivo(obj,id){
     if(!pasta||!pastaOk)return Promise.resolve();
-    return escrever(pastaProjeto(true,id).then(function(d){return d.getFileHandle('dados.json',{create:true})}),JSON.stringify(obj,null,2)+'\n')
+    return copiarBackup(id).then(function(){return escrever(pastaProjeto(true,id).then(function(d){return d.getFileHandle('dados.json',{create:true})}),JSON.stringify(obj,null,2)+'\n')})
       .then(gravarIndice).then(gravarArea)
       .then(function(){ultimoSalvo=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});erroPasta('');mostrarPasta()})
       .catch(function(e){erroPasta('Não foi possível gravar '+ARQUIVO+': '+e.message)});
@@ -5077,7 +5228,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function abrirJornada(){
     var d=escAtual();
     if(!d){alert('Cadastre uma dor em Dores levantadas (Diagnóstico) primeiro.');return}
-    abrirExcalidraw({arq:'jornada-'+String(d.id).replace(/[^\w-]/g,'_')+'.excalidraw',titulo:'Jornada do usuário · '+(d.dor.trim()||'Dor sem nome'),
+    abrirExcalidraw({arq:JORN[d.id]||('jornada-'+String(d.id).replace(/[^\w-]/g,'_')+'.excalidraw'),titulo:'Jornada do usuário · '+(d.dor.trim()||'Dor sem nome'),
       novo:'Novo, com o template Jornada do usuário',esqueleto:function(){return esqueletoJornada(d)}});
   }
   /* ===== "?" do Mapeamento: modal com o título e a descrição da dor escolhida (descrição editável, guardada no escopo) ===== */
@@ -5090,7 +5241,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       if(!d){alert('Cadastre uma dor em Dores levantadas (Diagnóstico) primeiro.');return}
       if(!ESC[d.id])ESC[d.id]=escNovo(d);
       var e=ESC[d.id];
-      if(!e.descricao&&d.id==='d1')e.descricao=DESC_CONC;
+      if(!e.descricao&&ehExemplo(d))e.descricao=DESC_CONC;
       dAtual=d;tit.textContent=d.dor.trim()||'Dor sem nome';desc.textContent=e.descricao||'';
       dlg.showModal();
     });
@@ -5407,15 +5558,15 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var SR_DIAS={semana:7,quinzena:15,mes:30.44};
   /* situação de uma dor numa etapa: fora | pausada | conc | and | nao */
   var SR_K=['asis','tobe','impl','mon'];
-  var SR_ROT={asis:['Mapeamento AS-IS','mapeadas'],tobe:['Redesenho TO-BE','redesenhadas'],impl:['Implementação','implantadas'],mon:['Monitoramento','monitoradas']};
+  var SR_ROT={asis:['Mapeamento AS-IS','mapeados'],tobe:['Redesenho TO-BE','redesenhados'],impl:['Implementação','implantados'],mon:['Monitoramento','monitorados']}; /* contam processos (iniciativas) */
   function srEstDor(k,d){
-    if(FORA[d.id])return 'fora';
+    if(foraDe(d))return 'fora';
     var p=PARADO[k][d.id];if(p&&p.ativo)return 'pausada';
     var l=INI_CFG[k].linha(d);if(!l)return 'nao';
     return l.sit[0]==='and'?'and':'conc';
   }
   function srEtapas(){
-    var ds=DORES.filter(function(d){return d.dor.trim()}),esc=ds.filter(function(d){return !FORA[d.id]});
+    var ds=iniciativas(),esc=ds.filter(function(d){return !foraDe(d)});
     return SR_K.map(function(k){
       var c={conc:0,and:0,pausada:0,nao:0},paus=[];
       esc.forEach(function(d){var e=srEstDor(k,d);c[e]++;if(e==='pausada')paus.push({dor:d.dor.trim(),motivo:PARADO[k][d.id].motivo||''})});
@@ -5430,7 +5581,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     panels.slice(0,2).forEach(function(sec){var r=sec.querySelector('[data-k]');if(!r)return;var k=r.getAttribute('data-k');
       l.push({rot:sec.getAttribute('data-title'),v:k==='c'?1:k==='p'?.5:0,det:'entregável '+(k==='c'?'concluído':k==='p'?'parcial (vale metade)':'não iniciado')})});
     srEtapas().forEach(function(e){if(!e.meta&&temPlano())return;
-      l.push({rot:e.etapa,v:e.meta?Math.min(1,e.conc/e.meta):0,det:e.meta?e.conc+' de '+e.meta+' dores concluídas':'sem meta de dores'})});
+      l.push({rot:e.etapa,v:e.meta?Math.min(1,e.conc/e.meta):0,det:e.meta?e.conc+' de '+e.meta+' processos concluídos':'sem meta de processos'})});
     return l;
   }
   function srRealizado(){
@@ -5468,10 +5619,10 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var d=real-plan;return d>=-5?{k:'ok',t:'No prazo'}:d>=-15?{k:'at',t:'Atenção'}:{k:'ru',t:'Atrasado'};
   }
   function srIniciativas(){
-    var ord=DORES.slice().sort(function(a,b){var x=parseInt(a.prio,10)||99,y=parseInt(b.prio,10)||99;return x-y});
+    var ord=iniciativas();
     return ord.filter(function(d){return d.dor.trim()}).map(function(d){
       var et='Diagnóstico',sit='Não iniciada',cls='';
-      if(FORA[d.id])return {dor:d.dor.trim(),horas:d.horas||'',etapa:'—',sit:'Fora do escopo'+(FORA[d.id].motivo?': '+FORA[d.id].motivo:''),cls:'',plan:'—',prazo:null};
+      var fo=foraDe(d);if(fo)return {dor:d.dor.trim(),horas:d.horas||'',etapa:'—',sit:'Fora do escopo'+(fo.motivo?': '+fo.motivo:''),cls:'',plan:'—',prazo:null};
       /* planejado agora: fases da coluna de hoje; atraso: fases que já deviam ter acabado e não estão concluídas */
       var pos=srPosicao(hojeISO()),plan='—',prazo=null,pd=pdDe(d.id);
       if(pd.some(Boolean)&&pos!=null){
@@ -5501,7 +5652,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var l=[];
     TERMO.riscos.forEach(function(r){if(r.det.trim())l.push({tipo:'Risco',det:r.det.trim(),acao:r.acao.trim(),resp:r.resp.trim(),prazo:''})});
     Object.keys(PARADO).forEach(function(k){Object.keys(PARADO[k]).forEach(function(id){
-      var p=PARADO[k][id],d=achaDor(id);if(!p.ativo||!d)return;
+      var p=PARADO[k][id],d=achaDor(id)||achaIni(id);if(!p.ativo||!d)return;
       if(FORA[id])return;
       l.push({tipo:'Pausa',det:(d.dor.trim()||'Dor')+' ('+ETAPA_NOME[k]+'): '+(p.motivo||''),acao:p.proximo,resp:p.quem,prazo:p.revisar?dBR(p.revisar):''});
     })});
@@ -5531,7 +5682,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var h='<ul class="sr-ent">'+f.entregas.map(function(e){
       return '<li>'+srPie(e.s)+'<div><b>'+escH(e.etapa)+':</b> '+escH(e.item)+(e.nota?'<br><span>'+escH(e.nota)+'</span>':'')+'</div></li>'}).join('')+'</ul>';
     if(!f.etapas)return h; /* edições antigas: só a lista */
-    var fun=[[f.levantadas,'levantadas'],[f.levantadas-f.fora.length,'no escopo']].concat(f.etapas.map(function(e){return [e.conc,e.verbo]}));
+    var fun=[[f.levantadas,'dores levantadas'],[f.etapas.length?f.etapas[0].escopo:0,'processos no escopo']].concat(f.etapas.map(function(e){return [e.conc,e.verbo]}));
     h='<div class="sr-funil">'+fun.map(function(x,i){return (i?'<span class="sr-funil__seta">→</span>':'')+'<span class="sr-funil__p"><b>'+x[0]+'</b> '+escH(x[1])+'</span>'}).join('')+'</div>'+h;
     h+='<ul class="sr-ent sr-ent--dores">'+f.etapas.map(function(e){
       var base=e.escopo||1,pc=function(n){return (n/base*100).toFixed(1)+'%'};
@@ -5540,7 +5691,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       var det=[e.and?e.and+' em andamento':'',e.pausada?e.pausada+' pausada'+(e.pausada>1?'s':''):'',e.nao?e.nao+' não iniciada'+(e.nao>1?'s':''):''].filter(Boolean).join(' · ');
       var pz=e.pausadas.map(function(p){return '<br><span class="sr-pz">Pausada: '+escH(p.dor)+(p.motivo?' ('+escH(p.motivo)+')':'')+'</span>'}).join('');
       if(!e.meta&&f.plano)return '<li>'+srPie('f')+'<div><b>'+escH(e.etapa)+':</b> <span>fora do plano deste projeto</span></div></li>';
-      return '<li>'+srPieFr(e.meta?e.conc/e.meta:0)+'<div><b>'+escH(e.etapa)+':</b> '+e.conc+' de '+e.meta+' dores '+escH(e.verbo)+
+      return '<li>'+srPieFr(e.meta?e.conc/e.meta:0)+'<div><b>'+escH(e.etapa)+':</b> '+e.conc+' de '+e.meta+' processos '+escH(e.verbo)+
         (e.meta<e.escopo?' <span>(meta do '+(f.plano?'cronograma':'termo')+'; '+e.escopo+' no escopo)</span>':'')+bar+(det?'<span>'+det+'</span>':'')+pz+'</div></li>';
     }).join('')+'</ul>';
     if(f.fora.length)h+='<p class="sr-fora"><b>Fora do escopo:</b> '+f.fora.map(function(x){return escH(x.dor)+(x.motivo?' ('+escH(x.motivo)+')':'')}).join('; ')+'</p>';
@@ -5608,7 +5759,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       '<table class="sr-tab"><thead><tr><th class="num">ID</th><th>Impedimento / risco</th><th>Plano de ação</th><th style="width:16%">Resp.</th><th style="width:16%">Previsão</th></tr></thead><tbody>'+
       f.open.map(function(o,i){return '<tr><td class="num">'+(i+1)+'</td><td><span class="sr-tag '+(o.tipo==='Risco'?'at':'ru')+'">'+o.tipo+'</span>'+escH(o.det)+'</td><td>'+escH(o.acao||'—')+'</td><td>'+escH(o.resp||'—')+'</td><td>'+escH(o.prazo||'—')+'</td></tr>'}).join('')+'</tbody></table>'
       :'<p class="sr-vazio">Nenhum risco no termo e nenhuma dor impedida.</p>')+'</section>';
-    h+='<section class="sr-box sr-box--larga"><h2 class="sr-tit">Iniciativas<small>dores do projeto</small></h2>'+(f.iniciativas.length?
+    h+='<section class="sr-box sr-box--larga"><h2 class="sr-tit">Iniciativas<small>processos do projeto</small></h2>'+(f.iniciativas.length?
       '<table class="sr-tab"><thead><tr><th>Dor</th><th style="width:8%">Horas/mês</th><th style="width:9%">Início</th><th style="width:9%">Término</th><th style="width:13%">Etapa atual</th><th style="width:18%">Situação</th><th style="width:12%">Planejado agora</th><th style="width:13%">Prazo</th></tr></thead><tbody>'+
       f.iniciativas.map(function(d){return '<tr><td>'+escH(d.dor)+'</td><td>'+escH(d.horas?d.horas+' h':'—')+'</td><td>'+escH(d.ini||'—')+'</td><td>'+escH(d.fim||'—')+'</td><td>'+escH(d.etapa)+'</td><td><span class="sr-tag '+d.cls+'">'+escH(d.sit)+'</span></td>'+
         '<td>'+escH(d.plan||'—')+'</td><td>'+(d.prazo?'<span class="sr-tag '+d.prazo.k+'">'+escH(d.prazo.t)+'</span>':'—')+'</td></tr>'}).join('')+'</tbody></table>'
