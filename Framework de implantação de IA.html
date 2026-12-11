@@ -250,6 +250,11 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .dor-pos{width:72px}
 .pessoas{margin-top:6px}
 .pessoas td[data-col="nome"]{width:45%}
+.cv-setor{margin:var(--space-2) 0 0}
+.pessoas-add{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px}
+.pessoas-add .dor-add{margin-top:0}
+.pessoas-add select[hidden]{display:none}
+.pessoas tr[data-sid] td[data-col="nome"]::after{content:"setor";margin-left:6px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:600;background:var(--color-hover);color:var(--color-text-muted)}
 .perguntas{margin-top:6px}
 .perguntas td{border-top:none}
 .dec__matriz{align-self:flex-start;margin-top:6px}
@@ -674,6 +679,11 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
           <div class="cv"><dt class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-objetivo"/></svg><span>Área escolhida</span></dt>
             <dd class="cv__valor na" data-liga="area">Não informada</dd></div>
         </dl>
+        <div class="cv cv--larga cv-setor"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pessoas"/></svg><span>Pessoas do setor</span></div>
+          <div class="cv__corpo"><span class="cv__dica">Cadastre cada pessoa da área escolhida e a função dela. No Diagnóstico, escolha quais foram entrevistadas.</span>
+            <table class="pessoas"><thead><tr><th>Nome</th><th>Função</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead><tbody data-setor></tbody></table>
+            <button type="button" class="btn btn--pequeno dor-add" data-setor-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar pessoa do setor</button>
+          </div></div>
       </div>
       <div class="cols">
         <div class="col">
@@ -713,7 +723,8 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
           <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pessoas"/></svg><span>Pessoas entrevistadas</span></div>
             <div class="cv__corpo"><span class="cv__dica">Quem foi ouvido e a função de cada um. O ideal é o dono e mais 3 a 5 pessoas.</span>
               <table class="pessoas"><thead><tr><th>Nome</th><th>Função</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead><tbody data-pessoas></tbody></table>
-              <button type="button" class="btn btn--pequeno dor-add" data-pessoa-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar pessoa</button>
+              <div class="pessoas-add"><select class="dec__sel" data-pessoa-setor aria-label="Adicionar uma pessoa do setor cadastrada no Ativar"></select>
+              <button type="button" class="btn btn--pequeno dor-add" data-pessoa-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar pessoa</button></div>
             </div></div>
         </div>
         <div class="cv cv--larga"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-dores"/></svg><span>Dores levantadas</span></div>
@@ -1518,15 +1529,66 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   if(SELD)SELD.addEventListener('change',function(){DEC_DOR=SELD.value;marcarEscolhida();desenharInv();desenharDec();summarize();save()});
   /* Pessoas entrevistadas: linhas nome + função, guardadas em x.pessoasLista */
   var PESSOAS=[],TBP=document.querySelector('[data-pessoas]');
-  var copiaPessoas=function(a){return a.map(function(v){return {nome:typeof v.nome==='string'?v.nome:'',funcao:typeof v.funcao==='string'?v.funcao:''}})};
+  var copiaPessoas=function(a){return a.map(function(v){var r={nome:typeof v.nome==='string'?v.nome:'',funcao:typeof v.funcao==='string'?v.funcao:''};if(typeof v.sid==='string'&&v.sid)r.sid=v.sid;return r})};
+  /* Pessoas do setor (Ativar): cadastro nome + função, guardado em x.setor. Podem ou não ir para Pessoas entrevistadas (ligadas por sid). */
+  var SETOR=[],TBS=document.querySelector('[data-setor]'),SELP=document.querySelector('[data-pessoa-setor]');
+  var copiaSetor=function(a){return a.filter(function(v){return v&&typeof v==='object'}).map(function(v,i){return {id:typeof v.id==='string'&&v.id?v.id:'s'+Date.now().toString(36)+i,nome:typeof v.nome==='string'?v.nome:'',funcao:typeof v.funcao==='string'?v.funcao:''}})};
+  var achaSetor=function(id){for(var i=0;i<SETOR.length;i++)if(SETOR[i].id===id)return SETOR[i];return null};
+  function desenharSetor(foco){
+    if(!TBS)return;TBS.innerHTML='';
+    SETOR.forEach(function(v,i){
+      var tr=document.createElement('tr');
+      [['nome','Nome'],['funcao','Função']].forEach(function(c){
+        var td=document.createElement('td');td.className='x-cel';td.setAttribute('data-col',c[0]);
+        td.contentEditable='plaintext-only';td.spellcheck=false;td.setAttribute('aria-label',c[1]+' da pessoa do setor '+(i+1));td.textContent=v[c[0]];
+        td.addEventListener('input',function(){
+          v[c[0]]=td.innerText.replace(/\n+/g,' ').trim();
+          PESSOAS.forEach(function(p){if(p.sid===v.id)p[c[0]]=v[c[0]]});
+          desenharPessoas();ligarEntrevistas();summarize();save();
+        });
+        td.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();if(c[0]==='nome')tr.cells[1].focus();else document.querySelector('[data-setor-add]').click()}});
+        td.addEventListener('paste',function(ev){ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text').replace(/\s+/g,' '))});
+        tr.appendChild(td);
+      });
+      var ta=document.createElement('td');ta.className='dor-acao';
+      var b=document.createElement('button');b.type='button';b.className='dor-del';b.title='Excluir esta pessoa do setor';
+      b.setAttribute('aria-label','Excluir '+(v.nome||'a pessoa do setor '+(i+1)));
+      b.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-x"/></svg>';
+      b.addEventListener('click',function(){
+        if((v.nome||v.funcao)&&!confirm('Excluir "'+(v.nome||'sem nome')+'" do setor?'))return;
+        SETOR.splice(SETOR.indexOf(v),1);
+        PESSOAS.forEach(function(p){if(p.sid===v.id)delete p.sid}); /* quem já foi entrevistado continua na lista */
+        desenharSetor();desenharPessoas();summarize();save();
+      });
+      ta.appendChild(b);tr.appendChild(ta);TBS.appendChild(tr);
+    });
+    if(foco){var u=TBS.rows[TBS.rows.length-1];if(u)u.cells[0].focus()}
+  }
+  /* seletor do Diagnóstico: só as pessoas do setor que ainda não estão em Pessoas entrevistadas */
+  function desenharSelSetor(){
+    if(!SELP)return;
+    var usados={};PESSOAS.forEach(function(p){if(p.sid)usados[p.sid]=1});
+    var livres=SETOR.filter(function(v){return !usados[v.id]&&(v.nome.trim()||v.funcao.trim())});
+    SELP.innerHTML='';
+    var o0=document.createElement('option');o0.value='';o0.textContent=SETOR.length?(livres.length?'Adicionar do setor…':'Todo o setor já está na lista'):'Nenhuma pessoa cadastrada no Ativar';SELP.appendChild(o0);
+    livres.forEach(function(v){var o=document.createElement('option');o.value=v.id;o.textContent=(v.nome.trim()||'Sem nome')+(v.funcao.trim()?' · '+v.funcao.trim():'');SELP.appendChild(o)});
+    SELP.disabled=!livres.length;
+  }
+  var addS=document.querySelector('[data-setor-add]');
+  if(addS)addS.addEventListener('click',function(){SETOR.push({id:'s'+Date.now().toString(36),nome:'',funcao:''});desenharSetor(true);desenharSelSetor();save()});
+  if(SELP)SELP.addEventListener('change',function(){
+    var v=achaSetor(SELP.value);if(!v)return;
+    PESSOAS.push({nome:v.nome,funcao:v.funcao,sid:v.id});desenharPessoas();ligarEntrevistas();summarize();save();SELP.focus();
+  });
   function desenharPessoas(foco){
     if(!TBP)return;TBP.innerHTML='';
     PESSOAS.forEach(function(v,i){
       var tr=document.createElement('tr');
+      if(v.sid&&achaSetor(v.sid)){tr.setAttribute('data-sid',v.sid);tr.title='Cadastrada em Pessoas do setor (Ativar)'}
       [['nome','Nome'],['funcao','Função']].forEach(function(c){
         var td=document.createElement('td');td.className='x-cel';td.setAttribute('data-col',c[0]);
         td.contentEditable='plaintext-only';td.spellcheck=false;td.setAttribute('aria-label',c[1]+' da pessoa '+(i+1));td.textContent=v[c[0]];
-        td.addEventListener('input',function(){v[c[0]]=td.innerText.replace(/\n+/g,' ').trim();ligarEntrevistas();summarize();save()});
+        td.addEventListener('input',function(){v[c[0]]=td.innerText.replace(/\n+/g,' ').trim();var sv=v.sid&&achaSetor(v.sid);if(sv){sv[c[0]]=v[c[0]];desenharSetor();desenharSelSetor()}ligarEntrevistas();summarize();save()});
         td.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();if(c[0]==='nome')tr.cells[1].focus();else document.querySelector('[data-pessoa-add]').click()}});
         td.addEventListener('paste',function(ev){ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text').replace(/\s+/g,' '))});
         tr.appendChild(td);
@@ -1541,11 +1603,12 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       });
       ta.appendChild(b);tr.appendChild(ta);TBP.appendChild(tr);
     });
+    desenharSelSetor();
     if(foco){var u=TBP.rows[TBP.rows.length-1];if(u)u.cells[0].focus()}
   }
   var addP=document.querySelector('[data-pessoa-add]');
   if(addP)addP.addEventListener('click',function(){PESSOAS.push({nome:'',funcao:''});desenharPessoas(true);save()});
-  desenharPessoas();
+  desenharSetor();desenharPessoas();
   /* Perguntas feitas a mais (além da principal), guardadas em x.perguntas */
   var PERGUNTAS=[],TBQ=document.querySelector('[data-perguntas]');
   var copiaPerguntas=function(a){return a.filter(function(v){return typeof v==='string'})};
@@ -2300,7 +2363,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   desenharCv();
   /* ao trocar de etapa, o TO-BE e os outros canvas pegam o que mudou no AS-IS */
   window.addEventListener('hashchange',function(){desenharCv()});
-  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.perguntas=copiaPerguntas(PERGUNTAS);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;o.obs=copiaObs(OBS);o.obsV=1;
+  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.perguntas=copiaPerguntas(PERGUNTAS);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;o.obs=copiaObs(OBS);o.obsV=1;
     var so=function(M,fn){var r={};Object.keys(M).forEach(function(id){if(achaDor(id))r[id]=fn(M[id])});return r};o.tobe=so(TOBE,copiaTobe);o.impl=so(IMPL,copiaImpl);o.mon=so(MON,copiaMon);return o}
   function aplicarX(o){
     XS.forEach(function(e){var k=e.getAttribute('data-x');if(typeof o[k]==='string')e.innerText=o[k]});
@@ -2308,6 +2371,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     if(Array.isArray(o.pessoasLista))PESSOAS=copiaPessoas(o.pessoasLista);
     else if(typeof o.pessoas==='string')PESSOAS=o.pessoas.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean).map(function(l){ /* formato antigo: "Nome (função)" ou "Nome - função" */
       var m=l.match(/^(.*?)\s*\((.*)\)\s*$/)||l.match(/^(.*?)\s*[-–,:]\s*(.+)$/);return m?{nome:m[1].trim(),funcao:m[2].trim()}:{nome:l,funcao:''}});
+    SETOR=Array.isArray(o.setor)?copiaSetor(o.setor):[];desenharSetor();
     desenharPessoas();
     PERGUNTAS=Array.isArray(o.perguntas)?copiaPerguntas(o.perguntas):[];desenharPerguntas();
     if(Array.isArray(o.dores))DORES=copiaDores(o.dores);
