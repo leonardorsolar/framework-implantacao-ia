@@ -824,6 +824,17 @@ button.ini-sit::after{content:"▾";margin-left:4px;font-size:9px;opacity:.7}
 .esc-par--add::before{display:none}
 .esc-par > .esc-del{position:absolute;top:2px;right:-4px}
 .esc-sais .esc-par > .esc-del{top:auto;bottom:2px}
+.esc-et--dor{box-shadow:inset 0 -4px 0 var(--bad)}
+.esc-dor-tag{position:absolute;top:4px;right:20px;padding:0 6px;border-radius:8px;background:var(--bad);color:#fff;font-size:10px;font-weight:600;line-height:16px;letter-spacing:.02em}
+.opo-tit{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.opo-bl{gap:0}
+.opo-bl > *{padding-left:14px;padding-right:14px}
+.opo-bl > .opo-tit{padding-top:12px}
+.opo-bl > :last-child{padding-bottom:12px}
+.opo-bl .cv__dica{display:block;margin-bottom:8px}
+.opo-tab td{vertical-align:middle}
+.opo-falta{color:var(--color-text-muted)}
+.opo-ent{font-weight:600;color:var(--ok)}
 .esc-et{grid-row:3;position:relative;display:flex;align-items:center;justify-content:center;margin:12px -4px;padding:0 26px;background:var(--color-active);font-size:13px;font-weight:600;line-height:1.25;text-align:center;
   clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
 .esc-et .esc-ed{flex:0 1 auto}
@@ -2046,7 +2057,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     {id:'d3',dor:'Relatório para o dono',horas:'8',regra:'Em parte',dado:'Disperso',imp:'2',esf:'2',risco:'Baixo',ret:'−6 h/mês',prio:''},
     {id:'d4',dor:'Responder cotações',horas:'12',regra:'Não',dado:'Não',imp:'3',esf:'4',risco:'Alto',ret:'Responder no mesmo dia',prio:''}];
   var novoId=function(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
-  var copiaDores=function(a){return a.map(function(d,i){var o={id:typeof d.id==='string'&&d.id?d.id:'d'+(i+1)};DCOL.forEach(function(k){o[k]=typeof d[k]==='string'?d[k]:''});o.risco=normRisco(o.risco);if(d.win)o.win=true;if(typeof d.proc==='string'&&d.proc)o.proc=d.proc;return o})};
+  var copiaDores=function(a){return a.map(function(d,i){var o={id:typeof d.id==='string'&&d.id?d.id:'d'+(i+1)};DCOL.forEach(function(k){o[k]=typeof d[k]==='string'?d[k]:''});o.risco=normRisco(o.risco);if(d.win)o.win=true;if(typeof d.proc==='string'&&d.proc)o.proc=d.proc;['etapa','sol','tb'].forEach(function(k){if(typeof d[k]==='string'&&d[k])o[k]=d[k]});return o})};
   var DORES=copiaDores(DORES_PADRAO),TBD=document.querySelector('[data-dores]'),DEC_DOR='';
   function marcarEscolhida(){
     var e=dorP1();
@@ -3150,9 +3161,10 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var ehExemplo=function(d){return !!d&&(d.id==='d1'||!!(d._main&&d._main.id==='d1'))};
   /* entrega aberta na Implementação: a escolhida, se for da iniciativa aberta; senão a dor principal dela */
   function entAtual(){
-    var i=escAtual(),d=ENT_DOR&&achaDor(ENT_DOR);
-    if(d&&(!i||iniId(d)===i.id))return d;
-    return i?(i._main||achaDor(i.id)):null;
+    var i=escAtual(),d=ENT_DOR&&achaDor(ENT_DOR);if(!i)return d||null;
+    var es=entregasDe(i);
+    if(d&&iniId(d)===i.id&&es.indexOf(d)>=0)return d;
+    return es.indexOf(i._main)>=0?i._main:(es[0]||null);
   }
   /* move os dados de uma chave para outra; se o destino já tem dados, a origem vai para o legado */
   function moverChave(de,para){
@@ -3218,11 +3230,88 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   /* Implementação de uma iniciativa (processo): resumo das entregas dela */
   function implIni(d,linha1){
-    var ls=d._dores.filter(function(x){return !FORA[x.id]}).map(function(x){return linha1(x)}).filter(Boolean);
+    var ls=entregasDe(d).map(function(x){return linha1(x)}).filter(Boolean);
     if(!ls.length)return null;
     var rot=ls.filter(function(l){return l.sit[0]==='ok'}).length,f=ls.map(function(l){return l.c[0]}).filter(function(t){return t&&t!=='—'});
     var soma=function(i){return ls.reduce(function(s,l){return s+(Number(l.c[i])||0)},0)};
     return {c:[f.length?f.join(', '):'—',soma(1),soma(2),soma(3)],sit:rot===ls.length?['ok',ls.length>1?'Todas em rotina':'Em rotina']:['and',rot?rot+' de '+ls.length+' em rotina':'Em piloto']};
+  }
+  /* ===== Oportunidades: onde a dor acontece no fluxo e como será resolvida =====
+     d.etapa = etapa do AS-IS (nome), d.sol = tipo de solução, d.tb = etapa do TO-BE que resolve (nome).
+     As dores com solução IA, automação ou regra viram entregas na Implementação. Sem nenhuma marcada, todas valem (como antes). */
+  var SOLUCAO=[['','Tipo de solução?'],['ia','IA'],['auto','Automação / RPA'],['regra','Regra no sistema'],['eliminar','Eliminar a etapa'],['nenhuma','Sem solução agora']];
+  var SOL_ENT={ia:1,auto:1,regra:1};
+  var solRot=function(v){for(var i=0;i<SOLUCAO.length;i++)if(SOLUCAO[i][0]===v)return v?SOLUCAO[i][1]:'';return ''};
+  function entregasDe(ini){
+    if(!ini)return [];
+    var ds=(ini._dores||[ini]).filter(function(x){return !FORA[x.id]});
+    return ds.some(function(x){return x.sol})?ds.filter(function(x){return SOL_ENT[x.sol]}):ds;
+  }
+  function selNomes(valor,nomesL,vazio,aria,muda){
+    var s=ce('select','cv-sel');s.setAttribute('aria-label',aria);
+    var o=ce('option',null,vazio);o.value='';s.appendChild(o);
+    nomesL.forEach(function(n){var x=ce('option',null,n);x.value=n;s.appendChild(x)});
+    if(valor&&nomesL.indexOf(valor)<0){var v=ce('option',null,valor+' (não existe mais)');v.value=valor;s.appendChild(v)}
+    s.value=valor||'';s.setAttribute('data-v',s.value);
+    s.addEventListener('change',function(){s.setAttribute('data-v',s.value);muda(s.value)});
+    return s;
+  }
+  /* Mapeamento: marca nos chevrons as etapas com dor e monta o bloco "Onde cada dor acontece" */
+  function doresNoFluxo(d,e,ln,W){
+    var ds=(d._dores||[d]).filter(function(x){return !FORA[x.id]});
+    var nm=e.etapas.map(function(p){return p.nome.trim()}).filter(function(n,i,a){return n&&a.indexOf(n)===i});
+    e.etapas.forEach(function(et,i){
+      var n=et.nome.trim();if(!n)return;
+      var aqui=ds.filter(function(x){return x.etapa===n});if(!aqui.length)return;
+      var ch=ln.querySelector('[data-etapa="'+i+'"]');if(!ch)return;
+      ch.classList.add('esc-et--dor');
+      var b=ce('span','esc-dor-tag',aqui.length===1?'Dor':aqui.length+' dores');
+      b.title='Dor nesta etapa: '+aqui.map(function(x){return x.dor.trim()}).join(', ');ch.appendChild(b);
+    });
+    var bl=ce('div','esc-bl opo-bl');
+    bl.appendChild(ce('div','opo-tit','Onde cada dor acontece'));
+    bl.appendChild(ce('span','cv__dica','Marque a etapa do fluxo onde cada dor aparece. É ali que a IA ou a automação vai entrar; no Redesenho você escolhe o tipo de solução.'));
+    if(!nm.length){bl.appendChild(ce('div','cv-vazio','Monte as etapas do fluxo acima para marcar onde cada dor acontece.'));W.appendChild(bl);return}
+    var t=ce('table','cv-tab opo-tab'),h=ce('tr');
+    ['Dor','Horas/mês','Etapa do fluxo'].forEach(function(c){h.appendChild(ce('th',null,c))});
+    var th=ce('thead');th.appendChild(h);t.appendChild(th);var tb=ce('tbody');t.appendChild(tb);
+    ds.forEach(function(x){
+      var tr=ce('tr');tr.appendChild(ce('td',null,x.dor.trim()||'Dor sem nome'));
+      tr.appendChild(ce('td','cv-num',x.horas.trim()?x.horas.trim()+' h':'—'));
+      var td=ce('td');td.appendChild(selNomes(x.etapa,nm,'Em qual etapa?','Etapa do fluxo onde acontece "'+x.dor.trim()+'"',function(v){if(v)x.etapa=v;else delete x.etapa;save();summarize();desenharEscopo()}));
+      tr.appendChild(td);tb.appendChild(tr);
+    });
+    var w=ce('div','cv-tab-wrap');w.appendChild(t);bl.appendChild(w);W.appendChild(bl);
+  }
+  /* Redesenho: bloco "Oportunidades" (tipo de solução e etapa do TO-BE que resolve cada dor) */
+  function oportunidades(d,t,a,W,re){
+    var ds=(d._dores||[d]).filter(function(x){return !FORA[x.id]});
+    var nTb=t.etapas.map(function(p){return p.nome.trim()}).filter(function(n,i,l){return n&&l.indexOf(n)===i});
+    var dest=function(n){var z=n&&t.destino[n];var o=z&&DESTINO.filter(function(q){return q[0]===z.d})[0];return o&&z.d?o[1]:''};
+    var bl=ce('div','esc-bl opo-bl');
+    bl.appendChild(ce('div','opo-tit','Oportunidades'));
+    bl.appendChild(ce('span','cv__dica','Cada dor do processo com o tipo de solução e a etapa do TO-BE que a resolve. As marcadas como IA, automação ou regra viram entregas na Implementação.'));
+    var tab=ce('table','cv-tab opo-tab'),h=ce('tr');
+    ['Dor','Etapa do AS-IS','Tipo de solução','Etapa do TO-BE que resolve','Vira'].forEach(function(c){h.appendChild(ce('th',null,c))});
+    var th=ce('thead');th.appendChild(h);tab.appendChild(th);var tb=ce('tbody');tab.appendChild(tb);
+    ds.forEach(function(x){
+      var tr=ce('tr');tr.appendChild(ce('td',null,x.dor.trim()||'Dor sem nome'));
+      var ea=x.etapa?x.etapa+(dest(x.etapa)?' → '+dest(x.etapa).toLowerCase():''):'Não marcada no Mapeamento';
+      tr.appendChild(ce('td',x.etapa?null:'opo-falta',ea));
+      var td=ce('td'),s=ce('select','cv-sel');s.setAttribute('aria-label','Tipo de solução de "'+x.dor.trim()+'"');
+      SOLUCAO.forEach(function(o){var op=ce('option',null,o[1]);op.value=o[0];s.appendChild(op)});
+      s.value=x.sol||'';s.setAttribute('data-v',s.value);
+      s.addEventListener('change',function(){if(s.value)x.sol=s.value;else delete x.sol;save();summarize();desenharIniciativas();re()});
+      td.appendChild(s);tr.appendChild(td);
+      td=ce('td');
+      if(x.sol==='eliminar'||x.sol==='nenhuma')td.appendChild(ce('span','opo-falta','—'));
+      else td.appendChild(selNomes(x.tb,nTb,nTb.length?'Qual etapa?':'Monte o fluxo TO-BE','Etapa do TO-BE que resolve "'+x.dor.trim()+'"',function(v){if(v)x.tb=v;else delete x.tb;save();summarize()}));
+      tr.appendChild(td);
+      var vira=SOL_ENT[x.sol]?'Entrega na Implementação':x.sol==='eliminar'?'Sai no redesenho':x.sol==='nenhuma'?'Fica para depois':'—';
+      tr.appendChild(ce('td',SOL_ENT[x.sol]?'opo-ent':null,vira));
+      tb.appendChild(tr);
+    });
+    var w=ce('div','cv-tab-wrap');w.appendChild(tab);bl.appendChild(w);W.appendChild(bl);
   }
   /* ===== Fase 3: o processo como contexto no Mapeamento e nas etapas seguintes (a dor continua sendo a iniciativa) ===== */
   function celIniProc(d){
@@ -3271,12 +3360,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function barraEntrega(W,ini,d){
     var w=ce('div','esc-proc ent-barra');
     w.appendChild(document.createTextNode('Entrega: '));
-    if(ini._dores&&ini._dores.length>1){
+    var es=entregasDe(ini),rs=function(x){var r=solRot(x.sol);return (x.dor.trim()||'Dor sem nome')+(r?' ('+r+')':'')};
+    if(es.length>1){
       var s=ce('select','sel-mini');s.setAttribute('aria-label','Entrega (dor) do processo');
-      ini._dores.forEach(function(x){var o=ce('option',null,x.dor.trim()||'Dor sem nome');o.value=x.id;s.appendChild(o)});
+      es.forEach(function(x){var o=ce('option',null,rs(x));o.value=x.id;s.appendChild(o)});
       s.value=d.id;s.addEventListener('change',function(){ENT_DOR=s.value;desenharImpl();summarize();save()});
       w.appendChild(s);
-    }else w.appendChild(ce('b',null,d.dor.trim()||'Dor sem nome'));
+    }else w.appendChild(ce('b',null,rs(d)));
     w.appendChild(document.createTextNode(' · processo '));w.appendChild(ce('b',null,ini.dor.trim()||'sem nome'));
     W.appendChild(w);
   }
@@ -3657,7 +3747,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function desenharIni(k){
     var x=INI[k];if(!x||(k!=='asis'&&!CV_OK))return;
     var imp=k==='impl',decI=iniP1(),decD=dorP1(),lista=[];x.body.innerHTML='';
-    if(imp)iniciativas().forEach(function(i){i._dores.forEach(function(d){lista.push(d)})});else lista=iniciativas();
+    if(imp)iniciativas().forEach(function(i){var es=entregasDe(i);i._dores.forEach(function(d){if(es.indexOf(d)>=0||FORA[d.id])lista.push(d)})});else lista=iniciativas();
     x.vazio.hidden=lista.length>0;
     lista.forEach(function(d){
       var l=x.cfg.linha(d),sit=l?l.sit:['','Não iniciado'];
@@ -3763,6 +3853,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     sc.appendChild(fl);ln.appendChild(rots);ln.appendChild(sc);
     var FCORPO=document.querySelector('[data-fluxo-corpo]'),FDLG=document.getElementById('fluxo-dlg'),cheia=FDLG&&FDLG.open;
     if(cheia){FCORPO.innerHTML='';FCORPO.appendChild(ln);ESCW.appendChild(mk('div','esc-vazio','Fluxo aberto em tela cheia.'))}else ESCW.appendChild(ln);
+    doresNoFluxo(d,e,ln,ESCW);
     /* 5. executores e sistemas */
     var b5=mk('div','esc-bl esc-2');
     [['executores','Executores','Área interna ou parceiro que executa'],['sistemas','Sistemas e equipamentos','Sistema ou planilha usada']].forEach(function(c){
@@ -4075,6 +4166,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         return [ch,selCv(p,'quem',QUEM,'Quem faz a etapa '+(i+1)),edt(p,'rev',p.quem==='ia'?'Quem confere a saída da IA?':'Onde a pessoa revisa (se houver)',true)];
       }),
       addB('Etapa',function(){t.etapas.push({nome:'',quem:'',rev:'',s:''});re('[data-tb-etapa="'+(t.etapas.length-1)+'"] .esc-ed');save();summarize()},'Adicionar etapa ao TO-BE')));
+    oportunidades(d,t,a,W,re);
     /* KPIs com meta e controles */
     var b4=mk('div','esc-bl esc-2'),cK=mk('div'),kp=tabela(['KPI','Hoje (baseline)','Meta','']);
     t.kpis.forEach(function(k,i){
@@ -4099,7 +4191,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   /* ----- Implementação: piloto ----- */
   function desenharImpl(foco){
     var W=CVW.impl;if(!W)return;W.innerHTML='';
-    var ini=escAtual(),d=entAtual();if(!d||!ini)return semDor(W,'o piloto');
+    var ini=escAtual(),d=entAtual();if(!ini)return semDor(W,'o piloto');
+    if(!d){W.appendChild(mk('div','esc-vazio','Nenhuma oportunidade deste processo virou entrega. No Redesenho, marque o tipo de solução (IA, automação ou regra) de pelo menos uma dor.'));return}
     var m=cvDe(IMPL,implNovo,d),t=cvDe(TOBE,tobeNovo,ini),re=function(f){desenharImpl(f)};
     barraEntrega(W,ini,d);
     var b1=mk('div','esc-bl esc-4');
@@ -4224,7 +4317,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var d=escAtual();
     if(!d){['tb-remover','tb-marcar','tb-revisao','tb-pausar','tb-kpis','tb-teste','tb-entregavel','tb-avancar','im-ferramenta','im-config','saida','paralelo','revisao','treino','piloto','im-entregavel','im-avancar',
       'mo-kpis','mo-correcoes','rotina','decisao','mo-atualizar','proximo','mo-entregavel','mo-avancar'].forEach(function(k){marcaCv(k,'f','Sem dor cadastrada no Diagnóstico.')});botaoTobe(null,false);return}
-    var t=cvDe(TOBE,tobeNovo,d),a=asisDe(d),im=cvDe(IMPL,implNovo,entAtual()||d),mo=cvDe(MON,monNovo,d),st,nota,falta;
+    var t=cvDe(TOBE,tobeNovo,d),a=asisDe(d),im=entAtual()?cvDe(IMPL,implNovo,entAtual()):copiaImpl({}),mo=cvDe(MON,monNovo,d),st,nota,falta;
     /* Redesenho */
     var asis=nomes(a.etapas.filter(function(p){return tem(p.nome)}));
     var dest=asis.map(function(n){return (t.destino[n]||{}).d||''}),dec=dest.filter(Boolean).length;
