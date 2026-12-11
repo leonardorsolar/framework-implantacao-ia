@@ -579,6 +579,18 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .pc-depois .pc-faixa__blocos{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pc-depois .pc-campo{min-height:70px}
 .pc-rodape{display:flex;justify-content:space-between;gap:12px;padding:10px 22px 14px;border-top:1px solid var(--color-border);font-size:12px;color:var(--color-text-muted)}
+.pc-ativs-grupos{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.pc-proc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--color-text-muted)}
+.pc-proc-bar select{min-width:240px;max-width:100%}
+.pc-proc{border:1px solid var(--color-border);border-radius:8px;padding:10px 12px 12px;background:var(--color-bg)}
+.pc-proc--sem{border-style:dashed}
+.pc-proc__cab{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pc-proc__nome{font-size:13px;font-weight:700}
+.pc-proc__nome small{font-size:11px;font-weight:600;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.03em}
+.pc-proc__n{font-size:11px;color:var(--color-text-muted)}
+.pc-proc__rm{margin-left:auto}
+.pc-proc .pc-ativs{margin-top:0}
+.pc-proc .pc-ativ-add{min-height:90px}
 .pc-ativs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:4px}
 .pc-ativ{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 12px 12px 14px;border:1px solid var(--color-border);border-left:4px solid var(--color-focus);border-radius:8px;background:var(--color-surface);min-height:120px}
 .pc-ativ__n{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-muted)}
@@ -2368,7 +2380,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   /* item: chave, ícone, título, tempo, papel no roteiro, perguntas, faixa (q = quem é, f = o que faz, m = metas e foco, d = 2º encontro), tipo, sugestões */
   var PC_ITENS=[
     {k:'papel',ic:'i-pc-papel',t:'Papel e responsabilidades',min:5,p:'Contexto: entender quem é o dono.',q:['Qual é o seu papel e pelo que você responde?','Com quem você trabalha no dia a dia?'],fx:'q'},
-    {k:'atividades',ic:'i-pc-repete',t:'Principais atividades',min:15,p:'Fluxo: o que vem antes e o que vem depois. Um card por atividade.',q:['Me conte uma semana típica. O que você faz, em que ordem?','O que acontece no início do mês, no fechamento ou em picos?','Quais atividades tomam mais tempo?'],fx:'f',tipo:'lista'},
+    {k:'atividades',ic:'i-pc-repete',t:'Principais atividades',min:15,p:'Escolha os processos em que a pessoa atua (ou cadastre um novo) e, dentro de cada um, um card por atividade.',q:['Me conte uma semana típica. O que você faz, em que ordem?','O que acontece no início do mês, no fechamento ou em picos?','Quais atividades tomam mais tempo?'],fx:'f',tipo:'lista'},
     {k:'kpis',ic:'i-pc-maturidade',t:'KPIs (indicadores)',min:5,p:'KPI é um número acompanhado sempre, que mostra se o trabalho vai bem hoje. Serve de linha de base para provar o 1º impacto.',q:['Que números você acompanha toda semana ou todo mês?','Qual é o valor de hoje? (mesmo que aproximado)'],fx:'m',
       ex:'Nome do indicador: valor atual (frequência)\nEx.: Tempo para concluir a tarefa X: 3 dias (mensal)\nEx.: Erros encontrados na revisão: 12 por mês',ph:'Indicador: valor atual (frequência)'},
     {k:'okrs',ic:'i-cv-objetivo',t:'OKRs (objetivos e resultados-chave)',min:5,p:'OKR é aonde a área quer chegar num período (objetivo) e os números que mostram que chegou (resultados-chave).',q:['Qual é a meta da área para este trimestre ou ano?','Como vocês vão saber que a meta foi atingida?'],fx:'m',
@@ -2391,6 +2403,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         a=a.filter(function(x){return x.nome.trim()||x.desc.trim()});if(a.length)r[it.k]=a;
       }else if(typeof c[it.k]==='string'&&c[it.k].trim())r[it.k]=c[it.k];
     });
+    if(Array.isArray(c.procs)){var pr=c.procs.filter(function(x){return typeof x==='string'&&x});if(pr.length)r.procs=pr}
     Object.keys(PC_ANTIGO).forEach(function(k){if(typeof c[k]==='string'&&c[k].trim()){var d=PC_ANTIGO[k];r[d]=(r[d]?r[d]+'\n':'')+c[k]}});
     PC_OCULTOS.forEach(function(k){if(typeof c[k]==='string'&&c[k].trim())r[k]=c[k]});
     return r};
@@ -2455,31 +2468,102 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       var semQuebra=function(el){el.addEventListener('paste',function(ev){ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text'))})};
       if(it.tipo==='lista'){
         var lista=v.canvas[it.k]=Array.isArray(v.canvas[it.k])?v.canvas[it.k]:[];
-        var grade=document.createElement('div');grade.className='pc-ativs';cc.appendChild(grade);
+        var grade=document.createElement('div');grade.className=it.k==='atividades'&&typeof ARQ==='object'&&ARQ?'pc-ativs-grupos':'pc-ativs';cc.appendChild(grade);
         var limpar=function(){var a=lista.filter(function(x){return x.nome.trim()||x.desc.trim()});if(!a.length)delete v.canvas[it.k];else v.canvas[it.k]=lista};
+        var cardAtiv=function(a,i,grade){
+              var c=document.createElement('div');c.className='pc-ativ';
+              c.innerHTML='<span class="pc-ativ__n">Atividade '+(grade.querySelectorAll('.pc-ativ').length+1)+'</span><div class="pc-ativ__nome" contenteditable="plaintext-only" data-ph="Nome da atividade"></div><div class="pc-ativ__desc" contenteditable="plaintext-only" data-ph="O que é feito, quando, com que ferramenta e quanto tempo leva"></div><button type="button" class="dor-del" title="Excluir esta atividade" aria-label="Excluir esta atividade"><svg class="icon" width="14" height="14"><use href="#i-x"/></svg></button>';
+              var n=c.querySelector('.pc-ativ__nome'),d=c.querySelector('.pc-ativ__desc');
+              n.textContent=a.nome;d.textContent=a.desc;n.setAttribute('aria-label','Nome da atividade '+(i+1));n.setAttribute('data-i',i);d.setAttribute('aria-label','Descrição da atividade '+(i+1));
+              n.addEventListener('input',function(){a.nome=n.innerText.replace(/\n+/g,' ').trim();if(!a.nome)n.textContent='';v.canvas[it.k]=lista;marcar();sugRefresh.forEach(function(f){f()});save()});
+              d.addEventListener('input',function(){a.desc=d.innerText.replace(/\n+$/,'');if(!a.desc.trim())d.textContent='';v.canvas[it.k]=lista;marcar();save()});
+              n.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();d.focus()}});
+              semQuebra(n);semQuebra(d);
+              if(it.k==='atividades'&&typeof selProcAtiv==='function')c.insertBefore(selProcAtiv(a,function(){v.canvas[it.k]=lista;save();desenharAtivs()}),c.querySelector('.dor-del'));
+              c.querySelector('.dor-del').addEventListener('click',function(){
+                if((a.nome||a.desc)&&!confirm('Excluir a atividade "'+(a.nome||'sem nome')+'"?'))return;
+                lista.splice(lista.indexOf(a),1);v.canvas[it.k]=lista;limpar();desenharAtivs();marcar();sugRefresh.forEach(function(f){f()});save();
+              });
+            grade.appendChild(c);
+        };
+        var botaoAdd=function(grade,proc,rot){
+          var add=document.createElement('button');add.type='button';add.className='pc-ativ-add';
+          add.innerHTML='<svg class="icon" width="16" height="16"><use href="#i-plus"/></svg>';add.appendChild(document.createTextNode(rot||'Adicionar atividade'));
+          add.addEventListener('click',function(){var n={nome:'',desc:''};if(proc)n.proc=proc;lista.push(n);v.canvas[it.k]=lista;desenharAtivs(n)});
+          grade.appendChild(add);
+        };
+        /* Principais atividades: primeiro o processo (da arquitetura), depois as atividades dentro dele */
+        var porProc=it.k==='atividades'&&typeof ARQ==='object'&&!!ARQ;
         var desenharAtivs=function(foco){
           grade.innerHTML='';
-          lista.forEach(function(a,i){
-            var c=document.createElement('div');c.className='pc-ativ';
-            c.innerHTML='<span class="pc-ativ__n">Atividade '+(i+1)+'</span><div class="pc-ativ__nome" contenteditable="plaintext-only" data-ph="Nome da atividade"></div><div class="pc-ativ__desc" contenteditable="plaintext-only" data-ph="O que é feito, quando, com que ferramenta e quanto tempo leva"></div><button type="button" class="dor-del" title="Excluir esta atividade" aria-label="Excluir esta atividade"><svg class="icon" width="14" height="14"><use href="#i-x"/></svg></button>';
-            var n=c.querySelector('.pc-ativ__nome'),d=c.querySelector('.pc-ativ__desc');
-            n.textContent=a.nome;d.textContent=a.desc;n.setAttribute('aria-label','Nome da atividade '+(i+1));d.setAttribute('aria-label','Descrição da atividade '+(i+1));
-            n.addEventListener('input',function(){a.nome=n.innerText.replace(/\n+/g,' ').trim();if(!a.nome)n.textContent='';v.canvas[it.k]=lista;marcar();sugRefresh.forEach(function(f){f()});save()});
-            d.addEventListener('input',function(){a.desc=d.innerText.replace(/\n+$/,'');if(!a.desc.trim())d.textContent='';v.canvas[it.k]=lista;marcar();save()});
-            n.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();d.focus()}});
-            semQuebra(n);semQuebra(d);
-            if(it.k==='atividades'&&typeof selProcAtiv==='function')c.insertBefore(selProcAtiv(a,function(){v.canvas[it.k]=lista;save()}),c.querySelector('.dor-del'));
-            c.querySelector('.dor-del').addEventListener('click',function(){
-              if((a.nome||a.desc)&&!confirm('Excluir a atividade "'+(a.nome||'sem nome')+'"?'))return;
-              lista.splice(lista.indexOf(a),1);v.canvas[it.k]=lista;limpar();desenharAtivs();marcar();sugRefresh.forEach(function(f){f()});save();
+          if(!porProc){
+            lista.forEach(function(a,i){cardAtiv(a,i,grade)});botaoAdd(grade,'');
+          }else{
+            var procs=v.canvas.procs=(Array.isArray(v.canvas.procs)?v.canvas.procs:[]).filter(function(id){return achaProc(id)});
+            lista.forEach(function(a){if(achaProc(a.proc)&&procs.indexOf(a.proc)<0)procs.push(a.proc)});
+            if(!procs.length)delete v.canvas.procs;
+            /* barra: escolher um processo da arquitetura ou cadastrar um novo */
+            var bar=document.createElement('div');bar.className='pc-proc-bar';
+            var s=document.createElement('select');s.className='sel-mini';s.setAttribute('aria-label','Adicionar processo desta pessoa');
+            var o0=document.createElement('option');o0.value='';o0.textContent=arqProcs().length?'Escolher um processo da arquitetura…':'Sem processos na arquitetura';s.appendChild(o0);
+            ARQ.macros.forEach(function(m){
+              var ps=m.procs.filter(function(p){return procs.indexOf(p.id)<0});if(!ps.length)return;
+              var g=document.createElement('optgroup');g.label=m.nome.trim()||'(sem nome)';
+              ps.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.nome.trim()||'(sem nome)';g.appendChild(o)});
+              s.appendChild(g);
             });
-            grade.appendChild(c);
-          });
-          var add=document.createElement('button');add.type='button';add.className='pc-ativ-add';
-          add.innerHTML='<svg class="icon" width="16" height="16"><use href="#i-plus"/></svg>Adicionar atividade';
-          add.addEventListener('click',function(){lista.push({nome:'',desc:''});v.canvas[it.k]=lista;desenharAtivs(true)});
-          grade.appendChild(add);
-          if(foco){var ns=grade.querySelectorAll('.pc-ativ__nome');if(ns.length)ns[ns.length-1].focus()}
+            s.addEventListener('change',function(){if(!s.value)return;(v.canvas.procs=v.canvas.procs||[]).push(s.value);save();desenharAtivs()});
+            var nv=document.createElement('button');nv.type='button';nv.className='btn btn--pequeno';
+            nv.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Novo processo';
+            nv.title='Cadastra um processo novo na arquitetura (coluna "A classificar"); a dona valida depois';
+            nv.addEventListener('click',function(){
+              var nome=prompt('Nome do processo (verbo + objeto, ex.: "Conciliar extrato bancário"):','');
+              if(nome===null||!nome.trim())return;
+              var m=ARQ.macros.filter(function(x){return normNome(x.nome)==='a classificar'})[0];
+              if(!m){m={id:novoId('m'),nome:'A classificar',tipo:'ciclo',procs:[]};ARQ.macros.push(m)}
+              var p=novoProc(m,nome.trim());(v.canvas.procs=v.canvas.procs||[]).push(p.id);
+              save();desenharArq();summarize();desenharAtivs();
+            });
+            bar.appendChild(document.createElement('span')).textContent='Processos desta pessoa';
+            bar.appendChild(s);bar.appendChild(nv);grade.appendChild(bar);
+            /* um grupo por processo, na ordem da arquitetura */
+            var ordem=arqProcs().map(function(x){return x.p.id}).filter(function(id){return procs.indexOf(id)>=0});
+            var grupo=function(pid){
+              var x=pid?achaProc(pid):null,g=document.createElement('div');g.className='pc-proc'+(pid?'':' pc-proc--sem');
+              var h=document.createElement('div');h.className='pc-proc__cab';
+              var t=document.createElement('span');t.className='pc-proc__nome';
+              if(x){var mm=document.createElement('small');mm.textContent=(x.m.nome.trim()||'(sem nome)')+' › ';t.appendChild(mm);t.appendChild(document.createTextNode(x.p.nome.trim()||'(sem nome)'))}
+              else t.textContent='Atividades sem processo';
+              h.appendChild(t);
+              var doP=lista.filter(function(a){return pid?a.proc===pid:!achaProc(a.proc)});
+              h.appendChild(document.createElement('span')).className='pc-proc__n';
+              h.lastChild.textContent=doP.length+(doP.length===1?' atividade':' atividades');
+              if(pid){
+                var rm=document.createElement('button');rm.type='button';rm.className='icon-btn pc-proc__rm';rm.title='Tirar este processo da pessoa';rm.setAttribute('aria-label','Tirar o processo '+(x.p.nome||'')+' desta pessoa');
+                rm.innerHTML='<svg class="icon" width="12" height="12"><use href="#i-x"/></svg>';
+                rm.addEventListener('click',function(){
+                  var cheias=doP.filter(function(a){return (a.nome||'').trim()||(a.desc||'').trim()});
+                  if(cheias.length&&!confirm('Tirar "'+(x.p.nome.trim()||'este processo')+'" desta pessoa? As '+cheias.length+' atividade(s) dele ficam em "Atividades sem processo".'))return;
+                  doP.forEach(function(a){if((a.nome||'').trim()||(a.desc||'').trim())delete a.proc;else lista.splice(lista.indexOf(a),1)});
+                  v.canvas.procs=(v.canvas.procs||[]).filter(function(id){return id!==pid});
+                  limpar();marcar();save();desenharArq();summarize();desenharAtivs();
+                });
+                h.appendChild(rm);
+              }
+              g.appendChild(h);
+              var gr=document.createElement('div');gr.className='pc-ativs';
+              doP.forEach(function(a){cardAtiv(a,lista.indexOf(a),gr)});
+              botaoAdd(gr,pid,pid?'Atividade neste processo':'Atividade sem processo');
+              g.appendChild(gr);grade.appendChild(g);
+            };
+            ordem.forEach(grupo);
+            if(lista.some(function(a){return !achaProc(a.proc)})||!ordem.length)grupo('');
+          }
+          if(foco){
+            var alvo=foco===true?null:foco,ns=grade.querySelectorAll('.pc-ativ__nome');
+            if(alvo){var idx=lista.indexOf(alvo);[].forEach.call(ns,function(n){if(n.getAttribute('data-i')===String(idx))n.focus()})}
+            else if(ns.length)ns[ns.length-1].focus();
+          }
         };
         desenharAtivs();if(!pcTem(v.canvas,it))delete v.canvas[it.k];
         card.classList.toggle('pc-ok',pcTem(v.canvas,it));
