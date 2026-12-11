@@ -69,7 +69,8 @@ button.case-box:hover{background:var(--color-hover)}
 .pasta-erro{margin-top:var(--space-2);font-size:var(--text-sm);color:var(--bad)}
 .setting code{font:12px ui-monospace,Menlo,monospace}
 .case-box small{display:block;font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.2}
-.case-box b{display:block;font-weight:500;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+.case-box > div{min-width:0}
+.case-box b{display:block;font-size:12px;font-weight:500;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
 .nav{flex:1;padding:0 var(--space-2);overflow-y:auto}
 .nav ul{list-style:none;margin:0;padding:0}
 .nav__label{font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-muted);padding:var(--space-3) var(--space-3) var(--space-1)}
@@ -644,9 +645,9 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
             <polygon points="20,138 150,72 305,138"/><polygon points="20,162 150,228 305,162"/>
             <polygon points="315,138 640,64 985,138"/><polygon points="315,162 640,236 985,162"/>
           </g>
-          <g class="dd-rot"><text x="8" y="155" text-anchor="start">1. DESAFIO</text><text x="195" y="155">2. IMERSÃO</text><text x="405" y="155">3. SOLUÇÃO</text><text x="560" y="155">4. EXPERIMENTAÇÃO</text><text x="805" y="155">5. IMPLANTAÇÃO</text><text x="995" y="155" text-anchor="end">6. ESTABILIZAÇÃO</text></g>
-          <g class="dd-marco"><rect x="300" y="140" width="20" height="20" transform="rotate(45 310 150)"/><rect x="673" y="140" width="20" height="20" transform="rotate(45 683 150)"/></g>
-          <g class="dd-marco-rot"><text x="310" y="252">CONFIRME O DESAFIO</text><text x="683" y="252">GERE O 1º IMPACTO</text></g>
+          <g class="dd-rot"><text x="85" y="150">DESAFIO</text><text x="228" y="150">IMERSÃO</text><text x="395" y="150">SOLUÇÃO</text><text x="545" y="150">EXPERIMENTAÇÃO</text><text x="740" y="150">IMPLANTAÇÃO</text><text x="895" y="150">ESTABILIZAÇÃO</text></g>
+          <g class="dd-marco"><rect x="300" y="140" width="20" height="20" transform="rotate(45 310 150)"/><rect x="630" y="140" width="20" height="20" transform="rotate(45 640 150)"/></g>
+          <g class="dd-marco-rot"><text x="310" y="252">CONFIRME O DESAFIO</text><text x="640" y="252">GERE O 1º IMPACTO</text></g>
         </svg>
         <figcaption class="dd-perg">
           <div class="dd-perg__o"><b>O QUE</b> precisa ser melhorado?</div>
@@ -786,7 +787,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         <div class="actions"><a class="btn" href="#/diagnostico"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/redesenho">Próxima etapa<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
       <div class="card info-larga esc-card"><h3>Diagrama de escopo</h3>
-        <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada a mapear"></select><button type="button" class="btn btn--pequeno esc-pdf" data-esc-pdf title="Abre o diagrama completo para imprimir ou salvar em PDF"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Gerar PDF</button><span class="cv__dica">Escolha a dor do Diagnóstico e preencha o canvas do processo. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
+        <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada a mapear"></select><button type="button" class="btn btn--pequeno esc-pdf" data-esc-pdf title="Abre o diagrama completo para imprimir ou salvar em PDF"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Gerar PDF</button><button type="button" class="btn btn--pequeno" data-esc-bpmn title="Abre no Excalidraw um esboço de fluxo BPMN com raias para a dor escolhida"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 12h20M7 4v16"/><circle cx="10" cy="8" r="1.4"/><rect x="13" y="6.5" width="5" height="3" rx=".6"/><path d="M15.5 14.2l1.8 1.8-1.8 1.8-1.8-1.8z"/></svg>Fluxo BPMN</button><span class="cv__dica">Escolha a dor do Diagnóstico e preencha o canvas do processo. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
         <div class="esc" data-esc></div>
       </div>
       <div class="cols">
@@ -2606,29 +2607,32 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   function pastaDiagramas(criar){
     return pasta.getDirectoryHandle('.aes',{create:criar}).then(function(d){return d.getDirectoryHandle('diagrams',{create:criar})});
   }
-  function lerOrganograma(){
-    if(!pasta||!pastaOk)return Promise.resolve(null);
-    return pastaDiagramas(false).then(function(d){return d.getFileHandle(ORG_ARQ)})
-      .then(function(fh){return fh.getFile()}).then(function(f){return f.text()})
-      .then(function(t){return JSON.parse(t)}).catch(function(){return null});
-  }
   function temaEscuro(){
     var t=document.documentElement.getAttribute('data-theme');
     return t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches);
   }
-  function abrirOrganograma(){
-    lerOrganograma().then(function(cena){
-      var dlg=document.createElement('dialog');dlg.className='board board--full';dlg.setAttribute('aria-label','Organograma no Excalidraw');
-      dlg.innerHTML='<div class="board__head"><strong>Excalidraw · Organograma</strong><span class="board__status"></span>'+
+  /* Abre um diagrama no Excalidraw, salvo em .aes/diagrams/<arq>.
+     op: {arq, titulo, novo (status quando não há arquivo), esqueleto(), aoSalvar()} */
+  function lerDiagrama(arq){
+    if(!pasta||!pastaOk)return Promise.resolve(null);
+    return pastaDiagramas(false).then(function(d){return d.getFileHandle(arq)})
+      .then(function(fh){return fh.getFile()}).then(function(f){return f.text()})
+      .then(function(t){return JSON.parse(t)}).catch(function(){return null});
+  }
+  function abrirExcalidraw(op){
+    lerDiagrama(op.arq).then(function(cena){
+      var dlg=document.createElement('dialog');dlg.className='board board--full';dlg.setAttribute('aria-label',op.titulo+' no Excalidraw');
+      dlg.innerHTML='<div class="board__head"><strong></strong><span class="board__status"></span>'+
         '<button type="button" class="btn" data-b="nomes" title="Descarta o desenho aberto e volta ao modelo inicial">Recomeçar do modelo</button>'+
         '<button type="button" class="btn btn--primary" data-b="salvar" autofocus>Salvar</button><button type="button" class="btn" data-b="fechar">Fechar</button></div>'+
         '<iframe class="board__frame" src="excalidraw/index.html" title="Excalidraw"></iframe>';
+      dlg.querySelector('strong').textContent='Excalidraw · '+op.titulo;
       document.body.appendChild(dlg);
       var frame=dlg.querySelector('iframe'),status=dlg.querySelector('.board__status'),btnSalvar=dlg.querySelector('[data-b="salvar"]');
-      status.textContent=cena?'Aberto de '+ORG_DIR+'/'+ORG_ARQ:(pasta&&pastaOk?'Novo, com os nomes citados':'Novo · conecte a pasta do projeto para salvar');
+      status.textContent=cena?'Aberto de '+ORG_DIR+'/'+op.arq:(pasta&&pastaOk?op.novo:'Novo · conecte a pasta do projeto para salvar');
       function carregar(c){
         var tema={theme:temaEscuro()?'dark':'light'};
-        var msg=c?{elements:c.elements,files:c.files,appState:Object.assign({},c.appState||{},tema)}:{skeleton:esqueletoOrganograma(),appState:tema};
+        var msg=c?{elements:c.elements,files:c.files,appState:Object.assign({},c.appState||{},tema)}:{skeleton:op.esqueleto(),appState:tema};
         frame.contentWindow.postMessage({type:'excalidraw:load',scene:msg},'*');
       }
       function onMsg(ev){
@@ -2636,13 +2640,12 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         var d=ev.data||{};
         if(d.type==='excalidraw:ready')carregar(cena);
         else if(d.type==='excalidraw:save-response'){
-          pastaDiagramas(true).then(function(dir){return dir.getFileHandle(ORG_ARQ,{create:true})})
+          pastaDiagramas(true).then(function(dir){return dir.getFileHandle(op.arq,{create:true})})
             .then(function(fh){return fh.createWritable()})
             .then(function(w){return w.write(JSON.stringify(d.scene,null,1)).then(function(){return w.close()})})
             .then(function(){
-              status.textContent='Salvo em '+ORG_DIR+'/'+ORG_ARQ+' às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-              var s=$p('[data-organograma-status]');
-              if(s.textContent.trim()){s.textContent='';fixNa(s);ajustarOrg()}marcarPasso('org',true,'Organograma desenhado no Excalidraw.');save()
+              status.textContent='Salvo em '+ORG_DIR+'/'+op.arq+' às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+              if(op.aoSalvar)op.aoSalvar();
             })
             .catch(function(e){status.textContent='Erro ao salvar: '+e.message})
             .then(function(){btnSalvar.disabled=false});
@@ -2671,6 +2674,64 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       dlg.showModal();
     });
   }
+  function abrirOrganograma(){
+    abrirExcalidraw({arq:ORG_ARQ,titulo:'Organograma',novo:'Novo, com os nomes citados',esqueleto:esqueletoOrganograma,aoSalvar:function(){
+      var s=$p('[data-organograma-status]');
+      if(s.textContent.trim()){s.textContent='';fixNa(s);ajustarOrg()}marcarPasso('org',true,'Organograma desenhado no Excalidraw.');save();
+    }});
+  }
+  /* ===== Fluxo BPMN por dor (Mapeamento AS-IS): .aes/diagrams/bpmn-<id da dor>.excalidraw =====
+     Esboço genérico: raias (executores do escopo ou papéis genéricos), início, tarefas (etapas do escopo
+     ou tarefas genéricas), gateway de conferência com retorno e fim. Tudo é editado no Excalidraw. */
+  function esqueletoBpmn(d){
+    var e=ESC[d.id]||{},txt=function(v){return (v||'').trim()};
+    var raias=(e.executores||[]).map(function(i){return txt(i.t)}).filter(Boolean).slice(0,5);
+    if(!raias.length)raias=['Solicitante','Executor','Sistema'];
+    var tarefas=(e.etapas||[]).map(function(p){return txt(p.nome)}).filter(Boolean);
+    if(!tarefas.length)tarefas=['Recebe a demanda','Reúne os dados','Executa a tarefa','Registra no sistema'];
+    var HDR=150,LH=150,COL=210,TOP=60,TW=170,TH=76,n=tarefas.length,cols=n+3,largura=HDR+40+cols*COL,el=[];
+    var cy=function(l){return TOP+l*LH+LH/2},cx=function(c){return HDR+20+c*COL+COL/2};
+    el.push({type:'text',x:0,y:0,text:'Processo AS-IS: '+(txt(e.nome)||txt(d.dor)||'Dor sem nome'),fontSize:24,fontFamily:2});
+    raias.forEach(function(r,l){
+      el.push({type:'rectangle',id:'raia'+l,x:0,y:TOP+l*LH,width:largura,height:LH,strokeColor:'#868e96',backgroundColor:'transparent'});
+      el.push({type:'rectangle',x:0,y:TOP+l*LH,width:HDR,height:LH,strokeColor:'#868e96',backgroundColor:'#e9ecef',fillStyle:'solid',label:{text:r,fontSize:16,fontFamily:2,strokeColor:'#1e1e1e'}});
+    });
+    var nos=[],raiaDe=function(k){return k%raias.length};
+    nos.push({id:'ini',tipo:'ellipse',c:0,l:0,w:48,h:48,txt:''});
+    tarefas.forEach(function(t,k){nos.push({id:'t'+k,tipo:'rectangle',c:k+1,l:raiaDe(k),w:TW,h:TH,txt:t})});
+    var lu=raiaDe(n-1);
+    nos.push({id:'gw',tipo:'diamond',c:n+1,l:lu,w:90,h:90,txt:'OK?'});
+    nos.push({id:'fim',tipo:'ellipse',c:n+2,l:lu,w:48,h:48,txt:'',fim:true});
+    nos.forEach(function(o){
+      var x=cx(o.c)-o.w/2,y=cy(o.l)-o.h/2;o.x=x;o.y=y;
+      var b={type:o.tipo,id:o.id,x:x,y:y,width:o.w,height:o.h,backgroundColor:o.tipo==='rectangle'?'#fff3bf':(o.id==='ini'?'#d3f9d8':o.fim?'#ffc9c9':'#ffec99'),fillStyle:'solid'};
+      if(o.tipo==='rectangle')b.roundness={type:3};
+      if(o.fim)b.strokeWidth=4;
+      if(o.txt)b.label={text:o.txt,fontSize:15,fontFamily:2};
+      el.push(b);
+    });
+    el.push({type:'text',x:cx(0)-22,y:cy(0)+30,text:'Início',fontSize:14,fontFamily:2});
+    el.push({type:'text',x:cx(n+2)-12,y:cy(lu)+30,text:'Fim',fontSize:14,fontFamily:2});
+    function seta(a,b,rot){
+      var x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,dx=x2-x1,dy=y2-y1;
+      var pts=dy?[[0,0],[dx/2,0],[dx/2,dy],[dx,dy]]:[[0,0],[dx,0]];
+      var s={type:'arrow',x:x1,y:y1,points:pts,start:{id:a.id},end:{id:b.id}};if(dy)s.elbowed=false;
+      if(rot)s.label={text:rot,fontSize:14,fontFamily:2};
+      el.push(s);
+    }
+    for(var k=0;k<nos.length-1;k++)seta(nos[k],nos[k+1],nos[k].id==='gw'?'Sim':'');
+    /* retorno "Não": do topo do gateway de volta ao topo da última tarefa */
+    var gw=nos[nos.length-2],ut=nos[nos.length-3],x1=gw.x+gw.w/2,y1=gw.y,x2=ut.x+ut.w/2,y2=ut.y,alto=Math.min(y1,y2)-30;
+    el.push({type:'arrow',x:x1,y:y1,points:[[0,0],[0,alto-y1],[x2-x1,alto-y1],[x2-x1,y2-y1]],start:{id:'gw'},end:{id:ut.id},label:{text:'Não',fontSize:14,fontFamily:2}});
+    return el;
+  }
+  function abrirBpmn(){
+    var d=escAtual();
+    if(!d){alert('Cadastre uma dor em Dores levantadas (Diagnóstico) primeiro.');return}
+    abrirExcalidraw({arq:'bpmn-'+String(d.id).replace(/[^\w-]/g,'_')+'.excalidraw',titulo:'Fluxo BPMN · '+(d.dor.trim()||'Dor sem nome'),
+      novo:'Novo esboço com raias e fluxo genérico',esqueleto:function(){return esqueletoBpmn(d)}});
+  }
+  var BBPMN=document.querySelector('[data-esc-bpmn]');if(BBPMN)BBPMN.addEventListener('click',abrirBpmn);
   /* Depois de desenhado, a linha fica só com o botão (texto antigo "Desenhado no Excalidraw (...)" também some) */
   function ajustarOrg(){
     var s=$p('[data-organograma-status]');
