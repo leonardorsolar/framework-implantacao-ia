@@ -384,6 +384,26 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .ta-tab .ta-del .dor-del{opacity:.5}
 .ta-tab tr:hover .ta-del .dor-del{opacity:1}
 .ta-add{margin:8px 10px}
+.ta-sep td{background:var(--color-hover);font-size:11px;font-weight:600;color:var(--color-text-muted);padding:5px 10px!important;text-transform:uppercase;letter-spacing:.03em}
+.ta-vazio{padding:10px!important;font-size:12px;color:var(--color-text-muted)}
+.ta-dor td:first-child{padding:6px 10px}
+.ta-dor__n{font-size:13px;font-weight:600;line-height:1.3}
+.ta-dor__m{font-size:11px;color:var(--color-text-muted)}
+.ta-dor td.ta-marco{font-size:12px;padding:6px 10px;color:var(--color-text-muted);font-style:normal}
+.ta-tab td.ta-fase{font-size:10px;font-weight:600;color:#1e1e1e;text-align:center;vertical-align:middle;line-height:1.2;padding:2px}
+.ta-crono-rod{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.ta-leg{display:flex;gap:12px;margin:0 12px;font-size:11px;color:var(--color-text-muted)}
+.ta-leg b{font-weight:700;margin-right:2px}
+.ta-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.ta-sug{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;border-top:1px solid var(--color-border)}
+.ta-sug__rot{font-size:12px;font-weight:600}
+.ta-sug label{display:flex;align-items:center;gap:6px;font-size:12px}
+.ta-sug input{width:52px;font:inherit;padding:4px 6px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text)}
+.ta-sug .btn{margin-left:auto}
+.ta-sug__msg{margin:0;padding:0 12px 10px;font-size:12px;color:var(--color-text-muted)}
+.ta-meta{display:flex;flex-direction:column;font-size:12px;color:var(--color-text-muted)}
+.ta-meta b{font-size:20px;color:var(--color-text)}
+.ta-meta span{font-weight:600;color:var(--color-text)}
 .ta-metas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px}
 .ta-metas label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600}
 .ta-metas input{font:inherit;font-weight:400;padding:6px 8px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text);width:100%}
@@ -1073,7 +1093,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         <div class="cv cv--larga"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-dores"/></svg><span>Dores levantadas</span></div>
           <div class="cv__corpo">
             <table>
-              <thead><tr><th class="dor-pos" title="Ordem em que as dores serão atacadas: 1º é a primeira decisão, 2º a próxima…">Posição</th><th>Dor</th><th>Horas/mês</th><th>Regra clara?</th><th>Dado pronto?</th><th title="1 a 4: quanto resolver esta dor muda o negócio">Impacto</th><th title="1 a 4: quanto trabalho para implementar">Esforço</th><th>Risco</th><th>Retorno esperado</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead>
+              <thead><tr><th class="dor-pos" title="Ordem em que as dores serão atacadas: 1º é a primeira decisão, 2º a próxima…">Posição</th><th>Dor</th><th>Horas/mês</th><th>Regra clara?</th><th>Dado pronto?</th><th title="1 a 4: quanto resolver esta dor muda o negócio">Impacto</th><th title="1 a 4: quanto trabalho para implementar">Esforço</th><th title="Com que frequência o processo acontece: define quanto tempo o piloto e o monitoramento precisam">Frequência</th><th>Risco</th><th>Retorno esperado</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead>
               <tbody data-dores></tbody>
             </table>
             <button type="button" class="btn btn--pequeno dor-add" data-dor-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar dor</button>
@@ -1796,9 +1816,9 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   /* Campos extras (canvas do Diagnóstico), guardados à parte pelo nome: {pessoas, inventario, risco-0, prio-0, ...} */
   var XS=[].slice.call(document.querySelectorAll('[data-x]'));
   /* Tabela "Dores levantadas": linhas livres (adicionar/excluir), guardadas em x.dores */
-  var DCOL=['dor','horas','regra','dado','imp','esf','risco','ret','prio'],DROT=['Dor','Horas/mês','Regra clara?','Dado pronto?','Impacto','Esforço','Risco','Retorno esperado','Posição'];
+  var DCOL=['dor','horas','regra','dado','imp','esf','freq','risco','ret','prio'],DROT=['Dor','Horas/mês','Regra clara?','Dado pronto?','Impacto','Esforço','Frequência','Risco','Retorno esperado','Posição'];
   /* colunas com lista de opções (o resto é texto livre) */
-  var DOPC={imp:['1','2','3','4'],esf:['1','2','3','4'],risco:['Baixo','Médio','Alto']};
+  var DOPC={imp:['1','2','3','4'],esf:['1','2','3','4'],freq:['Diário','Semanal','Quinzenal','Mensal'],risco:['Baixo','Médio','Alto']};
   var normRisco=function(r){var t=String(r||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return t==='baixo'?'Baixo':t==='medio'?'Médio':t==='alto'?'Alto':String(r||'')};
   var DORES_PADRAO=[
     {id:'d1',dor:'Conciliação bancária',horas:'16',regra:'Sim',dado:'Extrato + ERP',imp:'4',esf:'2',risco:'Baixo',ret:'−14 h/mês e mês fechado em 2 dias',prio:'',win:true},
@@ -3346,12 +3366,17 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   /* ao trocar de etapa, o TO-BE e os outros canvas pegam o que mudou no AS-IS */
   window.addEventListener('hashchange',function(){desenharCv()});
   /* ===== Termo de abertura do projeto (Ativar): guardado em x.termo ===== */
-  var TA_ETAPAS=[['Ativar','Área e organograma definidos'],['Diagnóstico','Dor priorizada'],['Mapeamento AS-IS','Processo atual mapeado'],['Redesenho TO-BE','Processo futuro desenhado'],['Implementação','Piloto implantado'],['Monitoramento','Indicador monitorado']];
+  /* linhas do projeto (acontecem uma vez); as fases de cada dor ficam em TERMO.pd */
+  var TA_ETAPAS=[['Ativar','Área e organograma definidos'],['Diagnóstico','Dores priorizadas']];
+  var TA_VELHAS={'Mapeamento AS-IS':1,'Redesenho TO-BE':1,'Implementação':1,'Monitoramento':1};
+  /* fases de uma dor no cronograma */
+  var FASES=['asis','tobe','impl','mon'],FASE_ROT={asis:'AS-IS',tobe:'TO-BE',impl:'Piloto',mon:'Monitorar'},FASE_COR={asis:'#74c0fc',tobe:'#b197fc',impl:'#fcc419',mon:'#63e6be'};
+  var CAP_PADRAO={asis:1,tobe:1,impl:2,mon:3};
   /* unidade das colunas do cronograma */
   var TA_UNID={semana:['Semana','Semanas'],quinzena:['Quinzena','Quinzenas (15 dias)'],mes:['Mês','Meses']};
   function termoNovo(){
-    return {nome:'',resp:'',objetivo:'',justificativa:'',meses:5,unid:'mes',metas:{},
-      crono:TA_ETAPAS.map(function(e,i){var m=[0,0,0,0,0];m[Math.min(4,Math.floor(i*5/6))]=1;return {etapa:e[0],marco:e[1],m:m}}),
+    return {nome:'',resp:'',objetivo:'',justificativa:'',meses:5,unid:'mes',metas:{},pd:{},cap:Object.assign({},CAP_PADRAO),
+      crono:TA_ETAPAS.map(function(e){return {etapa:e[0],marco:e[1],m:[1,0,0,0,0]}}),
       equipe:[],premissas:[],riscos:[]};
   }
   function copiaTermo(t){
@@ -3360,7 +3385,15 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     n.nome=s(t.nome);n.resp=s(t.resp);n.objetivo=s(t.objetivo);n.justificativa=s(t.justificativa);
     n.metas={};['asis','tobe','impl','mon'].forEach(function(k){var v=t.metas&&parseInt(t.metas[k],10);if(v>0)n.metas[k]=v});
     n.meses=Math.max(1,Math.min(52,+t.meses||5));n.inicio=/^\d{4}-\d{2}-\d{2}$/.test(t.inicio||'')?t.inicio:'';n.unid=TA_UNID[t.unid]?t.unid:'mes';
-    if(Array.isArray(t.crono))n.crono=t.crono.map(function(c){var m=[];for(var i=0;i<n.meses;i++)m.push(c&&Array.isArray(c.m)&&c.m[i]?1:0);return {etapa:s(c&&c.etapa),marco:s(c&&c.marco),m:m}});
+    if(Array.isArray(t.crono))n.crono=t.crono.map(function(c){var m=[];for(var i=0;i<n.meses;i++)m.push(c&&Array.isArray(c.m)&&c.m[i]?1:0);return {etapa:s(c&&c.etapa),marco:s(c&&c.marco),m:m}})
+      /* formato antigo (sem plano por dor): as linhas das 4 etapas por dor dão lugar às linhas das dores */
+      .filter(function(c){return t.pd||!TA_VELHAS[c.etapa.trim()]});
+    if(t.pd&&typeof t.pd==='object')Object.keys(t.pd).forEach(function(id){
+      var a=Array.isArray(t.pd[id])?t.pd[id]:[],r=[];
+      for(var i=0;i<n.meses;i++)r.push(String(a[i]||'').split(',').filter(function(f){return FASE_ROT[f]}).join(','));
+      if(r.some(Boolean))n.pd[id]=r;
+    });
+    if(t.cap&&typeof t.cap==='object')FASES.forEach(function(k){var v=parseInt(t.cap[k],10);if(v>0)n.cap[k]=Math.min(9,v)});
     if(Array.isArray(t.equipe))n.equipe=t.equipe.map(s);
     if(Array.isArray(t.premissas))n.premissas=t.premissas.map(s);
     if(Array.isArray(t.riscos))n.riscos=t.riscos.map(function(r){return {det:s(r&&r.det),acao:s(r&&r.acao),resp:s(r&&r.resp)}});
@@ -3370,11 +3403,25 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   var REPORT={edicoes:[],rascunho:''}; /* status report (definido mais abaixo); declarado aqui porque o estado salvo é aplicado antes */
   function termoProg(){
     var t=TERMO,itens=[t.nome,t.resp,t.objetivo,t.justificativa].filter(function(v){return v.trim()}).length;
-    if(t.crono.some(function(c){return c.etapa.trim()&&c.m.some(Boolean)}))itens++;
+    if(t.crono.some(function(c){return c.etapa.trim()&&c.m.some(Boolean)})||Object.keys(t.pd).length)itens++;
     if(t.equipe.some(function(v){return v.trim()}))itens++;
     if(t.premissas.some(function(v){return v.trim()}))itens++;
     if(t.riscos.some(function(r){return r.det.trim()}))itens++;
     return itens;
+  }
+  /* ----- plano por dor ----- */
+  function doresEscopo(){return DORES.filter(function(d){return d.dor.trim()&&!FORA[d.id]}).sort(function(a,b){return posNum(a)-posNum(b)})}
+  function fasesCel(v){return v?String(v).split(',').filter(Boolean):[]}
+  function pdDe(id){var a=TERMO.pd[id]||[],r=[];for(var i=0;i<TERMO.meses;i++)r.push(a[i]||'');return r}
+  function temPlano(){return doresEscopo().some(function(d){return pdDe(d.id).some(Boolean)})}
+  /* última coluna (0-based) em que a fase aparece na linha da dor; -1 se não aparece */
+  function ultimaCol(id,k){var a=pdDe(id),u=-1;a.forEach(function(v,i){if(fasesCel(v).indexOf(k)>=0)u=i});return u}
+  function metaPlano(k){return doresEscopo().filter(function(d){return ultimaCol(d.id,k)>=0}).length}
+  /* ajusta o nº de colunas em todas as linhas */
+  function colunas(n){
+    TERMO.meses=Math.max(1,Math.min(52,n));
+    TERMO.crono.forEach(function(c){while(c.m.length<TERMO.meses)c.m.push(0);c.m.length=TERMO.meses});
+    Object.keys(TERMO.pd).forEach(function(id){var a=TERMO.pd[id];while(a.length<TERMO.meses)a.push('');a.length=TERMO.meses});
   }
   function mostrarTermoProg(){
     var n=termoProg(),txt=n+' de 8 partes';
@@ -3423,7 +3470,50 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       if(extra)rod.appendChild(extra);
       b.appendChild(rod);return b;
     }
-    var FOCO=null;
+    var FOCO=null,SUG_MSG='';
+    function mostrarMetas(){
+      var mg=corpo.querySelector('[data-ta-metas]');if(!mg)return;
+      if(!temPlano()){mg.innerHTML='<p class="ta-metas__dica">Marque as fases das dores no cronograma (ou use Sugerir cronograma) para calcular quantas dores serão mapeadas, redesenhadas, implantadas e monitoradas.</p>';return}
+      var n=doresEscopo().length;
+      mg.innerHTML=[['asis','Mapear'],['tobe','Redesenhar'],['impl','Implantar'],['mon','Monitorar']].map(function(m){
+        return '<div class="ta-meta"><b>'+metaPlano(m[0])+'</b> de '+n+'<span>'+m[1]+'</span></div>'}).join('');
+    }
+    /* sugestão: durações pelo esforço e pela frequência; fila pela prioridade; limite de dores por fase */
+    function sugerirCronograma(){
+      var CIC={'Diário':1,'Semanal':7,'Quinzenal':15,'Mensal':30},PIL={1:14,2:28,3:49,4:70};
+      var oc={asis:[],tobe:[],impl:[],mon:[]},fim=21,plano={};
+      function cabe(k,ini,dur){return oc[k].filter(function(x){return x[0]<ini+dur&&ini<x[1]}).length<(TERMO.cap[k]||1)}
+      function encaixar(k,t,dur){
+        var cand=[t].concat(oc[k].map(function(x){return x[1]}).filter(function(v){return v>t})).sort(function(a,b){return a-b});
+        for(var i=0;i<cand.length;i++)if(cabe(k,cand[i],dur))return cand[i];
+        return Math.max.apply(null,cand);
+      }
+      doresEscopo().forEach(function(d){
+        var e=parseInt(d.esf,10)||2,c=CIC[d.freq]||7,t=21,dur={asis:e<=2?7:17,tobe:e<=2?7:14,impl:Math.max(PIL[e]||28,c+7),mon:Math.max(21,Math.round(c*2.5))};
+        plano[d.id]=[];
+        FASES.forEach(function(k){var ini=encaixar(k,t,dur[k]);oc[k].push([ini,ini+dur[k]]);plano[d.id].push([k,ini,ini+dur[k]]);t=ini+dur[k];fim=Math.max(fim,t)});
+      });
+      var U=SR_DIAS[TERMO.unid||'mes'],cols=Math.ceil(fim*1.15/U),corte='';
+      if(cols>52){cols=52;corte=' O plano passou de 52 colunas e foi cortado: use uma unidade maior.'}
+      colunas(cols);
+      var marca=function(a,ini,f,v){for(var j=Math.floor(ini/U);j<=Math.floor((f-1)/U)&&j<cols;j++)a[j]=v(a[j])};
+      /* linhas do projeto: Ativar (semana 1) e Diagnóstico (semanas 2 e 3) */
+      [['Ativar',0,7],['Diagnóstico',7,21]].forEach(function(x,i){
+        var c=TERMO.crono.filter(function(r){return r.etapa.trim()===x[0]})[0];
+        if(!c){c={etapa:x[0],marco:TA_ETAPAS[i][1],m:[]};TERMO.crono.splice(i,0,c);colunas(cols)}
+        for(var j=0;j<cols;j++)c.m[j]=0;marca(c.m,x[1],x[2],function(){return 1});
+      });
+      TERMO.pd={};
+      Object.keys(plano).forEach(function(id){
+        var a=[];for(var j=0;j<cols;j++)a.push('');
+        plano[id].forEach(function(p){marca(a,p[1],p[2],function(v){var f=fasesCel(v);if(f.indexOf(p[0])<0)f.push(p[0]);return f.join(',')})});
+        TERMO.pd[id]=a;
+      });
+      var dias=Math.ceil(fim*1.15),txt='Sugestão: cerca de '+Math.round(fim/7)+' semanas de trabalho + 15% de folga = '+cols+' '+(cols===1?TA_UNID[TERMO.unid][0].toLowerCase():TA_UNID[TERMO.unid][1].replace(/ \(.*\)$/,'').toLowerCase());
+      if(TERMO.inicio){var f=diaLocal(TERMO.inicio);f.setDate(f.getDate()+dias);txt+=', término previsto em '+f.toLocaleDateString('pt-BR')}
+      var semF=doresEscopo().filter(function(d){return !d.freq||!d.esf}).length;
+      return txt+'.'+(semF?' '+semF+' dor(es) sem esforço ou frequência: usei esforço 2 e processo semanal.':'')+corte+' Ajuste à mão clicando nas células.';
+    }
     function desenhar(focoEm){
       corpo.innerHTML='';
       var l1=document.createElement('div');l1.className='ta-dois';
@@ -3443,12 +3533,12 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       su.addEventListener('change',function(){TERMO.unid=su.value;mudou();desenhar()});
       var bm=document.createElement('button');bm.type='button';bm.className='btn btn--pequeno';bm.textContent='− '+u;bm.title='Remover a última coluna ('+u+')';bm.disabled=TERMO.meses<=1;
       var bp=document.createElement('button');bp.type='button';bp.className='btn btn--pequeno';bp.textContent='+ '+u;bp.title='Adicionar uma coluna ('+u+')';bp.disabled=TERMO.meses>=52;
-      bm.addEventListener('click',function(){TERMO.meses--;TERMO.crono.forEach(function(c){c.m.length=TERMO.meses});mudou();desenhar()});
-      bp.addEventListener('click',function(){TERMO.meses++;TERMO.crono.forEach(function(c){c.m.push(0)});mudou();desenhar()});
+      bm.addEventListener('click',function(){colunas(TERMO.meses-1);mudou();desenhar()});
+      bp.addEventListener('click',function(){colunas(TERMO.meses+1);mudou();desenhar()});
       mes.appendChild(su);mes.appendChild(bm);mes.appendChild(bp);cb.firstChild.appendChild(mes);
       var tab=document.createElement('table');tab.className='ta-tab';
       var cg='<colgroup><col style="width:22%"><col style="width:24%">'+new Array(TERMO.meses+1).join('<col>')+'<col style="width:34px"></colgroup>';
-      var th='<thead><tr><th>Etapas</th><th>Marco</th>';for(var i=0;i<TERMO.meses;i++)th+='<th>'+U+' '+(i+1)+'</th>';th+='<th><span class="sr">Ações</span></th></tr></thead>';
+      var curto=TERMO.meses>8,th='<thead><tr><th>Etapas</th><th>Marco</th>';for(var i=0;i<TERMO.meses;i++)th+='<th title="'+U+' '+(i+1)+'">'+(curto?U.charAt(0)+(i+1):U+' '+(i+1))+'</th>';th+='<th><span class="sr">Ações</span></th></tr></thead>';
       tab.innerHTML=cg+th;var tb=document.createElement('tbody');tab.appendChild(tb);
       TERMO.crono.forEach(function(c,ci){
         var tr=document.createElement('tr'),t1=document.createElement('td'),t2=document.createElement('td');t2.className='ta-marco';
@@ -3465,19 +3555,65 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         var tdd=document.createElement('td');tdd.className='ta-del';tdd.appendChild(delBtn('Excluir esta etapa',function(){TERMO.crono.splice(ci,1);mudou();desenhar()}));tr.appendChild(tdd);
         tb.appendChild(tr);
       });
-      cb.appendChild(tab);
-      var rc=document.createElement('div');rc.appendChild(addBtn('Adicionar etapa',function(){var m=[];for(var i=0;i<TERMO.meses;i++)m.push(0);TERMO.crono.push({etapa:'',marco:'',m:m});mudou();desenhar('Cronograma')}));cb.appendChild(rc);
-      corpo.appendChild(cb);
-      /* metas de entrega: quantas dores cada etapa precisa concluir neste projeto (vazio = todas no escopo) */
-      var mb=bloco('Metas de entrega (nº de dores)'),mg=document.createElement('div');mg.className='ta-metas';
-      [['asis','Mapear (AS-IS)'],['tobe','Redesenhar (TO-BE)'],['impl','Implantar'],['mon','Monitorar']].forEach(function(m){
-        var l=document.createElement('label');l.textContent=m[1];
-        var i=document.createElement('input');i.type='number';i.min='1';i.max='99';i.placeholder='todas';i.value=TERMO.metas[m[0]]||'';
-        i.addEventListener('input',function(){var v=parseInt(i.value,10);if(v>0)TERMO.metas[m[0]]=v;else delete TERMO.metas[m[0]];mudou()});
-        l.appendChild(i);mg.appendChild(l);
+      /* linhas das dores do escopo: clique alterna vazio → AS-IS → TO-BE → Piloto → Monitorar */
+      var ds=doresEscopo(),sep=document.createElement('tr');sep.className='ta-sep';
+      sep.innerHTML='<td colspan="'+(TERMO.meses+3)+'">Dores do escopo · clique na célula para marcar a fase</td>';tb.appendChild(sep);
+      if(!ds.length){var tv=document.createElement('tr');tv.innerHTML='<td colspan="'+(TERMO.meses+3)+'" class="ta-vazio">Cadastre as dores em Dores levantadas (Diagnóstico).</td>';tb.appendChild(tv)}
+      ds.forEach(function(d){
+        var tr=document.createElement('tr');tr.className='ta-dor';
+        var t1=document.createElement('td');t1.innerHTML='<div class="ta-dor__n"></div><div class="ta-dor__m"></div>';
+        t1.firstChild.textContent=(d.prio.trim()?d.prio.trim()+'º ':'')+d.dor.trim();
+        t1.lastChild.textContent=['Esforço '+(d.esf||'?'),d.freq||'frequência ?'].join(' · ');
+        var t2=document.createElement('td');t2.className='ta-marco';
+        var marco=function(){var u='';FASES.forEach(function(k){if(ultimaCol(d.id,k)>=0)u=k});t2.textContent=u?'Até '+FASE_ROT[u]:'—'};marco();
+        tr.appendChild(t1);tr.appendChild(t2);
+        pdDe(d.id).forEach(function(v,mi){
+          var td=document.createElement('td');td.className='ta-cel ta-fase';td.tabIndex=0;
+          var pinta=function(){
+            var f=fasesCel(pdDe(d.id)[mi]);
+            td.style.background=f.length?(f.length===1?FASE_COR[f[0]]:'linear-gradient(90deg,'+f.map(function(k,i){var a=i/f.length*100,b=(i+1)/f.length*100;return FASE_COR[k]+' '+a+'% '+b+'%'}).join(',')+')'):'';
+            var nomes=f.map(function(k){return FASE_ROT[k]}).join(' + ');
+            td.textContent=curto||f.length>1?f.map(function(k){return FASE_ROT[k].charAt(0)}).join('·'):nomes;
+            td.title=d.dor.trim()+' · '+U+' '+(mi+1)+': '+(f.length?nomes:'sem fase')+'. Clique para trocar.';
+          };pinta();
+          var alt=function(){
+            var a=TERMO.pd[d.id]||(TERMO.pd[d.id]=pdDe(d.id)),f=fasesCel(a[mi]),ult=f.length?FASES.indexOf(f[f.length-1]):-1;
+            a[mi]=ult+1<FASES.length?FASES[ult+1]:'';
+            if(!a.some(Boolean))delete TERMO.pd[d.id];
+            pinta();marco();mostrarMetas();mudou();
+          };
+          td.addEventListener('click',alt);td.addEventListener('keydown',function(ev){if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();alt()}});
+          tr.appendChild(td);
+        });
+        tr.appendChild(document.createElement('td'));tb.appendChild(tr);
       });
-      mb.appendChild(mg);var md=document.createElement('p');md.className='ta-metas__dica';md.textContent='Vazio = todas as dores no escopo. O status report mostra "X de meta" em cada etapa.';mb.appendChild(md);
-      corpo.appendChild(mb);
+      cb.appendChild(tab);
+      var rc=document.createElement('div');rc.className='ta-crono-rod';
+      rc.appendChild(addBtn('Adicionar linha do projeto',function(){var m=[];for(var i=0;i<TERMO.meses;i++)m.push(0);TERMO.crono.push({etapa:'',marco:'',m:m});mudou();desenhar('Cronograma')}));
+      var leg=document.createElement('div');leg.className='ta-leg';
+      leg.innerHTML=FASES.map(function(k){return '<span><i style="background:'+FASE_COR[k]+'"></i><b>'+FASE_ROT[k].charAt(0)+'</b>'+FASE_ROT[k]+'</span>'}).join('');rc.appendChild(leg);
+      cb.appendChild(rc);
+      /* capacidade + sugestão */
+      var sg=document.createElement('div');sg.className='ta-sug';
+      var cl=document.createElement('span');cl.className='ta-sug__rot';cl.textContent='Capacidade da equipe (dores ao mesmo tempo):';sg.appendChild(cl);
+      FASES.forEach(function(k){
+        var l=document.createElement('label');l.textContent=FASE_ROT[k];
+        var i=document.createElement('input');i.type='number';i.min='1';i.max='9';i.value=TERMO.cap[k]||CAP_PADRAO[k];
+        i.addEventListener('input',function(){var v=parseInt(i.value,10);if(v>0){TERMO.cap[k]=Math.min(9,v);mudou()}});
+        l.appendChild(i);sg.appendChild(l);
+      });
+      var bs=document.createElement('button');bs.type='button';bs.className='btn btn--pequeno btn--primary';bs.textContent='Sugerir cronograma';
+      bs.title='Calcula as fases de cada dor pelo esforço, pela frequência do processo e pela capacidade da equipe. Depois ajuste clicando nas células.';
+      bs.addEventListener('click',function(){
+        if(temPlano()&&!confirm('Substituir as fases das dores pela sugestão? As linhas do projeto além de Ativar e Diagnóstico são mantidas.'))return;
+        SUG_MSG=sugerirCronograma();mudou();desenhar();
+      });
+      sg.appendChild(bs);cb.appendChild(sg);
+      if(SUG_MSG){var sm=document.createElement('p');sm.className='ta-sug__msg';sm.textContent=SUG_MSG;cb.appendChild(sm)}
+      corpo.appendChild(cb);
+      /* metas de entrega: calculadas pelo cronograma (quantas dores chegam a cada fase) */
+      var mb=bloco('Metas de entrega (calculadas pelo cronograma)'),mg=document.createElement('div');mg.className='ta-metas';mg.setAttribute('data-ta-metas','');
+      mb.appendChild(mg);corpo.appendChild(mb);mostrarMetas();
       /* equipe e premissas */
       var l2=document.createElement('div');l2.className='ta-dois';
       var imp=null,doSetor=SETOR.filter(function(v){return v.nome.trim()}).map(function(v){return v.nome.trim()+(v.funcao.trim()?' - '+v.funcao.trim():'')})
@@ -4339,7 +4475,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     return SR_K.map(function(k){
       var c={conc:0,and:0,pausada:0,nao:0},paus=[];
       esc.forEach(function(d){var e=srEstDor(k,d);c[e]++;if(e==='pausada')paus.push({dor:d.dor.trim(),motivo:PARADO[k][d.id].motivo||''})});
-      var meta=TERMO.metas&&TERMO.metas[k]?Math.min(TERMO.metas[k],esc.length||TERMO.metas[k]):esc.length;
+      var meta=temPlano()?metaPlano(k):TERMO.metas&&TERMO.metas[k]?Math.min(TERMO.metas[k],esc.length||TERMO.metas[k]):esc.length;
       return {k:k,etapa:SR_ROT[k][0],verbo:SR_ROT[k][1],meta:meta,escopo:esc.length,conc:c.conc,and:c.and,pausada:c.pausada,nao:c.nao,pausadas:paus};
     });
   }
@@ -4348,11 +4484,21 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   function srRealizado(){
     var v=0,n=0;
     panels.slice(0,2).forEach(function(sec){var r=sec.querySelector('[data-k]');if(!r)return;var k=r.getAttribute('data-k');v+=k==='c'?1:k==='p'?.5:0;n++});
-    srEtapas().forEach(function(e){v+=e.meta?Math.min(1,e.conc/e.meta):0;n++});
+    srEtapas().forEach(function(e){if(!e.meta&&temPlano())return;v+=e.meta?Math.min(1,e.conc/e.meta):0;n++});
+    return n?Math.round(v/n*100):0;
+  }
+  /* planejado (%) numa posição do cronograma (em colunas desde o início), na mesma conta do realizado */
+  function srPlanPos(pos){
+    if(!temPlano())return null;
+    var v=0,n=0,feito=function(u){return u<0?0:Math.max(0,Math.min(1,pos-u))}; /* a coluna u termina em u+1 */
+    TERMO.crono.slice(0,2).forEach(function(c){var u=c.m.lastIndexOf(1);if(u<0)return;v+=feito(u);n++});
+    var ds=doresEscopo();
+    FASES.forEach(function(k){var m=metaPlano(k);if(!m)return;v+=ds.reduce(function(a,d){return a+feito(ultimaCol(d.id,k))},0)/m;n++});
     return n?Math.round(v/n*100):0;
   }
   /* planejado acumulado (%) no fim de cada coluna do cronograma */
   function srCurvaPlan(){
+    if(temPlano()){var r=[];for(var j=1;j<=TERMO.meses;j++)r.push(srPlanPos(j));return r}
     var n=TERMO.meses,tot=0,col=[];for(var j=0;j<n;j++)col.push(0);
     TERMO.crono.forEach(function(c){c.m.forEach(function(on,j){if(on&&j<n){col[j]++;tot++}})});
     var ac=0;return col.map(function(x){ac+=x;return tot?Math.round(ac/tot*100):0});
@@ -4363,6 +4509,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   }
   function srPlanejadoEm(iso){
     var k=srPosicao(iso);if(k==null)return null;
+    if(temPlano())return srPlanPos(k);
     var cv=srCurvaPlan(),ant=0,v=0;
     for(var j=0;j<cv.length;j++){var f=Math.max(0,Math.min(1,k-j));v=ant+(cv[j]-ant)*f;if(f<1)break;ant=cv[j]}
     return Math.round(k>=cv.length?(cv[cv.length-1]||0):v);
@@ -4375,12 +4522,20 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     var ord=DORES.slice().sort(function(a,b){var x=parseInt(a.prio,10)||99,y=parseInt(b.prio,10)||99;return x-y});
     return ord.filter(function(d){return d.dor.trim()}).map(function(d){
       var et='Diagnóstico',sit='Não iniciada',cls='';
-      if(FORA[d.id])return {dor:d.dor.trim(),horas:d.horas||'',etapa:'—',sit:'Fora do escopo'+(FORA[d.id].motivo?': '+FORA[d.id].motivo:''),cls:''};
+      if(FORA[d.id])return {dor:d.dor.trim(),horas:d.horas||'',etapa:'—',sit:'Fora do escopo'+(FORA[d.id].motivo?': '+FORA[d.id].motivo:''),cls:'',plan:'—',prazo:null};
+      /* planejado agora: fases da coluna de hoje; atraso: fases que já deviam ter acabado e não estão concluídas */
+      var pos=srPosicao(hojeISO()),plan='—',prazo=null,pd=pdDe(d.id);
+      if(pd.some(Boolean)&&pos!=null){
+        var col=Math.floor(pos),f=fasesCel(pd[col]);
+        plan=f.length?f.map(function(k){return FASE_ROT[k]}).join(' + '):(col>=pd.length||FASES.every(function(k){var u=ultimaCol(d.id,k);return u<0||u<col})?'Plano concluído':'Aguardando');
+        var devia=FASES.filter(function(k){var u=ultimaCol(d.id,k);return u>=0&&u+1<=pos}),atras=devia.filter(function(k){return srEstDor(k,d)!=='conc'});
+        prazo=atras.length?{k:'ru',t:'Atrasada ('+atras.map(function(k){return FASE_ROT[k]}).join(', ')+')'}:{k:'ok',t:'No prazo'};
+      }
       ['asis','tobe','impl','mon'].forEach(function(k){
         var l=INI_CFG[k].linha(d);if(l){et=ETAPA_NOME[k];sit=l.sit[1];cls=l.sit[0]==='ok'?'ok':l.sit[0]==='par'?'ru':'at'}
         var pa=PARADO[k][d.id];if(pa&&pa.ativo){et=ETAPA_NOME[k];sit='Pausada: '+(pa.motivo||'sem motivo');cls='ru'}
       });
-      return {dor:d.dor.trim(),horas:d.horas||'',etapa:et,sit:sit,cls:cls};
+      return {dor:d.dor.trim(),horas:d.horas||'',etapa:et,sit:sit,cls:cls,plan:plan,prazo:prazo};
     });
   }
   function srEntregas(){
@@ -4412,7 +4567,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       inicio:TERMO.inicio?dBR(TERMO.inicio):'',termino:srTermino(),real:real,plan:plan,farol:srFarol(real,plan),
       curva:srCurvaPlan(),unid:TA_UNID[TERMO.unid||'mes'][0],pos:srPosicao(data),
       serie:REPORT.edicoes.filter(function(e){return e.data<data}).map(function(e){return {pos:srPosicao(e.data),real:e.real}}).filter(function(x){return x.pos!=null}),
-      entregas:srEntregas().slice(0,2),etapas:srEtapas(),fora:srFora(),levantadas:DORES.filter(function(d){return d.dor.trim()}).length,
+      entregas:srEntregas().slice(0,2),etapas:srEtapas(),plano:temPlano(),fora:srFora(),levantadas:DORES.filter(function(d){return d.dor.trim()}).length,
       iniciativas:srIniciativas(),open:srOpen(),highlights:REPORT.rascunho};
   }
   function srPieFr(fr){ /* círculo preenchido na proporção */
@@ -4433,8 +4588,9 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         '<i class="c" style="width:'+pc(e.conc)+'"></i><i class="a" style="width:'+pc(e.and)+'"></i><i class="p" style="width:'+pc(e.pausada)+'"></i></div>';
       var det=[e.and?e.and+' em andamento':'',e.pausada?e.pausada+' pausada'+(e.pausada>1?'s':''):'',e.nao?e.nao+' não iniciada'+(e.nao>1?'s':''):''].filter(Boolean).join(' · ');
       var pz=e.pausadas.map(function(p){return '<br><span class="sr-pz">Pausada: '+escH(p.dor)+(p.motivo?' ('+escH(p.motivo)+')':'')+'</span>'}).join('');
+      if(!e.meta&&f.plano)return '<li>'+srPie('f')+'<div><b>'+escH(e.etapa)+':</b> <span>fora do plano deste projeto</span></div></li>';
       return '<li>'+srPieFr(e.meta?e.conc/e.meta:0)+'<div><b>'+escH(e.etapa)+':</b> '+e.conc+' de '+e.meta+' dores '+escH(e.verbo)+
-        (e.meta<e.escopo?' <span>(meta do termo; '+e.escopo+' no escopo)</span>':'')+bar+(det?'<span>'+det+'</span>':'')+pz+'</div></li>';
+        (e.meta<e.escopo?' <span>(meta do '+(f.plano?'cronograma':'termo')+'; '+e.escopo+' no escopo)</span>':'')+bar+(det?'<span>'+det+'</span>':'')+pz+'</div></li>';
     }).join('')+'</ul>';
     if(f.fora.length)h+='<p class="sr-fora"><b>Fora do escopo:</b> '+f.fora.map(function(x){return escH(x.dor)+(x.motivo?' ('+escH(x.motivo)+')':'')}).join('; ')+'</p>';
     return h;
@@ -4486,8 +4642,9 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       f.open.map(function(o,i){return '<tr><td class="num">'+(i+1)+'</td><td><span class="sr-tag '+(o.tipo==='Risco'?'at':'ru')+'">'+o.tipo+'</span>'+escH(o.det)+'</td><td>'+escH(o.acao||'—')+'</td><td>'+escH(o.resp||'—')+'</td><td>'+escH(o.prazo||'—')+'</td></tr>'}).join('')+'</tbody></table>'
       :'<p class="sr-vazio">Nenhum risco no termo e nenhuma dor impedida.</p>')+'</section>';
     h+='<section class="sr-box sr-box--larga"><h2 class="sr-tit">Iniciativas<small>dores do projeto</small></h2>'+(f.iniciativas.length?
-      '<table class="sr-tab"><thead><tr><th>Dor</th><th style="width:12%">Horas/mês</th><th style="width:22%">Etapa</th><th style="width:30%">Situação</th></tr></thead><tbody>'+
-      f.iniciativas.map(function(d){return '<tr><td>'+escH(d.dor)+'</td><td>'+escH(d.horas?d.horas+' h':'—')+'</td><td>'+escH(d.etapa)+'</td><td><span class="sr-tag '+d.cls+'">'+escH(d.sit)+'</span></td></tr>'}).join('')+'</tbody></table>'
+      '<table class="sr-tab"><thead><tr><th>Dor</th><th style="width:9%">Horas/mês</th><th style="width:16%">Etapa atual</th><th style="width:24%">Situação</th><th style="width:14%">Planejado agora</th><th style="width:16%">Prazo</th></tr></thead><tbody>'+
+      f.iniciativas.map(function(d){return '<tr><td>'+escH(d.dor)+'</td><td>'+escH(d.horas?d.horas+' h':'—')+'</td><td>'+escH(d.etapa)+'</td><td><span class="sr-tag '+d.cls+'">'+escH(d.sit)+'</span></td>'+
+        '<td>'+escH(d.plan||'—')+'</td><td>'+(d.prazo?'<span class="sr-tag '+d.prazo.k+'">'+escH(d.prazo.t)+'</span>':'—')+'</td></tr>'}).join('')+'</tbody></table>'
       :'<p class="sr-vazio">Nenhuma dor cadastrada no Diagnóstico.</p>')+'</section>';
     var hl=(f.highlights||'').split(/\n+/).map(function(t){return t.trim()}).filter(Boolean);
     h+='<section class="sr-box sr-box--larga"><h2 class="sr-tit">Highlights<small>pontos de atenção da semana</small></h2>'+
