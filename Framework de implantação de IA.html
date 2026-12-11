@@ -258,6 +258,59 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .pessoas-add .dor-add{margin-top:0}
 .pessoas-add select[hidden]{display:none}
 .pessoas tr[data-sid] td[data-col="nome"]::after{content:"setor";margin-left:6px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:600;background:var(--color-hover);color:var(--color-text-muted)}
+.pc-col{width:96px}
+.pc-btn{gap:5px;white-space:nowrap}
+.pc-btn .pc-n{font-size:10px;font-weight:600;padding:0 5px;border-radius:999px;background:var(--color-hover);color:var(--color-text-muted)}
+.pc-btn.pc-cheio .pc-n{background:var(--ok);color:#fff}
+.matriz-dlg.pc-dlg{width:min(1680px,96vw);max-height:96vh;overflow:hidden}
+.matriz-dlg.pc-dlg[open]{display:flex;flex-direction:column}
+.pc-corpo{display:flex;flex-direction:column;gap:14px;padding:18px 22px;overflow:auto;flex:1;min-height:0}
+.pc-faixa{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:stretch}
+.pc-faixa__rot{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px;border-radius:var(--radius-md);background:var(--color-hover);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.pc-faixa__rot small{font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--color-text-muted)}
+.pc-faixa__blocos{display:grid;gap:14px;grid-template-columns:repeat(var(--pc-cols,1),minmax(0,1fr))}
+.pc-card{display:flex;flex-direction:column;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);min-width:0}
+.pc-card__topo{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--color-border);font-size:15px;font-weight:600}
+.pc-card__topo .icon{color:var(--color-text-muted);flex:0 0 auto}
+.pc-card__num{display:grid;place-items:center;flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--color-text);color:var(--color-bg);font-size:12px;font-weight:700}
+.pc-card__tempo{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--color-text-muted);white-space:nowrap}
+.pc-card__corpo{display:flex;flex-direction:column;flex:1;padding:10px 14px 14px;gap:8px}
+.pc-card__papel{font-size:12px;font-style:italic;color:var(--color-text-muted)}
+.pc-perg{margin:0;padding-left:18px;font-size:13px;line-height:1.45}
+.pc-perg li{margin:2px 0}
+.pc-campo{min-height:110px;margin-top:4px;padding:8px 10px;border:1px dashed var(--color-border);border-radius:6px;font-size:14px}
+.pc-campo:empty::before{content:attr(data-ph);color:var(--color-text-muted);opacity:.65}
+.pc-card.pc-ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--color-border))}
+.pc-card.pc-ok .pc-card__num{background:var(--ok);color:#fff}
+.pc-depois{border-top:1px solid var(--color-border);padding-top:14px}
+.pc-depois > summary{cursor:pointer;font-size:14px;font-weight:600;margin-bottom:10px}
+.pc-depois > summary span{font-weight:400;font-size:12px;color:var(--color-text-muted);margin-left:6px}
+.pc-depois .pc-faixa__blocos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pc-depois .pc-campo{min-height:70px}
+.pc-rodape{display:flex;justify-content:space-between;gap:12px;padding:10px 22px 14px;border-top:1px solid var(--color-border);font-size:12px;color:var(--color-text-muted)}
+.pc-ativs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:4px}
+.pc-ativ{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 12px 12px 14px;border:1px solid var(--color-border);border-left:4px solid var(--color-focus);border-radius:8px;background:var(--color-surface);min-height:120px}
+.pc-ativ__n{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-muted)}
+.pc-ativ__nome{font-size:15px;font-weight:600;line-height:1.3;border-radius:4px;cursor:text;outline-offset:2px}
+.pc-ativ__desc{flex:1;font-size:13px;line-height:1.45;color:var(--color-text-muted);white-space:pre-wrap;border-radius:4px;cursor:text;outline-offset:2px}
+.pc-ativ__nome:empty::before,.pc-ativ__desc:empty::before{content:attr(data-ph);color:var(--color-text-muted);opacity:.6;font-weight:400}
+.pc-ativ__nome:focus,.pc-ativ__desc:focus{outline:2px solid var(--color-focus)}
+.pc-ativ .dor-del{position:absolute;top:6px;right:6px}
+.pc-ativ:hover .dor-del{opacity:1}
+.pc-ativ-add{display:flex;align-items:center;justify-content:center;gap:6px;min-height:120px;border:1.5px dashed var(--color-border);border-radius:8px;font-size:13px;font-weight:500;color:var(--color-text-muted);background:transparent;cursor:pointer}
+.pc-ativ-add:hover{border-color:var(--color-focus);color:var(--color-text)}
+.pc-ex{padding:8px 10px;border-radius:6px;background:var(--color-hover);font-size:12px;line-height:1.5;color:var(--color-text-muted);white-space:pre-line}
+.pc-ex b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--color-text);margin-bottom:2px}
+.pc-campo{white-space:pre-wrap}
+.pc-sug[hidden]{display:none}
+.pc-sug{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pc-sug__rot{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-muted);margin-right:2px}
+.pc-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--color-border);border-radius:999px;font-size:12px;background:var(--color-surface);color:var(--color-text);cursor:pointer}
+.pc-chip:hover{border-color:var(--color-focus)}
+.pc-chip.on{background:color-mix(in srgb,var(--ok) 15%,var(--color-surface));border-color:var(--ok)}
+.pc-chip.on::before{content:"✓";font-weight:700;color:var(--ok)}
+.pc-chip--ativ{border-style:dashed}
+@media (max-width:1000px){.pc-faixa{grid-template-columns:1fr}.pc-faixa__blocos,.pc-depois .pc-faixa__blocos{grid-template-columns:1fr !important}}
 .perguntas{margin-top:6px}
 .perguntas td{border-top:none}
 .dec__matriz{align-self:flex-start;margin-top:6px}
@@ -380,7 +433,13 @@ button.ini-sit::after{content:"▾";margin-left:4px;font-size:9px;opacity:.7}
 .leg-dlg{width:min(760px,94vw)}
 .fluxo-dlg{width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;border:0;border-radius:0;display:none;flex-direction:column}
 .fluxo-dlg[open]{display:flex}
-.fluxo-corpo{flex:1;overflow:auto;padding:20px;--esc-lh:110px}
+.fluxo-corpo{flex:1;overflow:auto;padding:20px;--esc-lh:110px;display:flex}
+.fluxo-corpo > .esc{margin:auto;width:100%;max-width:1800px}
+.fluxo-dlg .matriz-topo{align-items:center}
+.fluxo-dlg .matriz-topo > div:first-child{flex:1}
+.fluxo-zoom{display:flex;gap:4px;align-items:center}
+.fluxo-zoom .btn{min-width:32px;justify-content:center;font-weight:600}
+.fluxo-zoom__val{min-width:56px!important;font-variant-numeric:tabular-nums}
 .fluxo-corpo .esc-col{flex-basis:200px;min-width:200px}
 .esc-saude .saude-ajuda{margin-left:0}
 .saude-corpo dt{display:flex;align-items:center;gap:8px}
@@ -459,6 +518,28 @@ button.ini-sit::after{content:"▾";margin-left:4px;font-size:9px;opacity:.7}
 .esc-et .esc-ed{flex:0 1 auto}
 .esc-et > .esc-dot{position:absolute;right:24px;bottom:7px}
 .esc-et > .esc-del{position:absolute;right:20px;top:3px}
+.esc-et{flex-direction:column;gap:3px;padding-top:10px;padding-left:32px}
+.esc-et__pe{display:flex;align-items:center;gap:6px;flex:0 0 auto;max-width:100%}
+.esc-et__pe .esc-ferr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.esc-ferr{display:inline-flex;align-items:center;gap:5px;padding:1px 5px;border:0;border-radius:4px;background:none;font:inherit;font-size:11px;font-weight:500;color:var(--color-text-muted);cursor:pointer;line-height:1.3}
+.esc-ferr:hover,.esc-ferr:focus-visible{background:rgba(0,0,0,.07);color:var(--color-text)}
+.esc-ferr.is-vazio{opacity:0}
+.esc-et:hover .esc-ferr.is-vazio,.esc-ferr.is-vazio:focus-visible{opacity:.7}
+.esc-ifc{gap:4px}
+.esc-tipo{display:grid;place-items:center;flex:0 0 auto;width:22px;height:22px;padding:0;border:0;border-radius:4px;background:none;color:var(--color-text-muted);cursor:pointer}
+.esc-tipo:hover,.esc-tipo:focus-visible{background:rgba(0,0,0,.08);color:var(--color-text)}
+.esc-tipo.is-vazio{opacity:.45}
+.esc-pick{position:fixed;z-index:1000;min-width:190px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);box-shadow:0 8px 24px rgba(0,0,0,.15);padding:4px;display:grid}
+.esc-pick__tit{padding:6px 10px 2px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-muted)}
+.esc-pick__op{display:flex;align-items:center;gap:8px;text-align:left;padding:5px 10px;border:0;border-radius:4px;background:none;font:inherit;font-size:13px;color:var(--color-text);cursor:pointer}
+.esc-pick__op:hover,.esc-pick__op:focus{background:rgba(0,0,0,.06);outline:0}
+.esc-pick__op.is-on{font-weight:600}
+.esc-pick__op.is-on::after{content:"✓";margin-left:auto;padding-left:12px}
+.esc-pick__vz{width:14px;height:14px;flex:0 0 14px}
+.esc-col{position:relative}
+.esc-ins{position:absolute;left:-11px;top:calc(var(--esc-lh)*2.5 - 11px);z-index:3;display:grid;place-items:center;width:22px;height:22px;padding:0;border:1px solid var(--color-border);border-radius:50%;background:var(--color-surface);color:var(--color-text-muted);cursor:pointer;opacity:0;transition:opacity .12s;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.esc-fluxo:hover .esc-ins{opacity:.55}
+.esc-ins:hover,.esc-ins:focus-visible{opacity:1!important;color:var(--color-text);border-color:var(--color-text-muted)}
 .esc-et > .esc-num{position:absolute;left:22px;top:5px;font-size:10px;font-weight:700;color:var(--color-text-muted)}
 .esc-saude{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:11px;color:var(--color-text-muted)}
 .esc-saude b{font-size:13px;text-transform:uppercase;letter-spacing:.02em;color:var(--color-text);margin-right:4px}
@@ -637,6 +718,13 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     <symbol id="i-cv-dores" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/></symbol>
     <symbol id="i-cv-dados" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
     <symbol id="i-cv-decisao" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-canvas" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pc-papel" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 6V4h6v2"/><circle cx="12" cy="12" r="2"/><path d="M8.5 17c.6-1.5 1.9-2.3 3.5-2.3s2.9.8 3.5 2.3"/></symbol>
+    <symbol id="i-pc-repete" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0113.7-5.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 01-13.7 5.6L4 15"/><path d="M4 20v-5h5"/></symbol>
+    <symbol id="i-pc-ferramenta" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 005 5L21 13l-8 8-3-3 8-8"/><path d="M14.7 6.3L13 4.6a4 4 0 00-5.4 5.4L3 14.6 6.4 18l4.6-4.6"/></symbol>
+    <symbol id="i-pc-pessoas2" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M7 20c.5-3.3 2.4-5 5-5s4.5 1.7 5 5M1.5 19c.3-2 1.5-3.2 3.5-3.2M22.5 19c-.3-2-1.5-3.2-3.5-3.2"/></symbol>
+    <symbol id="i-pc-maturidade" viewBox="0 0 24 24"><path d="M4 20V14M10 20V10M16 20V6M22 20H2"/><path d="M16 6l3-3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-matriz" viewBox="0 0 24 24"><path d="M4 3v17h17"/><rect x="7" y="5" width="6" height="6" rx="1"/><rect x="14" y="5" width="6" height="6" rx="1"/><rect x="7" y="12" width="6" height="5" rx="1"/><rect x="14" y="12" width="6" height="5" rx="1"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -767,8 +855,8 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
             <dd class="cv__valor na" data-liga="area">Não informada</dd></div>
         </dl>
         <div class="cv cv--larga cv-setor"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pessoas"/></svg><span>Pessoas do setor</span></div>
-          <div class="cv__corpo"><span class="cv__dica">Cadastre cada pessoa da área escolhida e a função dela. No Diagnóstico, escolha quais foram entrevistadas.</span>
-            <table class="pessoas"><thead><tr><th>Nome</th><th>Função</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead><tbody data-setor></tbody></table>
+          <div class="cv__corpo"><span class="cv__dica">Cadastre cada pessoa da área escolhida e a função dela. No primeiro encontro, use o botão Canvas para mapear o que ela faz. No Diagnóstico, escolha quais foram entrevistadas.</span>
+            <table class="pessoas"><thead><tr><th>Nome</th><th>Função</th><th class="pc-col">Canvas</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead><tbody data-setor></tbody></table>
             <button type="button" class="btn btn--pequeno dor-add" data-setor-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar pessoa do setor</button>
           </div></div>
       </div>
@@ -873,7 +961,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         <div class="actions"><a class="btn" href="#/diagnostico"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/redesenho">Próxima etapa<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
       <div class="card info-larga esc-card" data-esc-card data-ini-alvo="asis"><h3>Diagrama de escopo</h3>
-        <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada a mapear"></select><button type="button" class="btn btn--pequeno esc-pdf" data-esc-pdf title="Abre o diagrama completo para imprimir ou salvar em PDF"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Gerar PDF</button><button type="button" class="btn btn--pequeno" data-esc-bpmn title="Abre no Excalidraw um esboço de fluxo BPMN com raias para a dor escolhida"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 12h20M7 4v16"/><circle cx="10" cy="8" r="1.4"/><rect x="13" y="6.5" width="5" height="3" rx=".6"/><path d="M15.5 14.2l1.8 1.8-1.8 1.8-1.8-1.8z"/></svg>Fluxo BPMN</button><button type="button" class="btn btn--pequeno" data-esc-cheia title="Abre o fluxo em tela cheia para visualizar e editar melhor"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tela cheia</button><button type="button" class="icon-btn esc-ajuda" data-esc-ajuda aria-label="Sobre esta dor" title="Sobre esta dor">?</button><span class="cv__dica">Escolha a dor do Diagnóstico e preencha o canvas do processo. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
+        <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada a mapear"></select><button type="button" class="btn btn--pequeno esc-pdf" data-esc-pdf title="Abre o diagrama completo para imprimir ou salvar em PDF"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Gerar PDF</button><button type="button" class="btn btn--pequeno" data-esc-bpmn title="Abre no Excalidraw o template Jornada do usuário para a dor escolhida"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 12h20M7 4v16"/><circle cx="10" cy="8" r="1.4"/><rect x="13" y="6.5" width="5" height="3" rx=".6"/><path d="M15.5 14.2l1.8 1.8-1.8 1.8-1.8-1.8z"/></svg>Jornada</button><button type="button" class="btn btn--pequeno" data-esc-cheia title="Abre o fluxo BPMN em tela cheia para visualizar e editar melhor"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fluxo BPMN</button><button type="button" class="icon-btn esc-ajuda" data-esc-ajuda aria-label="Sobre esta dor" title="Sobre esta dor">?</button><span class="cv__dica">Escolha a dor do Diagnóstico e preencha o canvas do processo. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
         <div class="esc" data-esc></div>
         <div class="obs-dor"><h3>Observações do mapeamento</h3>
           <div class="obs" data-obs></div>
@@ -1087,6 +1175,14 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       <div class="cv__texto dor-desc" contenteditable="plaintext-only" data-dor-desc aria-label="Descrição da dor" data-ph="Descreva o processo desta dor..."></div>
     </div>
   </dialog>
+  <dialog class="matriz-dlg pc-dlg" id="pc-dlg" aria-labelledby="pc-titulo">
+    <div class="matriz-topo">
+      <div><h2 id="pc-titulo">Canvas da pessoa <span class="matriz-en" data-pc-quem></span></h2><p class="matriz-sub">Roteiro do 1º encontro (cerca de 40 min), em funil do geral para o específico: <b>quem é → o que faz → como é medido (KPIs e OKRs) → o que automatizar</b>. Cadastre cada atividade como um card; em O que quer automatizar, marque as atividades com um clique.</p></div>
+      <button type="button" class="icon-btn" data-fechar-pc aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="pc-corpo" data-pc-corpo></div>
+    <div class="pc-rodape"><span data-pc-prog></span><span>Salvo automaticamente.</span></div>
+  </dialog>
   <dialog class="matriz-dlg dor-dlg leg-dlg" id="leg-dlg" aria-labelledby="leg-titulo">
     <div class="matriz-topo">
       <div><h2 id="leg-titulo">Como dar nota a cada dor</h2><p class="matriz-sub">Compare as dores entre si. A nota não precisa ser exata: serve para ordenar o que atacar primeiro.</p></div>
@@ -1128,6 +1224,11 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   <dialog class="matriz-dlg fluxo-dlg" id="fluxo-dlg" aria-labelledby="fluxo-titulo">
     <div class="matriz-topo">
       <div><h2 id="fluxo-titulo">Fluxo do processo (AS-IS)</h2><p class="matriz-sub" data-fluxo-sub>Clique nos textos para editar. As alterações valem também para a página.</p></div>
+      <div class="fluxo-zoom" role="group" aria-label="Zoom do fluxo">
+        <button type="button" class="btn btn--pequeno" data-zoom="-1" aria-label="Diminuir zoom" title="Diminuir zoom (−)">−</button>
+        <button type="button" class="btn btn--pequeno fluxo-zoom__val" data-zoom="0" aria-label="Voltar ao zoom de 100%" title="Voltar a 100% (0)">100%</button>
+        <button type="button" class="btn btn--pequeno" data-zoom="1" aria-label="Aumentar zoom" title="Aumentar zoom (+)">+</button>
+      </div>
       <button type="button" class="icon-btn" data-fechar-fluxo aria-label="Fechar tela cheia" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
     </div>
     <div class="fluxo-corpo esc-card"><div class="esc" data-fluxo-corpo></div></div>
@@ -1722,8 +1823,40 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   var PESSOAS=[],TBP=document.querySelector('[data-pessoas]');
   var copiaPessoas=function(a){return a.map(function(v){var r={nome:typeof v.nome==='string'?v.nome:'',funcao:typeof v.funcao==='string'?v.funcao:''};if(typeof v.sid==='string'&&v.sid)r.sid=v.sid;return r})};
   /* Pessoas do setor (Ativar): cadastro nome + função, guardado em x.setor. Podem ou não ir para Pessoas entrevistadas (ligadas por sid). */
+  /* Canvas da pessoa (primeiro encontro): 8 blocos para mapear processo, guardados em setor[i].canvas */
+  /* item: chave, ícone, título, tempo, papel no roteiro, perguntas, faixa (q = quem é, f = o que faz, m = metas e foco, d = 2º encontro), tipo, sugestões */
+  var PC_ITENS=[
+    {k:'papel',ic:'i-pc-papel',t:'Papel e responsabilidades',min:5,p:'Contexto: entender quem é o dono.',q:['Qual é o seu papel e pelo que você responde?','Com quem você trabalha no dia a dia?'],fx:'q'},
+    {k:'atividades',ic:'i-pc-repete',t:'Principais atividades',min:15,p:'Fluxo: o que vem antes e o que vem depois. Um card por atividade.',q:['Me conte uma semana típica. O que você faz, em que ordem?','O que acontece no início do mês, no fechamento ou em picos?','Quais atividades tomam mais tempo?'],fx:'f',tipo:'lista'},
+    {k:'kpis',ic:'i-pc-maturidade',t:'KPIs (indicadores)',min:5,p:'KPI é um número acompanhado sempre, que mostra se o trabalho vai bem hoje. Serve de linha de base para provar o 1º impacto.',q:['Que números você acompanha toda semana ou todo mês?','Qual é o valor de hoje? (mesmo que aproximado)'],fx:'m',
+      ex:'Nome do indicador: valor atual (frequência)\nEx.: Tempo para concluir a tarefa X: 3 dias (mensal)\nEx.: Erros encontrados na revisão: 12 por mês',ph:'Indicador: valor atual (frequência)'},
+    {k:'okrs',ic:'i-cv-objetivo',t:'OKRs (objetivos e resultados-chave)',min:5,p:'OKR é aonde a área quer chegar num período (objetivo) e os números que mostram que chegou (resultados-chave).',q:['Qual é a meta da área para este trimestre ou ano?','Como vocês vão saber que a meta foi atingida?'],fx:'m',
+      ex:'Objetivo: frase curta, aonde querem chegar\nRC1: indicador de X para Y até [data]\nRC2: indicador de X para Y até [data]',ph:'Objetivo: …\nRC1: … de X para Y até …'},
+    {k:'automatizar',ic:'i-pc-repete',t:'O que quer automatizar',min:10,p:'Foco: não mapear tudo. Escolha uma ou duas atividades.',q:['Se pudesse tirar uma ou duas atividades da sua mão, quais seriam?','Por que essas? (tempo, erro, tédio, risco)'],fx:'a',sugAtiv:1},
+    {k:'decisoes',ic:'i-cv-decisao',t:'Decisões, aprovações e exceções',p:'Só faz sentido depois de entender o fluxo.',q:['O que você aprova ou decide? Quais casos fogem da regra?'],fx:'d'},
+    {k:'stakeholders',ic:'i-pc-pessoas2',t:'Stakeholders e influenciadores',p:'Quem aprova, quem é afetado e quem pode barrar.',q:['Quem mais participa dessas atividades e precisaria ser ouvido?'],fx:'d'},
+    {k:'maturidade',ic:'i-pc-ferramenta',t:'Maturidade digital',p:'Observe durante a conversa e aprofunde depois.',q:['Como lida com ferramenta nova? Já usou IA? O que preocupa?'],fx:'d'}
+  ];
+  var PC_FAIXAS=[['q','Quem é','Contexto'],['f','O que faz','Atividades do dia a dia'],['m','Como é medido','Indicadores de hoje e metas da área'],['a','Foco','O que automatizar primeiro']];
+  var PC_ENC1=PC_ITENS.filter(function(it){return it.fx!=='d'});
+  /* versões anteriores do canvas: texto antigo vai para os blocos novos; raio-x e sucesso ficam guardados, sem aparecer */
+  var PC_ANTIGO={metas:'kpis',sucesso:'kpis'},PC_OCULTOS=['raiox','ferramentas','dores'];
+  var pcLinhas=function(t){return String(t).split(/\n+/).map(function(l){return l.replace(/^[\s•\-*]+/,'').trim()}).filter(Boolean).map(function(l){return {nome:l,desc:''}})};
+  var copiaPc=function(c){var r={};if(!c||typeof c!=='object')return r;
+    PC_ITENS.forEach(function(it){
+      if(it.tipo==='lista'){
+        var a=Array.isArray(c[it.k])?c[it.k].filter(function(x){return x&&typeof x==='object'}).map(function(x){return {nome:typeof x.nome==='string'?x.nome:'',desc:typeof x.desc==='string'?x.desc:''}}):(typeof c[it.k]==='string'?pcLinhas(c[it.k]):[]);
+        if(typeof c.tarefas==='string')a=a.concat(pcLinhas(c.tarefas));
+        a=a.filter(function(x){return x.nome.trim()||x.desc.trim()});if(a.length)r[it.k]=a;
+      }else if(typeof c[it.k]==='string'&&c[it.k].trim())r[it.k]=c[it.k];
+    });
+    Object.keys(PC_ANTIGO).forEach(function(k){if(typeof c[k]==='string'&&c[k].trim()){var d=PC_ANTIGO[k];r[d]=(r[d]?r[d]+'\n':'')+c[k]}});
+    PC_OCULTOS.forEach(function(k){if(typeof c[k]==='string'&&c[k].trim())r[k]=c[k]});
+    return r};
+  var pcTem=function(c,it){var x=c[it.k];return it.tipo==='lista'?!!(x&&x.some(function(a){return (a.nome||'').trim()||(a.desc||'').trim()})):!!(x||'').trim()};
+  var pcFeitos=function(v){var c=v.canvas||{},n=0;PC_ENC1.forEach(function(it){if(pcTem(c,it))n++});return n};
   var SETOR=[],TBS=document.querySelector('[data-setor]'),SELP=document.querySelector('[data-pessoa-setor]');
-  var copiaSetor=function(a){return a.filter(function(v){return v&&typeof v==='object'}).map(function(v,i){return {id:typeof v.id==='string'&&v.id?v.id:'s'+Date.now().toString(36)+i,nome:typeof v.nome==='string'?v.nome:'',funcao:typeof v.funcao==='string'?v.funcao:''}})};
+  var copiaSetor=function(a){return a.filter(function(v){return v&&typeof v==='object'}).map(function(v,i){return {id:typeof v.id==='string'&&v.id?v.id:'s'+Date.now().toString(36)+i,nome:typeof v.nome==='string'?v.nome:'',funcao:typeof v.funcao==='string'?v.funcao:'',canvas:copiaPc(v.canvas)}})};
   var achaSetor=function(id){for(var i=0;i<SETOR.length;i++)if(SETOR[i].id===id)return SETOR[i];return null};
   function desenharSetor(foco){
     if(!TBS)return;TBS.innerHTML='';
@@ -1741,6 +1874,13 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         td.addEventListener('paste',function(ev){ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text').replace(/\s+/g,' '))});
         tr.appendChild(td);
       });
+      var tc=document.createElement('td');tc.className='pc-col';
+      var bc=document.createElement('button');bc.type='button';bc.className='btn btn--pequeno pc-btn';bc.setAttribute('data-pc-abrir','');
+      var nf=pcFeitos(v);if(nf===PC_ENC1.length)bc.classList.add('pc-cheio');
+      bc.title='Abrir o canvas do primeiro encontro com '+(v.nome||'esta pessoa');
+      bc.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-canvas"/></svg>Canvas<span class="pc-n">'+nf+'/'+PC_ENC1.length+'</span>';
+      bc.addEventListener('click',function(){abrirPc(v)});
+      tc.appendChild(bc);tr.appendChild(tc);
       var ta=document.createElement('td');ta.className='dor-acao';
       var b=document.createElement('button');b.type='button';b.className='dor-del';b.title='Excluir esta pessoa do setor';
       b.setAttribute('aria-label','Excluir '+(v.nome||'a pessoa do setor '+(i+1)));
@@ -1754,6 +1894,108 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       ta.appendChild(b);tr.appendChild(ta);TBS.appendChild(tr);
     });
     if(foco){var u=TBS.rows[TBS.rows.length-1];if(u)u.cells[0].focus()}
+  }
+  var PCDLG=document.getElementById('pc-dlg');
+  function abrirPc(v){
+    if(!PCDLG)return;
+    if(!v.canvas)v.canvas={};
+    var corpo=PCDLG.querySelector('[data-pc-corpo]'),prog=PCDLG.querySelector('[data-pc-prog]');
+    PCDLG.querySelector('[data-pc-quem]').textContent='· '+(v.nome.trim()||'Sem nome')+(v.funcao.trim()?' ('+v.funcao.trim()+')':'');
+    var atualizar=function(){var n=pcFeitos(v);prog.textContent=n+' de '+PC_ENC1.length+' blocos do 1º encontro preenchidos'};
+    var sugRefresh=[];
+    var bloco=function(it){
+      var num=PC_ENC1.indexOf(it)+1,card=document.createElement('section');card.className='pc-card'+(it.tipo==='lista'?' pc-card--lista':'');
+      card.innerHTML='<div class="pc-card__topo">'+(num?'<span class="pc-card__num">'+num+'</span>':'<svg class="icon" width="18" height="18"><use href="#'+it.ic+'"/></svg>')+'<span class="pc-card__t"></span>'+(it.min?'<span class="pc-card__tempo"><svg class="icon" width="13" height="13"><use href="#i-relogio"/></svg>'+it.min+' min</span>':'')+'</div><div class="pc-card__corpo"><span class="pc-card__papel"></span><ul class="pc-perg"></ul></div>';
+      card.querySelector('.pc-card__t').textContent=it.t;
+      card.querySelector('.pc-card__papel').textContent=it.p;
+      var cc=card.querySelector('.pc-card__corpo');
+      var ul=card.querySelector('.pc-perg');it.q.forEach(function(q){var li=document.createElement('li');li.textContent=q;ul.appendChild(li)});
+      var marcar=function(){card.classList.toggle('pc-ok',pcTem(v.canvas,it));atualizar()};
+      var semQuebra=function(el){el.addEventListener('paste',function(ev){ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text'))})};
+      if(it.tipo==='lista'){
+        var lista=v.canvas[it.k]=Array.isArray(v.canvas[it.k])?v.canvas[it.k]:[];
+        var grade=document.createElement('div');grade.className='pc-ativs';cc.appendChild(grade);
+        var limpar=function(){var a=lista.filter(function(x){return x.nome.trim()||x.desc.trim()});if(!a.length)delete v.canvas[it.k];else v.canvas[it.k]=lista};
+        var desenharAtivs=function(foco){
+          grade.innerHTML='';
+          lista.forEach(function(a,i){
+            var c=document.createElement('div');c.className='pc-ativ';
+            c.innerHTML='<span class="pc-ativ__n">Atividade '+(i+1)+'</span><div class="pc-ativ__nome" contenteditable="plaintext-only" data-ph="Nome da atividade"></div><div class="pc-ativ__desc" contenteditable="plaintext-only" data-ph="O que é feito, quando, com que ferramenta e quanto tempo leva"></div><button type="button" class="dor-del" title="Excluir esta atividade" aria-label="Excluir esta atividade"><svg class="icon" width="14" height="14"><use href="#i-x"/></svg></button>';
+            var n=c.querySelector('.pc-ativ__nome'),d=c.querySelector('.pc-ativ__desc');
+            n.textContent=a.nome;d.textContent=a.desc;n.setAttribute('aria-label','Nome da atividade '+(i+1));d.setAttribute('aria-label','Descrição da atividade '+(i+1));
+            n.addEventListener('input',function(){a.nome=n.innerText.replace(/\n+/g,' ').trim();if(!a.nome)n.textContent='';v.canvas[it.k]=lista;marcar();sugRefresh.forEach(function(f){f()});save()});
+            d.addEventListener('input',function(){a.desc=d.innerText.replace(/\n+$/,'');if(!a.desc.trim())d.textContent='';v.canvas[it.k]=lista;marcar();save()});
+            n.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();d.focus()}});
+            semQuebra(n);semQuebra(d);
+            c.querySelector('.dor-del').addEventListener('click',function(){
+              if((a.nome||a.desc)&&!confirm('Excluir a atividade "'+(a.nome||'sem nome')+'"?'))return;
+              lista.splice(lista.indexOf(a),1);v.canvas[it.k]=lista;limpar();desenharAtivs();marcar();sugRefresh.forEach(function(f){f()});save();
+            });
+            grade.appendChild(c);
+          });
+          var add=document.createElement('button');add.type='button';add.className='pc-ativ-add';
+          add.innerHTML='<svg class="icon" width="16" height="16"><use href="#i-plus"/></svg>Adicionar atividade';
+          add.addEventListener('click',function(){lista.push({nome:'',desc:''});v.canvas[it.k]=lista;desenharAtivs(true)});
+          grade.appendChild(add);
+          if(foco){var ns=grade.querySelectorAll('.pc-ativ__nome');if(ns.length)ns[ns.length-1].focus()}
+        };
+        desenharAtivs();if(!pcTem(v.canvas,it))delete v.canvas[it.k];
+        card.classList.toggle('pc-ok',pcTem(v.canvas,it));
+        return card;
+      }
+      var ed=document.createElement('div');ed.className='cv__texto pc-campo';ed.contentEditable='plaintext-only';ed.setAttribute('data-ph',it.ph||'Anote as respostas aqui…');
+      if(it.ex){var ex=document.createElement('div');ex.className='pc-ex';var exr=document.createElement('b');exr.textContent='Como preencher';ex.appendChild(exr);ex.appendChild(document.createTextNode(it.ex));cc.appendChild(ex)}
+      ed.setAttribute('aria-label',it.t);ed.textContent=v.canvas[it.k]||'';
+      var gravar=function(){var t=ed.innerText.replace(/\n+$/,'');if(!t.trim()){ed.textContent='';delete v.canvas[it.k]}else v.canvas[it.k]=t;marcar();save()};
+      ed.addEventListener('input',function(){gravar();desenharSug()});semQuebra(ed);
+      var sugBox=null,desenharSug=function(){};
+      if(it.sugAtiv){
+        sugBox=document.createElement('div');sugBox.className='pc-sug';
+        desenharSug=function(){
+          sugBox.innerHTML='<span class="pc-sug__rot">Atividades cadastradas</span>';
+          var txt=(v.canvas[it.k]||'').toLowerCase(),vistos={};
+          var itens=(it.sugAtiv?(v.canvas.atividades||[]).map(function(a){return a.nome.trim()}).filter(Boolean).map(function(n){return [n,1]}):[]);sugBox.hidden=!itens.length;
+          itens.forEach(function(x){
+            var key=x[0].toLowerCase();if(vistos[key])return;vistos[key]=1;
+            var b=document.createElement('button');b.type='button';b.className='pc-chip'+(x[1]?' pc-chip--ativ':'');b.textContent=x[0];
+            b.title='Clique para marcar ou desmarcar esta atividade';
+            var linha='• '+x[0];
+            if(txt.split('\n').some(function(l){return l.trim()===linha.toLowerCase()}))b.classList.add('on');
+            b.addEventListener('click',function(){
+              var ls=(v.canvas[it.k]||'').split('\n').filter(function(l){return l.trim()}),i=-1;
+              ls.forEach(function(l,j){if(l.trim().toLowerCase()===linha.toLowerCase())i=j});
+              if(i>=0)ls.splice(i,1);else ls.push(linha);
+              ed.textContent=ls.join('\n');gravar();desenharSug();
+            });
+            sugBox.appendChild(b);
+          });
+        };
+        desenharSug();sugRefresh.push(desenharSug);cc.appendChild(sugBox);
+      }
+      cc.appendChild(ed);
+      card.classList.toggle('pc-ok',pcTem(v.canvas,it));
+      return card;
+    };
+    var faixa=function(rot,sub,itens,cls){
+      var f=document.createElement('div');f.className='pc-faixa'+(cls?' '+cls:'');
+      if(rot){var r=document.createElement('div');r.className='pc-faixa__rot';r.textContent=rot;var sm=document.createElement('small');sm.textContent=sub;r.appendChild(sm);f.appendChild(r)}
+      var b=document.createElement('div');b.className='pc-faixa__blocos';b.style.setProperty('--pc-cols',itens.length);
+      itens.forEach(function(it){b.appendChild(bloco(it))});f.appendChild(b);return f;
+    };
+    corpo.innerHTML='';
+    PC_FAIXAS.forEach(function(fx){corpo.appendChild(faixa(fx[1],fx[2],PC_ITENS.filter(function(it){return it.fx===fx[0]})))});
+    var dep=document.createElement('details');dep.className='pc-depois';
+    var depItens=PC_ITENS.filter(function(it){return it.fx==='d'});
+    dep.open=depItens.some(function(it){return (v.canvas[it.k]||'').trim()});
+    dep.innerHTML='<summary>Opcional<span>pode ficar para o 2º encontro; anote só o que surgir</span></summary>';
+    var fd=faixa('','',depItens);fd.style.gridTemplateColumns='1fr';dep.appendChild(fd);corpo.appendChild(dep);
+    atualizar();PCDLG.showModal();
+    var p=corpo.querySelector('.pc-campo,.pc-ativ__nome');if(p)p.focus();
+  }
+  if(PCDLG){
+    PCDLG.querySelector('[data-fechar-pc]').addEventListener('click',function(){PCDLG.close()});
+    PCDLG.addEventListener('click',function(ev){if(ev.target===PCDLG)PCDLG.close()});
+    PCDLG.addEventListener('close',function(){desenharSetor()});
   }
   /* seletor do Diagnóstico: só as pessoas do setor que ainda não estão em Pessoas entrevistadas */
   function desenharSelSetor(){
@@ -1836,6 +2078,46 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   var ELIST=['clientes','indicadores','reguladores','executores','sistemas'];
   var sTxt=function(v){return typeof v==='string'?v:''};
   var sS=function(v){return SAUDE.indexOf(v)>=0?v:''};
+  /* tipo da interface, ferramenta e modo de cada etapa (ícones do fluxo) */
+  var TIPO=[['empresa','Empresa externa'],['software','Software / sistema'],['setor','Setor interno'],['pessoa','Pessoa / cargo']];
+  var FERR=[['computador','Computador'],['celular','Celular'],['telefone','Telefone'],['papel','Papel'],['maquina','Máquina / equipamento']];
+  var MODO_ET=[['manual','Manual'],['semi','Semiautomático'],['auto','Automático']];
+  var sOp=function(lst,v){return lst.some(function(o){return o[0]===v})?v:''};
+  var rotOp=function(lst,v){var o=lst.filter(function(x){return x[0]===v})[0];return o?o[1]:''};
+  /* sem tipo escolhido, deduz pelo nome (Banco = empresa, ERP = software, Financeiro = setor) */
+  function tipoIfc(it,nome){
+    if(it.tipo)return it.tipo;
+    var n=' '+(nome||'').toLowerCase().replace(/[^a-zà-ú0-9]+/g,' ')+' ';if(!n.trim())return '';
+    var tem=function(lst){return lst.some(function(w){return n.indexOf(' '+w+' ')>=0})};
+    if(tem(['erp','crm','sap','totvs','sistema','planilha','excel','app','aplicativo','portal','site','email','e mail','banking','api','software','bi']))return 'software';
+    if(tem(['dono','dona','gerente','diretor','diretora','analista','vendedor','contador','contadora','gestor','gestora','pessoa']))return 'pessoa';
+    if(tem(['banco','fornecedor','fornecedores','cliente','clientes','empresa','prefeitura','receita','governo','transportadora','parceiro','sefaz']))return 'empresa';
+    if(tem(['financeiro','fiscal','contabilidade','contábil','rh','compras','vendas','comercial','estoque','logística','setor','área','departamento','ti','jurídico','diretoria','produção','expedição']))return 'setor';
+    return '';
+  }
+  /* menu de escolha (fica dentro do diálogo de tela cheia quando ele está aberto) */
+  var PICK=null;
+  function fecharPick(){if(PICK){PICK.remove();PICK=null;document.removeEventListener('pointerdown',foraPick,true);document.removeEventListener('keydown',escPick,true)}}
+  function foraPick(ev){if(PICK&&!PICK.contains(ev.target))fecharPick()}
+  function escPick(ev){if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();var a=PICK&&PICK._ancora;fecharPick();if(a)a.focus()}}
+  function abrirPick(ancora,grupos){
+    fecharPick();
+    var m=mk('div','esc-pick');m.setAttribute('role','menu');m._ancora=ancora;
+    grupos.forEach(function(g){
+      m.appendChild(mk('div','esc-pick__tit',g.tit));
+      g.lst.concat([['','Não informado']]).forEach(function(o){
+        var b=mk('button','esc-pick__op'+(o[0]===g.atual?' is-on':''));b.type='button';b.setAttribute('role','menuitemradio');b.setAttribute('aria-checked',o[0]===g.atual?'true':'false');
+        b.innerHTML=o[0]&&ICO[g.pre+o[0]]?svgI(g.pre+o[0],14):'<span class="esc-pick__vz"></span>';b.appendChild(document.createTextNode(o[1]));
+        b.addEventListener('click',function(){g.pegar(o[0]);fecharPick()});m.appendChild(b);
+      });
+    });
+    var dlg=ancora.closest('dialog');(dlg||document.body).appendChild(m);
+    var r=ancora.getBoundingClientRect(),h=m.offsetHeight,w=m.offsetWidth;
+    var top=r.bottom+4;if(top+h>innerHeight-8)top=Math.max(8,r.top-h-4);
+    m.style.top=top+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+    PICK=m;setTimeout(function(){document.addEventListener('pointerdown',foraPick,true)},0);document.addEventListener('keydown',escPick,true);
+    var on=m.querySelector('.is-on')||m.querySelector('button');if(on)on.focus();
+  }
   function copiaEsc(o){
     var r={};
     Object.keys(o&&typeof o==='object'?o:{}).forEach(function(id){
@@ -1843,9 +2125,9 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       ['nome','dono','donoS','objetivo','inicio','resultado','descricao'].forEach(function(k){n[k]=sTxt(e[k])});n.donoS=sS(n.donoS);
       ELIST.forEach(function(k){n[k]=(Array.isArray(e[k])?e[k]:[]).map(function(i){i=i||{};return {t:sTxt(i.t),s:sS(i.s)}})});
       n.obs=Array.isArray(e.obs)?e.obs.map(function(i){return {t:sTxt(i&&i.t)}}):null;
-      n.etapas=(Array.isArray(e.etapas)?e.etapas:[]).map(function(p){p=p||{};return {nome:sTxt(p.nome),s:sS(p.s),
-        ent:(Array.isArray(p.ent)?p.ent:[]).map(function(i){i=i||{};return {doc:sTxt(i.doc),de:sTxt(i.de),s:sS(i.s)}}),
-        sai:(Array.isArray(p.sai)?p.sai:[]).map(function(i){i=i||{};return {doc:sTxt(i.doc),para:sTxt(i.para),s:sS(i.s)}})}});
+      n.etapas=(Array.isArray(e.etapas)?e.etapas:[]).map(function(p){p=p||{};return {nome:sTxt(p.nome),s:sS(p.s),ferr:sOp(FERR,p.ferr),modo:sOp(MODO_ET,p.modo),
+        ent:(Array.isArray(p.ent)?p.ent:[]).map(function(i){i=i||{};return {doc:sTxt(i.doc),de:sTxt(i.de),tipo:sOp(TIPO,i.tipo),s:sS(i.s)}}),
+        sai:(Array.isArray(p.sai)?p.sai:[]).map(function(i){i=i||{};return {doc:sTxt(i.doc),para:sTxt(i.para),tipo:sOp(TIPO,i.tipo),s:sS(i.s)}})}});
       r[id]=n;
     });
     return r;
@@ -1865,12 +2147,12 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     reguladores:[{t:'Prazo de fechamento contábil do mês',s:'y'},{t:'Regras internas de lançamento de tarifas e juros',s:'g'}],
     inicio:'Mês encerrado e extrato do banco disponível',resultado:'Conciliação fechada e enviada ao dono',
     etapas:[
-      {nome:'Baixar o extrato',s:'r',ent:[{doc:'Extrato PDF e CSV',de:'Banco',s:'r'}],sai:[]},
-      {nome:'Exportar lançamentos do ERP',s:'y',ent:[{doc:'Lançamentos do mês',de:'ERP',s:'y'}],sai:[]},
-      {nome:'Casar linha por linha',s:'y',ent:[],sai:[{doc:'Planilha conciliada',para:'Próximo passo',s:'y'}]},
-      {nome:'Investigar diferenças',s:'r',ent:[{doc:'Comprovantes',de:'Financeiro',s:'y'}],sai:[]},
-      {nome:'Lançar tarifas e juros',s:'g',ent:[],sai:[{doc:'Lançamentos de ajuste',para:'ERP',s:'g'}]},
-      {nome:'Enviar para o dono',s:'g',ent:[],sai:[{doc:'Relatório da conciliação',para:'Dono',s:'g'}]}],
+      {nome:'Baixar o extrato',s:'r',ferr:'computador',modo:'manual',ent:[{doc:'Extrato PDF e CSV',de:'Banco',tipo:'empresa',s:'r'}],sai:[]},
+      {nome:'Exportar lançamentos do ERP',s:'y',ferr:'computador',modo:'manual',ent:[{doc:'Lançamentos do mês',de:'ERP',tipo:'software',s:'y'}],sai:[]},
+      {nome:'Casar linha por linha',s:'y',ferr:'computador',modo:'manual',ent:[],sai:[{doc:'Planilha conciliada',para:'Próximo passo',tipo:'setor',s:'y'}]},
+      {nome:'Investigar diferenças',s:'r',ferr:'telefone',modo:'manual',ent:[{doc:'Comprovantes',de:'Financeiro',tipo:'setor',s:'y'}],sai:[]},
+      {nome:'Lançar tarifas e juros',s:'g',ferr:'computador',modo:'manual',ent:[],sai:[{doc:'Lançamentos de ajuste',para:'ERP',tipo:'software',s:'g'}]},
+      {nome:'Enviar para o dono',s:'g',ferr:'computador',modo:'manual',ent:[],sai:[{doc:'Relatório da conciliação',para:'Dono',tipo:'pessoa',s:'g'}]}],
     executores:[{t:'Financeiro (quem concilia)',s:'y'},{t:'Dono (recebe e aprova)',s:'g'}],
     sistemas:[{t:'Internet banking',s:'r'},{t:'ERP',s:'y'},{t:'Planilha de conciliação',s:'y'}]};
   var escAtual=function(){return (ESC_DOR&&achaDor(ESC_DOR))||dorP1()||DORES[0]||null};
@@ -1902,7 +2184,17 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     saidas:'<path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 17l5-5-5-5M21 12H9"/>',
     executores:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.4 2.5 4 5.2"/>',
     sistemas:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
-    doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'};
+    doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    t_empresa:'<path d="M3 21h18M5 21V5l8-3v19M13 8h6v13"/><path d="M8 8h2M8 12h2M8 16h2M16 12h1M16 16h1"/>',
+    t_software:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18M8 21h8M12 17v4"/>',
+    t_setor:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
+    t_pessoa:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+    f_computador:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    f_celular:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    f_telefone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    f_papel:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>',
+    f_maquina:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+    t_vazio:'<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 9v6M9 12h6"/>'};
   var svgI=function(k,t){return '<svg class="icon" width="'+(t||18)+'" height="'+(t||18)+'" viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>'};
   function mk(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
   function cab(ic,txt,fundo){var h=mk('div','esc-cab'+(fundo?' esc-cab--fundo':''));h.innerHTML=svgI(ic);h.appendChild(mk('span',null,txt));return h}
@@ -1936,7 +2228,14 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   }
   function par(arr,it,lado,i,pi){
     var p=mk('div','esc-par');
-    var box=mk('div','esc-ifc');box.appendChild(edt(it,lado==='ent'?'de':'para',lado==='ent'?'Quem envia':'Quem recebe'));
+    var kq=lado==='ent'?'de':'para',box=mk('div','esc-ifc');
+    var tb=mk('button','esc-tipo');tb.type='button';
+    var updT=function(){var t=tipoIfc(it,it[kq]);tb.innerHTML=svgI(t?'t_'+t:'t_vazio',17);tb.classList.toggle('is-vazio',!t);
+      tb.title='Tipo: '+(t?rotOp(TIPO,t)+(it.tipo?'':' (deduzido pelo nome)'):'não informado')+'. Clique para escolher.';tb.setAttribute('aria-label',tb.title)};
+    updT();
+    tb.addEventListener('click',function(){abrirPick(tb,[{tit:'Tipo de interface',lst:TIPO,pre:'t_',atual:it.tipo,pegar:function(v){it.tipo=v;updT();save()}}])});
+    var ed=edt(it,kq,lado==='ent'?'Quem envia':'Quem recebe');ed.addEventListener('input',updT);
+    box.appendChild(tb);box.appendChild(ed);
     var doc=mk('div','esc-doc');doc.innerHTML=svgI('doc',14);doc.appendChild(edt(it,'doc',lado==='ent'?'Entrada':'Saída'));
     if(lado==='ent'){p.appendChild(box);p.appendChild(doc)}else{p.appendChild(doc);p.appendChild(box)}
     p.appendChild(dot(it,'s',it.doc));
@@ -1944,11 +2243,26 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     p.setAttribute('data-par',lado+pi+'-'+i);
     return p;
   }
+  /* ferramenta e modo da etapa: ícone + "Manual" no canto do chevron */
+  function ferrB(et){
+    var b=mk('button','esc-ferr');b.type='button';
+    var upd=function(){
+      var v=!et.ferr&&!et.modo;b.classList.toggle('is-vazio',v);b.innerHTML=et.ferr?svgI('f_'+et.ferr,16):'';
+      b.appendChild(document.createTextNode(v?'+ ferramenta e tipo':(rotOp(MODO_ET,et.modo)||(et.ferr?'':'Ferramenta?'))));
+      b.title=v?'Informar ferramenta e modo da etapa':'Ferramenta: '+(rotOp(FERR,et.ferr)||'não informada')+' · Tipo: '+(rotOp(MODO_ET,et.modo)||'não informado')+'. Clique para mudar.';
+      b.setAttribute('aria-label',b.title);
+    };
+    upd();
+    b.addEventListener('click',function(){abrirPick(b,[
+      {tit:'Ferramenta',lst:FERR,pre:'f_',atual:et.ferr,pegar:function(v){et.ferr=v;upd();save()}},
+      {tit:'Tipo',lst:MODO_ET,pre:'m_',atual:et.modo,pegar:function(v){et.modo=v;upd();save()}}])});
+    return b;
+  }
   function raia(e,pi,lado){
     var et=e.etapas[pi],arr=et[lado],w=mk('div',lado==='ent'?'esc-ents':'esc-sais');
     arr.forEach(function(it,i){w.appendChild(par(arr,it,lado,i,pi))});
     var a=mk('div','esc-par esc-par--add');
-    a.appendChild(addB(lado==='ent'?'Entrada':'Saída',function(){arr.push(lado==='ent'?{doc:'',de:'',s:''}:{doc:'',para:'',s:''});
+    a.appendChild(addB(lado==='ent'?'Entrada':'Saída',function(){arr.push(lado==='ent'?{doc:'',de:'',tipo:'',s:''}:{doc:'',para:'',tipo:'',s:''});
       desenharEscopo('[data-par="'+lado+pi+'-'+(arr.length-1)+'"] .esc-doc .esc-ed')},(lado==='ent'?'Adicionar entrada na etapa ':'Adicionar saída na etapa ')+(pi+1)));
     w.appendChild(a);return w;
   }
@@ -2187,15 +2501,21 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       var ch=mk('div','esc-et');ch.setAttribute('data-etapa',pi);
       ch.appendChild(mk('span','esc-num',String(pi+1)));
       ch.appendChild(edt(et,'nome','Nome da etapa'));
-      ch.appendChild(dot(et,'s',et.nome));
+      var pe=mk('div','esc-et__pe');pe.appendChild(ferrB(et));pe.appendChild(dot(et,'s',et.nome));ch.appendChild(pe);
       ch.appendChild(delB('Excluir etapa '+(pi+1),function(){remover(e.etapas,et,et.nome)}));
       col.appendChild(ch);
       col.appendChild(raia(e,pi,'sai'));
+      if(pi>0){ /* inserir etapa entre a anterior e esta */
+        var ins=mk('button','esc-ins');ins.type='button';ins.innerHTML='<svg class="icon" width="12" height="12"><use href="#i-plus"/></svg>';
+        ins.title='Inserir etapa entre '+pi+' e '+(pi+1);ins.setAttribute('aria-label',ins.title);
+        ins.addEventListener('click',function(){e.etapas.splice(pi,0,{nome:'',s:'',ferr:'',modo:'',ent:[],sai:[]});save();desenharEscopo('[data-etapa="'+pi+'"] .esc-ed')});
+        col.appendChild(ins);
+      }
       fl.appendChild(col);
     });
     fl.appendChild(ponta('resultado'));
     var ca=mk('div','esc-col esc-col--add');
-    ca.appendChild(addB('Etapa',function(){e.etapas.push({nome:'',s:'',ent:[],sai:[]});desenharEscopo('[data-etapa="'+(e.etapas.length-1)+'"] .esc-ed')},'Adicionar etapa'));
+    ca.appendChild(addB('Etapa',function(){e.etapas.push({nome:'',s:'',ferr:'',modo:'',ent:[],sai:[]});desenharEscopo('[data-etapa="'+(e.etapas.length-1)+'"] .esc-ed')},'Adicionar etapa'));
     fl.appendChild(ca);
     sc.appendChild(fl);ln.appendChild(rots);ln.appendChild(sc);
     var FCORPO=document.querySelector('[data-fluxo-corpo]'),FDLG=document.getElementById('fluxo-dlg'),cheia=FDLG&&FDLG.open;
@@ -2261,7 +2581,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     var d=escAtual();if(!d||!ESCW)return;
     var e=ESC[d.id]||{};
     var c=ESCW.cloneNode(true);
-    [].slice.call(c.querySelectorAll('.esc-add,.esc-del,.esc-par--add,.saude-ajuda')).forEach(function(n){n.remove()});
+    [].slice.call(c.querySelectorAll('.esc-add,.esc-ins,.esc-del,.esc-par--add,.saude-ajuda,.esc-ferr.is-vazio,.esc-tipo.is-vazio')).forEach(function(n){n.remove()});
     [].slice.call(c.querySelectorAll('[contenteditable]')).forEach(function(n){n.removeAttribute('contenteditable');n.removeAttribute('role');n.removeAttribute('tabindex')});
     [].slice.call(c.querySelectorAll('button.esc-dot')).forEach(function(b){var i=document.createElement('i');i.className='esc-dot';i.setAttribute('data-s',b.getAttribute('data-s')||'');b.replaceWith(i)});
     var fx=c.querySelector('.esc-fluxo');if(fx)[1,2,3,4].forEach(function(k){var l=document.createElement('div');l.className='esc-linha';l.style.top='calc(var(--esc-lh) * '+k+' - 1px)';fx.appendChild(l)});
@@ -3060,56 +3380,62 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       if(s.textContent.trim()){s.textContent='';fixNa(s);ajustarOrg()}marcarPasso('org',true,'Organograma desenhado no Excalidraw.');save();
     }});
   }
-  /* ===== Fluxo BPMN por dor (Mapeamento AS-IS): .aes/diagrams/bpmn-<id da dor>.excalidraw =====
-     Esboço genérico: raias (executores do escopo ou papéis genéricos), início, tarefas (etapas do escopo
-     ou tarefas genéricas), gateway de conferência com retorno e fim. Tudo é editado no Excalidraw. */
-  function esqueletoBpmn(d){
+  /* ===== Jornada do usuário por dor (Mapeamento): .aes/diagrams/jornada-<id da dor>.excalidraw =====
+     Template: faixas Fases (Antes, Durante, Depois), Atividades, Necessidades, Emoções (curva com rostos)
+     e Oportunidades, com post-its de exemplo. Tudo é editado no Excalidraw. */
+  function esqueletoJornada(d){
     var e=ESC[d.id]||{},txt=function(v){return (v||'').trim()};
-    var raias=(e.executores||[]).map(function(i){return txt(i.t)}).filter(Boolean).slice(0,5);
-    if(!raias.length)raias=['Solicitante','Executor','Sistema'];
-    var tarefas=(e.etapas||[]).map(function(p){return txt(p.nome)}).filter(Boolean);
-    if(!tarefas.length)tarefas=['Recebe a demanda','Reúne os dados','Executa a tarefa','Registra no sistema'];
-    var HDR=150,LH=150,COL=210,TOP=60,TW=170,TH=76,n=tarefas.length,cols=n+3,largura=HDR+40+cols*COL,el=[];
-    var cy=function(l){return TOP+l*LH+LH/2},cx=function(c){return HDR+20+c*COL+COL/2};
-    el.push({type:'text',x:0,y:0,text:'Processo AS-IS: '+(txt(e.nome)||txt(d.dor)||'Dor sem nome'),fontSize:24,fontFamily:2});
-    raias.forEach(function(r,l){
-      el.push({type:'rectangle',id:'raia'+l,x:0,y:TOP+l*LH,width:largura,height:LH,strokeColor:'#868e96',backgroundColor:'transparent'});
-      el.push({type:'rectangle',x:0,y:TOP+l*LH,width:HDR,height:LH,strokeColor:'#868e96',backgroundColor:'#e9ecef',fillStyle:'solid',label:{text:r,fontSize:16,fontFamily:2,strokeColor:'#1e1e1e'}});
+    var HDR=170,X0=HDR+20,COLW=420,NS=3,SW=116,SH=92,SG=(COLW-NS*SW)/(NS+1),GAP=16,TOP=56,el=[];
+    var largura=X0+3*COLW+10;
+    var faixas=[
+      {nome:'Fases',h:76,cor:'#fff9db'},
+      {nome:'Atividades',h:150,cor:'#d0ebff'},
+      {nome:'Necessidades',h:150,cor:'#d3f9d8'},
+      {nome:'Emoções',h:170,cor:'#e5dbff'},
+      {nome:'Oportunidades',h:150,cor:'#c3fae8'}
+    ],y=TOP;
+    faixas.forEach(function(f){f.y=y;y+=f.h+GAP});
+    var slotX=function(i){var c=Math.floor(i/NS),k=i%NS;return X0+c*COLW+SG+k*(SW+SG)};
+    el.push({type:'text',x:0,y:0,text:'Jornada do usuário: '+(txt(e.nome)||txt(d.dor)||'Dor sem nome'),fontSize:24,fontFamily:2});
+    faixas.forEach(function(f){
+      el.push({type:'rectangle',x:0,y:f.y,width:largura,height:f.h,strokeColor:'transparent',backgroundColor:f.cor,fillStyle:'solid'});
+      el.push({type:'text',x:20,y:f.y+f.h/2-11,text:f.nome,fontSize:18,fontFamily:2,strokeColor:'#1e1e1e'});
     });
-    var nos=[],raiaDe=function(k){return k%raias.length};
-    nos.push({id:'ini',tipo:'ellipse',c:0,l:0,w:48,h:48,txt:''});
-    tarefas.forEach(function(t,k){nos.push({id:'t'+k,tipo:'rectangle',c:k+1,l:raiaDe(k),w:TW,h:TH,txt:t})});
-    var lu=raiaDe(n-1);
-    nos.push({id:'gw',tipo:'diamond',c:n+1,l:lu,w:90,h:90,txt:'OK?'});
-    nos.push({id:'fim',tipo:'ellipse',c:n+2,l:lu,w:48,h:48,txt:'',fim:true});
-    nos.forEach(function(o){
-      var x=cx(o.c)-o.w/2,y=cy(o.l)-o.h/2;o.x=x;o.y=y;
-      var b={type:o.tipo,id:o.id,x:x,y:y,width:o.w,height:o.h,backgroundColor:o.tipo==='rectangle'?'#fff3bf':(o.id==='ini'?'#d3f9d8':o.fim?'#ffc9c9':'#ffec99'),fillStyle:'solid'};
-      if(o.tipo==='rectangle')b.roundness={type:3};
-      if(o.fim)b.strokeWidth=4;
-      if(o.txt)b.label={text:o.txt,fontSize:15,fontFamily:2};
-      el.push(b);
+    /* Fases */
+    ['Antes','Durante','Depois'].forEach(function(n,c){
+      el.push({type:'rectangle',x:X0+c*COLW+10,y:faixas[0].y+14,width:COLW-20,height:faixas[0].h-28,strokeColor:'transparent',backgroundColor:'#dee2e6',fillStyle:'solid',
+        label:{text:n,fontSize:22,fontFamily:2,strokeColor:'#495057'}});
     });
-    el.push({type:'text',x:cx(0)-22,y:cy(0)+30,text:'Início',fontSize:14,fontFamily:2});
-    el.push({type:'text',x:cx(n+2)-12,y:cy(lu)+30,text:'Fim',fontSize:14,fontFamily:2});
-    function seta(a,b,rot){
-      var x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,dx=x2-x1,dy=y2-y1;
-      var pts=dy?[[0,0],[dx/2,0],[dx/2,dy],[dx,dy]]:[[0,0],[dx,0]];
-      var s={type:'arrow',x:x1,y:y1,points:pts,start:{id:a.id},end:{id:b.id}};if(dy)s.elbowed=false;
-      if(rot)s.label={text:rot,fontSize:14,fontFamily:2};
-      el.push(s);
+    /* Atividades: cartões brancos (usa as etapas do escopo, quando houver) */
+    var etapas=(e.etapas||[]).map(function(p){return txt(p.nome)}).filter(Boolean);
+    var ativ=etapas.length?etapas.slice(0,9):['Percebe a necessidade','Busca informação','Escolhe o canal','Solicita o serviço','Acompanha o andamento','Recebe o resultado','Avalia o resultado','Compartilha a experiência','Volta a usar'];
+    ativ.forEach(function(t,i){
+      el.push({type:'rectangle',x:slotX(i),y:faixas[1].y+(i%2?70:24),width:SW,height:54,strokeColor:'#74c0fc',backgroundColor:'#ffffff',fillStyle:'solid',
+        label:{text:t,fontSize:13,fontFamily:2}});
+    });
+    /* Necessidades e Oportunidades: post-its amarelos */
+    function postits(f,textos){
+      textos.forEach(function(t,i){
+        el.push({type:'rectangle',x:slotX(i),y:f.y+(f.h-SH)/2,width:SW,height:SH,strokeColor:'transparent',backgroundColor:'#ffec99',fillStyle:'solid',
+          label:{text:t,fontSize:14,fontFamily:2}});
+      });
     }
-    for(var k=0;k<nos.length-1;k++)seta(nos[k],nos[k+1],nos[k].id==='gw'?'Sim':'');
-    /* retorno "Não": do topo do gateway de volta ao topo da última tarefa */
-    var gw=nos[nos.length-2],ut=nos[nos.length-3],x1=gw.x+gw.w/2,y1=gw.y,x2=ut.x+ut.w/2,y2=ut.y,alto=Math.min(y1,y2)-30;
-    el.push({type:'arrow',x:x1,y:y1,points:[[0,0],[0,alto-y1],[x2-x1,alto-y1],[x2-x1,y2-y1]],start:{id:'gw'},end:{id:ut.id},label:{text:'Não',fontSize:14,fontFamily:2}});
+    postits(faixas[2],['Entender o que fazer','Saber por onde começar','Ter informação clara','Ser atendido rápido','Saber o status','Não repetir dados','Resultado correto','Saber o próximo passo','Ser lembrado']);
+    postits(faixas[4],['Guia ou FAQ automático','Triagem com IA','','Atualização automática de status','','Conferência automática','Pesquisa de satisfação','','Lembrete proativo']);
+    /* Emoções: curva suave passando pelos rostos */
+    var em=faixas[3],niveis=[0.35,0.75,0.45,0.2,0.85,0.55,0.3,0.15,0.6],rostos=['🙂','😟','😐','🙂','😫','😐','🙂','😀','😐'];
+    var pts=niveis.map(function(v,i){return [slotX(i)+SW/2,em.y+20+v*(em.h-40)]});
+    var ox=pts[0][0]-40,oy=pts[0][1];
+    el.push({type:'line',x:ox,y:oy,strokeWidth:2,roundness:{type:2},
+      points:[[0,0]].concat(pts.map(function(p){return [p[0]-ox,p[1]-oy]})).concat([[pts[8][0]+40-ox,pts[8][1]-oy]])});
+    pts.forEach(function(p,i){el.push({type:'text',x:p[0]-14,y:p[1]-16,text:rostos[i],fontSize:26})});
     return el;
   }
-  function abrirBpmn(){
+  function abrirJornada(){
     var d=escAtual();
     if(!d){alert('Cadastre uma dor em Dores levantadas (Diagnóstico) primeiro.');return}
-    abrirExcalidraw({arq:'bpmn-'+String(d.id).replace(/[^\w-]/g,'_')+'.excalidraw',titulo:'Fluxo BPMN · '+(d.dor.trim()||'Dor sem nome'),
-      novo:'Novo esboço com raias e fluxo genérico',esqueleto:function(){return esqueletoBpmn(d)}});
+    abrirExcalidraw({arq:'jornada-'+String(d.id).replace(/[^\w-]/g,'_')+'.excalidraw',titulo:'Jornada do usuário · '+(d.dor.trim()||'Dor sem nome'),
+      novo:'Novo, com o template Jornada do usuário',esqueleto:function(){return esqueletoJornada(d)}});
   }
   /* ===== "?" do Mapeamento: modal com o título e a descrição da dor escolhida (descrição editável, guardada no escopo) ===== */
   (function(){
@@ -3158,9 +3484,18 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       dlg.showModal();desenharEscopo();
     });
     dlg.querySelector('[data-fechar-fluxo]').addEventListener('click',function(){dlg.close()});
+    /* zoom: 50% a 200%, de 10 em 10 */
+    var corpo=dlg.querySelector('[data-fluxo-corpo]'),val=dlg.querySelector('.fluxo-zoom__val'),z=1;
+    function zoom(d){z=d===0?1:Math.min(2,Math.max(.5,Math.round((z+d*.1)*10)/10));corpo.style.zoom=z;val.textContent=Math.round(z*100)+'%'}
+    dlg.querySelectorAll('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){zoom(+b.getAttribute('data-zoom'))})});
+    dlg.addEventListener('keydown',function(ev){
+      var t=ev.target;if(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+      if(ev.key==='+'||ev.key==='='){zoom(1);ev.preventDefault()}else if(ev.key==='-'){zoom(-1);ev.preventDefault()}else if(ev.key==='0'){zoom(0);ev.preventDefault()}
+    });
+    dlg.querySelector('.fluxo-corpo').addEventListener('wheel',function(ev){if(ev.ctrlKey){ev.preventDefault();zoom(ev.deltaY<0?1:-1)}},{passive:false});
     dlg.addEventListener('close',function(){dlg.querySelector('[data-fluxo-corpo]').innerHTML='';desenharEscopo()});
   })();
-  var BBPMN=document.querySelector('[data-esc-bpmn]');if(BBPMN)BBPMN.addEventListener('click',abrirBpmn);
+  var BBPMN=document.querySelector('[data-esc-bpmn]');if(BBPMN)BBPMN.addEventListener('click',abrirJornada);
   /* Depois de desenhado, a linha fica só com o botão (texto antigo "Desenhado no Excalidraw (...)" também some) */
   function ajustarOrg(){
     var s=$p('[data-organograma-status]');

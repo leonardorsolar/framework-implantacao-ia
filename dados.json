@@ -1,7 +1,7 @@
 {
   "app": "framework-implantacao-ia",
   "versao": 1,
-  "salvoEm": "2026-12-11T12:37:22.824Z",
+  "salvoEm": "2026-12-11T14:22:20.244Z",
   "exemplo": "Distribuidora Alfa (fictícia)",
   "aprovacoes": {
     "ativar": "2026-12-11T01:31:09.542Z"
@@ -132,32 +132,38 @@
       {
         "id": "smxiwudjz",
         "nome": "Ana",
-        "funcao": "CFO"
+        "funcao": "CFO",
+        "canvas": {}
       },
       {
         "id": "smxiwurd3",
         "nome": "Júlia",
-        "funcao": "Gerente Financeira"
+        "funcao": "Gerente Financeira",
+        "canvas": {}
       },
       {
         "id": "smxiwuyvy",
         "nome": "João",
-        "funcao": "Analista Financeiro"
+        "funcao": "Analista Financeiro",
+        "canvas": {}
       },
       {
         "id": "smxiwvfug",
         "nome": "Pedro",
-        "funcao": "Assistente Financeira"
+        "funcao": "Assistente Financeira",
+        "canvas": {}
       },
       {
         "id": "smxiy7jir",
         "nome": "Rafaela",
-        "funcao": "Gerente de Planejamento Financeiro"
+        "funcao": "Gerente de Planejamento Financeiro",
+        "canvas": {}
       },
       {
         "id": "smxiy85os",
         "nome": "Renata",
-        "funcao": "Assistente de Controladoria"
+        "funcao": "Assistente de Controladoria",
+        "canvas": {}
       }
     ],
     "perguntas": [],
@@ -246,10 +252,13 @@
           {
             "nome": "Baixar o extrato",
             "s": "r",
+            "ferr": "computador",
+            "modo": "manual",
             "ent": [
               {
                 "doc": "Extrato PDF e CSV",
                 "de": "Banco",
+                "tipo": "",
                 "s": "r"
               }
             ],
@@ -258,10 +267,13 @@
           {
             "nome": "Exportar lançamentos do ERP",
             "s": "y",
+            "ferr": "computador",
+            "modo": "manual",
             "ent": [
               {
                 "doc": "Lançamentos do mês",
                 "de": "ERP",
+                "tipo": "",
                 "s": "y"
               }
             ],
@@ -270,11 +282,14 @@
           {
             "nome": "Casar linha por linha",
             "s": "y",
+            "ferr": "",
+            "modo": "",
             "ent": [],
             "sai": [
               {
                 "doc": "Planilha conciliada",
                 "para": "Próximo passo",
+                "tipo": "",
                 "s": "y"
               }
             ]
@@ -282,10 +297,13 @@
           {
             "nome": "Investigar diferenças",
             "s": "r",
+            "ferr": "",
+            "modo": "",
             "ent": [
               {
                 "doc": "Comprovantes",
                 "de": "Financeiro",
+                "tipo": "",
                 "s": "y"
               }
             ],
@@ -294,11 +312,14 @@
           {
             "nome": "Lançar tarifas e juros",
             "s": "g",
+            "ferr": "",
+            "modo": "",
             "ent": [],
             "sai": [
               {
                 "doc": "Lançamentos de ajuste",
                 "para": "ERP",
+                "tipo": "",
                 "s": "g"
               }
             ]
@@ -306,11 +327,14 @@
           {
             "nome": "Enviar para o dono",
             "s": "g",
+            "ferr": "",
+            "modo": "",
             "ent": [],
             "sai": [
               {
                 "doc": "Relatório da conciliação",
                 "para": "Dono",
+                "tipo": "",
                 "s": "g"
               }
             ]
@@ -340,6 +364,8 @@
           {
             "nome": "",
             "s": "",
+            "ferr": "",
+            "modo": "",
             "ent": [],
             "sai": []
           }
@@ -368,6 +394,8 @@
           {
             "nome": "",
             "s": "",
+            "ferr": "",
+            "modo": "",
             "ent": [],
             "sai": []
           }
@@ -396,6 +424,8 @@
           {
             "nome": "",
             "s": "",
+            "ferr": "",
+            "modo": "",
             "ent": [],
             "sai": []
           }
@@ -419,6 +449,8 @@
           {
             "nome": "",
             "s": "",
+            "ferr": "",
+            "modo": "",
             "ent": [],
             "sai": []
           }
@@ -456,6 +488,10 @@
             "m": "Uma regra fixa separa tarifas e juros."
           },
           "Enviar para o dono": {
+            "d": "",
+            "m": ""
+          },
+          "teste": {
             "d": "",
             "m": ""
           }
@@ -1346,32 +1382,38 @@
         {
           "id": "smxiwudjz",
           "nome": "Ana",
-          "funcao": "CFO"
+          "funcao": "CFO",
+          "canvas": {}
         },
         {
           "id": "smxiwurd3",
           "nome": "Júlia",
-          "funcao": "Gerente Financeira"
+          "funcao": "Gerente Financeira",
+          "canvas": {}
         },
         {
           "id": "smxiwuyvy",
           "nome": "João",
-          "funcao": "Analista Financeiro"
+          "funcao": "Analista Financeiro",
+          "canvas": {}
         },
         {
           "id": "smxiwvfug",
           "nome": "Pedro",
-          "funcao": "Assistente Financeira"
+          "funcao": "Assistente Financeira",
+          "canvas": {}
         },
         {
           "id": "smxiy7jir",
           "nome": "Rafaela",
-          "funcao": "Gerente de Planejamento Financeiro"
+          "funcao": "Gerente de Planejamento Financeiro",
+          "canvas": {}
         },
         {
           "id": "smxiy85os",
           "nome": "Renata",
-          "funcao": "Assistente de Controladoria"
+          "funcao": "Assistente de Controladoria",
+          "canvas": {}
         }
       ],
       "perguntas": [],
@@ -1460,10 +1502,13 @@
             {
               "nome": "Baixar o extrato",
               "s": "r",
+              "ferr": "computador",
+              "modo": "manual",
               "ent": [
                 {
                   "doc": "Extrato PDF e CSV",
                   "de": "Banco",
+                  "tipo": "",
                   "s": "r"
                 }
               ],
@@ -1472,10 +1517,13 @@
             {
               "nome": "Exportar lançamentos do ERP",
               "s": "y",
+              "ferr": "computador",
+              "modo": "manual",
               "ent": [
                 {
                   "doc": "Lançamentos do mês",
                   "de": "ERP",
+                  "tipo": "",
                   "s": "y"
                 }
               ],
@@ -1484,11 +1532,14 @@
             {
               "nome": "Casar linha por linha",
               "s": "y",
+              "ferr": "",
+              "modo": "",
               "ent": [],
               "sai": [
                 {
                   "doc": "Planilha conciliada",
                   "para": "Próximo passo",
+                  "tipo": "",
                   "s": "y"
                 }
               ]
@@ -1496,10 +1547,13 @@
             {
               "nome": "Investigar diferenças",
               "s": "r",
+              "ferr": "",
+              "modo": "",
               "ent": [
                 {
                   "doc": "Comprovantes",
                   "de": "Financeiro",
+                  "tipo": "",
                   "s": "y"
                 }
               ],
@@ -1508,11 +1562,14 @@
             {
               "nome": "Lançar tarifas e juros",
               "s": "g",
+              "ferr": "",
+              "modo": "",
               "ent": [],
               "sai": [
                 {
                   "doc": "Lançamentos de ajuste",
                   "para": "ERP",
+                  "tipo": "",
                   "s": "g"
                 }
               ]
@@ -1520,11 +1577,14 @@
             {
               "nome": "Enviar para o dono",
               "s": "g",
+              "ferr": "",
+              "modo": "",
               "ent": [],
               "sai": [
                 {
                   "doc": "Relatório da conciliação",
                   "para": "Dono",
+                  "tipo": "",
                   "s": "g"
                 }
               ]
@@ -1554,6 +1614,8 @@
             {
               "nome": "",
               "s": "",
+              "ferr": "",
+              "modo": "",
               "ent": [],
               "sai": []
             }
@@ -1582,6 +1644,8 @@
             {
               "nome": "",
               "s": "",
+              "ferr": "",
+              "modo": "",
               "ent": [],
               "sai": []
             }
@@ -1610,6 +1674,8 @@
             {
               "nome": "",
               "s": "",
+              "ferr": "",
+              "modo": "",
               "ent": [],
               "sai": []
             }
@@ -1633,6 +1699,8 @@
             {
               "nome": "",
               "s": "",
+              "ferr": "",
+              "modo": "",
               "ent": [],
               "sai": []
             }
@@ -1670,6 +1738,10 @@
               "m": "Uma regra fixa separa tarifas e juros."
             },
             "Enviar para o dono": {
+              "d": "",
+              "m": ""
+            },
+            "teste": {
               "d": "",
               "m": ""
             }
