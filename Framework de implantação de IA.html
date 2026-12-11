@@ -377,6 +377,81 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .ta-acao .dor-add{margin-top:0}
 .ta-prog{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--color-hover);color:var(--color-text-muted)}
 .ta-prog.ok{background:var(--ok);color:#fff}
+/* Arquitetura de processos (Ativar) */
+.arq-card .ini-tit .btn{text-transform:none;letter-spacing:0;font-weight:500;color:var(--color-text)}
+.arq-dica{display:block;margin:-4px 0 10px}
+.arq-mapa{display:flex;flex-direction:column;gap:6px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:10px}
+.arq-ciclo{display:flex;gap:3px;overflow-x:auto}
+.arq-macro,.arq-faixa{display:flex;flex-direction:column;gap:6px;background:var(--color-hover);min-width:0}
+.arq-macro{flex:1 0 180px;min-width:180px;padding:10px 26px 8px 26px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+.arq-macro:first-child{padding-left:12px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}
+.arq-faixa{padding:8px 34px 8px 12px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
+.arq-mnome{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;text-align:center;border-radius:4px;padding:2px 4px;min-height:1.5em;outline:none}
+.arq-procs{display:flex;flex-direction:column;gap:6px;flex:1}
+.arq-faixa .arq-procs{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.arq-proc{position:relative;display:flex;align-items:center;gap:4px;min-height:36px;padding:5px 18px 5px 14px;background:var(--color-bg);font-size:12px;line-height:1.3;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,8px 50%)}
+.arq-faixa .arq-proc{flex:0 1 190px}
+.arq-pnome{flex:1;min-width:30px;text-align:center;border-radius:3px;outline:none}
+.arq-mnome:focus,.arq-pnome:focus{background:var(--color-surface);box-shadow:0 0 0 2px var(--color-focus)}
+.arq-mnome:empty::before,.arq-pnome:empty::before{content:attr(data-ph);color:var(--color-text-muted);font-weight:400;text-transform:none}
+.arq-n{flex:none;font-size:10px;font-weight:700;min-width:16px;text-align:center;padding:0 4px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
+.arq-pdel{flex:none;display:grid;place-items:center;width:18px;height:18px;border:0;border-radius:4px;background:none;color:var(--color-text-muted);cursor:pointer;opacity:0}
+.arq-proc:hover .arq-pdel,.arq-pdel:focus-visible{opacity:1}
+.arq-pdel:hover{background:var(--bad-soft);color:var(--bad)}
+.arq-mbar{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;opacity:0;transition:opacity .15s}
+.arq-macro:hover .arq-mbar,.arq-faixa:hover .arq-mbar,.arq-macro:focus-within .arq-mbar,.arq-faixa:focus-within .arq-mbar{opacity:1}
+.arq-mini{border:0;background:none;border-radius:4px;padding:2px 6px;font:inherit;font-size:11px;color:var(--color-text-muted);cursor:pointer}
+.arq-mini:hover:not(:disabled){background:var(--color-bg);color:var(--color-text)}
+.arq-mini:disabled{opacity:.35;cursor:default}
+.arq-vazio{padding:18px;text-align:center;font-size:12px;color:var(--color-text-muted)}
+.arq-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.arq-val{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px}
+.arq-aviso{color:var(--warn);font-weight:600}
+.arq-sug{margin-top:12px;font-size:12px}
+.arq-sug:empty{display:none}
+.arq-sug-topo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.arq-alvo{display:flex;align-items:center;gap:6px;color:var(--color-text-muted)}
+.arq-alvo select{text-transform:none}
+.arq-sug-grupo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.arq-sug-rot{color:var(--color-text-muted);margin-right:2px}
+.arq-chip{font:inherit;font-size:12px;border:1px dashed var(--color-border);background:var(--color-bg);color:var(--color-text);border-radius:999px;padding:3px 10px;cursor:pointer}
+.arq-chip:hover{border-style:solid;border-color:var(--color-text-muted)}
+.sel-proc{max-width:190px}
+/* Mapa de calor (Diagnóstico) */
+.calor-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 8px;font-size:11px;color:var(--color-text-muted)}
+.calor-leg span{display:inline-flex;align-items:center;gap:5px}
+.calor-cor{display:inline-block;width:14px;height:10px;border-radius:2px;border:1px solid var(--color-border)}
+.q-r{background:#e5534b!important;color:#fff!important}
+.q-l{background:#f59e42!important;color:#2b1700!important}
+.q-a{background:#f6d743!important;color:#2a2200!important}
+.q-0{background:var(--color-bg)}
+.calor-proc{border:0;font:inherit;font-size:12px;cursor:pointer;flex-direction:column;justify-content:center;gap:1px;color:var(--color-text)}
+.calor-proc .arq-pnome{flex:none}
+.calor-proc:hover{filter:brightness(.95)}
+.calor-proc.is-esc{box-shadow:inset 0 0 0 3px var(--color-text);font-weight:700}
+.calor-h{font-size:10px;opacity:.85;font-weight:500}
+.calor-sem{font-size:11px;color:var(--warn);padding:2px 4px}
+.ini-proc{font-size:12px;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.ini-proc .calor-cor,.esc-proc .calor-cor{margin-right:6px;vertical-align:-1px}
+.esc-proc{font-size:12px;color:var(--color-text-muted);padding:6px 10px;margin-bottom:8px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg)}
+.esc-proc b{color:var(--color-text)}
+/* Roteiro do formulário */
+.rot-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+.rot-campo{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--color-text-muted)}
+.rot-in{font:inherit;font-size:13px;font-weight:400;color:var(--color-text);background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:6px 8px;resize:none;width:100%;box-sizing:border-box}
+.rot-in:focus{outline:2px solid var(--color-focus);outline-offset:-1px}
+.rot-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rot-q{display:grid;grid-template-columns:28px minmax(0,1fr) 220px;gap:10px;align-items:start;padding:10px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface)}
+.rot-num{display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:var(--color-hover);font-size:12px;font-weight:700}
+.rot-campos{display:flex;flex-direction:column;gap:6px}
+.rot-p{font-weight:600}
+.rot-ajuda,.rot-opc{font-size:12px}
+.rot-lado{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.rot-lado .sel-mini{width:100%}
+.rot-obrig{font-size:12px;display:flex;align-items:center;gap:4px}
+.rot-bts{display:flex;gap:2px}
+.rot-acoes{display:flex;gap:6px}
+.rot-rodape{align-items:center}
 .ta-corpo{display:flex;flex-direction:column;gap:16px;padding:18px 22px;overflow:auto;flex:1;min-height:0}
 .ta-corpo > *{flex-shrink:0}
 .ta-dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -575,6 +650,7 @@ tr:hover .dor-del,.dor-del:focus-visible{opacity:1}
 .dor-del:hover{background:var(--color-hover);color:var(--bad)}
 .dor-add{margin-top:10px;align-self:flex-start}
 .dec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dec:has(> .dec__item:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
 @container (max-width:720px){.dec{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dec__item{display:flex;flex-direction:column;gap:4px;min-width:0}
 .dec__rot{font-size:var(--text-xs);font-weight:600;color:var(--color-text-muted)}
@@ -950,6 +1026,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
 .md p, .md ul, .md ol, .md blockquote, .md table, .md pre { margin: 0 0 var(--space-3); }
 .md ul, .md ol { padding-left: var(--space-6); } .md ul { list-style: disc; } .md ol { list-style: decimal; }
 .md li + li { margin-top: 2px; }
+.md li > ul, .md li > ol { margin: 2px 0 0; } .md li > ul { list-style: circle; }
 .md a { text-decoration: underline; }
 .md hr { border: 0; border-top: 1px solid var(--color-border); margin: var(--space-4) 0; }
 .md blockquote { border-left: 3px solid var(--color-border); padding-left: var(--space-3); color: var(--color-text-muted); }
@@ -1220,7 +1297,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <div class="cv cv--larga"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-dores"/></svg><span>Dores levantadas</span></div>
           <div class="cv__corpo">
             <table>
-              <thead><tr><th class="dor-pos" title="Ordem em que as dores serão atacadas: 1º é a primeira decisão, 2º a próxima…">Posição</th><th>Dor</th><th>Horas/mês</th><th>Regra clara?</th><th>Dado pronto?</th><th title="1 a 4: quanto resolver esta dor muda o negócio">Impacto</th><th title="1 a 4: quanto trabalho para implementar">Esforço</th><th title="Com que frequência o processo acontece: define quanto tempo o piloto e o monitoramento precisam">Frequência</th><th>Risco</th><th>Retorno esperado</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead>
+              <thead><tr><th class="dor-pos" title="Ordem em que as dores serão atacadas: 1º é a primeira decisão, 2º a próxima…">Posição</th><th>Dor</th><th title="Processo da arquitetura (Ativar) onde a dor acontece">Processo</th><th>Horas/mês</th><th>Regra clara?</th><th>Dado pronto?</th><th title="1 a 4: quanto resolver esta dor muda o negócio">Impacto</th><th title="1 a 4: quanto trabalho para implementar">Esforço</th><th title="Com que frequência o processo acontece: define quanto tempo o piloto e o monitoramento precisam">Frequência</th><th>Risco</th><th>Retorno esperado</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead>
               <tbody data-dores></tbody>
             </table>
             <button type="button" class="btn btn--pequeno dor-add" data-dor-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar dor</button>
@@ -1275,7 +1352,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <div><div class="page__eyebrow">Etapa 3 de 6</div><h1 class="page__title">Mapeamento AS-IS</h1><p class="page__subtitle goal">Registrar como o trabalho acontece de fato e medir o ponto de partida.</p></div>
         <div class="actions"><a class="btn" href="#/diagnostico"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/redesenho">Próxima etapa<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
-      <div class="card info-larga esc-card" data-esc-card data-ini-alvo="asis"><h3>Diagrama de escopo</h3>
+      <div class="card info-larga esc-card" data-esc-card data-ini-alvo="asis"><h3>Diagrama de escopo - Baseado no SIPOC / IGOE</h3>
         <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada a mapear"></select><button type="button" class="btn btn--pequeno esc-pdf" data-esc-pdf title="Abre o diagrama completo para imprimir ou salvar em PDF"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Gerar PDF</button><button type="button" class="btn btn--pequeno" data-esc-bpmn title="Abre no Excalidraw o template Jornada do usuário para a dor escolhida"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 12h20M7 4v16"/><circle cx="10" cy="8" r="1.4"/><rect x="13" y="6.5" width="5" height="3" rx=".6"/><path d="M15.5 14.2l1.8 1.8-1.8 1.8-1.8-1.8z"/></svg>Jornada</button><button type="button" class="btn btn--pequeno" data-esc-cheia title="Abre o fluxo BPMN em tela cheia para visualizar e editar melhor"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fluxo BPMN</button><button type="button" class="icon-btn esc-ajuda" data-esc-ajuda aria-label="Sobre esta dor" title="Sobre esta dor">?</button><span class="cv__dica">Escolha a dor do Diagnóstico e preencha o canvas do processo. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
         <div class="esc" data-esc></div>
         <div class="obs-dor"><h3>Observações do mapeamento</h3>
@@ -1966,7 +2043,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     {id:'d3',dor:'Relatório para o dono',horas:'8',regra:'Em parte',dado:'Disperso',imp:'2',esf:'2',risco:'Baixo',ret:'−6 h/mês',prio:''},
     {id:'d4',dor:'Responder cotações',horas:'12',regra:'Não',dado:'Não',imp:'3',esf:'4',risco:'Alto',ret:'Responder no mesmo dia',prio:''}];
   var novoId=function(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
-  var copiaDores=function(a){return a.map(function(d,i){var o={id:typeof d.id==='string'&&d.id?d.id:'d'+(i+1)};DCOL.forEach(function(k){o[k]=typeof d[k]==='string'?d[k]:''});o.risco=normRisco(o.risco);if(d.win)o.win=true;return o})};
+  var copiaDores=function(a){return a.map(function(d,i){var o={id:typeof d.id==='string'&&d.id?d.id:'d'+(i+1)};DCOL.forEach(function(k){o[k]=typeof d[k]==='string'?d[k]:''});o.risco=normRisco(o.risco);if(d.win)o.win=true;if(typeof d.proc==='string'&&d.proc)o.proc=d.proc;return o})};
   var DORES=copiaDores(DORES_PADRAO),TBD=document.querySelector('[data-dores]'),DEC_DOR='';
   function marcarEscolhida(){
     var e=dorP1();
@@ -2010,6 +2087,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         td.addEventListener('keydown',function(ev){if(ev.key==='Enter')ev.preventDefault()});
         td.addEventListener('paste',function(ev){ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text').replace(/\s+/g,' '))});
         tr.appendChild(td);
+        if(k==='dor')tr.appendChild(celProc(d,i));
       });
       var ta=document.createElement('td');ta.className='dor-acao';
       var b=document.createElement('button');b.type='button';b.className='dor-del';
@@ -2054,7 +2132,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       var td=document.createElement('td'),sel=document.createElement('select');
       sel.setAttribute('aria-label','Dor');
       var op=document.createElement('option');op.value='';op.textContent='Escolher a dor';sel.appendChild(op);
-      DORES.forEach(function(d,k){var o=document.createElement('option');o.value=d.id;o.textContent=d.dor.trim()||('Dor '+(k+1));sel.appendChild(o)});
+      DORES.forEach(function(d,k){var o=document.createElement('option');o.value=d.id;var pq=typeof ARQ==='object'&&ARQ?achaProc(d.proc):null;o.textContent=(pq?(pq.p.nome.trim()||'Processo')+' › ':'')+(d.dor.trim()||('Dor '+(k+1)));sel.appendChild(o)});
       sel.value=v.dor;if(sel.value!==v.dor){v.dor='';sel.value=''}
       sel.addEventListener('change',function(){v.dor=sel.value;desenharInv();summarize();save()});
       td.appendChild(sel);tr.appendChild(td);
@@ -2115,6 +2193,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       pq.textContent=(q?'Impacto '+e.imp+' · esforço '+e.esf+' ('+q.nome.toLowerCase()+')':'Fora da matriz (sem impacto/esforço)')+' · risco: '+v(e.risco).toLowerCase()+' · retorno: '+v(e.ret)+' · '+v(e.horas)+' h/mês';
     }
     desenharSelEsc();
+    if(typeof desenharDecProc==='function')desenharDecProc();
   }
   /* passo "Classificar na matriz" (criado aqui para não mexer na ordem dos textos salvos) */
   (function(){
@@ -2493,6 +2572,556 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   var addQ=document.querySelector('[data-pergunta-add]');
   if(addQ)addQ.addEventListener('click',function(){PERGUNTAS.push('');desenharPerguntas(true);save()});
+  /* ===== Arquitetura de processos da área: macroprocessos (colunas do ciclo ou faixas de apoio) e seus processos.
+     Fica no arquivo da área (areas/<slug>/setor.json), como as pessoas do setor, e vale para todos os projetos dela.
+     Cada dor aponta para um processo (d.proc). Gerada aqui, sem p/li/td fixos, para não mexer na ordem dos textos salvos. ===== */
+  var ARQ={macros:[],validada:'',alterada:''};
+  var ce=function(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+  var icone=function(id,t){t=t||14;return '<svg class="icon" width="'+t+'" height="'+t+'"><use href="#'+id+'"/></svg>'};
+  var copiaArq=function(a){
+    var r={macros:[],validada:'',alterada:''};if(!a||typeof a!=='object')return r;
+    if(Array.isArray(a.macros))r.macros=a.macros.filter(function(m){return m&&typeof m==='object'}).map(function(m){
+      return {id:typeof m.id==='string'&&m.id?m.id:novoId('m'),nome:typeof m.nome==='string'?m.nome:'',tipo:m.tipo==='apoio'?'apoio':'ciclo',
+        procs:Array.isArray(m.procs)?m.procs.filter(function(p){return p&&typeof p==='object'}).map(function(p){return {id:typeof p.id==='string'&&p.id?p.id:novoId('p'),nome:typeof p.nome==='string'?p.nome:''}}):[]};
+    });
+    if(typeof a.validada==='string')r.validada=a.validada;
+    if(typeof a.alterada==='string')r.alterada=a.alterada;
+    return r;
+  };
+  var arqProcs=function(){var r=[];ARQ.macros.forEach(function(m){m.procs.forEach(function(p){r.push({p:p,m:m})})});return r};
+  var achaProc=function(id){var r=null;if(id)ARQ.macros.forEach(function(m){m.procs.forEach(function(p){if(p.id===id)r={p:p,m:m}})});return r};
+  var arqTem=function(){return ARQ.macros.length>0};
+  var normNome=function(t){return String(t||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ')};
+  var arqMudou=function(){ARQ.alterada=new Date().toISOString()};
+  var arqValida=function(){return !!ARQ.validada&&!(ARQ.alterada&&ARQ.alterada>ARQ.validada)};
+  var dataBR=function(iso){return new Date(iso).toLocaleDateString('pt-BR')};
+  var editavel=function(e,ao,aoSair){
+    e.contentEditable='plaintext-only';e.spellcheck=false;
+    e.addEventListener('input',function(){ao(e.textContent.replace(/\s+/g,' ').trim())}); /* textContent: innerText viria em maiúsculas no nome do macroprocesso (text-transform) */
+    e.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();e.blur()}});
+    e.addEventListener('paste',function(ev){ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text').replace(/\s+/g,' '))});
+    if(aoSair)e.addEventListener('blur',aoSair);
+  };
+  /* atividades registradas no Canvas das pessoas do setor */
+  var atividadesSetor=function(){
+    var r=[];SETOR.forEach(function(v){var a=v.canvas&&v.canvas.atividades;if(Array.isArray(a))a.forEach(function(x){if((x.nome||'').trim())r.push({nome:x.nome.trim(),quem:v.nome})})});
+    return r;
+  };
+
+  /* --- Cartão no Ativar, logo depois de "Informações" --- */
+  var ARQCARD=null,ARQMAPA=null,ARQSUG=null,ARQVAL=null,ARQ_ALVO='';
+  (function(){
+    var info=document.querySelector('[data-page="ativar"] .info-larga');if(!info)return;
+    ARQCARD=ce('section','card info-larga arq-card');ARQCARD.setAttribute('aria-label','Arquitetura de processos');
+    var h=ce('h3','ini-tit');h.appendChild(ce('span',null,'Arquitetura de processos'));
+    var br=ce('button','btn btn--pequeno');br.type='button';br.title='Editar o roteiro do formulário que a responsável da área responde';
+    br.innerHTML=icone('i-cv-pergunta')+'Roteiro do formulário de atividades';br.addEventListener('click',function(){abrirRoteiro('ativ')});
+    h.appendChild(br);ARQCARD.appendChild(h);
+    ARQCARD.appendChild(ce('p','cv__dica arq-dica','Agrupe as atividades levantadas com a responsável da área em processos (verbo + objeto, ex.: "Conciliar extrato bancário") e os processos em macroprocessos. Colunas são o ciclo principal da área; faixas são os processos de apoio. Clique nos nomes para editar. No Diagnóstico, cada dor é ligada a um processo daqui.'));
+    ARQMAPA=ce('div','arq-mapa');ARQCARD.appendChild(ARQMAPA);
+    var barra=ce('div','arq-barra');
+    var b1=ce('button','btn btn--pequeno');b1.type='button';b1.innerHTML=icone('i-plus')+'Macroprocesso (coluna)';
+    b1.addEventListener('click',function(){novoMacro('ciclo')});
+    var b2=ce('button','btn btn--pequeno');b2.type='button';b2.innerHTML=icone('i-plus')+'Faixa de apoio';
+    b2.addEventListener('click',function(){novoMacro('apoio')});
+    ARQVAL=ce('div','arq-val');
+    barra.appendChild(b1);barra.appendChild(b2);barra.appendChild(ARQVAL);ARQCARD.appendChild(barra);
+    ARQSUG=ce('div','arq-sug');ARQCARD.appendChild(ARQSUG);
+    info.parentNode.insertBefore(ARQCARD,info.nextSibling);
+  })();
+  function novoMacro(tipo){
+    var m={id:novoId('m'),nome:'',tipo:tipo,procs:[]};ARQ.macros.push(m);ARQ_ALVO=m.id;arqMudou();
+    desenharArq();summarize();save();
+    var e=ARQMAPA.querySelector('[data-mid="'+m.id+'"] .arq-mnome');if(e)e.focus();
+  }
+  function novoProc(m,nome){
+    var p={id:novoId('p'),nome:nome||''};m.procs.push(p);arqMudou();return p;
+  }
+  function moverMacro(m,dir){
+    var mesmos=ARQ.macros.filter(function(x){return x.tipo===m.tipo}),k=mesmos.indexOf(m),o=mesmos[k+dir];if(!o)return;
+    var a=ARQ.macros.indexOf(m),b=ARQ.macros.indexOf(o);ARQ.macros[a]=o;ARQ.macros[b]=m;arqMudou();desenharArq();save();
+  }
+  function excluirMacro(m){
+    if(m.procs.length&&!confirm('Excluir o macroprocesso "'+(m.nome.trim()||'sem nome')+'" e os '+m.procs.length+' processos dele?'))return;
+    m.procs.forEach(function(p){DORES.forEach(function(d){if(d.proc===p.id)delete d.proc})});
+    ARQ.macros.splice(ARQ.macros.indexOf(m),1);arqMudou();desenharArq();desenharDores();summarize();save();
+  }
+  function excluirProc(m,p){
+    var n=DORES.filter(function(d){return d.proc===p.id}).length;
+    if((p.nome.trim()||n)&&!confirm('Excluir o processo "'+(p.nome.trim()||'sem nome')+'"?'+(n?' '+n+(n===1?' dor deixa':' dores deixam')+' de ter processo.':'')))return;
+    DORES.forEach(function(d){if(d.proc===p.id)delete d.proc});
+    m.procs.splice(m.procs.indexOf(p),1);arqMudou();desenharArq();desenharDores();summarize();save();
+  }
+  function desenharArq(){
+    if(!ARQCARD)return;
+    ARQMAPA.innerHTML='';
+    var ciclo=ARQ.macros.filter(function(m){return m.tipo==='ciclo'}),apoio=ARQ.macros.filter(function(m){return m.tipo==='apoio'});
+    if(!ARQ.macros.length){
+      ARQMAPA.appendChild(ce('div','arq-vazio','Nenhum macroprocesso ainda. Comece por uma coluna do ciclo principal da área (ex.: "Gerir contas a receber") ou use as sugestões abaixo.'));
+    }
+    var macroEl=function(m,i,n){
+      var w=ce('div',m.tipo==='ciclo'?'arq-macro':'arq-faixa');w.setAttribute('data-mid',m.id);
+      var nm=ce('div','arq-mnome',m.nome);nm.setAttribute('data-ph',m.tipo==='ciclo'?'Nome do macroprocesso':'Nome da faixa de apoio');
+      nm.setAttribute('aria-label','Nome do macroprocesso');
+      editavel(nm,function(t){m.nome=t;arqMudou();save()},function(){desenharDores();desenharSug();summarize()});
+      w.appendChild(nm);
+      var ps=ce('div','arq-procs');
+      m.procs.forEach(function(p){
+        var pe=ce('div','arq-proc');pe.setAttribute('data-pid',p.id);
+        var t=ce('span','arq-pnome',p.nome);t.setAttribute('data-ph','Nome do processo');t.setAttribute('aria-label','Nome do processo');
+        editavel(t,function(v){p.nome=v;arqMudou();save()},function(){desenharDores();desenharSug();summarize()});
+        pe.appendChild(t);
+        var nb=ce('span','arq-n');nb.setAttribute('data-pn',p.id);pe.appendChild(nb);
+        var del=ce('button','arq-pdel');del.type='button';del.title='Excluir este processo';del.setAttribute('aria-label','Excluir o processo '+(p.nome||''));
+        del.innerHTML=icone('i-x',12);del.addEventListener('click',function(){excluirProc(m,p)});
+        pe.appendChild(del);ps.appendChild(pe);
+      });
+      w.appendChild(ps);
+      var bar=ce('div','arq-mbar');
+      var bt=function(txt,tit,fn,dis){var b=ce('button','arq-mini',txt);b.type='button';b.title=tit;b.setAttribute('aria-label',tit);if(dis)b.disabled=true;b.addEventListener('click',fn);bar.appendChild(b);return b};
+      bt('+ processo','Adicionar processo',function(){var p=novoProc(m);desenharArq();summarize();save();var e=ARQMAPA.querySelector('[data-pid="'+p.id+'"] .arq-pnome');if(e)e.focus()});
+      bt(m.tipo==='ciclo'?'◀':'▲','Mover para '+(m.tipo==='ciclo'?'a esquerda':'cima'),function(){moverMacro(m,-1)},i===0);
+      bt(m.tipo==='ciclo'?'▶':'▼','Mover para '+(m.tipo==='ciclo'?'a direita':'baixo'),function(){moverMacro(m,1)},i===n-1);
+      bt(m.tipo==='ciclo'?'virar faixa':'virar coluna',m.tipo==='ciclo'?'Transformar em faixa de apoio':'Transformar em coluna do ciclo',function(){m.tipo=m.tipo==='ciclo'?'apoio':'ciclo';arqMudou();desenharArq();save()});
+      bt('excluir','Excluir o macroprocesso',function(){excluirMacro(m)});
+      w.appendChild(bar);
+      return w;
+    };
+    if(ciclo.length){var lc=ce('div','arq-ciclo');ciclo.forEach(function(m,i){lc.appendChild(macroEl(m,i,ciclo.length))});ARQMAPA.appendChild(lc)}
+    apoio.forEach(function(m,i){ARQMAPA.appendChild(macroEl(m,i,apoio.length))});
+    desenharSug();contarDoresArq();desenharValArq();
+  }
+  /* número de dores (deste projeto) ligadas a cada processo */
+  function contarDoresArq(){
+    if(!ARQMAPA)return;
+    [].slice.call(ARQMAPA.querySelectorAll('[data-pn]')).forEach(function(b){
+      var n=DORES.filter(function(d){return d.proc===b.getAttribute('data-pn')}).length;
+      b.textContent=n?String(n):'';b.hidden=!n;b.title=n+(n===1?' dor ligada':' dores ligadas')+' neste projeto';
+    });
+  }
+  function desenharValArq(){
+    if(!ARQVAL)return;ARQVAL.innerHTML='';
+    if(!arqTem())return;
+    if(ARQ.validada){
+      var ok=arqValida();
+      var s=ce('span',ok?'aprovacao__ok':'arq-aviso');
+      s.innerHTML=ok?icone('i-check')+'Validada pela dona em '+dataBR(ARQ.validada):'Validada em '+dataBR(ARQ.validada)+', alterada depois';
+      ARQVAL.appendChild(s);
+    }
+    var b=ce('button',ARQ.validada&&arqValida()?'btn btn--pequeno':'btn btn--primary btn--pequeno');b.type='button';
+    b.innerHTML=ARQ.validada&&arqValida()?'Desfazer':icone('i-check')+(ARQ.validada?'Validar de novo':'Dona validou');
+    b.addEventListener('click',function(){
+      if(ARQ.validada&&arqValida()){ARQ.validada=''}else{ARQ.validada=new Date().toISOString();ARQ.alterada=''}
+      desenharValArq();summarize();save();
+    });
+    ARQVAL.appendChild(b);
+  }
+  /* Sugestões: atividades do Canvas das pessoas e dores sem processo que ainda não viraram processo */
+  function desenharSug(){
+    if(!ARQSUG)return;ARQSUG.innerHTML='';
+    var tem={};arqProcs().forEach(function(x){tem[normNome(x.p.nome)]=1});
+    var vistos={},ativ=atividadesSetor().filter(function(a){var k=normNome(a.nome);if(tem[k]||vistos[k])return false;vistos[k]=1;return true});
+    var dores=DORES.filter(function(d){return d.dor.trim()&&!achaProc(d.proc)});
+    if(!ativ.length&&!dores.length)return;
+    var topo=ce('div','arq-sug-topo');topo.appendChild(ce('b',null,'Sugestões para incluir'));
+    if(ARQ.macros.length){
+      var lb=ce('label','arq-alvo');lb.appendChild(document.createTextNode('Adicionar em '));
+      var sel=ce('select','sel-mini');
+      ARQ.macros.forEach(function(m){var o=ce('option',null,m.nome.trim()||'(sem nome)');o.value=m.id;sel.appendChild(o)});
+      if(!ARQ.macros.some(function(m){return m.id===ARQ_ALVO}))ARQ_ALVO=ARQ.macros[ARQ.macros.length-1].id;
+      sel.value=ARQ_ALVO;sel.addEventListener('change',function(){ARQ_ALVO=sel.value});
+      lb.appendChild(sel);topo.appendChild(lb);
+    }else topo.appendChild(ce('span','cv__dica','Sem macroprocesso: entram numa coluna "A classificar".'));
+    ARQSUG.appendChild(topo);
+    var alvo=function(){
+      var m=ARQ.macros.filter(function(x){return x.id===ARQ_ALVO})[0];
+      if(!m){m={id:novoId('m'),nome:'A classificar',tipo:'ciclo',procs:[]};ARQ.macros.push(m);ARQ_ALVO=m.id}
+      return m;
+    };
+    var grupo=function(rot,itens,nome,dica,aoAdd){
+      if(!itens.length)return;
+      var g=ce('div','arq-sug-grupo');g.appendChild(ce('span','arq-sug-rot',rot));
+      itens.forEach(function(x){
+        var c=ce('button','arq-chip','+ '+nome(x));c.type='button';c.title=dica(x);
+        c.addEventListener('click',function(){var p=novoProc(alvo(),nome(x));aoAdd(x,p);desenharArq();desenharDores();summarize();save()});
+        g.appendChild(c);
+      });
+      if(itens.length>1){
+        var t=ce('button','arq-mini arq-todas','incluir todas');t.type='button';
+        t.addEventListener('click',function(){var m=alvo();itens.forEach(function(x){aoAdd(x,novoProc(m,nome(x)))});desenharArq();desenharDores();summarize();save()});
+        g.appendChild(t);
+      }
+      ARQSUG.appendChild(g);
+    };
+    grupo('Atividades do Canvas',ativ,function(a){return a.nome},function(a){return 'Atividade de '+(a.quem||'alguém do setor')+'. Clique para incluir como processo.'},function(){});
+    grupo('Dores sem processo',dores,function(d){return d.dor.trim()},function(){return 'Dor do Diagnóstico. Clique para incluir como processo e ligar a dor a ele.'},function(d,p){d.proc=p.id});
+  }
+
+  /* --- Passos do Ativar calculados a partir das atividades e da arquitetura (entram depois de "Escolher a área") --- */
+  var PASSOS_ARQ=[['ativ','Levantar as atividades com a responsável da área (reunião e formulário)'],['arq','Desenhar a arquitetura de processos'],['arqval','Validar a arquitetura com a dona do setor']];
+  (function(){
+    var ra=document.querySelector('[data-passo="area"]');if(!ra)return;
+    var ant=ra;
+    PASSOS_ARQ.forEach(function(x){
+      var li=ce('li','row');li.setAttribute('data-s','f');li.setAttribute('data-passo',x[0]);
+      li.appendChild(ce('span','chip f','Falta'));
+      var d=ce('div');d.appendChild(ce('b',null,x[1]));d.appendChild(ce('span','n',''));li.appendChild(d);
+      ant.parentNode.insertBefore(li,ant.nextSibling);ant=li;
+    });
+  })();
+  function passoArq(k,st,nota){
+    var r=document.querySelector('[data-passo="'+k+'"]');if(!r)return;
+    setStatus(r,st);var c=r.querySelector('.chip');c.removeAttribute('role');c.removeAttribute('tabindex');c.title='Calculado a partir das atividades e da arquitetura de processos';
+    r.querySelector('.n').textContent=nota;
+  }
+  function ligarArq(){
+    var at=atividadesSetor(),quem={};at.forEach(function(a){quem[a.quem]=1});
+    var np=arqProcs().length,nm=ARQ.macros.length,semProc=ARQ.macros.filter(function(m){return !m.procs.length}).length;
+    passoArq('ativ',at.length>=3?'c':(at.length||np>=3?'p':'f'),
+      at.length?at.length+(at.length===1?' atividade registrada':' atividades registradas')+' no Canvas ('+Object.keys(quem).length+(Object.keys(quem).length===1?' pessoa':' pessoas')+').'
+               :(np>=3?'Arquitetura montada sem atividades no Canvas das pessoas.':'Nenhuma atividade no Canvas das pessoas. Use o roteiro do formulário de atividades.'));
+    passoArq('arq',nm&&!semProc&&np>=3?'c':(nm?'p':'f'),
+      nm?nm+(nm===1?' macroprocesso e ':' macroprocessos e ')+np+(np===1?' processo':' processos')+(semProc?'; '+semProc+' sem processo.':np<3?'; poucos processos ainda.':'.'):'Nenhum macroprocesso desenhado.');
+    passoArq('arqval',arqValida()?'c':(ARQ.validada?'p':'f'),
+      arqValida()?'Validada pela dona em '+dataBR(ARQ.validada)+'.':(ARQ.validada?'Alterada depois da validação de '+dataBR(ARQ.validada)+'; valide de novo.':(nm?'Falta a validação da dona.':'Desenhe a arquitetura primeiro.')));
+    desenharSug();contarDoresArq();desenharValArq();
+  }
+
+  /* --- Coluna "Processo" na tabela de dores --- */
+  function celProc(d,i){
+    var td=ce('td');td.setAttribute('data-col','proc');
+    var s=ce('select','sel-mini sel-proc');s.setAttribute('aria-label','Processo da dor '+(d.dor||(i+1)));
+    var o0=ce('option',null,arqTem()?'—':'Desenhe no Ativar');o0.value='';s.appendChild(o0);
+    ARQ.macros.forEach(function(m){
+      if(!m.procs.length)return;
+      var g=ce('optgroup');g.label=m.nome.trim()||'(sem nome)';
+      m.procs.forEach(function(p){var o=ce('option',null,p.nome.trim()||'(processo sem nome)');o.value=p.id;g.appendChild(o)});
+      s.appendChild(g);
+    });
+    s.value=d.proc&&achaProc(d.proc)?d.proc:'';
+    s.disabled=!arqProcs().length;s.title=s.disabled?'Desenhe a arquitetura de processos no Ativar para ligar cada dor a um processo':'Processo onde esta dor acontece';
+    s.addEventListener('change',function(){if(s.value)d.proc=s.value;else delete d.proc;contarDoresArq();desenharSug();summarize();save()});
+    td.appendChild(s);return td;
+  }
+
+  /* ===== Roteiros dos formulários (para criar no Google Forms): "ativ" (responsável da área, no Ativar)
+     e "colab" (colaboradores, no Diagnóstico). Ficam no arquivo da área, para ir melhorando entre projetos. ===== */
+  var RTIPOS=[['curta','Resposta curta'],['paragrafo','Parágrafo'],['multipla','Múltipla escolha'],['caixas','Caixas de seleção'],['lista','Lista suspensa'],['escala','Escala de 1 a 5'],['processos','Processos da arquitetura']];
+  var ROT_PADRAO={
+    ativ:{titulo:'Atividades do setor',desc:'Queremos entender o que o setor faz no dia a dia. Responda com suas palavras; não precisa ser perfeito.',itens:[
+      {p:'Seu nome e função',tipo:'curta',obrig:true},
+      {p:'Quais atividades o setor faz?',tipo:'paragrafo',ajuda:'Uma por linha, começando com um verbo. Ex.: Conciliar o extrato bancário com o ERP',obrig:true},
+      {p:'Com que frequência cada atividade acontece e quem faz?',tipo:'paragrafo',ajuda:'Ex.: Conciliar o extrato – mensal – João'},
+      {p:'O que cada atividade recebe para começar e o que entrega no fim?',tipo:'paragrafo',ajuda:'Ex.: recebe o extrato do banco; entrega a conciliação fechada para a controladoria'},
+      {p:'Quais atividades acontecem só em períodos específicos?',tipo:'paragrafo',ajuda:'Ex.: fechamento do mês, fim de ano, auditoria'},
+      {p:'Quais sistemas e planilhas o setor usa?',tipo:'paragrafo'}]},
+    colab:{titulo:'Levantamento de dores do setor',desc:'Queremos saber onde o trabalho consome mais tempo ou gera erro. Os números podem ser aproximados.',itens:[
+      {p:'Seu nome e função',tipo:'curta',obrig:true},
+      {p:'Em quais processos você atua?',tipo:'processos',obrig:true},
+      {p:'Quantas horas por mês você gasta em cada um, aproximadamente?',tipo:'paragrafo',ajuda:'Ex.: Conciliar o extrato – 16 h'},
+      {p:'Onde você mais perde tempo?',tipo:'paragrafo'},
+      {p:'Onde costumam acontecer erros ou retrabalho? Com que frequência?',tipo:'paragrafo'},
+      {p:'Se algo der errado nessas atividades, o que é afetado?',tipo:'caixas',opc:'Cliente\nFiscal / tributário\nCaixa / pagamentos\nOutras áreas\nNada relevante'},
+      {p:'Quais indicadores você acompanha ou pelos quais é cobrado(a)? Qual o valor hoje?',tipo:'paragrafo',ajuda:'Ex.: Tempo de fechamento do mês: 5 dias'},
+      {p:'Quais sistemas e planilhas você usa nessas atividades?',tipo:'paragrafo'},
+      {p:'Se pudesse tirar uma atividade da sua mão, qual seria? Por quê?',tipo:'paragrafo'}]}
+  };
+  var ROT_NOME={ativ:'Roteiro do formulário de atividades',colab:'Roteiro do formulário dos colaboradores'};
+  var copiaRot1=function(r,pd){
+    if(!r||typeof r!=='object'||!Array.isArray(r.itens))r=pd;
+    var tipos=RTIPOS.map(function(t){return t[0]});
+    return {titulo:typeof r.titulo==='string'?r.titulo:'',desc:typeof r.desc==='string'?r.desc:'',
+      itens:r.itens.filter(function(x){return x&&typeof x==='object'}).map(function(x){
+        return {p:typeof x.p==='string'?x.p:'',tipo:tipos.indexOf(x.tipo)>=0?x.tipo:'paragrafo',ajuda:typeof x.ajuda==='string'?x.ajuda:'',opc:typeof x.opc==='string'?x.opc:'',obrig:!!x.obrig}})};
+  };
+  var copiaRot=function(o){o=o&&typeof o==='object'?o:{};return {ativ:copiaRot1(o.ativ,ROT_PADRAO.ativ),colab:copiaRot1(o.colab,ROT_PADRAO.colab)}};
+  var ROT=copiaRot(null);
+  var rotOpcoes=function(it){
+    if(it.tipo==='processos'){var n=arqProcs().map(function(x){return x.p.nome.trim()}).filter(Boolean);return n.length?n:['(desenhe a arquitetura de processos no Ativar)']}
+    if(['multipla','caixas','lista'].indexOf(it.tipo)<0)return null;
+    var o=it.opc.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean);return o.length?o:['Opção 1'];
+  };
+  var rotTipoNome=function(t){var x=RTIPOS.filter(function(y){return y[0]===t})[0];return x?x[1]:t};
+  function rotTexto(r){
+    var L=[r.titulo.trim()||'Formulário'];if(r.desc.trim())L.push(r.desc.trim());L.push('');
+    r.itens.filter(function(it){return it.p.trim()}).forEach(function(it,i){
+      L.push((i+1)+'. '+it.p.trim()+(it.obrig?' *':''));
+      L.push('   Tipo: '+rotTipoNome(it.tipo)+(it.tipo==='processos'?' (caixas de seleção)':''));
+      if(it.ajuda.trim())L.push('   Ajuda: '+it.ajuda.trim());
+      var op=rotOpcoes(it);if(op)L.push('   Opções: '+op.join(' | '));
+    });
+    L.push('','* obrigatória');
+    return L.join('\n');
+  }
+  /* Google Apps Script que cria o formulário (script.google.com > Novo projeto > colar > Executar) */
+  function rotScript(r){
+    var J=JSON.stringify,MET={curta:'addTextItem',paragrafo:'addParagraphTextItem',multipla:'addMultipleChoiceItem',caixas:'addCheckboxItem',processos:'addCheckboxItem',lista:'addListItem',escala:'addScaleItem'};
+    var L=['// Cria o formulário "'+(r.titulo.trim()||'Formulário')+'" no Google Forms.','// 1. Abra script.google.com e clique em "Novo projeto".','// 2. Apague o conteúdo, cole este script e salve.','// 3. Clique em Executar e autorize. Os links aparecem no "Registro de execução".','',
+      'function criarFormulario() {','  var form = FormApp.create('+J(r.titulo.trim()||'Formulário')+');'];
+    if(r.desc.trim())L.push('  form.setDescription('+J(r.desc.trim())+');');
+    r.itens.filter(function(it){return it.p.trim()}).forEach(function(it){
+      var s='  form.'+MET[it.tipo]+'().setTitle('+J(it.p.trim())+')';
+      if(it.ajuda.trim())s+='.setHelpText('+J(it.ajuda.trim())+')';
+      var op=rotOpcoes(it);if(op)s+='.setChoiceValues('+J(op)+')';
+      if(it.tipo==='escala')s+='.setBounds(1, 5).setLabels("Pouco", "Muito")';
+      if(it.obrig)s+='.setRequired(true)';
+      L.push(s+';');
+    });
+    L.push('  Logger.log("Editar: " + form.getEditUrl());','  Logger.log("Responder: " + form.getPublishedUrl());','}');
+    return L.join('\n');
+  }
+  function copiarTexto(t,btn,rot){
+    var ok=function(){btn.textContent='Copiado!';setTimeout(function(){btn.textContent=rot},1800)};
+    var velho=function(){var ta=ce('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,velho);else velho();
+  }
+  var RDLG=null,ROT_K='ativ';
+  function abrirRoteiro(k){
+    ROT_K=k;
+    if(!RDLG){
+      RDLG=ce('dialog','matriz-dlg ta-dlg rot-dlg');RDLG.setAttribute('aria-labelledby','rot-titulo');
+      RDLG.innerHTML='<div class="matriz-topo"><div><h2 id="rot-titulo"></h2><p class="matriz-sub">Edite as perguntas e vá melhorando a cada uso. Para criar no Google Forms, copie o script e rode em script.google.com (ou copie o texto e monte à mão).</p></div>'+
+        '<button type="button" class="icon-btn" data-rot-fechar aria-label="Fechar" title="Fechar (Esc)">'+icone('i-x',18)+'</button></div>'+
+        '<div class="ta-corpo" data-rot-corpo></div>'+
+        '<div class="pc-rodape rot-rodape"><span>Salvo automaticamente, no arquivo da área.</span><span class="rot-acoes">'+
+        '<button type="button" class="btn btn--pequeno" data-rot-padrao>Restaurar modelo</button>'+
+        '<button type="button" class="btn btn--pequeno" data-rot-texto>Copiar texto</button>'+
+        '<button type="button" class="btn btn--primary btn--pequeno" data-rot-script>Copiar script do Google Forms</button></span></div>';
+      document.body.appendChild(RDLG);
+      RDLG.querySelector('[data-rot-fechar]').addEventListener('click',function(){RDLG.close()});
+      RDLG.addEventListener('click',function(ev){if(ev.target===RDLG)RDLG.close()});
+      RDLG.querySelector('[data-rot-padrao]').addEventListener('click',function(){
+        if(!confirm('Voltar ao modelo original deste roteiro? As suas mudanças nele se perdem.'))return;
+        ROT[ROT_K]=copiaRot1(null,ROT_PADRAO[ROT_K]);desenharRoteiro();save();
+      });
+      var bt=RDLG.querySelector('[data-rot-texto]'),bs=RDLG.querySelector('[data-rot-script]');
+      bt.addEventListener('click',function(){copiarTexto(rotTexto(ROT[ROT_K]),bt,'Copiar texto')});
+      bs.addEventListener('click',function(){copiarTexto(rotScript(ROT[ROT_K]),bs,'Copiar script do Google Forms')});
+    }
+    RDLG.querySelector('#rot-titulo').textContent=ROT_NOME[k];
+    desenharRoteiro();RDLG.showModal();
+  }
+  function desenharRoteiro(foco){
+    var r=ROT[ROT_K],corpo=RDLG.querySelector('[data-rot-corpo]');corpo.innerHTML='';
+    var campo=function(rot,el){var l=ce('label','rot-campo');l.appendChild(ce('span',null,rot));l.appendChild(el);return l};
+    var auto=function(ta){var f=function(){ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};ta.addEventListener('input',f);requestAnimationFrame(f)};
+    var cab=ce('div','rot-cab');
+    var it=ce('input','rot-in');it.value=r.titulo;it.addEventListener('input',function(){r.titulo=it.value;save()});
+    var id=ce('textarea','rot-in');id.rows=2;id.value=r.desc;id.addEventListener('input',function(){r.desc=id.value;save()});auto(id);
+    cab.appendChild(campo('Título do formulário',it));cab.appendChild(campo('Descrição',id));corpo.appendChild(cab);
+    var lista=ce('ol','rot-lista');
+    r.itens.forEach(function(q,i){
+      var li=ce('li','rot-q');
+      li.appendChild(ce('span','rot-num',String(i+1)));
+      var cs=ce('div','rot-campos');
+      var tp=ce('textarea','rot-in rot-p');tp.rows=1;tp.placeholder='Pergunta';tp.value=q.p;tp.addEventListener('input',function(){q.p=tp.value.replace(/\n+/g,' ');save()});auto(tp);
+      var ta=ce('input','rot-in rot-ajuda');ta.placeholder='Texto de ajuda ou exemplo (opcional)';ta.value=q.ajuda;ta.addEventListener('input',function(){q.ajuda=ta.value;save()});
+      cs.appendChild(tp);cs.appendChild(ta);
+      if(['multipla','caixas','lista'].indexOf(q.tipo)>=0){
+        var to=ce('textarea','rot-in rot-opc');to.rows=3;to.placeholder='Uma opção por linha';to.value=q.opc;to.addEventListener('input',function(){q.opc=to.value;save()});auto(to);cs.appendChild(to);
+      }else if(q.tipo==='processos'){
+        cs.appendChild(ce('span','cv__dica','Opções: '+rotOpcoes(q).join(' · ')));
+      }
+      li.appendChild(cs);
+      var lado=ce('div','rot-lado');
+      var sel=ce('select','sel-mini');RTIPOS.forEach(function(t){var o=ce('option',null,t[1]);o.value=t[0];sel.appendChild(o)});sel.value=q.tipo;
+      sel.setAttribute('aria-label','Tipo da pergunta '+(i+1));
+      sel.addEventListener('change',function(){q.tipo=sel.value;desenharRoteiro();save()});
+      var lb=ce('label','rot-obrig');var cb=ce('input');cb.type='checkbox';cb.checked=q.obrig;cb.addEventListener('change',function(){q.obrig=cb.checked;save()});
+      lb.appendChild(cb);lb.appendChild(document.createTextNode(' Obrigatória'));
+      var bts=ce('div','rot-bts');
+      var bt=function(txt,tit,fn,dis){var b=ce('button','arq-mini',txt);b.type='button';b.title=tit;b.setAttribute('aria-label',tit+' '+(i+1));if(dis)b.disabled=true;b.addEventListener('click',fn);bts.appendChild(b)};
+      bt('↑','Subir a pergunta',function(){r.itens.splice(i-1,0,r.itens.splice(i,1)[0]);desenharRoteiro();save()},i===0);
+      bt('↓','Descer a pergunta',function(){r.itens.splice(i+1,0,r.itens.splice(i,1)[0]);desenharRoteiro();save()},i===r.itens.length-1);
+      bt('excluir','Excluir a pergunta',function(){if(q.p.trim()&&!confirm('Excluir "'+q.p.trim()+'"?'))return;r.itens.splice(i,1);desenharRoteiro();save()});
+      lado.appendChild(sel);lado.appendChild(lb);lado.appendChild(bts);li.appendChild(lado);
+      lista.appendChild(li);
+    });
+    corpo.appendChild(lista);
+    var add=ce('button','btn btn--pequeno dor-add');add.type='button';add.innerHTML=icone('i-plus')+'Adicionar pergunta';
+    add.addEventListener('click',function(){r.itens.push({p:'',tipo:'paragrafo',ajuda:'',opc:'',obrig:false});desenharRoteiro(true);save()});
+    corpo.appendChild(add);
+    if(foco){var ps=corpo.querySelectorAll('.rot-p');if(ps.length)ps[ps.length-1].focus()}
+  }
+  /* botão do roteiro dos colaboradores, no Diagnóstico (junto das perguntas) */
+  (function(){
+    var a=document.querySelector('[data-pergunta-add]');if(!a)return;
+    var b=ce('button','btn btn--pequeno dor-add');b.type='button';b.title='Editar o roteiro do formulário que os colaboradores respondem';
+    b.innerHTML=icone('i-cv-pergunta')+'Roteiro do formulário dos colaboradores';
+    b.addEventListener('click',function(){abrirRoteiro('colab')});
+    a.parentNode.insertBefore(b,a.nextSibling);
+  })();
+  desenharArq();
+  /* ===== Fase 2: mapa de calor dos processos, processo escolhido na Decisão e aprovação do portão do Diagnóstico ===== */
+  var DEC_PROC=''; /* processo escolhido; vazio = o processo da dor escolhida */
+  var CALOR_ROT={r:'Vermelho',l:'Laranja',a:'Amarelo','0':'Sem dor ligada'};
+  var horasNum=function(t){var n=parseFloat(String(t||'').replace(',','.').replace(/[^\d.]/g,''));return isNaN(n)?0:n};
+  /* dores de um processo e a cor: vermelho >10 h/mês ou risco alto; laranja 4 a 10 h/mês ou risco médio; amarelo abaixo disso */
+  function calorProc(p){
+    var ds=DORES.filter(function(d){return d.proc===p.id&&d.dor.trim()});
+    var h=ds.reduce(function(s,d){return s+horasNum(d.horas)},0);
+    var alto=ds.some(function(d){return d.risco==='Alto'}),medio=ds.some(function(d){return d.risco==='Médio'});
+    var nv=!ds.length?'0':(h>10||alto?'r':(h>=4||medio?'l':'a'));
+    return {dores:ds,horas:h,nivel:nv};
+  }
+  var fmtH=function(h){return (Math.round(h*10)/10).toString().replace('.',',')+' h/mês'};
+  function procEscolhido(){
+    if(typeof ARQ!=='object'||!ARQ)return null;
+    var x=achaProc(DEC_PROC);if(x)return x;
+    var e=dorP1();return e?achaProc(e.proc):null;
+  }
+  /* escolher um processo: a dor escolhida passa a ser a principal dele (menor posição; empate: mais horas) */
+  function escolherProc(id){
+    DEC_PROC=id||'';
+    var x=achaProc(DEC_PROC);
+    if(x){
+      var ds=calorProc(x.p).dores.slice().sort(function(a,b){return (posNum(a)-posNum(b))||(horasNum(b.horas)-horasNum(a.horas))});
+      if(ds.length&&!(dorP1()&&dorP1().proc===x.p.id))DEC_DOR=ds[0].id;
+    }
+    marcarEscolhida();desenharInv();desenharDec();summarize();save();
+  }
+
+  /* --- Bloco "Mapa de calor" no Diagnóstico, entre as dores e o inventário --- */
+  var CALOR=null;
+  (function(){
+    var inv=document.querySelector('[data-inv]');var bloco=inv&&inv.closest('.cv');if(!bloco)return;
+    var w=ce('div','cv cv--larga calor-cv');
+    w.innerHTML='<div class="cv__rot">'+icone('i-matriz',22)+'<span>Mapa de calor dos processos</span></div>';
+    var corpo=ce('div','cv__corpo');
+    corpo.appendChild(ce('span','cv__dica','A arquitetura do Ativar pintada pelas dores ligadas a cada processo (coluna Processo da tabela de dores). Clique num processo para escolhê-lo na Decisão.'));
+    var leg=ce('div','calor-leg');
+    [['r','mais de 10 h/mês ou risco alto'],['l','4 a 10 h/mês ou risco médio'],['a','menos de 4 h/mês'],['0','sem dor ligada']].forEach(function(x){
+      var s=ce('span');s.appendChild(ce('i','calor-cor q-'+x[0]));s.appendChild(document.createTextNode((x[0]==='0'?'':CALOR_ROT[x[0]]+': ')+x[1]));leg.appendChild(s);
+    });
+    corpo.appendChild(leg);
+    CALOR=ce('div','arq-mapa calor-mapa');corpo.appendChild(CALOR);
+    w.appendChild(corpo);
+    bloco.parentNode.insertBefore(w,bloco);
+  })();
+  function desenharCalor(){
+    if(!CALOR)return;CALOR.innerHTML='';
+    if(!arqProcs().length){
+      CALOR.appendChild(ce('div','arq-vazio','Desenhe a arquitetura de processos no Ativar para ver o mapa de calor.'));return;
+    }
+    var esc=procEscolhido();
+    var macroEl=function(m){
+      var w=ce('div',m.tipo==='ciclo'?'arq-macro':'arq-faixa');
+      w.appendChild(ce('div','arq-mnome',m.nome.trim()||'(sem nome)'));
+      var ps=ce('div','arq-procs');
+      m.procs.forEach(function(p){
+        var c=calorProc(p);
+        var b=ce('button','arq-proc calor-proc q-'+c.nivel+(esc&&esc.p.id===p.id?' is-esc':''));b.type='button';
+        b.appendChild(ce('span','arq-pnome',p.nome.trim()||'(sem nome)'));
+        if(c.dores.length)b.appendChild(ce('span','calor-h',(c.horas?fmtH(c.horas):'sem horas')+' · '+c.dores.length+(c.dores.length===1?' dor':' dores')));
+        b.title=(p.nome.trim()||'Processo')+' · '+CALOR_ROT[c.nivel]+(c.dores.length?'\n'+c.dores.map(function(d){return '• '+d.dor.trim()+' ('+(d.horas.trim()?d.horas.trim()+' h/mês':'sem horas')+(d.risco?', risco '+d.risco.toLowerCase():'')+')'}).join('\n'):'')+'\nClique para escolher este processo na Decisão.';
+        b.addEventListener('click',function(){escolherProc(p.id)});
+        ps.appendChild(b);
+      });
+      w.appendChild(ps);return w;
+    };
+    var ciclo=ARQ.macros.filter(function(m){return m.tipo==='ciclo'}),apoio=ARQ.macros.filter(function(m){return m.tipo==='apoio'});
+    if(ciclo.length){var lc=ce('div','arq-ciclo');ciclo.forEach(function(m){lc.appendChild(macroEl(m))});CALOR.appendChild(lc)}
+    apoio.forEach(function(m){CALOR.appendChild(macroEl(m))});
+    var sem=DORES.filter(function(d){return d.dor.trim()&&!achaProc(d.proc)}).length;
+    if(sem)CALOR.appendChild(ce('div','calor-sem',sem+(sem===1?' dor sem processo não aparece':' dores sem processo não aparecem')+' no mapa. Ligue cada uma a um processo na tabela de dores.'));
+  }
+
+  /* --- "Processo escolhido" na Decisão, antes de "Dor escolhida" --- */
+  var SELPROC=null,PROC_AVISO=null;
+  (function(){
+    if(!SELD)return;var item=SELD.closest('.dec__item');if(!item)return;
+    var w=ce('div','dec__item');w.appendChild(ce('span','dec__rot','Processo escolhido'));
+    SELPROC=ce('select','dec__sel');SELPROC.setAttribute('aria-label','Processo escolhido');
+    SELPROC.addEventListener('change',function(){escolherProc(SELPROC.value)});
+    w.appendChild(SELPROC);PROC_AVISO=ce('span','cv__dica');PROC_AVISO.hidden=true;w.appendChild(PROC_AVISO);
+    item.parentNode.insertBefore(w,item);
+    /* escolher a dor à mão: o processo passa a ser o dela */
+    SELD.addEventListener('change',function(){DEC_PROC='';desenharDecProc();summarize();save()}); /* roda depois do ouvinte original: recalcula o portão com o processo novo */
+  })();
+  function desenharDecProc(){
+    if(!SELPROC||typeof ARQ!=='object'||!ARQ)return;
+    if(DEC_PROC&&!achaProc(DEC_PROC))DEC_PROC='';
+    var e=dorP1(),pe=e?achaProc(e.proc):null;
+    SELPROC.innerHTML='';
+    var o0=ce('option',null,arqProcs().length?'O processo da dor escolhida'+(pe?' ('+(pe.p.nome.trim()||'sem nome')+')':''):'Desenhe a arquitetura no Ativar');o0.value='';SELPROC.appendChild(o0);
+    ARQ.macros.forEach(function(m){
+      if(!m.procs.length)return;
+      var g=ce('optgroup');g.label=m.nome.trim()||'(sem nome)';
+      m.procs.forEach(function(p){var c=calorProc(p);var o=ce('option',null,(p.nome.trim()||'(sem nome)')+(c.dores.length?' · '+(c.horas?fmtH(c.horas):'sem horas'):''));o.value=p.id;g.appendChild(o)});
+      SELPROC.appendChild(g);
+    });
+    SELPROC.value=DEC_PROC;SELPROC.disabled=!arqProcs().length;
+    var x=achaProc(DEC_PROC),msg='';
+    if(x&&!calorProc(x.p).dores.length)msg='Este processo não tem dor ligada. Ligue uma dor a ele na tabela de dores.';
+    else if(x&&e&&e.proc!==x.p.id)msg='A dor escolhida é de outro processo.';
+    else if(!procEscolhido()&&e&&arqProcs().length)msg='A dor escolhida não está ligada a um processo.';
+    PROC_AVISO.hidden=!msg;PROC_AVISO.textContent=msg;
+  }
+
+  /* --- Aprovação do portão do Diagnóstico (dona ou patrocinador), guardada em APROV.diag e APROV.diagSel --- */
+  var selDiag=function(){var p=procEscolhido(),e=dorP1();return (p?p.p.id:'')+'|'+(e?e.id:'')};
+  var aprovDiagOk=function(){return !!APROV.diag&&APROV.diagSel===selDiag()};
+  function botaoDiag(r,pode){
+    var box=r.querySelector('.aprovacao');
+    if(!box){box=ce('div','aprovacao');r.querySelector('.n').parentNode.appendChild(box)}
+    var foco=box.contains(document.activeElement);
+    if(aprovDiagOk()){
+      box.innerHTML='<span class="aprovacao__ok">'+icone('i-check')+'Aprovado</span><button type="button" class="btn btn--pequeno" data-aprovar-diag="desfazer">Desfazer</button>';
+    }else{
+      var dica=!pode?'Escolha o processo e a dor e preencha resultado e dona antes de aprovar.':(APROV.diag?'A escolha mudou depois da aprovação; aprove de novo.':'');
+      box.innerHTML='<button type="button" class="btn btn--primary btn--pequeno" data-aprovar-diag="sim"'+(pode?'':' disabled')+'>'+icone('i-check')+'Dona ou patrocinador aprova</button>'+(dica?'<span class="aprovacao__dica">'+dica+'</span>':'');
+    }
+    if(foco){var b=box.querySelector('button:not([disabled])');if(b)b.focus()}
+  }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('[data-aprovar-diag]');if(!b)return;
+    if(b.getAttribute('data-aprovar-diag')==='sim'){APROV.diag=new Date().toISOString();APROV.diagSel=selDiag()}else{delete APROV.diag;delete APROV.diagSel}
+    summarize();save();
+  });
+
+  /* --- Passo do Diagnóstico: ligar cada dor a um processo (entra depois de "Classificar impacto, esforço e risco") --- */
+  (function(){
+    var ant=document.querySelector('[data-passo="matriz"]')||document.querySelector('[data-passo="dores"]');if(!ant||document.querySelector('[data-passo="dorproc"]'))return;
+    var li=ce('li','row');li.setAttribute('data-s','f');li.setAttribute('data-passo','dorproc');
+    li.appendChild(ce('span','chip f','Falta'));
+    var d=ce('div');d.appendChild(ce('b',null,'Ligar cada dor a um processo (mapa de calor)'));d.appendChild(ce('span','n',''));li.appendChild(d);
+    ant.parentNode.insertBefore(li,ant.nextSibling);
+  })();
+  function ligarDorProc(){
+    var ds=DORES.filter(function(d){return d.dor.trim()}),lig=ds.filter(function(d){return achaProc(d.proc)}).length;
+    var st=!arqProcs().length||!lig?'f':(lig<ds.length?'p':'c');
+    var nota=!arqProcs().length?'Desenhe a arquitetura de processos no Ativar.':!ds.length?'Nenhuma dor listada.':lig===ds.length?'Todas as '+ds.length+' dores ligadas a um processo.':lig+' de '+ds.length+' dores ligadas a um processo.';
+    passoArq('dorproc',st,nota);
+    var c=document.querySelector('[data-passo="dorproc"] .chip');if(c)c.title='Calculado a partir da coluna Processo da tabela de dores';
+    return st==='c';
+  }
+  /* ===== Fase 3: o processo como contexto no Mapeamento e nas etapas seguintes (a dor continua sendo a iniciativa) ===== */
+  function celIniProc(d){
+    var td=ce('td','ini-proc'),x=typeof ARQ==='object'&&ARQ?achaProc(d.proc):null;
+    if(!x){td.textContent='—';return td}
+    var c=calorProc(x.p);td.appendChild(ce('i','calor-cor q-'+c.nivel));td.appendChild(document.createTextNode(x.p.nome.trim()||'Processo sem nome'));
+    td.title=(x.m.nome.trim()?x.m.nome.trim()+' › ':'')+(x.p.nome.trim()||'Processo')+' · '+CALOR_ROT[c.nivel]+(c.horas?' · '+fmtH(c.horas):'');
+    return td;
+  }
+  /* outra dor do mesmo processo que já tem diagrama de escopo (a escolhida na Decisão primeiro) */
+  function escIrmao(d){
+    if(typeof ARQ!=='object'||!ARQ||!d.proc||!achaProc(d.proc))return null;
+    var c=DORES.filter(function(x){return x.id!==d.id&&x.proc===d.proc&&ESC[x.id]}),dec=dorP1();
+    c.sort(function(a,b){return (dec&&b.id===dec.id?1:0)-(dec&&a.id===dec.id?1:0)});
+    return c[0]||null;
+  }
+  function avisoEscProc(d){
+    var x=typeof ARQ==='object'&&ARQ?achaProc(d.proc):null;
+    var irs=x?DORES.filter(function(o){return o.id!==d.id&&o.proc===d.proc&&ESC[o.id]}):[];
+    var w=ce('div','esc-proc');
+    if(x){
+      w.appendChild(ce('i','calor-cor q-'+calorProc(x.p).nivel));
+      var b=ce('b',null,(x.m.nome.trim()?x.m.nome.trim()+' › ':'')+(x.p.nome.trim()||'Processo sem nome'));
+      w.appendChild(document.createTextNode('Processo da arquitetura: '));w.appendChild(b);
+      if(irs.length)w.appendChild(document.createTextNode(' · também tem diagrama na dor '+irs.map(function(o){return '"'+(o.dor.trim()||'sem nome')+'"'}).join(', ')+'. Os diagramas são separados: o novo começa como cópia, e mudanças aqui não alteram o outro.'));
+    }else w.appendChild(document.createTextNode(arqProcs().length?'Esta dor não está ligada a um processo. Ligue-a na coluna Processo da tabela de dores (Diagnóstico).':'Sem arquitetura de processos: desenhe-a no Ativar para ligar esta dor a um processo.'));
+    ESCW.appendChild(w);
+  }
   desenharPerguntas();
   desenharDores();
   /* ===== Mapeamento: Diagrama de escopo por dor, guardado em x.escopo {idDaDor:{...}} e x.escopoDor =====
@@ -2582,11 +3211,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var escAtual=function(){return (ESC_DOR&&achaDor(ESC_DOR))||dorP1()||DORES[0]||null};
   /* canvas novo: parte do que já existe no Diagnóstico (nome da dor, dona, horas, inventário) */
   function escNovo(d){
+    var ir=escIrmao(d);if(ir){var c=copiaEsc({x:ESC[ir.id]}).x;c.obs=[];return c} /* mesmo processo já mapeado: parte dele */
     var dec=dorP1(),ehDec=!!dec&&dec.id===d.id,dn=document.querySelector('[data-x="dona"]');
     var dona=ehDec&&dn?dn.innerText.trim():'';
     if(d.id==='d1'){var x=copiaEsc({x:ESC_EXEMPLO}).x;x.dono=dona||'Quem faz a conciliação hoje';return x}
     var inv=INV.filter(function(v){return v.dor===d.id}),uniq=function(a){return a.filter(function(t,i){return t&&a.indexOf(t)===i})};
-    return copiaEsc({x:{nome:d.dor.trim(),dono:dona,
+    var prE=typeof ARQ==='object'&&ARQ?achaProc(d.proc):null;
+    return copiaEsc({x:{nome:(prE&&prE.p.nome.trim())||d.dor.trim(),dono:dona,
       indicadores:d.horas.trim()?[{t:'Horas por mês (hoje '+d.horas.trim()+' h)'}]:[],
       objetivo:d.ret.trim()?'Retorno esperado: '+d.ret.trim():'',
       executores:uniq(inv.map(function(v){return v.resp.trim()})).map(function(t){return {t:t}}),
@@ -2847,7 +3478,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     if(k==='asis'){h3.className='ini-tit';h3.insertAdjacentHTML('beforeend','<button type="button" class="btn btn--pequeno ini-reest" data-esc-reest title="Ilustra o que será feito: do processo atual (AS-IS), pelas oportunidades de melhoria, ao processo futuro (TO-BE)"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 2.5L10 10H3l2-2.5zM3 15h5l2 2.5L8 20H3l2-2.5zM14 15h7l-2 2.5 2 2.5h-7M17 10v3m-2-1.5 2 2 2-2"/></svg>Reestruturação</button>')}
     card.appendChild(mk('span','cv__dica','Visão de ponta a ponta das dores do Diagnóstico, na ordem de prioridade. Abra cada uma para trabalhar nesta etapa.'));
     var tb=mk('table','ini'),th=mk('thead'),hr=mk('tr');
-    ['Posição','Dor','Horas/mês','Risco'].concat(cfg.cols,['Situação']).forEach(function(t){hr.appendChild(mk('th',null,t))});
+    ['Posição','Dor','Processo','Horas/mês','Risco'].concat(cfg.cols,['Situação']).forEach(function(t){hr.appendChild(mk('th',null,t))});
     var ac=mk('th','ini-acao');ac.appendChild(mk('span','sr','Ações'));hr.appendChild(ac);th.appendChild(hr);tb.appendChild(th);
     var body=mk('tbody');tb.appendChild(body);card.appendChild(tb);
     var vazio=mk('p','inv-vazio','Cadastre as dores em Dores levantadas (Diagnóstico) para vê-las aqui.');vazio.hidden=true;card.appendChild(vazio);
@@ -2880,6 +3511,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         td.appendChild(im);
       }
       tr.appendChild(td);
+      tr.appendChild(celIniProc(d));
       tr.appendChild(mk('td','ini-num',d.horas.trim()?d.horas.trim()+' h':'—'));
       td=mk('td');var rk=mk('i','ini-rk');rk.setAttribute('data-r',d.risco);td.appendChild(rk);td.appendChild(document.createTextNode(d.risco||'—'));tr.appendChild(td);
       x.cfg.cols.forEach(function(_,i){tr.appendChild(mk('td','ini-num',l?String(l.c[i]):'—'))});
@@ -2910,6 +3542,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     if(!d){ESCW.appendChild(mk('div','esc-vazio','Cadastre uma dor em Dores levantadas (Diagnóstico) para montar o diagrama.'));return}
     if(!ESC[d.id])ESC[d.id]=escNovo(d);
     var e=ESC[d.id];
+    avisoEscProc(d);
     /* 1. nome e dono */
     var b1=mk('div','esc-bl esc-4');
     b1.appendChild(cab('nome','Nome do processo',1));
@@ -3948,16 +4581,17 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     dlg.addEventListener('mousedown',function(ev){taFundo=ev.target===dlg});
     dlg.addEventListener('click',function(ev){if(ev.target===dlg&&taFundo)dlg.close();taFundo=false});
   })();
-  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.termo=copiaTermo(TERMO);o.fora=copiaFora(FORA);o.report=copiaReport(REPORT);o.perguntas=copiaPerguntas(PERGUNTAS);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;
+  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.termo=copiaTermo(TERMO);o.fora=copiaFora(FORA);o.report=copiaReport(REPORT);o.perguntas=copiaPerguntas(PERGUNTAS);o.decisaoProc=DEC_PROC;o.arquitetura=copiaArq(ARQ);o.roteiros=copiaRot(ROT);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;
     var so=function(M,fn){var r={};Object.keys(M).forEach(function(id){if(achaDor(id))r[id]=fn(M[id])});return r};o.tobe=so(TOBE,copiaTobe);o.impl=so(IMPL,copiaImpl);o.mon=so(MON,copiaMon);var pa=copiaParado(PARADO);Object.keys(pa).forEach(function(k){pa[k]=so(pa[k],function(x){return x})});o.parado=pa;return o}
   function aplicarX(o){
     XS.forEach(function(e){var k=e.getAttribute('data-x');if(typeof o[k]==='string')e.innerText=o[k]});
-    DEC_DOR=typeof o.decisaoDor==='string'?o.decisaoDor:'';
+    DEC_DOR=typeof o.decisaoDor==='string'?o.decisaoDor:'';DEC_PROC=typeof o.decisaoProc==='string'?o.decisaoProc:'';
     if(Array.isArray(o.pessoasLista))PESSOAS=copiaPessoas(o.pessoasLista);
     else if(typeof o.pessoas==='string')PESSOAS=o.pessoas.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean).map(function(l){ /* formato antigo: "Nome (função)" ou "Nome - função" */
       var m=l.match(/^(.*?)\s*\((.*)\)\s*$/)||l.match(/^(.*?)\s*[-–,:]\s*(.+)$/);return m?{nome:m[1].trim(),funcao:m[2].trim()}:{nome:l,funcao:''}});
     var da=lerArea(); /* a área manda: o que está em x.setor é só a cópia de quando o projeto foi salvo */
     SETOR=da?copiaSetor(da.setor):Array.isArray(o.setor)?copiaSetor(o.setor):[];desenharSetor();
+    ARQ=copiaArq(da&&da.arquitetura?da.arquitetura:o.arquitetura);ROT=copiaRot(da&&da.roteiros?da.roteiros:o.roteiros);
     TERMO=copiaTermo(o.termo);mostrarTermoProg();
     REPORT=copiaReport(o.report);
     desenharPessoas();
@@ -3978,7 +4612,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     }
     Object.keys(ESC).forEach(function(id){if(!ESC[id].obs)ESC[id].obs=id==='d1'?copiaObs(OBS_PADRAO):[]});
     TOBE=porDor(o.tobe,copiaTobe);IMPL=porDor(o.impl,copiaImpl);MON=porDor(o.mon,copiaMon);PARADO=copiaParado(o.parado);FORA=copiaFora(o.fora);
-    desenharDores();desenharEscopo();
+    desenharDores();desenharEscopo();desenharArq();
   }
   /* Aprovações do patrocinador (portão para avançar), guardadas à parte: {ativar:'data ISO'} */
   var APROV={};
@@ -4000,8 +4634,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   /* a área só passa a existir quando alguém cadastra a primeira pessoa (evita uma lista vazia apagar a de outro projeto) */
   function salvarArea(){
-    if(!SETOR.length&&!lerArea())return;
-    try{localStorage.setItem(AREA_KEY,JSON.stringify({area:projAtual().area,setor:copiaSetor(SETOR)}))}catch(e){}
+    if(!SETOR.length&&!lerArea()&&!arqTem())return;
+    try{localStorage.setItem(AREA_KEY,JSON.stringify({area:projAtual().area,setor:copiaSetor(SETOR),arquitetura:copiaArq(ARQ),roteiros:copiaRot(ROT)}))}catch(e){}
   }
   /* resumo do projeto aberto para a tela Projetos: etapa atual, nº de dores e nome do termo */
   function atualizarResumo(salvou){
@@ -4577,7 +5211,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function atualizarSaidas(){
     /* Ativar: a saída trata só de organograma e área (escopo, dono e rotina saíram) */
     var ok=function(k){var r=document.querySelector('[data-passo="'+k+'"]');return r&&r.getAttribute('data-s')==='c'};
-    var itens=[['organograma','org'],['área','area']];
+    if(typeof ARQ==='object'&&ARQ)ligarArq();
+    var itens=[['organograma','org'],['área','area'],['arquitetura de processos','arq']];
     var feitos=itens.filter(function(i){return ok(i[1])}).map(function(i){return i[0]});
     var faltam=itens.filter(function(i){return !ok(i[1])}).map(function(i){return i[0]});
     var cap=function(t){return t.charAt(0).toUpperCase()+t.slice(1)};
@@ -4586,13 +5221,14 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       setStatus(r,st);var c=r.querySelector('.chip');c.removeAttribute('role');c.removeAttribute('tabindex');c.title='Calculado a partir dos passos do framework';
       r.querySelector('b').textContent=titulo;r.querySelector('.n').textContent=nota;
     }
-    auto('entregavel',faltam.length===0?'c':(feitos.length?'p':'f'),'Entregável: organograma e área',
-      faltam.length===0?'Organograma e área definidos.':(feitos.length?cap(feitos[0])+' definido; falta '+faltam[0]+'.':'Nada definido ainda.'));
-    var aprovado=ok('area')&&!!APROV.ativar;
-    auto('avancar',aprovado?'c':'p','Para avançar: área confirmada pelo patrocinador',
-      aprovado?'Área confirmada pelo patrocinador em '+new Date(APROV.ativar).toLocaleDateString('pt-BR')+'.'
-              :(ok('area')?'Área definida; falta a confirmação do patrocinador.':'Área e patrocinador não aparecem.'));
-    botaoAprovacao(aprovado,ok('area'));
+    auto('entregavel',faltam.length===0?'c':(feitos.length?'p':'f'),'Entregável: organograma, área e arquitetura de processos',
+      faltam.length===0?'Organograma, área e arquitetura de processos definidos.':(feitos.length?'Pronto: '+juntar(feitos)+'; falta '+juntar(faltam)+'.':'Nada definido ainda.'));
+    var areaOk=ok('area')&&!!APROV.ativar,arqOk=ok('arqval'),aprovado=areaOk&&arqOk;
+    var pend=[areaOk?null:(ok('area')?'falta a confirmação da área pelo patrocinador':'área e patrocinador não aparecem'),arqOk?null:'falta a arquitetura validada pela dona'].filter(Boolean);
+    auto('avancar',aprovado?'c':'p','Para avançar: área confirmada pelo patrocinador e arquitetura validada pela dona',
+      aprovado?'Área confirmada pelo patrocinador em '+new Date(APROV.ativar).toLocaleDateString('pt-BR')+'; arquitetura validada pela dona em '+new Date(ARQ.validada).toLocaleDateString('pt-BR')+'.'
+              :cap(pend.join('; '))+'.');
+    botaoAprovacao(areaOk,ok('area'));
     var inc=document.querySelector('[data-auto="incluir"]');
     if(inc)inc.textContent=faltam.length?'Incluir no exemplo, antes do Diagnóstico: '+juntar(faltam)+'.':'Organograma e área já estão no exemplo.';
   }
@@ -4619,7 +5255,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     if(!INV.length){st='f';nota='Nenhum dado inventariado.'}
     else if(!p1){st='p';nota=INV.length+(INV.length===1?' dado registrado':' dados registrados')+'; escolha a dor na Decisão para conferir.'}
     else{
-      var dp=comp.filter(function(v){return v.dor===p1.id});
+      var dp=comp.filter(function(v){if(v.dor===p1.id)return true;var o=p1.proc&&achaDor(v.dor);return !!(o&&o.proc===p1.proc)}); /* dado de outra dor do mesmo processo também vale */
       ok=dp.length>0;st=ok?'c':'p';
       nota=ok?'Dor escolhida ('+p1.dor+'): '+dp.length+(dp.length===1?' dado':' dados')+' com local e responsável.'
              :'Falta o dado da dor escolhida ('+p1.dor+'), com onde está e responsável.';
@@ -4631,12 +5267,19 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function atualizarDecisao(){
     var r=$p('[data-auto="diag-avancar"]');if(!r)return;
     var e=dorP1(),dona=$p('[data-x="dona"]').innerText.trim(),res=$p('[data-x="resultado"]').innerText.trim();
-    var falta=[e?null:'dor escolhida',res?null:'resultado esperado',dona?null:'dona do processo'].filter(Boolean);
-    setStatus(r,falta.length?'p':'c');
+    var temArq=typeof ARQ==='object'&&!!ARQ&&arqProcs().length>0,pr=temArq?procEscolhido():null;
+    if(temArq)desenharDecProc();
+    var falta=[temArq&&!pr?'processo escolhido':null,e?null:'dor escolhida',res?null:'resultado esperado',dona?null:'dona do processo'].filter(Boolean);
+    var ap=!falta.length&&aprovDiagOk();
+    setStatus(r,ap?'c':'p');
     var c=r.querySelector('.chip');c.removeAttribute('role');c.removeAttribute('tabindex');c.title='Calculado a partir da Decisão';
-    r.querySelector('.n').textContent=falta.length?'Falta: '+falta.join(', ')+'.':(e.dor.trim()+'; '+res.charAt(0).toLowerCase()+res.slice(1).replace(/\.$/,'')+'; dona: '+dona.replace(/\.$/,'')+'.');
+    r.querySelector('b').textContent='Para avançar: processo escolhido, com resultado e responsável, aprovado pela dona ou patrocinador';
+    r.querySelector('.n').textContent=falta.length?'Falta: '+falta.join(', ')+'.':((pr?(pr.p.nome.trim()||'Processo sem nome')+' › ':'')+e.dor.trim()+'; '+res.charAt(0).toLowerCase()+res.slice(1).replace(/\.$/,'')+'; dona: '+dona.replace(/\.$/,'')+'.'+
+      (ap?' Aprovado em '+new Date(APROV.diag).toLocaleDateString('pt-BR')+'.':' Falta a aprovação.'));
+    botaoDiag(r,!falta.length);
   }
   function atualizarDiag(){
+    var dp=null;if(typeof ARQ==='object'&&ARQ){desenharCalor();dp=ligarDorProc()}
     atualizarDecisao();
     var cheios=function(k){return DORES.length>0&&DORES.every(function(d){return d[k].trim()})};
     var risco=cheios('risco'),prio=cheios('prio'),inv=ligarInventario();
@@ -4654,7 +5297,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       ld.querySelector('.n').textContent=!n?'Nenhuma dor listada.':n+(n===1?' dor':' dores')+(sh?'; '+sh+' sem horas por mês.':', cada uma com horas por mês.');}if(lp)lp.textContent='Definir a posição '+(n===1?'da dor (1º).':'das '+n+' dores (1º a '+n+'º).');
     var fx=$p('[data-aj="risco"]');if(fx){var box=fx.closest('.fix');box.hidden=![].slice.call(box.querySelectorAll('li')).some(function(l){return !l.hidden})}
     var r=$p('[data-auto="diag-entregavel"]');if(!r)return;
-    var falta=[prio?null:'posição das dores',inv?null:'inventário da dor escolhida'].filter(Boolean);
+    var falta=[prio?null:'posição das dores',dp===false?'ligar as dores aos processos':null,inv?null:'inventário da dor escolhida'].filter(Boolean);
     setStatus(r,falta.length?'p':'c');
     var c=r.querySelector('.chip');c.removeAttribute('role');c.removeAttribute('tabindex');c.title='Calculado a partir do canvas do Diagnóstico';
     r.querySelector('.n').textContent=falta.length?'Há horas e critérios; falta '+falta.join(' e ')+'.':'Dores priorizadas e inventário de dados registrado.';
@@ -5267,19 +5910,29 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         continue;
       }
 
-      // lista (um nível; itens recuados entram na mesma lista)
-      const li = line.match(/^\s*([-*]|\d+\.)\s+(.*)$/);
+      // lista, com sublistas pelo recuo (ex.: "- item" recuado sob "1. item" vira lista dentro do item)
+      const li = line.match(/^(\s*)([-*]|\d+\.)\s+(.*)$/);
       if (li) {
-        const ordered = /\d/.test(li[1]);
-        const items = [];
+        const recuo = (w) => w.replace(/\t/g, "    ").length;
+        const E = [];
         while (i < lines.length) {
-          const m = lines[i].match(/^\s*([-*]|\d+\.)\s+(.*)$/);
-          if (m) { items.push(m[2]); i++; }
-          else if (lines[i].trim() && /^\s{2,}\S/.test(lines[i]) && !lines[i].trim().startsWith("```")) items[items.length - 1] += " " + lines[i++].trim();
+          const m = lines[i].match(/^(\s*)([-*]|\d+\.)\s+(.*)$/);
+          if (m) { E.push({ ind: recuo(m[1]), ord: /\d/.test(m[2]), num: parseInt(m[2], 10), text: m[3] }); i++; }
+          else if (lines[i].trim() && /^\s{2,}\S/.test(lines[i]) && !lines[i].trim().startsWith("```")) E[E.length - 1].text += " " + lines[i++].trim();
           else break;
         }
-        const tag = ordered ? "ol" : "ul";
-        out.push("<" + tag + ">" + items.map((x) => "<li>" + inline(x) + "</li>").join("") + "</" + tag + ">");
+        let pos = 0;
+        const build = () => {
+          const base = E[pos].ind, ord = E[pos].ord, tag = ord ? "ol" : "ul";
+          let h = "<" + tag + (ord && E[pos].num > 1 ? ' start="' + E[pos].num + '"' : "") + ">";
+          while (pos < E.length && E[pos].ind >= base) {
+            if (E[pos].ind > base) { h = h.replace(/<\/li>$/, "") + build() + "</li>"; continue; }
+            if (E[pos].ord !== ord) break; /* troca de tipo no mesmo nível: começa outra lista */
+            h += "<li>" + inline(E[pos].text) + "</li>"; pos++;
+          }
+          return h + "</" + tag + ">";
+        };
+        while (pos < E.length) out.push(build());
         continue;
       }
 
@@ -5388,6 +6041,12 @@ O usuário deseja realizar a seguinte alteração:`;
 
   // ---------- estado ----------
   let selected = null; // nome do arquivo
+  let manter = null;    // ao reabrir a mesma nota (Atualizar, recarga da página): rolagem, seleção e aba
+  let editorAtual = null; // () => estado do editor aberto
+  try { const m = JSON.parse(sessionStorage.getItem("fw-nota") || "null"); if (m && m.file) manter = m; } catch (e) {}
+  window.addEventListener("pagehide", () => { try {
+    if (editorAtual) sessionStorage.setItem("fw-nota", JSON.stringify(editorAtual())); else sessionStorage.removeItem("fw-nota");
+  } catch (e) {} });
 
   async function listNotes(handle) {
     let d;
@@ -5424,6 +6083,8 @@ O usuário deseja realizar a seguinte alteração:`;
         row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
         listBox.append(row);
       });
+      /* a página recarregou com uma nota aberta: abre de novo no mesmo ponto */
+      if (!selected && manter && notes.some((n) => n.file === manter.file)) openNote(manter.file);
     } catch (e) { showError("Não foi possível carregar as notas: " + e.message); }
   }
 
@@ -5471,7 +6132,7 @@ O usuário deseja realizar a seguinte alteração:`;
       const handle = await getHandle(); await canWrite(handle);
       await (await dir(handle)).removeEntry(n.file);
       
-      if (selected === n.file) { selected = null; showPlaceholder(); }
+      if (selected === n.file) { selected = null; editorAtual = null; showPlaceholder(); }
       loadList();
     } catch (e) { showError("Não foi possível excluir: " + e.message); }
   }
@@ -5542,6 +6203,11 @@ O usuário deseja realizar a seguinte alteração:`;
     const ta = el("textarea", "note-editor__text"); ta.value = current; ta.spellcheck = false;
     const view = el("div", "note-editor__view"); view.hidden = true;
     editorBox.replaceChildren(head, bar, ta, view);
+    let rolagem = 0; /* rolagem do texto, guardada ao ir para Visualizar */
+    const volta = manter && manter.file === file ? manter : null; manter = null;
+    if (volta) { tab = volta.tab || tab; rolagem = volta.y || 0; ta.scrollTop = rolagem;
+      if (volta.s != null) { const n = ta.value.length; ta.setSelectionRange(Math.min(volta.s, n), Math.min(volta.e, n)); } }
+    editorAtual = () => ({ file, tab, y: tab === "editar" ? ta.scrollTop : rolagem, s: ta.selectionStart, e: ta.selectionEnd });
 
     const dirty = () => current !== saved;
     const sync = () => { save.disabled = !dirty(); sub.textContent = file + (dirty() ? " · alterações não salvas" : ""); };
@@ -5553,12 +6219,15 @@ O usuário deseja realizar a seguinte alteração:`;
     tools.addEventListener("click", (e) => {
       const b = e.target.closest("[data-action]"); if (!b) return;
       const r = format(ta.value, ta.selectionStart, ta.selectionEnd, b.dataset.action);
-      ta.value = r.value; current = r.value; ta.focus(); ta.setSelectionRange(r.start, r.end); sync();
+      const y = ta.scrollTop; /* trocar o value inteiro faz o navegador pular a rolagem */
+      ta.value = r.value; current = r.value; ta.focus({ preventScroll: true }); ta.setSelectionRange(r.start, r.end); ta.scrollTop = y; sync();
     });
     const setTab = (t) => {
+      if (tab === "editar" && !ta.hidden) rolagem = ta.scrollTop;
       tab = t; tEdit.classList.toggle("is-active", t === "editar"); tView.classList.toggle("is-active", t === "visualizar");
       ta.hidden = t !== "editar"; tools.hidden = t !== "editar"; view.hidden = t !== "visualizar";
       if (t === "visualizar") view.replaceChildren(renderMarkdown(current));
+      else ta.scrollTop = rolagem;
     };
     tEdit.addEventListener("click", () => setTab("editar"));
     tView.addEventListener("click", () => setTab("visualizar"));
@@ -5577,7 +6246,7 @@ O usuário deseja realizar a seguinte alteração:`;
     };
     save.addEventListener("click", doSave);
     editorBox.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); doSave(); } });
-    refresh.addEventListener("click", () => openNote(file));
+    refresh.addEventListener("click", () => { manter = editorAtual(); openNote(file); });
     prompt.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(PROMPT(path)); prompt.textContent = "Copiado!"; setTimeout(() => (prompt.textContent = "Prompt"), 2000); }
       catch (e) { showError("Não foi possível copiar o prompt."); }
