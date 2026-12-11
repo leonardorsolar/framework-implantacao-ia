@@ -108,6 +108,36 @@ button.case-box:hover{background:var(--color-hover)}
 /* ===== Páginas ===== */
 .page{max-width:1120px;margin-inline:auto}
 .page--narrow{max-width:760px}
+.proj-box{text-decoration:none;color:inherit;width:auto}
+.pj-area{margin:var(--space-5) 0 var(--space-3);font-size:var(--text-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-muted)}
+.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--space-3)}
+.pj{display:flex;flex-direction:column;gap:8px;padding:14px 16px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-lg)}
+.pj.is-atual{border-color:var(--color-text);box-shadow:0 0 0 1px var(--color-text)}
+.pj__chips{display:flex;flex-wrap:wrap;gap:6px}
+.pj__chip{font-size:10px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--color-hover);color:var(--color-text-muted)}
+.pj__chip.urg{background:var(--bad);color:#fff}
+.pj__chip.dir{background:#fff3bf;color:#5c4400}
+.pj__chip.atual{background:var(--color-text);color:var(--color-bg)}
+.pj__nome{margin:0;font-size:16px;font-weight:600;line-height:1.3}
+.pj__nome.sem{color:var(--color-text-muted);font-weight:500}
+.pj__meta{font-size:12px;color:var(--color-text-muted);line-height:1.5}
+.pj__acao{margin-top:auto;padding-top:4px}
+.pj-vazio{color:var(--color-text-muted);font-size:var(--text-sm)}
+.pj-dlg{width:min(560px,94vw)}
+.pj-form{display:flex;flex-direction:column;gap:14px;padding:16px 20px 20px}
+.pj-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.pj-form label small{font-weight:400;color:var(--color-text-muted)}
+.pj-form input[type=text]{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text)}
+.pj-tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;margin:0;padding:0}
+.pj-tipos legend{font-size:13px;font-weight:600;margin-bottom:4px;padding:0}
+.pj-tipo{flex-direction:row!important;align-items:flex-start;gap:8px!important;padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md);cursor:pointer;font-weight:400!important}
+.pj-tipo:has(input:checked){border-color:var(--color-text);background:var(--color-hover)}
+.pj-tipo b{display:block;font-size:13px}
+.pj-tipo span{font-size:12px;color:var(--color-text-muted);line-height:1.4}
+.pj-chk{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:400!important}
+.pj-msg{color:var(--bad);font-size:12px;min-height:1em;margin:0}
+.pj-botoes{display:flex;justify-content:flex-end;gap:8px}
+@media (max-width:600px){.pj-tipos{grid-template-columns:1fr}}
 .page__eyebrow{font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-muted);margin-bottom:var(--space-1)}
 .page__title{font-size:var(--text-xl);font-weight:600;margin-bottom:var(--space-2);line-height:1.25}
 .page__subtitle{color:var(--color-text-muted);margin-bottom:var(--space-6);max-width:70ch}
@@ -191,6 +221,8 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 /* ===== "Informações" em quadros (visual de canvas): Empresa, Organograma, Área escolhida ===== */
 .info-larga{margin-bottom:var(--space-4)}
 .info-larga > h3{font-size:var(--text-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-3)}
+.info-larga > h3.ini-tit{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ini-tit .ini-reest{text-transform:none;letter-spacing:0;color:var(--color-text);font-weight:500}
 .cv-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);margin:0}
 .cv{display:flex;flex-direction:column;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden;min-width:0}
 .cv__rot{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--color-text);border-bottom:1px solid var(--color-border)}
@@ -263,6 +295,40 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .pc-btn .pc-n{font-size:10px;font-weight:600;padding:0 5px;border-radius:999px;background:var(--color-hover);color:var(--color-text-muted)}
 .pc-btn.pc-cheio .pc-n{background:var(--ok);color:#fff}
 .matriz-dlg.pc-dlg{width:min(1680px,96vw);max-height:96vh;overflow:hidden}
+.matriz-dlg.ta-dlg{width:min(1280px,96vw);max-height:96vh;overflow:hidden}
+.matriz-dlg.ta-dlg[open]{display:flex;flex-direction:column}
+.cv-dois.cv-setor{margin-bottom:0}
+.ta-acao{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ta-acao .dor-add{margin-top:0}
+.ta-prog{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--color-hover);color:var(--color-text-muted)}
+.ta-prog.ok{background:var(--ok);color:#fff}
+.ta-corpo{display:flex;flex-direction:column;gap:16px;padding:18px 22px;overflow:auto;flex:1;min-height:0}
+.ta-dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ta-campo{display:grid;grid-template-columns:150px minmax(0,1fr);border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden;min-height:48px}
+.ta-campo > span{display:flex;align-items:center;padding:10px 12px;background:var(--color-hover);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.ta-ed{padding:10px 12px;font-size:14px;line-height:1.45;cursor:text;min-width:0;outline-offset:-2px;white-space:pre-wrap}
+.ta-ed:empty::before{content:attr(data-ph);color:var(--color-text-muted);opacity:.6}
+.ta-ed:focus{outline:2px solid var(--color-focus)}
+.ta-bloco{border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden}
+.ta-bloco__tit{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 12px;background:var(--color-hover);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;position:relative}
+.ta-bloco__tit .ta-mes{position:absolute;right:8px;display:flex;align-items:center;gap:4px;text-transform:none;letter-spacing:0;font-weight:400}
+.ta-mes .dec__sel{height:28px;font-size:12px}
+.ta-tab th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ta-tab{width:100%;border-collapse:collapse;table-layout:fixed}
+.ta-tab th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--color-text-muted);padding:6px 8px;border-bottom:1px solid var(--color-border);border-left:1px solid var(--color-border);text-align:center}
+.ta-tab td{border-top:1px solid var(--color-border);border-left:1px solid var(--color-border);padding:0;vertical-align:top}
+.ta-tab th:first-child,.ta-tab td:first-child{border-left:0}
+.ta-tab .ta-ed{padding:7px 10px;font-size:13px}
+.ta-tab td.ta-marco .ta-ed{font-style:italic}
+.ta-tab td.ta-cel{cursor:pointer;height:32px}
+.ta-tab td.ta-cel:hover{background:var(--color-hover)}
+.ta-tab td.ta-cel.on{background:#fcc419}
+.ta-tab td.ta-cel:focus-visible{outline:2px solid var(--color-focus);outline-offset:-2px}
+.ta-tab .ta-del{width:34px;text-align:center;vertical-align:middle}
+.ta-tab .ta-del .dor-del{opacity:.5}
+.ta-tab tr:hover .ta-del .dor-del{opacity:1}
+.ta-add{margin:8px 10px}
+@media (max-width:820px){.ta-dois{grid-template-columns:1fr}.ta-campo{grid-template-columns:1fr}}
 .matriz-dlg.pc-dlg[open]{display:flex;flex-direction:column}
 .pc-corpo{display:flex;flex-direction:column;gap:14px;padding:18px 22px;overflow:auto;flex:1;min-height:0}
 .pc-faixa{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:stretch}
@@ -445,6 +511,27 @@ button.ini-sit::after{content:"▾";margin-left:4px;font-size:9px;opacity:.7}
 .saude-corpo dt{display:flex;align-items:center;gap:8px}
 .saude-corpo dd b{color:var(--color-text)}
 .leg-corpo{padding:8px 20px 20px;overflow:auto;max-height:calc(92vh - 90px)}
+.matriz-dlg.rs-dlg{width:min(1080px,96vw)}
+.rs-corpo{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;gap:12px 24px;padding:16px 20px 20px;overflow:auto;max-height:calc(92vh - 80px)}
+.rs-fig{grid-row:1 / span 2}
+.rs-fig svg{display:block;width:100%;height:auto;max-height:calc(92vh - 120px)}
+.rs-painel{fill:var(--color-surface);stroke:var(--color-border)}
+.rs-tit{fill:var(--color-text-muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-anchor:middle}
+.rs-funil{fill:var(--color-hover)}
+.rs-passos{margin:0;padding:0;list-style:none;counter-reset:rs;display:flex;flex-direction:column;gap:14px}
+.rs-passos li{counter-increment:rs;display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px}
+.rs-passos li::before{content:counter(rs);grid-row:span 2;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1a9c8a;color:#fff;font-size:12px;font-weight:700}
+.rs-passos b{font-size:14px}
+.rs-passos span{font-size:13px;line-height:1.5;color:var(--color-text-muted)}
+.rs-leg{align-self:end;margin:0;padding:12px 0 0;border-top:1px solid var(--color-border);list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--color-text-muted)}
+.rs-leg li{display:flex;align-items:center;gap:8px}
+.rs-leg i{display:inline-grid;place-items:center;width:14px;height:14px;font-style:normal;font-size:12px;font-weight:700}
+.rs-l-ponto{border-radius:50%;background:#b5b5b5;transform:scale(.8)}
+.rs-l-ok{color:#1a9c8a}
+.rs-l-dec{background:#22d3c5;transform:rotate(45deg) scale(.7)}
+.rs-l-ini{border-radius:50%;background:#79d3c5}
+@media (max-width:820px){.rs-corpo{grid-template-columns:1fr}.rs-fig{grid-row:auto}}
+
 .leg-corpo section{padding:12px 0;border-bottom:1px solid var(--color-border)}
 .leg-corpo h3{margin:0 0 4px;font-size:15px}
 .leg-corpo h3 span{font-weight:400;font-size:13px;color:var(--color-text-muted);margin-left:6px}
@@ -743,6 +830,10 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       </button>
     </div>
 
+    <a class="case-box proj-box" href="#/projetos" id="proj-switcher" title="Trocar de projeto ou cadastrar um novo">
+      <svg class="icon" width="16" height="16"><use href="#i-org"/></svg>
+      <div><small data-proj-area>Projeto</small><b data-proj-nome>Projeto</b></div>
+    </a>
     <button class="case-box" type="button" id="pasta-switcher" title="Escolher a pasta do projeto onde salvar dados.json">
       <svg class="icon" width="16" height="16"><use href="#i-project"/></svg>
       <div><small data-pasta-rotulo>Salvando só neste navegador</small><b data-pasta-nome>Escolher pasta do projeto</b></div>
@@ -750,6 +841,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
 
     <nav class="nav">
       <ul>
+        <li><a class="nav__item" href="#/projetos" data-link><svg class="icon" width="18" height="18"><use href="#i-org"/></svg><span class="lbl">Projetos</span></a></li>
         <li><a class="nav__item" href="#/" data-link><svg class="icon" width="18" height="18"><use href="#i-home"/></svg><span class="lbl">Visão geral</span></a></li>
       </ul>
       <div class="nav__label">Etapas</div>
@@ -859,6 +951,16 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
             <table class="pessoas"><thead><tr><th>Nome</th><th>Função</th><th class="pc-col">Canvas</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead><tbody data-setor></tbody></table>
             <button type="button" class="btn btn--pequeno dor-add" data-setor-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar pessoa do setor</button>
           </div></div>
+        <div class="cv-dois cv-setor">
+          <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-objetivo"/></svg><span>Metas do setor</span></div>
+            <div class="cv__corpo"><span class="cv__dica">Desdobre o objetivo da empresa em metas do setor e de cada pessoa (OKR: objetivo + resultados-chave). O modelo já traz as pessoas cadastradas acima.</span>
+              <div><button type="button" class="btn btn--pequeno dor-add" data-metas title="Abrir as metas do setor no Excalidraw"><svg class="icon" width="14" height="14"><use href="#i-org"/></svg>Abrir metas no Excalidraw</button></div>
+            </div></div>
+          <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-decisao"/></svg><span>Termo de abertura do projeto</span></div>
+            <div class="cv__corpo"><span class="cv__dica">Consolida nome, responsável, objetivo, justificativa, cronograma, equipe, premissas e riscos do projeto antes de começar.</span>
+              <div class="ta-acao"><button type="button" class="btn btn--pequeno dor-add" data-termo title="Abrir o termo de abertura para preencher"><svg class="icon" width="14" height="14"><use href="#i-cv-decisao"/></svg>Preencher termo</button><span class="ta-prog" data-termo-prog></span></div>
+            </div></div>
+        </div>
       </div>
       <div class="cols">
         <div class="col">
@@ -1136,6 +1238,13 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       </div>
     </section>
 
+    <section class="page" data-page="projetos" data-title="Projetos" hidden>
+      <div class="page__head">
+        <div><div class="page__eyebrow">Carteira</div><h1 class="page__title">Projetos</h1><p class="page__subtitle">Cada projeto passa pelas 6 etapas e tem suas iniciativas (as dores levantadas). Escolha um para trabalhar ou cadastre um novo.</p></div>
+        <div class="actions"><button class="btn btn--primary" type="button" data-proj-novo><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Novo projeto</button></div>
+      </div>
+      <div data-proj-lista></div>
+    </section>
     <section class="page page--narrow" data-page="preferencias" data-title="Preferências" hidden>
       <h1 class="page__title">Preferências</h1>
       <p class="page__subtitle">Tema e menu ficam neste navegador. As edições da análise podem ir para um arquivo na pasta do projeto.</p>
@@ -1165,6 +1274,25 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     </section>
   </main>
 
+  <dialog class="matriz-dlg pj-dlg" id="pj-dlg" aria-labelledby="pj-titulo">
+    <div class="matriz-topo">
+      <div><h2 id="pj-titulo">Novo projeto</h2><p class="matriz-sub">O projeto começa no Ativar. As pessoas do setor vêm do último projeto da mesma área.</p></div>
+      <button type="button" class="icon-btn" data-pj-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+    </div>
+    <form class="pj-form" data-pj-form novalidate>
+      <fieldset class="pj-tipos"><legend>Tipo</legend>
+        <label class="pj-tipo"><input type="radio" name="tipo" value="ciclo" checked><div><b>Ciclo da área</b><span>Levanta várias dores no Diagnóstico e escolhe por onde começar.</span></div></label>
+        <label class="pj-tipo"><input type="radio" name="tipo" value="direcionado"><div><b>Direcionado</b><span>Já nasce com uma dor definida e um nome próprio. Use para demandas urgentes.</span></div></label>
+      </fieldset>
+      <label>Área<input type="text" name="area" list="pj-areas" autocomplete="off" placeholder="Ex.: Financeiro, Compras, Comercial"></label>
+      <datalist id="pj-areas"></datalist>
+      <label>Nome do projeto <small data-pj-nome-dica>Opcional: pode ser definido depois no termo de abertura.</small><input type="text" name="nome" autocomplete="off" placeholder="Ex.: Conciliação automática do fechamento"></label>
+      <label data-pj-dor hidden>Dor que o projeto vai resolver<input type="text" name="dor" autocomplete="off" placeholder="Ex.: Emissão de notas fiscais atrasada"></label>
+      <label class="pj-chk" data-pj-urg hidden><input type="checkbox" name="urgente" checked>Urgente</label>
+      <p class="pj-msg" data-pj-msg role="alert"></p>
+      <div class="pj-botoes"><button type="button" class="btn" data-pj-cancelar>Cancelar</button><button type="submit" class="btn btn--primary">Criar e abrir</button></div>
+    </form>
+  </dialog>
   <dialog class="matriz-dlg dor-dlg" id="dor-dlg" aria-labelledby="dor-titulo">
     <div class="matriz-topo">
       <h2 id="dor-titulo" data-dor-titulo></h2>
@@ -1174,6 +1302,14 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       <span class="dec__rot">Descrição</span>
       <div class="cv__texto dor-desc" contenteditable="plaintext-only" data-dor-desc aria-label="Descrição da dor" data-ph="Descreva o processo desta dor..."></div>
     </div>
+  </dialog>
+  <dialog class="matriz-dlg ta-dlg" id="ta-dlg" aria-labelledby="ta-titulo">
+    <div class="matriz-topo">
+      <div><h2 id="ta-titulo">Termo de abertura do projeto</h2><p class="matriz-sub">Consolida as principais informações do projeto de transformação a ser iniciado. No cronograma, escolha semanas, quinzenas ou meses e clique nas células para marcar o período de cada etapa.</p></div>
+      <button type="button" class="icon-btn" data-fechar-ta aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="ta-corpo" data-ta-corpo></div>
+    <div class="pc-rodape"><span data-ta-prog></span><span>Salvo automaticamente.</span></div>
   </dialog>
   <dialog class="matriz-dlg pc-dlg" id="pc-dlg" aria-labelledby="pc-titulo">
     <div class="matriz-topo">
@@ -1219,6 +1355,26 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         </dl>
       </section>
       <p class="leg-dica"><b>Ganho rápido:</b> impacto alto (3–4), esforço baixo (1–2) e risco baixo. É por aí que se começa.</p>
+    </div>
+  </dialog>
+  <dialog class="matriz-dlg rs-dlg" id="rs-dlg" aria-labelledby="rs-titulo">
+    <div class="matriz-topo">
+      <div><h2 id="rs-titulo">Reestruturação do processo <span class="matriz-en" data-rs-dor></span></h2><p class="matriz-sub">O que será realizado nas etapas Mapeamento AS-IS e Redesenho TO-BE.</p></div>
+      <button type="button" class="icon-btn" data-fechar-rs aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="rs-corpo">
+      <div class="rs-fig" data-rs-fig></div>
+      <ol class="rs-passos">
+        <li><b>Processo como é hoje (AS-IS)</b><span>Mapeamos as etapas atuais de ponta a ponta e marcamos cada problema encontrado: espera, retrabalho, erro, digitação repetida, falta de dado.</span></li>
+        <li><b>Oportunidades de melhoria</b><span>Os problemas saem do fluxo e viram oportunidades. Agrupamos, priorizamos por impacto e esforço e escolhemos o que entra no redesenho.</span></li>
+        <li><b>Processo como será (TO-BE)</b><span>Redesenhamos o fluxo: menos etapas, cada uma já sem o problema, uma decisão por regra clara ou IA e trabalho em paralelo onde der.</span></li>
+      </ol>
+      <ul class="rs-leg" aria-label="Legenda">
+        <li><i class="rs-l-ponto"></i>Problema ou desperdício</li>
+        <li><i class="rs-l-ok">✓</i>Etapa melhorada</li>
+        <li><i class="rs-l-dec"></i>Decisão por regra ou IA</li>
+        <li><i class="rs-l-ini"></i>Início e fim do processo</li>
+      </ul>
     </div>
   </dialog>
   <dialog class="matriz-dlg fluxo-dlg" id="fluxo-dlg" aria-labelledby="fluxo-titulo">
@@ -1510,7 +1666,31 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   });
 
   /* ===== Edição: textos editáveis, selos clicáveis, salvo no navegador ===== */
-  var KEY='fw-ia-v1';
+  /* ===== Projetos: cada um tem seu estado (localStorage e projetos/<id>/dados.json) =====
+     p1 é o projeto que já existia antes da carteira: mantém a chave antiga e lê os arquivos antigos na primeira vez. */
+  var PROJ_KEY='fw-projetos';
+  var PROJ=(function(){
+    var p=null;try{p=JSON.parse(localStorage.getItem(PROJ_KEY)||'null')}catch(e){}
+    if(!p||!Array.isArray(p.lista)||!p.lista.length)p={atual:'p1',lista:[{id:'p1',nome:'',area:'Financeiro',tipo:'ciclo',urgente:false,criado:new Date().toISOString()}]};
+    if(!p.lista.some(function(x){return x.id===p.atual}))p.atual=p.lista[0].id;
+    return p;
+  })();
+  function salvarProj(){try{localStorage.setItem(PROJ_KEY,JSON.stringify(PROJ))}catch(e){}}
+  salvarProj();
+  function achaProj(id){for(var i=0;i<PROJ.lista.length;i++)if(PROJ.lista[i].id===id)return PROJ.lista[i];return null}
+  var projAtual=function(){return achaProj(PROJ.atual)||PROJ.lista[0]};
+  function chaveProj(id){return id==='p1'?'fw-ia-v1':'fw-ia-v1:'+id}
+  function nomeProj(p){
+    if(p.nome&&p.nome.trim())return p.nome.trim();
+    var ciclos=PROJ.lista.filter(function(x){return x.area===p.area&&x.tipo==='ciclo'});
+    return (p.area||'Sem área')+' · ciclo '+(ciclos.indexOf(p)+1);
+  }
+  function mostrarProj(){
+    var p=projAtual(),a=document.querySelector('[data-proj-area]'),n=document.querySelector('[data-proj-nome]');
+    if(a)a.textContent=(p.area||'Sem área')+(p.tipo==='direcionado'?' · direcionado':'')+(p.urgente?' · urgente':'');
+    if(n)n.textContent=nomeProj(p);
+  }
+  var KEY=chaveProj(PROJ.atual);
   var EDIT=[].slice.call(document.querySelectorAll('.stage .goal,.card dd:not(.dd-acao),.card dd.dd-acao > .ed,.card td:not(:has(.tag)):not([data-x]):not([data-col]),.card p:not(.legenda-escala):not(.inv-vazio),.card li,.chips span,.fix li,.row b,.row .n'));
   var CHIPS=[].slice.call(document.querySelectorAll('.row .chip'));
   var TAGS=[].slice.call(document.querySelectorAll('td .tag'));
@@ -2400,7 +2580,8 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   }
   Object.keys(INI_CFG).forEach(function(k){
     var cfg=INI_CFG[k],alvo=document.querySelector('[data-ini-alvo="'+k+'"]');if(!alvo)return;
-    var card=mk('div','card info-larga ini-card');card.appendChild(mk('h3',null,'Iniciativas: dores levantadas'));
+    var card=mk('div','card info-larga ini-card'),h3=mk('h3',null,'Iniciativas: dores levantadas');card.appendChild(h3);
+    if(k==='asis'){h3.className='ini-tit';h3.insertAdjacentHTML('beforeend','<button type="button" class="btn btn--pequeno ini-reest" data-esc-reest title="Ilustra o que será feito: do processo atual (AS-IS), pelas oportunidades de melhoria, ao processo futuro (TO-BE)"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 2.5L10 10H3l2-2.5zM3 15h5l2 2.5L8 20H3l2-2.5zM14 15h7l-2 2.5 2 2.5h-7M17 10v3m-2-1.5 2 2 2-2"/></svg>Reestruturação</button>')}
     card.appendChild(mk('span','cv__dica','Visão de ponta a ponta das dores do Diagnóstico, na ordem de prioridade. Abra cada uma para trabalhar nesta etapa.'));
     var tb=mk('table','ini'),th=mk('thead'),hr=mk('tr');
     ['Posição','Dor','Horas/mês','Risco'].concat(cfg.cols,['Situação']).forEach(function(t){hr.appendChild(mk('th',null,t))});
@@ -3059,7 +3240,157 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   desenharCv();
   /* ao trocar de etapa, o TO-BE e os outros canvas pegam o que mudou no AS-IS */
   window.addEventListener('hashchange',function(){desenharCv()});
-  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.perguntas=copiaPerguntas(PERGUNTAS);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;
+  /* ===== Termo de abertura do projeto (Ativar): guardado em x.termo ===== */
+  var TA_ETAPAS=[['Ativar','Área e organograma definidos'],['Diagnóstico','Dor priorizada'],['Mapeamento AS-IS','Processo atual mapeado'],['Redesenho TO-BE','Processo futuro desenhado'],['Implementação','Piloto implantado'],['Monitoramento','Indicador monitorado']];
+  /* unidade das colunas do cronograma */
+  var TA_UNID={semana:['Semana','Semanas'],quinzena:['Quinzena','Quinzenas (15 dias)'],mes:['Mês','Meses']};
+  function termoNovo(){
+    return {nome:'',resp:'',objetivo:'',justificativa:'',meses:5,unid:'mes',
+      crono:TA_ETAPAS.map(function(e,i){var m=[0,0,0,0,0];m[Math.min(4,Math.floor(i*5/6))]=1;return {etapa:e[0],marco:e[1],m:m}}),
+      equipe:[],premissas:[],riscos:[]};
+  }
+  function copiaTermo(t){
+    var n=termoNovo(),s=function(v){return typeof v==='string'?v:''};
+    if(!t||typeof t!=='object')return n;
+    n.nome=s(t.nome);n.resp=s(t.resp);n.objetivo=s(t.objetivo);n.justificativa=s(t.justificativa);
+    n.meses=Math.max(1,Math.min(52,+t.meses||5));n.unid=TA_UNID[t.unid]?t.unid:'mes';
+    if(Array.isArray(t.crono))n.crono=t.crono.map(function(c){var m=[];for(var i=0;i<n.meses;i++)m.push(c&&Array.isArray(c.m)&&c.m[i]?1:0);return {etapa:s(c&&c.etapa),marco:s(c&&c.marco),m:m}});
+    if(Array.isArray(t.equipe))n.equipe=t.equipe.map(s);
+    if(Array.isArray(t.premissas))n.premissas=t.premissas.map(s);
+    if(Array.isArray(t.riscos))n.riscos=t.riscos.map(function(r){return {det:s(r&&r.det),acao:s(r&&r.acao),resp:s(r&&r.resp)}});
+    return n;
+  }
+  var TERMO=termoNovo();
+  function termoProg(){
+    var t=TERMO,itens=[t.nome,t.resp,t.objetivo,t.justificativa].filter(function(v){return v.trim()}).length;
+    if(t.crono.some(function(c){return c.etapa.trim()&&c.m.some(Boolean)}))itens++;
+    if(t.equipe.some(function(v){return v.trim()}))itens++;
+    if(t.premissas.some(function(v){return v.trim()}))itens++;
+    if(t.riscos.some(function(r){return r.det.trim()}))itens++;
+    return itens;
+  }
+  function mostrarTermoProg(){
+    var n=termoProg(),txt=n+' de 8 partes';
+    var a=document.querySelector('[data-termo-prog]');if(a){a.textContent=txt;a.classList.toggle('ok',n===8)}
+    var b=document.querySelector('[data-ta-prog]');if(b)b.textContent=txt+' preenchidas';
+  }
+  (function(){
+    var dlg=document.getElementById('ta-dlg'),btn=document.querySelector('[data-termo]');
+    if(!dlg||!btn)return;
+    var corpo=dlg.querySelector('[data-ta-corpo]');
+    function mudou(){save();mostrarTermoProg()}
+    function ed(valor,ph,rot,aoMudar){
+      var e=document.createElement('div');e.className='ta-ed';e.contentEditable='plaintext-only';e.setAttribute('data-ph',ph);e.setAttribute('aria-label',rot);e.textContent=valor;
+      e.addEventListener('input',function(){var v=e.innerText.replace(/\n+$/,'');if(!v.trim())e.textContent='';aoMudar(v.trim()?v:'');mudou()});
+      return e;
+    }
+    function delBtn(rot,fn){
+      var b=document.createElement('button');b.type='button';b.className='dor-del';b.title=rot;b.setAttribute('aria-label',rot);
+      b.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-x"/></svg>';b.addEventListener('click',fn);return b;
+    }
+    function addBtn(txt,fn){
+      var b=document.createElement('button');b.type='button';b.className='btn btn--pequeno dor-add ta-add';
+      b.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>';b.appendChild(document.createTextNode(txt));b.addEventListener('click',fn);return b;
+    }
+    function campo(rot,k,ph){
+      var d=document.createElement('div');d.className='ta-campo';
+      var s=document.createElement('span');s.textContent=rot;d.appendChild(s);
+      d.appendChild(ed(TERMO[k],ph,rot,function(v){TERMO[k]=v}));return d;
+    }
+    function bloco(tit){
+      var b=document.createElement('div');b.className='ta-bloco';
+      var h=document.createElement('div');h.className='ta-bloco__tit';h.textContent=tit;b.appendChild(h);return b;
+    }
+    /* lista simples (equipe, premissas): uma linha por item */
+    function lista(tit,arr,ph,txtAdd,extra){
+      var b=bloco(tit),tab=document.createElement('table');tab.className='ta-tab';
+      var tb=document.createElement('tbody');tab.appendChild(tb);b.appendChild(tab);
+      arr.forEach(function(v,i){
+        var tr=document.createElement('tr'),td=document.createElement('td');
+        td.appendChild(ed(v,ph,tit+' '+(i+1),function(x){arr[i]=x}));tr.appendChild(td);
+        var tdd=document.createElement('td');tdd.className='ta-del';tdd.appendChild(delBtn('Excluir esta linha',function(){arr.splice(i,1);mudou();desenhar()}));tr.appendChild(tdd);
+        tb.appendChild(tr);
+      });
+      var rod=document.createElement('div');
+      rod.appendChild(addBtn(txtAdd,function(){arr.push('');mudou();desenhar(tit)}));
+      if(extra)rod.appendChild(extra);
+      b.appendChild(rod);return b;
+    }
+    var FOCO=null;
+    function desenhar(focoEm){
+      corpo.innerHTML='';
+      var l1=document.createElement('div');l1.className='ta-dois';
+      l1.appendChild(campo('Nome do projeto','nome','Ex.: Conciliação bancária automática'));
+      l1.appendChild(campo('Responsável','resp','Quem responde pelo projeto'));
+      l1.appendChild(campo('Objetivo e ganhos','objetivo','O que muda e qual o ganho esperado'));
+      l1.appendChild(campo('Justificativa','justificativa','Por que fazer agora (dados, reclamações, custo)'));
+      corpo.appendChild(l1);
+      /* cronograma */
+      var cb=bloco('Cronograma'),mes=document.createElement('span');mes.className='ta-mes';var U=TA_UNID[TERMO.unid][0],u=U.toLowerCase();
+      var su=document.createElement('select');su.className='dec__sel';su.setAttribute('aria-label','Unidade das colunas do cronograma');su.title='Unidade de cada coluna';
+      Object.keys(TA_UNID).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=TA_UNID[k][1];if(k===TERMO.unid)o.selected=true;su.appendChild(o)});
+      su.addEventListener('change',function(){TERMO.unid=su.value;mudou();desenhar()});
+      var bm=document.createElement('button');bm.type='button';bm.className='btn btn--pequeno';bm.textContent='− '+u;bm.title='Remover a última coluna ('+u+')';bm.disabled=TERMO.meses<=1;
+      var bp=document.createElement('button');bp.type='button';bp.className='btn btn--pequeno';bp.textContent='+ '+u;bp.title='Adicionar uma coluna ('+u+')';bp.disabled=TERMO.meses>=52;
+      bm.addEventListener('click',function(){TERMO.meses--;TERMO.crono.forEach(function(c){c.m.length=TERMO.meses});mudou();desenhar()});
+      bp.addEventListener('click',function(){TERMO.meses++;TERMO.crono.forEach(function(c){c.m.push(0)});mudou();desenhar()});
+      mes.appendChild(su);mes.appendChild(bm);mes.appendChild(bp);cb.firstChild.appendChild(mes);
+      var tab=document.createElement('table');tab.className='ta-tab';
+      var cg='<colgroup><col style="width:22%"><col style="width:24%">'+new Array(TERMO.meses+1).join('<col>')+'<col style="width:34px"></colgroup>';
+      var th='<thead><tr><th>Etapas</th><th>Marco</th>';for(var i=0;i<TERMO.meses;i++)th+='<th>'+U+' '+(i+1)+'</th>';th+='<th><span class="sr">Ações</span></th></tr></thead>';
+      tab.innerHTML=cg+th;var tb=document.createElement('tbody');tab.appendChild(tb);
+      TERMO.crono.forEach(function(c,ci){
+        var tr=document.createElement('tr'),t1=document.createElement('td'),t2=document.createElement('td');t2.className='ta-marco';
+        t1.appendChild(ed(c.etapa,'Etapa','Etapa '+(ci+1),function(v){c.etapa=v}));
+        t2.appendChild(ed(c.marco,'Entrega que marca o fim','Marco da etapa '+(ci+1),function(v){c.marco=v}));
+        tr.appendChild(t1);tr.appendChild(t2);
+        c.m.forEach(function(on,mi){
+          var td=document.createElement('td');td.className='ta-cel'+(on?' on':'');td.tabIndex=0;td.setAttribute('role','checkbox');
+          var rot=function(){td.setAttribute('aria-checked',c.m[mi]?'true':'false');td.title=(c.etapa||'Etapa '+(ci+1))+' · '+U+' '+(mi+1)+(c.m[mi]?' (marcado)':'')};rot();
+          var alt=function(){c.m[mi]=c.m[mi]?0:1;td.classList.toggle('on',!!c.m[mi]);rot();mudou()};
+          td.addEventListener('click',alt);td.addEventListener('keydown',function(ev){if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();alt()}});
+          tr.appendChild(td);
+        });
+        var tdd=document.createElement('td');tdd.className='ta-del';tdd.appendChild(delBtn('Excluir esta etapa',function(){TERMO.crono.splice(ci,1);mudou();desenhar()}));tr.appendChild(tdd);
+        tb.appendChild(tr);
+      });
+      cb.appendChild(tab);
+      var rc=document.createElement('div');rc.appendChild(addBtn('Adicionar etapa',function(){var m=[];for(var i=0;i<TERMO.meses;i++)m.push(0);TERMO.crono.push({etapa:'',marco:'',m:m});mudou();desenhar('Cronograma')}));cb.appendChild(rc);
+      corpo.appendChild(cb);
+      /* equipe e premissas */
+      var l2=document.createElement('div');l2.className='ta-dois';
+      var imp=null,doSetor=SETOR.filter(function(v){return v.nome.trim()}).map(function(v){return v.nome.trim()+(v.funcao.trim()?' - '+v.funcao.trim():'')})
+        .filter(function(t){return TERMO.equipe.indexOf(t)<0});
+      if(doSetor.length){imp=document.createElement('button');imp.type='button';imp.className='btn btn--pequeno ta-add';imp.textContent='Trazer pessoas do setor ('+doSetor.length+')';imp.title='Adiciona as pessoas cadastradas em Pessoas do setor';
+        imp.addEventListener('click',function(){TERMO.equipe=TERMO.equipe.filter(function(v){return v.trim()}).concat(doSetor);mudou();desenhar()})}
+      l2.appendChild(lista('Equipe envolvida',TERMO.equipe,'Nome - área ou função','Adicionar pessoa',imp));
+      l2.appendChild(lista('Premissas e restrições',TERMO.premissas,'Prazo, orçamento, dependência…','Adicionar premissa'));
+      corpo.appendChild(l2);
+      /* riscos */
+      var rb=bloco('Riscos'),rt=document.createElement('table');rt.className='ta-tab';
+      rt.innerHTML='<colgroup><col style="width:40%"><col style="width:40%"><col><col style="width:34px"></colgroup><thead><tr><th>Detalhamento</th><th>Ação</th><th>Responsável</th><th><span class="sr">Ações</span></th></tr></thead>';
+      var rtb=document.createElement('tbody');rt.appendChild(rtb);
+      TERMO.riscos.forEach(function(r,ri){
+        var tr=document.createElement('tr');
+        [['det','O que pode dar errado','Risco'],['acao','Como evitar ou reagir','Ação'],['resp','Quem cuida','Responsável']].forEach(function(c){
+          var td=document.createElement('td');td.appendChild(ed(r[c[0]],c[1],c[2]+' '+(ri+1),function(v){r[c[0]]=v}));tr.appendChild(td)});
+        var tdd=document.createElement('td');tdd.className='ta-del';tdd.appendChild(delBtn('Excluir este risco',function(){TERMO.riscos.splice(ri,1);mudou();desenhar()}));tr.appendChild(tdd);
+        rtb.appendChild(tr);
+      });
+      rb.appendChild(rt);
+      var rr=document.createElement('div');rr.appendChild(addBtn('Adicionar risco',function(){TERMO.riscos.push({det:'',acao:'',resp:''});mudou();desenhar('Riscos')}));rb.appendChild(rr);
+      corpo.appendChild(rb);
+      /* foco na última linha criada */
+      if(focoEm){[].some.call(corpo.querySelectorAll('.ta-bloco'),function(b){
+        if(b.firstChild.firstChild.textContent!==focoEm)return false;var eds=b.querySelectorAll('tbody tr:last-child .ta-ed');if(eds[0])eds[0].focus();return true})}
+      mostrarTermoProg();
+    }
+    mostrarTermoProg();
+    btn.addEventListener('click',function(){desenhar();dlg.showModal()});
+    dlg.querySelector('[data-fechar-ta]').addEventListener('click',function(){dlg.close()});
+    dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close()});
+  })();
+  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.termo=copiaTermo(TERMO);o.perguntas=copiaPerguntas(PERGUNTAS);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;
     var so=function(M,fn){var r={};Object.keys(M).forEach(function(id){if(achaDor(id))r[id]=fn(M[id])});return r};o.tobe=so(TOBE,copiaTobe);o.impl=so(IMPL,copiaImpl);o.mon=so(MON,copiaMon);var pa=copiaParado(PARADO);Object.keys(pa).forEach(function(k){pa[k]=so(pa[k],function(x){return x})});o.parado=pa;return o}
   function aplicarX(o){
     XS.forEach(function(e){var k=e.getAttribute('data-x');if(typeof o[k]==='string')e.innerText=o[k]});
@@ -3068,6 +3399,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     else if(typeof o.pessoas==='string')PESSOAS=o.pessoas.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean).map(function(l){ /* formato antigo: "Nome (função)" ou "Nome - função" */
       var m=l.match(/^(.*?)\s*\((.*)\)\s*$/)||l.match(/^(.*?)\s*[-–,:]\s*(.+)$/);return m?{nome:m[1].trim(),funcao:m[2].trim()}:{nome:l,funcao:''}});
     SETOR=Array.isArray(o.setor)?copiaSetor(o.setor):[];desenharSetor();
+    TERMO=copiaTermo(o.termo);mostrarTermoProg();
     desenharPessoas();
     PERGUNTAS=Array.isArray(o.perguntas)?copiaPerguntas(o.perguntas):[];desenharPerguntas();
     if(Array.isArray(o.dores))DORES=copiaDores(o.dores);
@@ -3102,7 +3434,18 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   }
   function save(){
     try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}
+    atualizarResumo(true);
     agendarArquivo();
+  }
+  /* resumo do projeto aberto para a tela Projetos: etapa atual, nº de dores e nome do termo */
+  function atualizarResumo(salvou){
+    var p=projAtual(),et='Concluído';
+    for(var i=0;i<panels.length;i++){
+      if(passos[i]&&[].some.call(passos[i].querySelectorAll('[data-s]'),function(r){return r.getAttribute('data-s')!=='c'})){et=panels[i].getAttribute('data-title');break}
+    }
+    var ant=p.resumo&&p.resumo.salvoEm;p.resumo={etapa:et,dores:DORES.length,salvoEm:salvou?new Date().toISOString():ant};
+    if(TERMO&&TERMO.nome&&TERMO.nome.trim())p.nome=TERMO.nome.trim();
+    salvarProj();mostrarProj();
   }
   function aplicarEstado(st){
     if(!st)return false;
@@ -3171,7 +3514,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   }
 
   /* ===== Arquivo dados.json na raiz da pasta do projeto (File System Access API) ===== */
-  var ARQUIVO='dados.json';
+  var ARQUIVO='projetos/'+PROJ.atual+'/dados.json',ULT_INDICE='';
   var temSuporte='showDirectoryPicker' in window;
   var pasta=null;          // handle da pasta
   var pastaOk=false;       // permissão de escrita concedida
@@ -3225,11 +3568,28 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   }
   function erroPasta(m){var e=$p('[data-pasta-erro]');e.textContent=m||'';e.hidden=!m}
 
-  function gravarArquivo(obj){
+  function pastaProjeto(criar,id){
+    return pasta.getDirectoryHandle('projetos',{create:criar}).then(function(d){return d.getDirectoryHandle(id||PROJ.atual,{create:criar})});
+  }
+  function lerJSON(pfh){return pfh.then(function(fh){return fh.getFile()}).then(function(f){return f.text()}).then(function(t){return JSON.parse(t)})}
+  function escrever(pfh,txt){return pfh.then(function(fh){return fh.createWritable()}).then(function(w){return w.write(txt).then(function(){return w.close()})})}
+  /* projetos.json na raiz: a lista de projetos (só é regravado quando muda) */
+  function gravarIndice(){
+    var lista=JSON.stringify(PROJ.lista);
+    if(!pasta||!pastaOk||lista===ULT_INDICE)return Promise.resolve();
+    ULT_INDICE=lista;
+    return escrever(pasta.getFileHandle('projetos.json',{create:true}),JSON.stringify({app:'framework-implantacao-ia',projetos:PROJ.lista},null,2)+'\n');
+  }
+  function mesclarIndice(ix){
+    if(!ix||!Array.isArray(ix.projetos))return;
+    ix.projetos.forEach(function(q){if(q&&q.id&&!achaProj(q.id))PROJ.lista.push(q)});
+    ULT_INDICE=JSON.stringify(ix.projetos);
+    salvarProj();mostrarProj();desenharProjetos();
+  }
+  function gravarArquivo(obj,id){
     if(!pasta||!pastaOk)return Promise.resolve();
-    return pasta.getFileHandle(ARQUIVO,{create:true})
-      .then(function(fh){return fh.createWritable()})
-      .then(function(w){return w.write(JSON.stringify(obj,null,2)+'\n').then(function(){return w.close()})})
+    return escrever(pastaProjeto(true,id).then(function(d){return d.getFileHandle('dados.json',{create:true})}),JSON.stringify(obj,null,2)+'\n')
+      .then(gravarIndice)
       .then(function(){ultimoSalvo=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});erroPasta('');mostrarPasta()})
       .catch(function(e){erroPasta('Não foi possível gravar '+ARQUIVO+': '+e.message)});
   }
@@ -3240,10 +3600,17 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   }
   /* Ao conectar: se o arquivo existe, carrega dele; se não, cria com o que está na tela */
   function sincronizar(){
-    return pasta.getFileHandle(ARQUIVO).then(function(fh){return fh.getFile()}).then(function(f){return f.text()})
-      .then(function(txt){
-        var d=JSON.parse(txt);
-        if(aplicarEstado(d&&d.estado)){ajustarOrg();conferirLigados();summarize();restaurarFoco();try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}mostrarPasta('Dados carregados de '+ARQUIVO+'.');say('Dados carregados de '+ARQUIVO+'.')}
+    return lerJSON(pasta.getFileHandle('projetos.json')).then(mesclarIndice,function(){})
+      .then(function(){
+        return lerJSON(pastaProjeto(false).then(function(d){return d.getFileHandle('dados.json')})).catch(function(e){
+          /* projeto antigo (p1): na primeira vez lê o dados.json da raiz e passa a gravar em projetos/p1/ */
+          if(e.name==='NotFoundError'&&PROJ.atual==='p1')return lerJSON(pasta.getFileHandle('dados.json')).then(function(d){if(d)d._legado=true;return d});
+          throw e;
+        });
+      })
+      .then(function(d){
+        if(d&&d._legado)setTimeout(function(){gravarArquivo(montarJSON(estadoAtual()))},0);
+        if(aplicarEstado(d&&d.estado)){ajustarOrg();conferirLigados();summarize();restaurarFoco();try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}atualizarResumo(false);desenharProjetos();mostrarPasta('Dados carregados de '+ARQUIVO+'.');say('Dados carregados de '+ARQUIVO+'.')}
         else{erroPasta(ARQUIVO+' não corresponde a esta versão da página; ele será regravado ao editar.')}
       })
       .catch(function(e){
@@ -3304,9 +3671,13 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     });
     return el;
   }
-  function pastaDiagramas(criar){
-    return pasta.getDirectoryHandle('.aes',{create:criar}).then(function(d){return d.getDirectoryHandle('diagrams',{create:criar})});
+  /* o organograma é da empresa (.aes/diagrams); os demais diagramas são do projeto (projetos/<id>/diagrams) */
+  function pastaAes(criar){return pasta.getDirectoryHandle('.aes',{create:criar}).then(function(d){return d.getDirectoryHandle('diagrams',{create:criar})})}
+  function pastaDiagramas(criar,arq){
+    if(arq===ORG_ARQ)return pastaAes(criar);
+    return pastaProjeto(criar).then(function(d){return d.getDirectoryHandle('diagrams',{create:criar})});
   }
+  function caminhoDiag(arq){return arq===ORG_ARQ?ORG_DIR+'/'+arq:'projetos/'+PROJ.atual+'/diagrams/'+arq}
   function temaEscuro(){
     var t=document.documentElement.getAttribute('data-theme');
     return t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches);
@@ -3315,9 +3686,11 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
      op: {arq, titulo, novo (status quando não há arquivo), esqueleto(), aoSalvar()} */
   function lerDiagrama(arq){
     if(!pasta||!pastaOk)return Promise.resolve(null);
-    return pastaDiagramas(false).then(function(d){return d.getFileHandle(arq)})
-      .then(function(fh){return fh.getFile()}).then(function(f){return f.text()})
-      .then(function(t){return JSON.parse(t)}).catch(function(){return null});
+    return lerJSON(pastaDiagramas(false,arq).then(function(d){return d.getFileHandle(arq)})).catch(function(){
+      /* projeto antigo (p1): diagramas feitos antes da carteira ficaram em .aes/diagrams */
+      if(PROJ.atual!=='p1'||arq===ORG_ARQ)return null;
+      return lerJSON(pastaAes(false).then(function(d){return d.getFileHandle(arq)})).catch(function(){return null});
+    });
   }
   function abrirExcalidraw(op){
     lerDiagrama(op.arq).then(function(cena){
@@ -3329,7 +3702,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       dlg.querySelector('strong').textContent='Excalidraw · '+op.titulo;
       document.body.appendChild(dlg);
       var frame=dlg.querySelector('iframe'),status=dlg.querySelector('.board__status'),btnSalvar=dlg.querySelector('[data-b="salvar"]');
-      status.textContent=cena?'Aberto de '+ORG_DIR+'/'+op.arq:(pasta&&pastaOk?op.novo:'Novo · conecte a pasta do projeto para salvar');
+      status.textContent=cena?'Aberto de '+caminhoDiag(op.arq):(pasta&&pastaOk?op.novo:'Novo · conecte a pasta do projeto para salvar');
       function carregar(c){
         var tema={theme:temaEscuro()?'dark':'light'};
         var msg=c?{elements:c.elements,files:c.files,appState:Object.assign({},c.appState||{},tema)}:{skeleton:op.esqueleto(),appState:tema};
@@ -3340,11 +3713,11 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         var d=ev.data||{};
         if(d.type==='excalidraw:ready')carregar(cena);
         else if(d.type==='excalidraw:save-response'){
-          pastaDiagramas(true).then(function(dir){return dir.getFileHandle(op.arq,{create:true})})
+          pastaDiagramas(true,op.arq).then(function(dir){return dir.getFileHandle(op.arq,{create:true})})
             .then(function(fh){return fh.createWritable()})
             .then(function(w){return w.write(JSON.stringify(d.scene,null,1)).then(function(){return w.close()})})
             .then(function(){
-              status.textContent='Salvo em '+ORG_DIR+'/'+op.arq+' às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+              status.textContent='Salvo em '+caminhoDiag(op.arq)+' às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
               if(op.aoSalvar)op.aoSalvar();
             })
             .catch(function(e){status.textContent='Erro ao salvar: '+e.message})
@@ -3380,6 +3753,52 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       if(s.textContent.trim()){s.textContent='';fixNa(s);ajustarOrg()}marcarPasso('org',true,'Organograma desenhado no Excalidraw.');save();
     }});
   }
+  /* ===== Metas do setor (Ativar): árvore de OKR em .aes/diagrams/metas-setor.excalidraw =====
+     Objetivo da empresa → dois objetivos do setor → três pessoas em cada um (usa as Pessoas do setor). */
+  function esqueletoMetas(){
+    var area=($p('[data-liga="area"]').textContent||'').trim();if(/^n[ãa]o informad/i.test(area))area='';
+    var el=[],F=2,ESC_='#1e1e4b',CINZA='#f1f3f5',POST='#ffec99';
+    function caixa(x,y,w,h,o){el.push(Object.assign({type:'rectangle',x:x,y:y,width:w,height:h,strokeColor:'#dee2e6',backgroundColor:'#ffffff',fillStyle:'solid'},o||{}))}
+    function texto(x,y,t,o){el.push(Object.assign({type:'text',x:x,y:y,text:t,fontSize:15,fontFamily:F,strokeColor:'#1e1e1e'},o||{}))}
+    function cab(x,y,w,h,cor,t){caixa(x,y,w,h,{strokeColor:cor,backgroundColor:cor,label:{text:t,fontSize:20,fontFamily:F,strokeColor:'#ffffff'}})}
+    function postit(x,y,t){caixa(x,y,90,80,{strokeColor:'transparent',backgroundColor:POST,label:{text:t,fontSize:26,fontFamily:F,strokeColor:'#1e1e1e'}})}
+    function seta(x1,y1,x2,y2){var m=(y2-y1)/2;el.push({type:'arrow',x:x1,y:y1,strokeWidth:2,points:x1===x2?[[0,0],[0,y2-y1]]:[[0,0],[0,m],[x2-x1,m],[x2-x1,y2-y1]]})}
+    /* card com objetivo e resultados-chave lado a lado (empresa e setor) */
+    function cardOkr(cx,y,w,cor,titulo,objetivo,krs,corKr){
+      var x=cx-w/2,col=Math.round(w*.38);
+      cab(x,y,w,56,cor,titulo);
+      caixa(x,y+56,w,36,{backgroundColor:CINZA});texto(x+12,y+65,'Objetivo');texto(x+col+12,y+65,'Resultados-chave');
+      caixa(x,y+92,w,120);
+      if(objetivo.length===1)postit(x+(col-90)/2,y+112,objetivo);else texto(x+12,y+120,objetivo,{fontSize:16});
+      texto(x+col+12,y+112,krs.map(function(k,i){return (i+1)+'. '+k}).join('\n'),{fontSize:16,strokeColor:corKr});
+      return y+212;
+    }
+    var W=200,G=30,LADO=3*W+2*G,MEIO=120,TOT=2*LADO+MEIO,CX=TOT/2;
+    texto(0,0,'Metas do setor'+(area?': '+area:''),{fontSize:26});
+    var yTopo=cardOkr(CX,60,520,ESC_,'Objetivo da empresa','Descreva o objetivo\nda empresa aqui',['Resultado-chave A','Resultado-chave B'],'#e03131');
+    var pessoas=SETOR.filter(function(v){return v.nome.trim()||v.funcao.trim()});
+    var lados=[{cor:'#e64980',kr:'#c2255c',obj:'A',cx:LADO/2},{cor:'#4dabf7',kr:'#1971c2',obj:'B',cx:LADO+MEIO+LADO/2}];
+    lados.forEach(function(l,li){
+      var yS=yTopo+110;
+      seta(CX,yTopo,l.cx,yS);
+      var yB=cardOkr(l.cx,yS,400,l.cor,'Objetivo do setor',l.obj,['Resultado-chave A','Resultado-chave B','Resultado-chave C'],l.kr);
+      for(var k=0;k<3;k++){
+        var x=li*(LADO+MEIO)+k*(W+G),y=yB+100,v=pessoas[li*3+k];
+        var nome=v?(v.nome.trim()||'Pessoa')+(v.funcao.trim()?'\n'+v.funcao.trim():''):'Pessoa ou equipe';
+        seta(l.cx,yB,x+W/2,y);
+        cab(x,y,W,64,l.cor,nome);
+        caixa(x,y+64,W,34,{backgroundColor:CINZA});texto(x+12,y+71,'Objetivo');
+        caixa(x,y+98,W,110);postit(x+(W-90)/2,y+113,String.fromCharCode(65+k));
+        caixa(x,y+208,W,34,{backgroundColor:CINZA});texto(x+12,y+215,'Resultados-chave');
+        caixa(x,y+242,W,110);postit(x+(W-90)/2,y+257,String(k+1));
+      }
+    });
+    return el;
+  }
+  function abrirMetas(){
+    abrirExcalidraw({arq:'metas-setor.excalidraw',titulo:'Metas do setor',novo:'Novo, com o modelo de OKR e as pessoas do setor',esqueleto:esqueletoMetas});
+  }
+  var BMETAS=document.querySelector('[data-metas]');if(BMETAS)BMETAS.addEventListener('click',abrirMetas);
   /* ===== Jornada do usuário por dor (Mapeamento): .aes/diagrams/jornada-<id da dor>.excalidraw =====
      Template: faixas Fases (Antes, Durante, Depois), Atividades, Necessidades, Emoções (curva com rostos)
      e Oportunidades, com post-its de exemplo. Tudo é editado no Excalidraw. */
@@ -3494,6 +3913,50 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     });
     dlg.querySelector('.fluxo-corpo').addEventListener('wheel',function(ev){if(ev.ctrlKey){ev.preventDefault();zoom(ev.deltaY<0?1:-1)}},{passive:false});
     dlg.addEventListener('close',function(){dlg.querySelector('[data-fluxo-corpo]').innerHTML='';desenharEscopo()});
+  })();
+  /* ===== Reestruturação (Mapeamento AS-IS): figura ilustrativa AS-IS → oportunidades → TO-BE ===== */
+  (function(){
+    var dlg=document.getElementById('rs-dlg'),btn=document.querySelector('[data-esc-reest]');
+    if(!dlg||!btn)return;
+    var VERDE='#1a9c8a',CLARO='#cdeee8',FIM='#79d3c5',PONTO='#b5b5b5',OK='#8fcfc4',DEC='#22d3c5';
+    function chev(x,y,w,h){var n=h*.36;return '<path fill="'+VERDE+'" d="M'+x+' '+y+'H'+(x+w-n)+'L'+(x+w)+' '+(y+h/2)+'L'+(x+w-n)+' '+(y+h)+'H'+x+'L'+(x+n)+' '+(y+h/2)+'Z"/>'}
+    function ponto(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+PONTO+'"/>'}
+    function ok(x,y){return '<path d="M'+(x-5)+' '+y+'l4 4 7-8" fill="none" stroke="'+OK+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'}
+    function bola(x,y,c){return '<circle cx="'+x+'" cy="'+y+'" r="20" fill="'+c+'"/>'}
+    function seta(d){return '<path d="'+d+'" fill="none" stroke="'+VERDE+'" stroke-width="3" stroke-linecap="round" marker-end="url(#rs-ponta)"/>'}
+    function figura(){
+      var g='<svg viewBox="0 0 680 800" role="img" aria-label="Processo atual com problemas, que viram oportunidades de melhoria em um funil e resultam no processo futuro com etapas melhoradas, uma decisão automatizada e trabalho em paralelo">'+
+        '<defs><marker id="rs-ponta" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="'+VERDE+'"/></marker></defs>';
+      /* AS-IS */
+      g+='<text class="rs-tit" x="340" y="24">PROCESSO COMO É HOJE · AS-IS</text>';
+      g+='<rect class="rs-painel" x="20" y="38" width="640" height="210" rx="10"/>';
+      g+=bola(58,112,CLARO);
+      for(var i=0;i<4;i++)g+=chev(90+i*128,84,124,56);
+      g+=bola(636,112,FIM);
+      g+=ponto(128,113)+ponto(156,108)+ponto(410,111);
+      [[232,178],[272,196],[318,170],[360,190],[440,168],[300,222]].forEach(function(p){g+=ponto(p[0],p[1])});
+      /* oportunidades */
+      g+='<text class="rs-tit" x="340" y="290">OPORTUNIDADES DE MELHORIA</text>';
+      g+='<path class="rs-funil" d="M232 304H448L340 482Z"/>';
+      [[282,330],[322,326],[392,328],[356,358],[312,384],[346,414],[324,446]].forEach(function(p){g+=ponto(p[0],p[1])});
+      g+=seta('M196 314C176 334 174 360 186 384')+seta('M226 372C206 392 204 418 216 442')+seta('M258 430C238 450 236 476 248 500');
+      g+=seta('M484 314C504 334 506 360 494 384')+seta('M454 372C474 392 476 418 464 442')+seta('M422 430C442 450 444 476 432 500');
+      /* TO-BE */
+      g+='<text class="rs-tit" x="340" y="540">PROCESSO COMO SERÁ · TO-BE</text>';
+      g+='<rect class="rs-painel" x="20" y="554" width="640" height="230" rx="10"/>';
+      g+=bola(58,669,CLARO);
+      for(i=0;i<3;i++){g+=chev(88+i*104,644,100,50);g+=ok(138+i*104,630)}
+      g+='<rect x="414" y="658" width="22" height="22" fill="'+DEC+'" transform="rotate(45 425 669)"/>';
+      [596,694].forEach(function(y){for(var k=0;k<2;k++){g+=chev(450+k*82,y,78,50);g+=ok(489+k*82,y-14)}});
+      g+=bola(638,669,FIM);
+      return g+'</svg>';
+    }
+    btn.addEventListener('click',function(){
+      var d=escAtual();dlg.querySelector('[data-rs-dor]').textContent=d&&d.dor.trim()?'· '+d.dor.trim():'';
+      dlg.querySelector('[data-rs-fig]').innerHTML=figura();dlg.showModal();
+    });
+    dlg.querySelector('[data-fechar-rs]').addEventListener('click',function(){dlg.close()});
+    dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close()});
   })();
   var BBPMN=document.querySelector('[data-esc-bpmn]');if(BBPMN)BBPMN.addEventListener('click',abrirJornada);
   /* Depois de desenhado, a linha fica só com o botão (texto antigo "Desenhado no Excalidraw (...)" também some) */
@@ -3699,6 +4162,104 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     PADRAO.salvoEm=new Date().toISOString();
     gravarArquivo(PADRAO).then(function(){location.reload()});
   });
+
+  /* ===== Tela Projetos: lista por área, abrir e cadastrar ===== */
+  function fmtData(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
+  function desenharProjetos(){
+    var box=document.querySelector('[data-proj-lista]');if(!box)return;
+    box.innerHTML='';
+    var areas=[];PROJ.lista.forEach(function(p){var a=p.area||'Sem área';if(areas.indexOf(a)<0)areas.push(a)});
+    areas.sort(function(a,b){return a.localeCompare(b,'pt-BR')});
+    areas.forEach(function(a){
+      var h=document.createElement('h2');h.className='pj-area';h.textContent=a;box.appendChild(h);
+      var g=document.createElement('div');g.className='pj-grid';box.appendChild(g);
+      PROJ.lista.filter(function(p){return (p.area||'Sem área')===a})
+        .sort(function(x,y){return (y.urgente?1:0)-(x.urgente?1:0)||String(y.criado).localeCompare(String(x.criado))})
+        .forEach(function(p){
+          var atual=p.id===PROJ.atual,c=document.createElement('article');c.className='pj'+(atual?' is-atual':'');
+          var chips='<div class="pj__chips">'+(atual?'<span class="pj__chip atual">Aberto</span>':'')+
+            '<span class="pj__chip'+(p.tipo==='direcionado'?' dir':'')+'">'+(p.tipo==='direcionado'?'Direcionado':'Ciclo da área')+'</span>'+
+            (p.urgente?'<span class="pj__chip urg">Urgente</span>':'')+'</div>';
+          c.innerHTML=chips+'<h3 class="pj__nome"></h3><div class="pj__meta"></div><div class="pj__acao"><button type="button" class="btn btn--pequeno"></button></div>';
+          var nm=c.querySelector('.pj__nome');nm.textContent=nomeProj(p);if(!(p.nome&&p.nome.trim())){nm.classList.add('sem');nm.title='Sem nome: defina no termo de abertura (Ativar)'}
+          var r=p.resumo||{},meta=[];
+          meta.push('Etapa: '+(r.etapa||'Ativar'));
+          if(p.dor)meta.push('Dor: '+p.dor);else if(r.dores!=null)meta.push(r.dores+(r.dores===1?' dor':' dores'));
+          var dt=fmtData(r.salvoEm||p.criado);if(dt)meta.push((r.salvoEm?'atualizado ':'criado ')+dt);
+          c.querySelector('.pj__meta').textContent=meta.join(' · ');
+          var b=c.querySelector('button');b.textContent=atual?'Continuar':'Abrir';
+          b.addEventListener('click',function(){abrirProjeto(p.id)});
+          g.appendChild(c);
+        });
+    });
+    var dl=document.getElementById('pj-areas');
+    if(dl)dl.innerHTML=areas.map(function(a){return '<option value="'+a.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'}).join('');
+  }
+  function abrirProjeto(id){
+    if(id===PROJ.atual){location.hash='#/';return}
+    var velho=PROJ.atual,st=estadoAtual();
+    clearTimeout(timerArq);
+    try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+    PROJ.atual=id;salvarProj();
+    var fim=function(){location.hash='#/';location.reload()};
+    (pasta&&pastaOk?gravarArquivo(montarJSON(st),velho):Promise.resolve()).then(fim,fim);
+  }
+  /* estado inicial de um projeto novo: a estrutura do exemplo, sem os dados do exemplo */
+  function estadoNovo(cfg){
+    var st=JSON.parse(JSON.stringify(PADRAO.estado)),x=st.x;
+    var did=novoId('d'); /* nunca 'd1': esse id carrega os dados do exemplo */
+    x.dores=cfg.dor?[{id:did,dor:cfg.dor,horas:'',regra:'',dado:'',imp:'',esf:'',risco:'',ret:'',prio:'1'}]:[];
+    x.decisaoDor=cfg.dor?did:'';x.inv=[];x.pessoasLista=[];x.perguntas=[];x.escopo={};x.escopoDor='';
+    x.tobe={};x.impl={};x.mon={};x.parado={asis:{},tobe:{},impl:{},mon:{}};x.dona='';x.resultado='';
+    x.setor=cfg.setor||[];x.termo={nome:cfg.nome||''};delete x.obs;
+    st.ap={};
+    var ia=EDIT.indexOf(document.querySelector('[data-liga="area"]'));if(ia>=0)st.t[ia]=cfg.area;
+    [].slice.call(document.querySelectorAll('.row')).forEach(function(r){ /* passos e saídas começam em Falta (as automáticas são recalculadas) */
+      var ic=CHIPS.indexOf(r.querySelector('.chip'));if(ic>=0)st.s[ic]='f';
+      var inn=EDIT.indexOf(r.querySelector('.n'));if(inn>=0)st.t[inn]='Nada registrado ainda.';
+    });
+    return st;
+  }
+  /* pessoas do setor: do projeto mais recente da mesma área */
+  function setorDaArea(area){
+    var mesmos=PROJ.lista.filter(function(p){return p.area===area}).sort(function(a,b){return String(b.criado).localeCompare(String(a.criado))});
+    for(var i=0;i<mesmos.length;i++){
+      if(mesmos[i].id===PROJ.atual){if(SETOR.length)return JSON.parse(JSON.stringify(SETOR));continue}
+      try{var st=JSON.parse(localStorage.getItem(chaveProj(mesmos[i].id))||'null');if(st&&st.x&&Array.isArray(st.x.setor)&&st.x.setor.length)return st.x.setor}catch(e){}
+    }
+    return [];
+  }
+  (function(){
+    var dlg=document.getElementById('pj-dlg'),btn=document.querySelector('[data-proj-novo]');
+    if(!dlg||!btn)return;
+    var f=dlg.querySelector('[data-pj-form]'),msg=dlg.querySelector('[data-pj-msg]');
+    function tipo(){return f.elements.tipo.value}
+    function ajustar(){
+      var dir=tipo()==='direcionado';
+      dlg.querySelector('[data-pj-dor]').hidden=!dir;dlg.querySelector('[data-pj-urg]').hidden=!dir;
+      dlg.querySelector('[data-pj-nome-dica]').textContent=dir?'Obrigatório no projeto direcionado.':'Opcional: pode ser definido depois no termo de abertura.';
+    }
+    [].forEach.call(f.elements.tipo,function(r){r.addEventListener('change',ajustar)});
+    btn.addEventListener('click',function(){f.reset();msg.textContent='';f.elements.area.value=projAtual().area||'';ajustar();dlg.showModal();f.elements.area.focus()});
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var el=f.elements,dir=tipo()==='direcionado',area=el.area.value.trim(),nome=el.nome.value.trim(),dor=el.dor.value.trim();
+      if(!area){msg.textContent='Informe a área.';el.area.focus();return}
+      if(dir&&!nome){msg.textContent='Dê um nome ao projeto direcionado.';el.nome.focus();return}
+      if(dir&&!dor){msg.textContent='Descreva a dor que o projeto vai resolver.';el.dor.focus();return}
+      var id='p'+Date.now().toString(36);
+      var novo={id:id,nome:nome,area:area,tipo:dir?'direcionado':'ciclo',urgente:dir&&el.urgente.checked,criado:new Date().toISOString()};
+      if(dir)novo.dor=dor;
+      var st=estadoNovo({area:area,nome:nome,dor:dir?dor:'',setor:setorDaArea(area)});
+      try{localStorage.setItem(chaveProj(id),JSON.stringify(st))}catch(e){msg.textContent='Não foi possível salvar neste navegador.';return}
+      PROJ.lista.push(novo);salvarProj();dlg.close();
+      abrirProjeto(id);
+    });
+    dlg.querySelector('[data-pj-cancelar]').addEventListener('click',function(){dlg.close()});
+    dlg.querySelector('[data-pj-fechar]').addEventListener('click',function(){dlg.close()});
+  })();
+  atualizarResumo(false);desenharProjetos();
+  window.addEventListener('hashchange',function(){if(location.hash==='#/projetos')desenharProjetos()});
 
   /* Ao abrir: recupera a pasta escolhida antes. Se a permissão ainda vale, carrega o arquivo. */
   mostrarPasta();
