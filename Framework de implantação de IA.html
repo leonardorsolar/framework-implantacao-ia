@@ -373,6 +373,7 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .matriz-dlg.ta-dlg{width:min(1280px,96vw);max-height:96vh;overflow:hidden}
 .matriz-dlg.ta-dlg[open]{display:flex;flex-direction:column}
 .cv-dois.cv-setor{margin-bottom:0}
+.pessoas-card .cv-setor{margin-top:0}
 .ta-acao{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .ta-acao .dor-add{margin-top:0}
 .ta-prog{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--color-hover);color:var(--color-text-muted)}
@@ -394,6 +395,11 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .arq-pnome{flex:1;min-width:30px;text-align:center;border-radius:3px;outline:none}
 .arq-mnome:focus,.arq-pnome:focus{background:var(--color-surface);box-shadow:0 0 0 2px var(--color-focus)}
 .arq-mnome:empty::before,.arq-pnome:empty::before{content:attr(data-ph);color:var(--color-text-muted);font-weight:400;text-transform:none}
+.arq-pes{flex:none;display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:700;padding:0 5px;border-radius:999px;background:var(--color-hover);color:var(--color-text-muted)}
+.arq-pes[hidden]{display:none}
+.pc-ativ__proc{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--color-text-muted)}
+.pc-ativ__proc select{flex:1;min-width:0;max-width:100%}
+.pc-ativ__proc--falta select{border-color:var(--warn)}
 .arq-n{flex:none;font-size:10px;font-weight:700;min-width:16px;text-align:center;padding:0 4px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
 .arq-pdel{flex:none;display:grid;place-items:center;width:18px;height:18px;border:0;border-radius:4px;background:none;color:var(--color-text-muted);cursor:pointer;opacity:0}
 .arq-proc:hover .arq-pdel,.arq-pdel:focus-visible{opacity:1}
@@ -1250,11 +1256,6 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
           <div class="cv"><dt class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-objetivo"/></svg><span>Área escolhida</span></dt>
             <dd class="cv__valor na" data-liga="area">Não informada</dd></div>
         </dl>
-        <div class="cv cv--larga cv-setor"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pessoas"/></svg><span>Pessoas do setor</span></div>
-          <div class="cv__corpo"><span class="cv__dica">Cadastre cada pessoa da área e a função dela. A lista é da área: vale para todos os projetos dela. No primeiro encontro, use o botão Canvas para mapear o que ela faz. No Diagnóstico, escolha quais foram entrevistadas.</span>
-            <table class="pessoas"><thead><tr><th>Nome</th><th>Função</th><th class="pc-col">Canvas</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead><tbody data-setor></tbody></table>
-            <button type="button" class="btn btn--pequeno dor-add" data-setor-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar pessoa do setor</button>
-          </div></div>
         <div class="cv-dois cv-setor">
           <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-objetivo"/></svg><span>Metas do setor</span></div>
             <div class="cv__corpo"><span class="cv__dica">Desdobre o objetivo da empresa em metas do setor e de cada pessoa (OKR: objetivo + resultados-chave). O diagrama é da área e vale para todos os projetos dela.</span>
@@ -1265,6 +1266,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
               <div class="ta-acao"><button type="button" class="btn btn--pequeno dor-add" data-termo title="Abrir o termo de abertura para preencher"><svg class="icon" width="14" height="14"><use href="#i-cv-decisao"/></svg>Preencher termo</button><span class="ta-prog" data-termo-prog></span></div>
             </div></div>
         </div>
+      </div>
+      <div class="card info-larga pessoas-card"><h3>Pessoas do setor</h3>
+        <div class="cv cv--larga cv-setor"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pessoas"/></svg><span>Quem faz o quê</span></div>
+          <div class="cv__corpo"><span class="cv__dica">Cadastre cada pessoa da área e a função dela (lista do RH). Com a arquitetura validada, faça o Canvas de cada pessoa: em Principais atividades, ligue cada atividade a um processo da arquitetura. A lista é da área e vale para todos os projetos dela. No Diagnóstico, escolha quais foram entrevistadas.</span>
+            <table class="pessoas"><thead><tr><th>Nome</th><th>Função</th><th class="pc-col">Canvas</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead><tbody data-setor></tbody></table>
+            <button type="button" class="btn btn--pequeno dor-add" data-setor-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar pessoa do setor</button>
+          </div></div>
       </div>
       <div class="cols">
         <div class="col">
@@ -2378,7 +2386,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var copiaPc=function(c){var r={};if(!c||typeof c!=='object')return r;
     PC_ITENS.forEach(function(it){
       if(it.tipo==='lista'){
-        var a=Array.isArray(c[it.k])?c[it.k].filter(function(x){return x&&typeof x==='object'}).map(function(x){return {nome:typeof x.nome==='string'?x.nome:'',desc:typeof x.desc==='string'?x.desc:''}}):(typeof c[it.k]==='string'?pcLinhas(c[it.k]):[]);
+        var a=Array.isArray(c[it.k])?c[it.k].filter(function(x){return x&&typeof x==='object'}).map(function(x){var o={nome:typeof x.nome==='string'?x.nome:'',desc:typeof x.desc==='string'?x.desc:''};if(typeof x.proc==='string'&&x.proc)o.proc=x.proc;return o}):(typeof c[it.k]==='string'?pcLinhas(c[it.k]):[]);
         if(typeof c.tarefas==='string')a=a.concat(pcLinhas(c.tarefas));
         a=a.filter(function(x){return x.nome.trim()||x.desc.trim()});if(a.length)r[it.k]=a;
       }else if(typeof c[it.k]==='string'&&c[it.k].trim())r[it.k]=c[it.k];
@@ -2460,6 +2468,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
             d.addEventListener('input',function(){a.desc=d.innerText.replace(/\n+$/,'');if(!a.desc.trim())d.textContent='';v.canvas[it.k]=lista;marcar();save()});
             n.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();d.focus()}});
             semQuebra(n);semQuebra(d);
+            if(it.k==='atividades'&&typeof selProcAtiv==='function')c.insertBefore(selProcAtiv(a,function(){v.canvas[it.k]=lista;save()}),c.querySelector('.dor-del'));
             c.querySelector('.dor-del').addEventListener('click',function(){
               if((a.nome||a.desc)&&!confirm('Excluir a atividade "'+(a.nome||'sem nome')+'"?'))return;
               lista.splice(lista.indexOf(a),1);v.canvas[it.k]=lista;limpar();desenharAtivs();marcar();sugRefresh.forEach(function(f){f()});save();
@@ -2634,10 +2643,38 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   };
   /* atividades registradas no Canvas das pessoas do setor */
   var atividadesSetor=function(){
-    var r=[];SETOR.forEach(function(v){var a=v.canvas&&v.canvas.atividades;if(Array.isArray(a))a.forEach(function(x){if((x.nome||'').trim())r.push({nome:x.nome.trim(),quem:v.nome})})});
+    var r=[];SETOR.forEach(function(v){var a=v.canvas&&v.canvas.atividades;if(Array.isArray(a))a.forEach(function(x){if((x.nome||'').trim())r.push({nome:x.nome.trim(),quem:v.nome,proc:x.proc||'',ref:x})})});
     return r;
   };
 
+  /* Canvas da pessoa: seletor do processo de uma atividade (ou "novo processo" com o nome dela, em "A classificar") */
+  function selProcAtiv(a,depois){
+    var w=ce('label','pc-ativ__proc');w.appendChild(ce('span',null,'Processo'));
+    var s=ce('select','sel-mini');s.setAttribute('aria-label','Processo da atividade');
+    var refazer=function(){
+      s.innerHTML='';
+      var o0=ce('option',null,arqProcs().length?'Qual processo?':'Desenhe a arquitetura no Ativar');o0.value='';s.appendChild(o0);
+      ARQ.macros.forEach(function(m){
+        if(!m.procs.length)return;
+        var g=ce('optgroup');g.label=m.nome.trim()||'(sem nome)';
+        m.procs.forEach(function(p){var o=ce('option',null,p.nome.trim()||'(sem nome)');o.value=p.id;g.appendChild(o)});
+        s.appendChild(g);
+      });
+      var on=ce('option',null,'+ Novo processo com o nome da atividade');on.value='__novo';s.appendChild(on);
+      s.value=achaProc(a.proc)?a.proc:'';w.classList.toggle('pc-ativ__proc--falta',!s.value&&!!(a.nome||'').trim());
+    };
+    refazer();
+    s.addEventListener('change',function(){
+      if(s.value==='__novo'){
+        if(!(a.nome||'').trim()){alert('Dê um nome à atividade antes de criar o processo.');refazer();return}
+        var m=ARQ.macros.filter(function(x){return normNome(x.nome)==='a classificar'})[0];
+        if(!m){m={id:novoId('m'),nome:'A classificar',tipo:'ciclo',procs:[]};ARQ.macros.push(m)}
+        a.proc=novoProc(m,a.nome.trim()).id;
+      }else if(s.value)a.proc=s.value;else delete a.proc;
+      refazer();depois();desenharArq();summarize();
+    });
+    w.appendChild(s);return w;
+  }
   /* --- Cartão no Ativar, logo depois de "Informações" --- */
   var ARQCARD=null,ARQMAPA=null,ARQSUG=null,ARQVAL=null,ARQ_ALVO='';
   (function(){
@@ -2702,6 +2739,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         editavel(t,function(v){p.nome=v;arqMudou();save()},function(){desenharDores();desenharSug();summarize()});
         pe.appendChild(t);
         var nb=ce('span','arq-n');nb.setAttribute('data-pn',p.id);pe.appendChild(nb);
+        var pb=ce('span','arq-pes');pb.setAttribute('data-pp',p.id);pe.appendChild(pb);
         var del=ce('button','arq-pdel');del.type='button';del.title='Excluir este processo';del.setAttribute('aria-label','Excluir o processo '+(p.nome||''));
         del.innerHTML=icone('i-x',12);del.addEventListener('click',function(){excluirProc(m,p)});
         pe.appendChild(del);ps.appendChild(pe);
@@ -2728,6 +2766,15 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       var n=DORES.filter(function(d){return d.proc===b.getAttribute('data-pn')}).length;
       b.textContent=n?String(n):'';b.hidden=!n;b.title=n+(n===1?' dor ligada':' dores ligadas')+' neste projeto';
     });
+    /* quem faz cada processo: atividades do Canvas das pessoas ligadas a ele */
+    var at=atividadesSetor();
+    [].slice.call(ARQMAPA.querySelectorAll('[data-pp]')).forEach(function(b){
+      var pid=b.getAttribute('data-pp'),g={};
+      at.forEach(function(a){if(a.proc===pid)(g[a.quem.trim()||'Sem nome']=g[a.quem.trim()||'Sem nome']||[]).push(a.nome)});
+      var ns=Object.keys(g);b.hidden=!ns.length;
+      b.innerHTML=ns.length?icone('i-cv-pessoas',11)+ns.length:'';
+      b.title=ns.length?'Quem faz:\n'+ns.map(function(n){return '• '+n+': '+g[n].join(', ')}).join('\n'):'';
+    });
   }
   function desenharValArq(){
     if(!ARQVAL)return;ARQVAL.innerHTML='';
@@ -2750,7 +2797,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function desenharSug(){
     if(!ARQSUG)return;ARQSUG.innerHTML='';
     var tem={};arqProcs().forEach(function(x){tem[normNome(x.p.nome)]=1});
-    var vistos={},ativ=atividadesSetor().filter(function(a){var k=normNome(a.nome);if(tem[k]||vistos[k])return false;vistos[k]=1;return true});
+    var vistos={},ativ=atividadesSetor().filter(function(a){var k=normNome(a.nome);if(achaProc(a.proc)||tem[k]||vistos[k])return false;vistos[k]=1;return true});
     var dores=DORES.filter(function(d){return d.dor.trim()&&!achaProc(d.proc)});
     if(!ativ.length&&!dores.length)return;
     var topo=ce('div','arq-sug-topo');topo.appendChild(ce('b',null,'Sugestões para incluir'));
@@ -2783,12 +2830,12 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       }
       ARQSUG.appendChild(g);
     };
-    grupo('Atividades do Canvas',ativ,function(a){return a.nome},function(a){return 'Atividade de '+(a.quem||'alguém do setor')+'. Clique para incluir como processo.'},function(){});
+    grupo('Atividades do Canvas sem processo',ativ,function(a){return a.nome},function(a){return 'Atividade de '+(a.quem||'alguém do setor')+'. Clique para incluir como processo (a atividade fica ligada a ele).'},function(a,p){var k=normNome(a.nome);atividadesSetor().forEach(function(x){if(!achaProc(x.proc)&&normNome(x.nome)===k)x.ref.proc=p.id})});
     grupo('Dores sem processo',dores,function(d){return d.dor.trim()},function(){return 'Dor do Diagnóstico. Clique para incluir como processo e ligar a dor a ele.'},function(d,p){var a=iniId(d);d.proc=p.id;religarDor(d,a)});
   }
 
   /* --- Passos do Ativar calculados a partir das atividades e da arquitetura (entram depois de "Escolher a área") --- */
-  var PASSOS_ARQ=[['ativ','Levantar as atividades com a responsável da área (reunião e formulário)'],['arq','Desenhar a arquitetura de processos'],['arqval','Validar a arquitetura com a dona do setor']];
+  var PASSOS_ARQ=[['arq','Desenhar a arquitetura de processos com a responsável da área (reunião e formulário de atividades)'],['arqval','Validar a arquitetura com a dona do setor'],['ativ','Ligar as atividades de cada pessoa aos processos (Canvas da pessoa)']];
   (function(){
     var ra=document.querySelector('[data-passo="area"]');if(!ra)return;
     var ant=ra;
@@ -2807,9 +2854,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function ligarArq(){
     var at=atividadesSetor(),quem={};at.forEach(function(a){quem[a.quem]=1});
     var np=arqProcs().length,nm=ARQ.macros.length,semProc=ARQ.macros.filter(function(m){return !m.procs.length}).length;
-    passoArq('ativ',at.length>=3?'c':(at.length||np>=3?'p':'f'),
-      at.length?at.length+(at.length===1?' atividade registrada':' atividades registradas')+' no Canvas ('+Object.keys(quem).length+(Object.keys(quem).length===1?' pessoa':' pessoas')+').'
-               :(np>=3?'Arquitetura montada sem atividades no Canvas das pessoas.':'Nenhuma atividade no Canvas das pessoas. Use o roteiro do formulário de atividades.'));
+    var lig=at.filter(function(a){return achaProc(a.proc)}).length,nq=Object.keys(quem).length;
+    passoArq('ativ',!np||!at.length?'f':(lig===at.length?'c':'p'),
+      !np?'Desenhe a arquitetura primeiro; depois ligue as atividades de cada pessoa aos processos.'
+      :!at.length?'Nenhuma atividade no Canvas das pessoas. Abra o Canvas de cada pessoa em Pessoas do setor.'
+      :lig+' de '+at.length+(at.length===1?' atividade ligada':' atividades ligadas')+' a um processo ('+nq+(nq===1?' pessoa':' pessoas')+').'+(lig<at.length?' Ligue as que faltam no Canvas ou inclua-as como processo nas sugestões.':''));
     passoArq('arq',nm&&!semProc&&np>=3?'c':(nm?'p':'f'),
       nm?nm+(nm===1?' macroprocesso e ':' macroprocessos e ')+np+(np===1?' processo':' processos')+(semProc?'; '+semProc+' sem processo.':np<3?'; poucos processos ainda.':'.'):'Nenhum macroprocesso desenhado.');
     passoArq('arqval',arqValida()?'c':(ARQ.validada?'p':'f'),
