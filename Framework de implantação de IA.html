@@ -180,6 +180,8 @@ button.case-box:hover{background:var(--color-hover)}
 .pj-chk{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:400!important}
 .pj-msg{color:var(--bad);font-size:12px;min-height:1em;margin:0}
 .pj-botoes{display:flex;justify-content:flex-end;gap:8px}
+.pj-excluir{margin-right:auto;color:var(--bad)}
+.pj__acao{display:flex;gap:6px}
 @media (max-width:600px){.pj-tipos{grid-template-columns:1fr}}
 .page__eyebrow{font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-muted);margin-bottom:var(--space-1)}
 .page__title{font-size:var(--text-xl);font-weight:600;margin-bottom:var(--space-2);line-height:1.25}
@@ -1332,7 +1334,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
 
   <dialog class="matriz-dlg pj-dlg" id="pj-dlg" aria-labelledby="pj-titulo">
     <div class="matriz-topo">
-      <div><h2 id="pj-titulo">Novo projeto</h2><p class="matriz-sub">O projeto começa no Ativar. As pessoas do setor e as metas são da área: um projeto novo numa área existente já as encontra.</p></div>
+      <div><h2 id="pj-titulo">Novo projeto</h2><p class="matriz-sub" data-pj-sub>O projeto começa no Ativar. As pessoas do setor e as metas são da área: um projeto novo numa área existente já as encontra.</p></div>
       <button type="button" class="icon-btn" data-pj-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
     </div>
     <form class="pj-form" data-pj-form novalidate>
@@ -1346,7 +1348,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       <label data-pj-dor hidden>Dor que o projeto vai resolver<input type="text" name="dor" autocomplete="off" placeholder="Ex.: Emissão de notas fiscais atrasada"></label>
       <label class="pj-chk" data-pj-urg hidden><input type="checkbox" name="urgente" checked>Urgente</label>
       <p class="pj-msg" data-pj-msg role="alert"></p>
-      <div class="pj-botoes"><button type="button" class="btn" data-pj-cancelar>Cancelar</button><button type="submit" class="btn btn--primary">Criar e abrir</button></div>
+      <div class="pj-botoes"><button type="button" class="btn pj-excluir" data-pj-excluir hidden>Excluir projeto</button><button type="button" class="btn" data-pj-cancelar>Cancelar</button><button type="submit" class="btn btn--primary" data-pj-ok>Criar e abrir</button></div>
     </form>
   </dialog>
   <dialog class="matriz-dlg dor-dlg" id="dor-dlg" aria-labelledby="dor-titulo">
@@ -3660,7 +3662,8 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   }
   function mesclarIndice(ix){
     if(!ix||!Array.isArray(ix.projetos))return;
-    ix.projetos.forEach(function(q){if(q&&q.id&&!achaProj(q.id))PROJ.lista.push(q)});
+    var exc=PROJ.excluidos||[];
+    ix.projetos.forEach(function(q){if(q&&q.id&&!achaProj(q.id)&&exc.indexOf(q.id)<0)PROJ.lista.push(q)});
     salvarProj();mostrarProj();desenharProjetos();
   }
   function pastaArea(criar){
@@ -4435,7 +4438,8 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     window.addEventListener('hashchange',function(){if(location.hash==='#/report')desenhar()});
     if(location.hash==='#/report')setTimeout(desenhar,0);
   })();
-  /* ===== Tela Projetos: lista por área, abrir e cadastrar ===== */
+  /* ===== Tela Projetos: lista por área, abrir, cadastrar e editar ===== */
+  var EDITAR_PROJ=null;
   function fmtData(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
   function desenharProjetos(){
     var box=document.querySelector('[data-proj-lista]');if(!box)return;
@@ -4452,7 +4456,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
           var chips='<div class="pj__chips">'+(atual?'<span class="pj__chip atual">Aberto</span>':'')+
             '<span class="pj__chip'+(p.tipo==='direcionado'?' dir':'')+'">'+(p.tipo==='direcionado'?'Direcionado':'Ciclo da área')+'</span>'+
             (p.urgente?'<span class="pj__chip urg">Urgente</span>':'')+'</div>';
-          c.innerHTML=chips+'<h3 class="pj__nome"></h3><div class="pj__meta"></div><div class="pj__acao"><button type="button" class="btn btn--pequeno"></button></div>';
+          c.innerHTML=chips+'<h3 class="pj__nome"></h3><div class="pj__meta"></div><div class="pj__acao"><button type="button" class="btn btn--pequeno"></button><button type="button" class="btn btn--pequeno" data-pj-editar>Editar</button></div>';
           var nm=c.querySelector('.pj__nome');nm.textContent=nomeProj(p);if(!(p.nome&&p.nome.trim())){nm.classList.add('sem');nm.title='Sem nome: defina no termo de abertura (Ativar)'}
           var r=p.resumo||{},meta=[];
           meta.push('Etapa: '+(r.etapa||'Ativar'));
@@ -4461,6 +4465,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
           c.querySelector('.pj__meta').textContent=meta.join(' · ');
           var b=c.querySelector('button');b.textContent=atual?'Continuar':'Abrir';
           b.addEventListener('click',function(){abrirProjeto(p.id)});
+          c.querySelector('[data-pj-editar]').addEventListener('click',function(){if(EDITAR_PROJ)EDITAR_PROJ(p.id)});
           g.appendChild(c);
         });
     });
@@ -4512,9 +4517,68 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       dlg.querySelector('[data-pj-nome-dica]').textContent=dir?'Obrigatório no projeto direcionado.':'Opcional: pode ser definido depois no termo de abertura.';
     }
     [].forEach.call(f.elements.tipo,function(r){r.addEventListener('change',ajustar)});
-    btn.addEventListener('click',function(){f.reset();msg.textContent='';f.elements.area.value=projAtual().area||'';ajustar();dlg.showModal();f.elements.area.focus()});
+    var EDIT_ID=null,tit=dlg.querySelector('#pj-titulo'),sub=dlg.querySelector('[data-pj-sub]'),ok=dlg.querySelector('[data-pj-ok]'),bx=dlg.querySelector('[data-pj-excluir]');
+    var SUB_NOVO=sub.textContent;
+    function modo(id){
+      EDIT_ID=id;f.reset();msg.textContent='';
+      tit.textContent=id?'Editar projeto':'Novo projeto';ok.textContent=id?'Salvar':'Criar e abrir';bx.hidden=!id;
+      sub.textContent=id?'Mudar a área leva o projeto para a lista dela e passa a usar as pessoas e metas dessa área.':SUB_NOVO;
+    }
+    btn.addEventListener('click',function(){modo(null);f.elements.area.value=projAtual().area||'';ajustar();dlg.showModal();f.elements.area.focus()});
+    EDITAR_PROJ=function(id){
+      var p=achaProj(id);if(!p)return;
+      modo(id);
+      f.querySelector('input[name=tipo][value="'+(p.tipo==='direcionado'?'direcionado':'ciclo')+'"]').checked=true;
+      f.elements.area.value=p.area||'';f.elements.nome.value=p.nome||'';f.elements.dor.value=p.dor||'';f.elements.urgente.checked=!!p.urgente;
+      ajustar();dlg.showModal();f.elements.nome.focus();
+    };
+    /* muda o estado guardado de outro projeto (navegador e, com a pasta conectada, o arquivo dele) */
+    function mexerEstado(id,fn){
+      try{var st=JSON.parse(localStorage.getItem(chaveProj(id))||'null');if(st){fn(st);localStorage.setItem(chaveProj(id),JSON.stringify(st))}}catch(e){}
+      if(!pasta||!pastaOk)return Promise.resolve();
+      var fh=pastaProjeto(false,id).then(function(d){return d.getFileHandle('dados.json')});
+      return lerJSON(fh).then(function(d){if(d&&d.estado){fn(d.estado);return escrever(fh,JSON.stringify(d,null,2)+'\n')}}).catch(function(){});
+    }
+    function aplicarTextos(st,nome,area){
+      st.x=st.x||{};st.x.termo=Object.assign({},st.x.termo||{},{nome:nome});
+      var ia=EDIT.indexOf(document.querySelector('[data-liga="area"]'));if(ia>=0&&st.t&&st.t.length===EDIT.length)st.t[ia]=area;
+    }
+    function salvarEdicao(){
+      var el=f.elements,p=achaProj(EDIT_ID),dir=tipo()==='direcionado',area=el.area.value.trim(),nome=el.nome.value.trim(),dor=el.dor.value.trim();
+      if(!area){msg.textContent='Informe a área.';el.area.focus();return}
+      if(dir&&!nome){msg.textContent='Dê um nome ao projeto direcionado.';el.nome.focus();return}
+      var mudouArea=area!==p.area;
+      p.nome=nome;p.area=area;p.tipo=dir?'direcionado':'ciclo';p.urgente=dir&&el.urgente.checked;
+      if(dir&&dor)p.dor=dor;else delete p.dor;
+      salvarProj();dlg.close();
+      if(p.id===PROJ.atual){
+        TERMO.nome=nome;mostrarTermoProg();
+        var dd=document.querySelector('[data-liga="area"]');if(dd&&mudouArea){dd.textContent=area;fixNa(dd);if(typeof ligarPasso==='function')ligarPasso(dd)}
+        save();
+        /* a área define de onde vêm as pessoas do setor: recarrega para trocar */
+        if(mudouArea){clearTimeout(timerArq);(pasta&&pastaOk?gravarArquivo(montarJSON(estadoAtual())):Promise.resolve()).then(function(){location.reload()})}
+        else{desenharProjetos();gravarIndice()}
+      }else{
+        mexerEstado(p.id,function(st){aplicarTextos(st,nome,area)}).then(gravarIndice);
+        mostrarProj();desenharProjetos();
+      }
+      say('Projeto atualizado.');
+    }
+    bx.addEventListener('click',function(){
+      var p=achaProj(EDIT_ID);if(!p)return;
+      if(PROJ.lista.length<2){msg.textContent='Este é o único projeto: cadastre outro antes de excluir.';return}
+      if(!confirm('Excluir o projeto "'+nomeProj(p)+'"?\n\nEle sai da lista e deste navegador. Na pasta do projeto, a pasta projetos/'+p.id+' continua no disco.'))return;
+      PROJ.lista.splice(PROJ.lista.indexOf(p),1);
+      PROJ.excluidos=(PROJ.excluidos||[]).concat(p.id);
+      try{localStorage.removeItem(chaveProj(p.id))}catch(e){}
+      var atual=p.id===PROJ.atual;
+      if(atual){clearTimeout(timerArq);PROJ.atual=PROJ.lista[0].id}
+      salvarProj();dlg.close();
+      gravarIndice().then(function(){if(atual){location.hash='#/projetos';location.reload()}else{desenharProjetos();say('Projeto excluído.')}});
+    });
     f.addEventListener('submit',function(ev){
       ev.preventDefault();
+      if(EDIT_ID){salvarEdicao();return}
       var el=f.elements,dir=tipo()==='direcionado',area=el.area.value.trim(),nome=el.nome.value.trim(),dor=el.dor.value.trim();
       if(!area){msg.textContent='Informe a área.';el.area.focus();return}
       if(dir&&!nome){msg.textContent='Dê um nome ao projeto direcionado.';el.nome.focus();return}
