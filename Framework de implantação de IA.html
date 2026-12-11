@@ -115,6 +115,8 @@ button.case-box:hover{background:var(--color-hover)}
 .page__head .page__subtitle{margin-bottom:0}
 .page__head + *{margin-top:var(--space-6)}
 .section-title{font-size:16px;font-weight:600;display:flex;align-items:center;gap:var(--space-2);margin:var(--space-6) 0 var(--space-3)}
+.section-title--sub{margin-bottom:var(--space-1)}
+.section-sub{font-size:var(--text-sm);color:var(--color-text-muted);margin:0 0 var(--space-3)}
 
 .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--radius-md);font-size:var(--text-sm);border:1px solid var(--color-border);background:var(--color-bg);white-space:nowrap}
 .btn:hover{background:var(--color-hover)}
@@ -268,7 +270,11 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .dd-marco-rot text{font-size:11px;font-weight:600;letter-spacing:.04em;fill:var(--color-text-muted);text-anchor:middle}
 .dd-perg{display:grid;grid-template-columns:31% 1fr;gap:24px;margin-top:6px;font-size:var(--text-base,15px);line-height:1.45;color:var(--color-text)}
 .dd-perg__o{text-align:center}
-@media (max-width:700px){.dd-perg{grid-template-columns:1fr;gap:8px}.dd-perg__o{text-align:left}.dd-rot text{font-size:16px}}
+.dd-base{display:grid;grid-template-columns:3fr 2fr;gap:24px;margin-top:16px;padding-top:12px;border-top:1px solid var(--color-border)}
+.dd-base__tit{display:inline-block;font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--color-text);padding:0 12px 3px 0;border-bottom:2px solid var(--color-brand);margin-bottom:6px}
+.dd-base__lista{list-style:none;margin:0;padding:0;font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.02em;color:var(--color-text-muted);line-height:1.8}
+.dd-base__lista--2{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);column-gap:20px;justify-content:start}
+@media (max-width:700px){.dd-base{grid-template-columns:1fr;gap:12px}.dd-perg{grid-template-columns:1fr;gap:8px}.dd-perg__o{text-align:left}.dd-rot text{font-size:16px}}
 .cv__corpo .legenda-escala{margin:8px 0 0;font-size:11px;line-height:1.6;color:var(--color-text-muted)}
 .legenda-escala b{color:var(--color-text);font-weight:600;margin-right:2px}
 .legenda-escala .sep{margin:0 8px;opacity:.4}
@@ -330,6 +336,69 @@ tr:hover .dor-del,.dor-del:focus-visible{opacity:1}
 .esc-topo .dec__rot{font-size:var(--text-sm)}
 .esc-topo .cv__dica{flex-basis:100%}
 .esc-pdf{margin-left:auto}
+.esc-ajuda{width:30px;height:30px;border:1px solid var(--color-border);border-radius:50%;font-weight:700;font-size:15px;background:var(--color-surface);cursor:pointer}
+.esc-ajuda:hover{color:var(--color-text)}
+.dor-dlg{width:min(620px,94vw)}
+.obs-dor{margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--color-border)}
+.ini{margin-top:var(--space-3)}
+.ini th{text-align:left;font-size:11px;font-weight:600;color:var(--color-text-muted);padding:6px 8px;border-bottom:1px solid var(--color-border)}
+.ini td{padding:8px;border-bottom:1px solid var(--color-border);vertical-align:middle}
+.ini tr.ini-dec td{background:var(--color-surface-2,rgba(0,0,0,.04));font-weight:600}
+.ini .ini-acao{text-align:right;white-space:nowrap}
+.ini .ini-num{font-variant-numeric:tabular-nums}
+.ini-sit{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--color-border);color:var(--color-text-muted);white-space:nowrap}
+.ini-sit[data-s="ok"]{border-color:var(--ok);color:var(--ok)}
+.ini-sit[data-s="and"]{border-color:var(--warn);color:var(--warn)}
+.ini-sit[data-s="par"]{border-color:var(--bad);color:var(--bad)}
+button.ini-sit{font:inherit;font-size:11px;background:transparent;cursor:pointer}
+button.ini-sit:hover{border-color:var(--color-text-muted)}
+button.ini-sit::after{content:"▾";margin-left:4px;font-size:9px;opacity:.7}
+.ini-sit[data-s="parado"]{border-color:var(--bad);background:var(--bad);color:#fff}
+.ini-imp{display:block;font-size:11px;font-weight:400;color:var(--bad);margin-top:2px;max-width:420px}
+.ini-imp em{font-style:normal;font-weight:600}
+.sit-menu{position:absolute;z-index:50;min-width:200px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);box-shadow:0 8px 24px rgba(0,0,0,.15);padding:4px;display:grid}
+.sit-menu[hidden]{display:none}
+.sit-menu button{text-align:left;padding:6px 10px;border-radius:4px;font-size:13px;display:grid;background:none;border:0;cursor:pointer;color:var(--color-text)}
+.sit-menu button:hover,.sit-menu button:focus{background:rgba(0,0,0,.06)}
+.sit-menu button span{font-size:11px;color:var(--color-text-muted)}
+.sit-menu button.on{font-weight:600}
+.imp-corpo{padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.imp-larga{grid-column:1/-1}
+.imp-campo{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--color-text-muted)}
+.imp-campo b{color:var(--bad)}
+.imp-campo input,.imp-campo textarea{font:inherit;font-size:14px;font-weight:400;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:7px 9px;resize:vertical}
+.imp-campo input:focus,.imp-campo textarea:focus{outline:2px solid var(--color-focus);outline-offset:0}
+.imp-hist{font-size:12px;color:var(--color-text-muted);border-top:1px solid var(--color-border);padding-top:10px}
+.imp-hist h4{margin:0 0 6px;font-size:12px;color:var(--color-text)}
+.imp-hist ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.imp-rodape{display:flex;align-items:center;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--color-border)}
+.imp-msg{margin-right:auto;font-size:12px;color:var(--bad)}
+.imp-destravar{color:var(--ok);border-color:var(--ok)}
+.ini-rk{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--color-text-muted)}
+.ini-rk[data-r="Baixo"]{background:var(--ok)}.ini-rk[data-r="Médio"]{background:var(--warn)}.ini-rk[data-r="Alto"]{background:var(--bad)}
+.leg-ajuda{display:inline-grid;width:20px;height:20px;font-size:12px;margin-left:8px;vertical-align:middle;color:var(--color-text-muted)}
+.leg-dlg{width:min(760px,94vw)}
+.fluxo-dlg{width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;border:0;border-radius:0;display:none;flex-direction:column}
+.fluxo-dlg[open]{display:flex}
+.fluxo-corpo{flex:1;overflow:auto;padding:20px;--esc-lh:110px}
+.fluxo-corpo .esc-col{flex-basis:200px;min-width:200px}
+.esc-saude .saude-ajuda{margin-left:0}
+.saude-corpo dt{display:flex;align-items:center;gap:8px}
+.saude-corpo dd b{color:var(--color-text)}
+.leg-corpo{padding:8px 20px 20px;overflow:auto;max-height:calc(92vh - 90px)}
+.leg-corpo section{padding:12px 0;border-bottom:1px solid var(--color-border)}
+.leg-corpo h3{margin:0 0 4px;font-size:15px}
+.leg-corpo h3 span{font-weight:400;font-size:13px;color:var(--color-text-muted);margin-left:6px}
+.leg-corpo p{margin:0 0 8px;font-size:13px;color:var(--color-text-muted)}
+.leg-corpo dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:0;font-size:13px}
+.leg-corpo dt{font-weight:600}
+.leg-corpo dd{margin:0}
+.leg-corpo i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.leg-corpo .r-b{background:var(--ok)}.leg-corpo .r-m{background:var(--warn)}.leg-corpo .r-a{background:var(--bad)}
+.leg-corpo .leg-dica{margin:12px 0 0;color:var(--color-text)}
+.dor-corpo{padding:16px 20px 22px;display:grid;gap:8px}
+.dor-desc{min-height:90px;line-height:1.55;white-space:pre-wrap}
+.dor-desc:empty::before{content:attr(data-ph);color:var(--color-text-muted)}
 .esc{display:flex;flex-direction:column;gap:10px}
 .esc-bl{display:grid;gap:1px;background:var(--esc-l);border:1px solid var(--esc-l);border-radius:var(--radius-md);overflow:hidden}
 .esc-bl > *{background:var(--color-bg);min-width:0}
@@ -638,7 +707,8 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         <div class="stat stat--f"><div class="stat__label">Faltando</div><div class="stat__value" id="nf">7</div></div>
       </div>
 
-      <h2 class="section-title">Do problema à solução</h2>
+      <h2 class="section-title section-title--sub">Método Do Problema à Solução</h2>
+      <p class="section-sub">Inspirado no Double Diamond (Design Council)</p>
       <figure class="dd">
         <svg class="dd-svg" viewBox="0 0 1000 270" role="img" aria-label="Duplo diamante: desafio e imersão definem o que melhorar; solução, experimentação, implantação e estabilização definem como melhorar">
           <g class="dd-forma">
@@ -653,6 +723,22 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
           <div class="dd-perg__o"><b>O QUE</b> precisa ser melhorado?</div>
           <div class="dd-perg__como"><b>COMO</b> vamos melhorar? Com <b>QUAIS SOLUÇÕES</b> propostas? E em qual <b>ORDEM DE PRIORIDADE</b>?</div>
         </figcaption>
+        <div class="dd-base">
+          <div class="dd-base__col">
+            <div class="dd-base__tit">Princípios</div>
+            <ul class="dd-base__lista dd-base__lista--2">
+              <li>Visão ponta a ponta</li><li>Entregas contínuas</li><li>Orientações para ganhos</li><li>Método orientado ao desafio</li>
+              <li>Decisões orientadas por fatos e dados</li><li>Soluções exequíveis e práticas</li><li>Mão na massa</li>
+            </ul>
+          </div>
+          <div class="dd-base__col">
+            <div class="dd-base__tit">Fontes de inspiração</div>
+            <ul class="dd-base__lista dd-base__lista--2">
+              <li>BPM</li><li>Lean</li><li>Six Sigma</li><li>Analytics</li>
+              <li>Design Thinking</li><li>Agile</li><li>Change Management</li>
+            </ul>
+          </div>
+        </div>
       </figure>
 
       <h2 class="section-title">Etapas</h2>
@@ -716,12 +802,12 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       </div>
       <div class="card info-larga"><h3>Dados do exemplo</h3>
         <div class="cv-dois">
-          <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pergunta"/></svg><span>Pergunta feita</span></div>
+          <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pergunta"/></svg><span>Perguntas</span></div>
             <div class="cv__corpo"><p>Qual tarefa você repete toda semana que mais consome tempo ou gera retrabalho?</p>
               <table class="perguntas"><tbody data-perguntas></tbody></table>
               <button type="button" class="btn btn--pequeno dor-add" data-pergunta-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar pergunta</button>
             </div></div>
-          <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pessoas"/></svg><span>Pessoas entrevistadas</span></div>
+          <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pessoas"/></svg><span>Stakeholders</span></div>
             <div class="cv__corpo"><span class="cv__dica">Quem foi ouvido e a função de cada um. O ideal é o dono e mais 3 a 5 pessoas.</span>
               <table class="pessoas"><thead><tr><th>Nome</th><th>Função</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead><tbody data-pessoas></tbody></table>
               <div class="pessoas-add"><select class="dec__sel" data-pessoa-setor aria-label="Adicionar uma pessoa do setor cadastrada no Ativar"></select>
@@ -735,7 +821,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
               <tbody data-dores></tbody>
             </table>
             <button type="button" class="btn btn--pequeno dor-add" data-dor-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar dor</button>
-            <p class="legenda-escala"><b>Impacto</b> 1 pouco · 2 algum · 3 grande · 4 muito grande<span class="sep">|</span><b>Esforço</b> 1 dias · 2 semanas · 3 1–2 meses · 4 meses<span class="sep">|</span><b>Risco</b> (se a IA errar) <i class="r-b"></i>Baixo: fácil corrigir · <i class="r-m"></i>Médio: retrabalho/dinheiro · <i class="r-a"></i>Alto: cliente, fiscal ou caixa</p>
+            <p class="legenda-escala"><b>Impacto</b> 1 pouco · 2 algum · 3 grande · 4 muito grande<span class="sep">|</span><b>Esforço</b> 1 dias · 2 semanas · 3 1–2 meses · 4 meses<span class="sep">|</span><b>Risco</b> (se a IA errar) <i class="r-b"></i>Baixo: fácil corrigir · <i class="r-m"></i>Médio: retrabalho/dinheiro · <i class="r-a"></i>Alto: cliente, fiscal ou caixa<button type="button" class="icon-btn esc-ajuda leg-ajuda" data-leg-ajuda aria-label="Como preencher Impacto, Esforço e Risco" title="Como preencher Impacto, Esforço e Risco">?</button></p>
           </div></div>
         <div class="cv cv--larga"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-dados"/></svg><span>Inventário de dados</span></div>
           <div class="cv__corpo"><span class="cv__dica">Para cada dor, o dado que ela usa, onde ele está e quem cuida dele. Obrigatório para a dor escolhida na Decisão.</span>
@@ -786,15 +872,16 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         <div><div class="page__eyebrow">Etapa 3 de 6</div><h1 class="page__title">Mapeamento AS-IS</h1><p class="page__subtitle goal">Registrar como o trabalho acontece de fato e medir o ponto de partida.</p></div>
         <div class="actions"><a class="btn" href="#/diagnostico"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/redesenho">Próxima etapa<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
-      <div class="card info-larga esc-card"><h3>Diagrama de escopo</h3>
-        <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada a mapear"></select><button type="button" class="btn btn--pequeno esc-pdf" data-esc-pdf title="Abre o diagrama completo para imprimir ou salvar em PDF"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Gerar PDF</button><button type="button" class="btn btn--pequeno" data-esc-bpmn title="Abre no Excalidraw um esboço de fluxo BPMN com raias para a dor escolhida"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 12h20M7 4v16"/><circle cx="10" cy="8" r="1.4"/><rect x="13" y="6.5" width="5" height="3" rx=".6"/><path d="M15.5 14.2l1.8 1.8-1.8 1.8-1.8-1.8z"/></svg>Fluxo BPMN</button><span class="cv__dica">Escolha a dor do Diagnóstico e preencha o canvas do processo. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
+      <div class="card info-larga esc-card" data-esc-card data-ini-alvo="asis"><h3>Diagrama de escopo</h3>
+        <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada a mapear"></select><button type="button" class="btn btn--pequeno esc-pdf" data-esc-pdf title="Abre o diagrama completo para imprimir ou salvar em PDF"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Gerar PDF</button><button type="button" class="btn btn--pequeno" data-esc-bpmn title="Abre no Excalidraw um esboço de fluxo BPMN com raias para a dor escolhida"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 12h20M7 4v16"/><circle cx="10" cy="8" r="1.4"/><rect x="13" y="6.5" width="5" height="3" rx=".6"/><path d="M15.5 14.2l1.8 1.8-1.8 1.8-1.8-1.8z"/></svg>Fluxo BPMN</button><button type="button" class="btn btn--pequeno" data-esc-cheia title="Abre o fluxo em tela cheia para visualizar e editar melhor"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tela cheia</button><button type="button" class="icon-btn esc-ajuda" data-esc-ajuda aria-label="Sobre esta dor" title="Sobre esta dor">?</button><span class="cv__dica">Escolha a dor do Diagnóstico e preencha o canvas do processo. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
         <div class="esc" data-esc></div>
+        <div class="obs-dor"><h3>Observações do mapeamento</h3>
+          <div class="obs" data-obs></div>
+        </div>
       </div>
       <div class="cols">
         <div class="col">
-          <div class="card" data-obs-card><h3>Dados do exemplo</h3>
-            <div class="obs" data-obs></div>
-          </div>
+          <div class="card" data-obs-card hidden></div> <!-- marcador vazio: as observações agora ficam no diagrama de cada dor (mantido para não deslocar os textos salvos) -->
           <div><h3>Saídas da etapa</h3>
           <ul class="rows">
             <li class="row" data-k="c"><span class="chip c">Coberto</span><div><b>Entregável: mapa AS-IS e baseline</b><span class="n">Lista de 6 passos e 3 números de baseline.</span></div></li>
@@ -825,7 +912,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         <div><div class="page__eyebrow">Etapa 4 de 6</div><h1 class="page__title">Redesenho TO-BE</h1><p class="page__subtitle goal">Simplificar o processo e decidir o que é regra, o que é IA e o que é pessoa.</p></div>
         <div class="actions"><a class="btn" href="#/mapeamento"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/implementacao">Próxima etapa<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
-      <div class="card info-larga esc-card" data-cv-card="tobe"><h3>Canvas do TO-BE</h3>
+      <div class="card info-larga esc-card" data-cv-card="tobe" data-ini-alvo="tobe"><h3>Canvas do TO-BE</h3>
         <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada a redesenhar"></select><span class="cv__dica">A mesma dor do Mapeamento. Dê um destino a cada etapa do AS-IS, monte o fluxo novo (quem faz e onde a pessoa revisa), defina KPIs com meta e teste no papel. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
         <div class="esc" data-cv="tobe"></div>
       </div>
@@ -874,7 +961,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         <div><div class="page__eyebrow">Etapa 5 de 6</div><h1 class="page__title">Implementação</h1><p class="page__subtitle goal">Pôr o novo processo para rodar em um piloto, com revisão e treinamento.</p></div>
         <div class="actions"><a class="btn" href="#/redesenho"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/monitoramento">Próxima etapa<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
-      <div class="card info-larga esc-card" data-cv-card="impl"><h3>Canvas do piloto</h3>
+      <div class="card info-larga esc-card" data-cv-card="impl" data-ini-alvo="impl"><h3>Canvas do piloto</h3>
         <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada em piloto"></select><span class="cv__dica">Ferramenta, ciclos do piloto, log de correções, treinamento e avaliação contra o baseline. Os KPIs vêm do TO-BE. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
         <div class="esc" data-cv="impl"></div>
       </div>
@@ -921,7 +1008,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
         <div><div class="page__eyebrow">Etapa 6 de 6</div><h1 class="page__title">Monitoramento</h1><p class="page__subtitle goal">Acompanhar os KPIs, aprender com as correções e decidir o que fazer a seguir.</p></div>
         <div class="actions"><a class="btn" href="#/implementacao"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/">Visão geral<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
-      <div class="card info-larga esc-card" data-cv-card="mon"><h3>Canvas do monitoramento</h3>
+      <div class="card info-larga esc-card" data-cv-card="mon" data-ini-alvo="mon"><h3>Canvas do monitoramento</h3>
         <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada em monitoramento"></select><span class="cv__dica">Painel de KPIs mês a mês, rotina de revisão, correções, manutenção e a decisão. Os KPIs vêm do TO-BE. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
         <div class="esc" data-cv="mon"></div>
       </div>
@@ -990,6 +1077,109 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     </section>
   </main>
 
+  <dialog class="matriz-dlg dor-dlg" id="dor-dlg" aria-labelledby="dor-titulo">
+    <div class="matriz-topo">
+      <h2 id="dor-titulo" data-dor-titulo></h2>
+      <button type="button" class="icon-btn" data-fechar-dor aria-label="Fechar" title="Fechar"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="dor-corpo">
+      <span class="dec__rot">Descrição</span>
+      <div class="cv__texto dor-desc" contenteditable="plaintext-only" data-dor-desc aria-label="Descrição da dor" data-ph="Descreva o processo desta dor..."></div>
+    </div>
+  </dialog>
+  <dialog class="matriz-dlg dor-dlg leg-dlg" id="leg-dlg" aria-labelledby="leg-titulo">
+    <div class="matriz-topo">
+      <div><h2 id="leg-titulo">Como dar nota a cada dor</h2><p class="matriz-sub">Compare as dores entre si. A nota não precisa ser exata: serve para ordenar o que atacar primeiro.</p></div>
+      <button type="button" class="icon-btn" data-fechar-leg aria-label="Fechar" title="Fechar"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="leg-corpo">
+      <section>
+        <h3>Impacto <span>quanto a empresa ganha se a dor for resolvida</span></h3>
+        <p>Pense em horas poupadas, erros evitados, dinheiro que entra mais rápido e decisões melhores. Quanto maior, melhor.</p>
+        <dl>
+          <dt>1 · Pouco</dt><dd>Incômodo pequeno. Poucas horas por mês, ninguém de fora percebe.</dd>
+          <dt>2 · Algum</dt><dd>Ganho visível para a equipe, mas não muda o resultado do mês.</dd>
+          <dt>3 · Grande</dt><dd>Libera muitas horas ou reduz erros que custam dinheiro ou retrabalho.</dd>
+          <dt>4 · Muito grande</dt><dd>Mexe no resultado do negócio: fechar o mês mais cedo, receber mais rápido, atender o cliente no mesmo dia.</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>Esforço <span>quanto tempo leva para colocar a solução de pé</span></h3>
+        <p>Conte desde organizar os dados até a equipe usar no dia a dia. Quanto menor, melhor.</p>
+        <dl>
+          <dt>1 · Dias</dt><dd>Regra clara e dado pronto. Uma ferramenta pronta resolve.</dd>
+          <dt>2 · Semanas</dt><dd>Precisa ajustar planilhas, integrar um sistema ou testar alguns ciclos.</dd>
+          <dt>3 · 1–2 meses</dt><dd>Dados espalhados ou regra com exceções. Exige mapear e limpar antes.</dd>
+          <dt>4 · Meses</dt><dd>Muitos sistemas, regra pouco clara ou mudança grande na rotina das pessoas.</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>Risco <span>o que acontece se a IA errar</span></h3>
+        <p>Não é a chance de errar, e sim o tamanho do estrago quando o erro escapa. Quanto menor, melhor.</p>
+        <dl>
+          <dt><i class="r-b"></i>Baixo</dt><dd>O erro aparece logo e é fácil corrigir. Fica só dentro da equipe.</dd>
+          <dt><i class="r-m"></i>Médio</dt><dd>Gera retrabalho ou perda de dinheiro, mas é pego antes de sair da empresa.</dd>
+          <dt><i class="r-a"></i>Alto</dt><dd>Chega ao cliente, ao fisco ou ao caixa: cobrança errada, nota fiscal errada, pagamento indevido. Exige revisão humana sempre.</dd>
+        </dl>
+      </section>
+      <p class="leg-dica"><b>Ganho rápido:</b> impacto alto (3–4), esforço baixo (1–2) e risco baixo. É por aí que se começa.</p>
+    </div>
+  </dialog>
+  <dialog class="matriz-dlg fluxo-dlg" id="fluxo-dlg" aria-labelledby="fluxo-titulo">
+    <div class="matriz-topo">
+      <div><h2 id="fluxo-titulo">Fluxo do processo (AS-IS)</h2><p class="matriz-sub" data-fluxo-sub>Clique nos textos para editar. As alterações valem também para a página.</p></div>
+      <button type="button" class="icon-btn" data-fechar-fluxo aria-label="Fechar tela cheia" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="fluxo-corpo esc-card"><div class="esc" data-fluxo-corpo></div></div>
+  </dialog>
+  <dialog class="matriz-dlg dor-dlg leg-dlg" id="saude-dlg" aria-labelledby="saude-titulo">
+    <div class="matriz-topo">
+      <div><h2 id="saude-titulo">Health check</h2><p class="matriz-sub">Avalie a saúde de cada etapa, entrada, saída e indicador do processo como ele é hoje. As cores mostram onde estão os gargalos antes de redesenhar.</p></div>
+      <button type="button" class="icon-btn" data-fechar-saude aria-label="Fechar" title="Fechar"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="leg-corpo saude-corpo">
+      <section>
+        <h3>O que cada cor significa</h3>
+        <dl>
+          <dt><span class="esc-dot" data-s="r"></span>Vermelho</dt><dd><b>Problemas críticos que comprometem o desempenho final.</b> Atraso, erro ou retrabalho que afeta o resultado do processo, o cliente ou o caixa. Prioridade no redesenho.</dd>
+          <dt><span class="esc-dot" data-s="y"></span>Amarelo</dt><dd><b>Problemas com impacto moderado.</b> Funciona, mas com esforço manual, ajustes frequentes ou perda de tempo que a equipe absorve.</dd>
+          <dt><span class="esc-dot" data-s="g"></span>Verde</dt><dd><b>Sem problemas relevantes.</b> O ponto funciona bem hoje e não precisa de intervenção agora.</dd>
+          <dt><span class="esc-dot"></span>Sem cor</dt><dd>Ainda não avaliado. Confirme com quem executa antes de dar a cor.</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>Como marcar</h3>
+        <p>Clique na bolinha para mudar. Cada clique avança: sem cor → verde → amarelo → vermelho → sem cor.</p>
+      </section>
+      <p class="leg-dica"><b>Dica:</b> baseie a cor no que as pessoas entrevistadas relataram e nos dados levantados, não em impressão. Os pontos vermelhos tendem a virar as dores atacadas no TO-BE.</p>
+    </div>
+  </dialog>
+  <div class="sit-menu" id="sit-menu" role="menu" hidden>
+    <button type="button" role="menuitem" data-sit-op="auto">Automática<span>calculada pelo canvas</span></button>
+    <button type="button" role="menuitem" data-sit-op="parado">Parado…<span>registrar o impedimento</span></button>
+  </div>
+  <dialog class="matriz-dlg dor-dlg imp-dlg" id="imp-dlg" aria-labelledby="imp-titulo">
+    <form method="dialog" data-imp-form>
+      <div class="matriz-topo">
+        <div><h2 id="imp-titulo">Impedimento</h2><p class="matriz-sub" data-imp-sub></p></div>
+        <button type="button" class="icon-btn" data-imp-fechar aria-label="Fechar" title="Fechar"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="imp-corpo">
+        <label class="imp-campo imp-larga"><span>Motivo do impedimento <b>*</b></span><textarea name="motivo" rows="3" required placeholder="O que está travando? Ex.: TI ainda não liberou acesso ao ERP."></textarea></label>
+        <label class="imp-campo"><span>Quem destrava</span><input name="quem" type="text" placeholder="Pessoa ou área responsável"></label>
+        <label class="imp-campo"><span>Desde quando</span><input name="desde" type="date"></label>
+        <label class="imp-campo"><span>Próximo passo</span><input name="proximo" type="text" placeholder="O que precisa acontecer"></label>
+        <label class="imp-campo"><span>Data para revisar</span><input name="revisar" type="date"></label>
+        <div class="imp-hist imp-larga" data-imp-hist hidden></div>
+      </div>
+      <div class="imp-rodape">
+        <button type="button" class="btn btn--pequeno imp-destravar" data-imp-destravar hidden>Destravar</button>
+        <span class="imp-msg" data-imp-msg></span>
+        <button type="button" class="btn btn--pequeno" data-imp-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn--primary btn--pequeno">Marcar como parado</button>
+      </div>
+    </form>
+  </dialog>
   <!-- Passos do framework: coluna à direita, nas páginas de etapa -->
   <dialog class="matriz-dlg" id="matriz-dlg" aria-labelledby="matriz-titulo">
     <div class="matriz-topo">
@@ -1650,8 +1840,9 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     var r={};
     Object.keys(o&&typeof o==='object'?o:{}).forEach(function(id){
       var e=o[id]||{},n={};
-      ['nome','dono','donoS','objetivo','inicio','resultado'].forEach(function(k){n[k]=sTxt(e[k])});n.donoS=sS(n.donoS);
+      ['nome','dono','donoS','objetivo','inicio','resultado','descricao'].forEach(function(k){n[k]=sTxt(e[k])});n.donoS=sS(n.donoS);
       ELIST.forEach(function(k){n[k]=(Array.isArray(e[k])?e[k]:[]).map(function(i){i=i||{};return {t:sTxt(i.t),s:sS(i.s)}})});
+      n.obs=Array.isArray(e.obs)?e.obs.map(function(i){return {t:sTxt(i&&i.t)}}):null;
       n.etapas=(Array.isArray(e.etapas)?e.etapas:[]).map(function(p){p=p||{};return {nome:sTxt(p.nome),s:sS(p.s),
         ent:(Array.isArray(p.ent)?p.ent:[]).map(function(i){i=i||{};return {doc:sTxt(i.doc),de:sTxt(i.de),s:sS(i.s)}}),
         sai:(Array.isArray(p.sai)?p.sai:[]).map(function(i){i=i||{};return {doc:sTxt(i.doc),para:sTxt(i.para),s:sS(i.s)}})}});
@@ -1660,8 +1851,14 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     return r;
   }
   /* exemplo: a conciliação acompanhada do começo ao fim (Dados do exemplo) */
+  var DESC_CONC='Processo que faz a conciliação dos recebimentos com os títulos a receber por depósito. Pode envolver a soma de diferentes valores, de modo que o robô deve ter capacidade de identificar depósitos que realizam a baixa de mais de um título.';
+  var OBS_PADRAO=[
+    {t:'Caso acompanhado: a conciliação do último mês, do começo ao fim.'},
+    {t:'Baseline de 1 mês: 16 h por mês, 7 erros após o fechamento e 3 re-exportações do ERP.'},
+    {t:'Desperdício: o passo 1 (baixar o extrato) é refeito por causa de PDF ruim.'},
+    {t:'Exceções que geram investigação: pagamento agrupado e valor digitado errado.'}];
   var ESC_EXEMPLO={
-    nome:'Conciliar extrato bancário com o ERP',dono:'',donoS:'y',
+    nome:'Conciliar extrato bancário com o ERP',dono:'',donoS:'y',descricao:DESC_CONC,obs:OBS_PADRAO,
     objetivo:'Garantir que o saldo do banco bata com os lançamentos do ERP, para fechar o mês com números confiáveis.',
     clientes:[{t:'Dono da empresa',s:'y'},{t:'Contabilidade',s:'g'}],
     indicadores:[{t:'Horas por mês na conciliação (hoje 16 h)',s:'r'},{t:'Erros achados após o fechamento (hoje 7)',s:'r'},{t:'Re-exportações do ERP (hoje 3)',s:'y'}],
@@ -1688,7 +1885,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       objetivo:d.ret.trim()?'Retorno esperado: '+d.ret.trim():'',
       executores:uniq(inv.map(function(v){return v.resp.trim()})).map(function(t){return {t:t}}),
       sistemas:uniq(inv.map(function(v){return v.dado.trim()})).map(function(t){return {t:t}}),
-      etapas:[{nome:'',ent:[],sai:[]}]}}).x;
+      etapas:[{nome:'',ent:[],sai:[]}],obs:[]}}).x;
   }
   var ICO={
     nome:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
@@ -1771,9 +1968,184 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     var fora=!!(d&&dec&&dec.id!==d.id);
     [].slice.call(document.querySelectorAll('[data-esc-dica]')).forEach(function(av){av.hidden=!fora;av.textContent=fora?'Esta não é a dor escolhida na Decisão ('+(dec.dor.trim()||'sem nome')+').':''});
   }
+  /* ===== Mapeamento: lista de iniciativas (todas as dores) e abertura do diagrama de escopo de cada uma ===== */
+  /* ===== Lista de iniciativas (todas as dores) no topo do Mapeamento, Redesenho, Implementação e Monitoramento.
+     A lista aparece ao entrar na etapa; "Abrir" escolhe a dor e mostra o diagrama/canvas dela; "Todas as dores" volta. ===== */
+  var contaS=function(a,f){return a.filter(f).length};
+  var nomeados=function(a,k){return contaS(a,function(i){return !!String(i[k||'nome']||'').trim()})};
+  function criticosEsc(e){
+    var n=e.donoS==='r'?1:0;
+    ELIST.forEach(function(c){e[c].forEach(function(i){if(i.s==='r')n++})});
+    e.etapas.forEach(function(x){if(x.s==='r')n++;x.ent.concat(x.sai).forEach(function(i){if(i.s==='r')n++})});
+    return n;
+  }
+  var INI_CFG={
+    asis:{pg:'mapeamento',abrir:'Abrir diagrama de escopo',
+      cols:['Etapas mapeadas','Problemas críticos','Observações'],
+      linha:function(d){var e=ESC[d.id];if(!e)return null;var et=nomeados(e.etapas);
+        return {c:[et,criticosEsc(e),e.obs?nomeados(e.obs,'t'):0],sit:et>=3?['ok','Mapeado']:['and','Em andamento']}}},
+    tobe:{pg:'redesenho',abrir:'Abrir canvas do TO-BE',
+      cols:['Etapas TO-BE','KPIs com meta','Testes no papel','Aprovação'],
+      linha:function(d){var t=TOBE[d.id];if(!t)return null;
+        return {c:[nomeados(t.etapas),contaS(t.kpis,function(k){return tem(k.t)&&tem(k.meta)}),nomeados(t.testes,'t'),t.aprovado?'Aprovado':'—'],
+          sit:t.aprovado?['ok','Aprovado']:['and','Em andamento']}}},
+    impl:{pg:'implementacao',abrir:'Abrir canvas do piloto',
+      cols:['Ferramenta','Ciclos','Correções no log','Treinados'],
+      linha:function(d){var m=IMPL[d.id];if(!m)return null;
+        var rot=contaS(m.ciclos,function(c){return c.modo==='rotina'})>0;
+        return {c:[tem(m.ferramenta)?m.ferramenta.trim():'—',nomeados(m.ciclos),nomeados(m.log,'t'),nomeados(m.treinados,'t')],
+          sit:rot?['ok','Em rotina']:['and','Em piloto']}}},
+    mon:{pg:'monitoramento',abrir:'Abrir canvas do monitoramento',
+      cols:['Meses com dados','Correções','Decisão'],
+      linha:function(d){var m=MON[d.id];if(!m)return null;
+        var meses=contaS(m.meses,function(_,i){return Object.keys(m.vals).some(function(k){return tem(m.vals[k][i])})});
+        var dec=rotOpc(DECIDE,m.decisao);
+        return {c:[meses,nomeados(m.correcoes,'t'),dec||'—'],sit:dec?[m.decisao==='parar'?'par':'ok','Decisão: '+dec]:['and','Em acompanhamento']}}}
+  };
+  var INI={};
+  /* Impedimentos: "Parado" marcado à mão, por etapa e por dor. {asis:{d1:{ativo,motivo,quem,desde,proximo,revisar,hist:[...]}}, tobe:{}, ...} */
+  var PARADO={asis:{},tobe:{},impl:{},mon:{}};
+  function copiaParado(o){
+    var r={asis:{},tobe:{},impl:{},mon:{}},ds=function(v){v=sTxt(v);return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:''};
+    Object.keys(r).forEach(function(k){
+      var m=o&&typeof o==='object'&&o[k]&&typeof o[k]==='object'?o[k]:{};
+      Object.keys(m).forEach(function(id){
+        var e=m[id]||{};
+        r[k][id]={ativo:!!e.ativo,motivo:sTxt(e.motivo),quem:sTxt(e.quem),desde:ds(e.desde),proximo:sTxt(e.proximo),revisar:ds(e.revisar),
+          hist:(Array.isArray(e.hist)?e.hist:[]).map(function(h){h=h||{};return {motivo:sTxt(h.motivo),quem:sTxt(h.quem),desde:ds(h.desde),ate:ds(h.ate)}})};
+      });
+    });
+    return r;
+  }
+  var hojeISO=function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  var diaLocal=function(iso){var p=iso.split('-');return new Date(+p[0],p[1]-1,+p[2])};
+  var diasDesde=function(iso){return iso?Math.max(0,Math.round((diaLocal(hojeISO())-diaLocal(iso))/86400000)):0};
+  var dBR=function(iso){return iso?diaLocal(iso).toLocaleDateString('pt-BR'):''};
+  var ETAPA_NOME={asis:'Mapeamento AS-IS',tobe:'Redesenho TO-BE',impl:'Implementação',mon:'Monitoramento'};
+  /* menu do selo (Automática / Parado...) */
+  var SMENU=document.getElementById('sit-menu'),SMENU_ALVO=null;
+  function fecharMenuSit(){if(SMENU){SMENU.hidden=true;SMENU_ALVO=null}}
+  function abrirMenuSit(btn,k,d){
+    var p=PARADO[k][d.id],r=btn.getBoundingClientRect();
+    SMENU_ALVO={k:k,d:d};
+    SMENU.querySelector('[data-sit-op="auto"]').classList.toggle('on',!(p&&p.ativo));
+    SMENU.querySelector('[data-sit-op="parado"]').classList.toggle('on',!!(p&&p.ativo));
+    SMENU.querySelector('[data-sit-op="parado"]').firstChild.textContent=p&&p.ativo?'Ver impedimento…':'Parado…';
+    SMENU.style.left=(r.left+window.scrollX)+'px';SMENU.style.top=(r.bottom+window.scrollY+4)+'px';
+    SMENU.hidden=false;SMENU.querySelector('button').focus();
+  }
+  if(SMENU){
+    SMENU.addEventListener('click',function(ev){
+      var b=ev.target.closest('[data-sit-op]');if(!b||!SMENU_ALVO)return;
+      var a=SMENU_ALVO;fecharMenuSit();
+      if(b.getAttribute('data-sit-op')==='parado')abrirImp(a.k,a.d);
+      else{var p=PARADO[a.k][a.d.id];if(p&&p.ativo)destravar(a.k,a.d.id)}
+    });
+    document.addEventListener('click',function(ev){if(!SMENU.hidden&&!SMENU.contains(ev.target)&&!ev.target.closest('button.ini-sit'))fecharMenuSit()});
+    document.addEventListener('keydown',function(ev){if(ev.key==='Escape')fecharMenuSit()});
+    window.addEventListener('hashchange',fecharMenuSit);
+  }
+  /* janela do impedimento */
+  var IDLG=document.getElementById('imp-dlg'),IFORM=IDLG&&IDLG.querySelector('[data-imp-form]'),IALVO=null;
+  function destravar(k,id){
+    var p=PARADO[k][id];if(!p||!p.ativo)return;
+    p.hist.unshift({motivo:p.motivo,quem:p.quem,desde:p.desde,ate:hojeISO()});
+    p.ativo=false;p.motivo=p.quem=p.desde=p.proximo=p.revisar='';
+    save();desenharIni(k);
+  }
+  function abrirImp(k,d){
+    if(!IDLG)return;
+    IALVO={k:k,d:d};
+    var p=PARADO[k][d.id]||{ativo:false,hist:[]},el=IFORM.elements;
+    IDLG.querySelector('[data-imp-sub]').textContent=(d.dor.trim()||'Dor sem nome')+' · '+ETAPA_NOME[k];
+    el.motivo.value=p.ativo?p.motivo:'';el.quem.value=p.ativo?p.quem:'';el.desde.value=p.ativo&&p.desde?p.desde:hojeISO();
+    el.proximo.value=p.ativo?p.proximo:'';el.revisar.value=p.ativo?p.revisar:'';
+    IDLG.querySelector('[data-imp-destravar]').hidden=!p.ativo;
+    IDLG.querySelector('button[type="submit"]').textContent=p.ativo?'Salvar':'Marcar como parado';
+    IDLG.querySelector('[data-imp-msg]').textContent='';
+    var h=IDLG.querySelector('[data-imp-hist]');h.innerHTML='';h.hidden=!p.hist.length;
+    if(p.hist.length){
+      h.appendChild(mk('h4',null,'Impedimentos anteriores'));var ul=mk('ul');
+      p.hist.forEach(function(x){ul.appendChild(mk('li',null,(x.desde?dBR(x.desde):'?')+' a '+(x.ate?dBR(x.ate):'?')+': '+(x.motivo||'sem motivo')+(x.quem?' (destrava: '+x.quem+')':'')))});
+      h.appendChild(ul);
+    }
+    IDLG.showModal();el.motivo.focus();
+  }
+  if(IDLG){
+    IFORM.addEventListener('submit',function(ev){
+      ev.preventDefault();if(!IALVO)return;
+      var el=IFORM.elements,mot=el.motivo.value.trim();
+      if(!mot){IDLG.querySelector('[data-imp-msg]').textContent='Descreva o motivo do impedimento.';el.motivo.focus();return}
+      var k=IALVO.k,id=IALVO.d.id,p=PARADO[k][id]||(PARADO[k][id]={hist:[]});
+      p.ativo=true;p.motivo=mot;p.quem=el.quem.value.trim();p.desde=el.desde.value||hojeISO();p.proximo=el.proximo.value.trim();p.revisar=el.revisar.value;
+      IDLG.close();save();desenharIni(k);
+    });
+    IDLG.querySelector('[data-imp-destravar]').addEventListener('click',function(){if(IALVO){destravar(IALVO.k,IALVO.d.id);IDLG.close()}});
+    IDLG.querySelector('[data-imp-cancelar]').addEventListener('click',function(){IDLG.close()});
+    IDLG.querySelector('[data-imp-fechar]').addEventListener('click',function(){IDLG.close()});
+  }
+  Object.keys(INI_CFG).forEach(function(k){
+    var cfg=INI_CFG[k],alvo=document.querySelector('[data-ini-alvo="'+k+'"]');if(!alvo)return;
+    var card=mk('div','card info-larga ini-card');card.appendChild(mk('h3',null,'Iniciativas: dores levantadas'));
+    card.appendChild(mk('span','cv__dica','Visão de ponta a ponta das dores do Diagnóstico, na ordem de prioridade. Abra cada uma para trabalhar nesta etapa.'));
+    var tb=mk('table','ini'),th=mk('thead'),hr=mk('tr');
+    ['Posição','Dor','Horas/mês','Risco'].concat(cfg.cols,['Situação']).forEach(function(t){hr.appendChild(mk('th',null,t))});
+    var ac=mk('th','ini-acao');ac.appendChild(mk('span','sr','Ações'));hr.appendChild(ac);th.appendChild(hr);tb.appendChild(th);
+    var body=mk('tbody');tb.appendChild(body);card.appendChild(tb);
+    var vazio=mk('p','inv-vazio','Cadastre as dores em Dores levantadas (Diagnóstico) para vê-las aqui.');vazio.hidden=true;card.appendChild(vazio);
+    alvo.parentNode.insertBefore(card,alvo);alvo.hidden=true;
+    var topo=alvo.querySelector('.esc-topo'),bv=mk('button','btn btn--pequeno');bv.type='button';bv.title='Voltar à lista de dores';
+    bv.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Todas as dores';
+    bv.addEventListener('click',function(){mostrarIni(k,false)});
+    if(topo)topo.insertBefore(bv,topo.firstChild);
+    INI[k]={cfg:cfg,card:card,alvo:alvo,body:body,vazio:vazio};
+  });
+  function mostrarIni(k,abrir){
+    var x=INI[k];if(!x)return;
+    x.card.hidden=!!abrir;x.alvo.hidden=!abrir;if(!abrir)desenharIni(k);
+    window.scrollTo(0,0);
+  }
+  function desenharIni(k){
+    var x=INI[k];if(!x||(k!=='asis'&&!CV_OK))return;
+    var dec=dorP1();x.body.innerHTML='';x.vazio.hidden=DORES.length>0;
+    DORES.slice().sort(function(a,b){return posNum(a)-posNum(b)}).forEach(function(d){
+      var l=x.cfg.linha(d),sit=l?l.sit:['','Não iniciado'];
+      var tr=mk('tr');if(dec&&dec.id===d.id)tr.className='ini-dec';
+      tr.appendChild(mk('td','ini-num',d.prio.trim()?d.prio.trim()+'º':'—'));
+      var td=mk('td',null,d.dor.trim()||'Dor sem nome');
+      if(dec&&dec.id===d.id)td.appendChild(mk('span','cv__dica',' · escolhida na Decisão'));
+      var par=PARADO[k][d.id];if(!(par&&par.ativo))par=null;
+      if(par){
+        var im=mk('span','ini-imp');im.appendChild(mk('em',null,'Impedimento: '));im.appendChild(document.createTextNode(par.motivo+(par.quem?' · destrava: '+par.quem:'')));
+        if(par.revisar&&par.revisar<hojeISO())im.appendChild(mk('em',null,' · revisão atrasada ('+dBR(par.revisar)+')'));
+        td.appendChild(im);
+      }
+      tr.appendChild(td);
+      tr.appendChild(mk('td','ini-num',d.horas.trim()?d.horas.trim()+' h':'—'));
+      td=mk('td');var rk=mk('i','ini-rk');rk.setAttribute('data-r',d.risco);td.appendChild(rk);td.appendChild(document.createTextNode(d.risco||'—'));tr.appendChild(td);
+      x.cfg.cols.forEach(function(_,i){tr.appendChild(mk('td','ini-num',l?String(l.c[i]):'—'))});
+      if(par){var n=diasDesde(par.desde);sit=['parado',n===0?'Parado desde hoje':'Parado há '+n+(n===1?' dia':' dias')]}
+      td=mk('td');var sp=mk('button','ini-sit',sit[1]);sp.type='button';if(sit[0])sp.setAttribute('data-s',sit[0]);
+      sp.title=par?'Parado: clique para ver o impedimento ou destravar':'Situação automática: clique para marcar como parado';
+      sp.setAttribute('aria-haspopup','menu');
+      sp.addEventListener('click',function(ev){ev.stopPropagation();if(SMENU_ALVO&&SMENU_ALVO.d===d&&SMENU_ALVO.k===k)fecharMenuSit();else abrirMenuSit(sp,k,d)});
+      td.appendChild(sp);tr.appendChild(td);
+      td=mk('td','ini-acao');
+      var b=mk('button','btn btn--pequeno',x.cfg.abrir);b.type='button';
+      b.addEventListener('click',function(){ESC_DOR=d.id;desenharEscopo();summarize();save();mostrarIni(k,true)});
+      td.appendChild(b);tr.appendChild(td);
+      x.body.appendChild(tr);
+    });
+  }
+  function desenharIniciativas(){Object.keys(INI).forEach(desenharIni)}
+  /* ao entrar numa destas etapas pelo menu, começa pela lista */
+  window.addEventListener('hashchange',function(){
+    var pg=location.hash.replace(/^#\/?/,'');
+    Object.keys(INI).forEach(function(k){if(INI[k].cfg.pg===pg)mostrarIni(k,false)});
+  });
   function desenharEscopo(foco){
     if(!ESCW)return;
-    desenharSelEsc();
+    desenharSelEsc();desenharIniciativas();
     var d=escAtual();ESCW.innerHTML='';
     if(!d){ESCW.appendChild(mk('div','esc-vazio','Cadastre uma dor em Dores levantadas (Diagnóstico) para montar o diagrama.'));return}
     if(!ESC[d.id])ESC[d.id]=escNovo(d);
@@ -1825,7 +2197,9 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     var ca=mk('div','esc-col esc-col--add');
     ca.appendChild(addB('Etapa',function(){e.etapas.push({nome:'',s:'',ent:[],sai:[]});desenharEscopo('[data-etapa="'+(e.etapas.length-1)+'"] .esc-ed')},'Adicionar etapa'));
     fl.appendChild(ca);
-    sc.appendChild(fl);ln.appendChild(rots);ln.appendChild(sc);ESCW.appendChild(ln);
+    sc.appendChild(fl);ln.appendChild(rots);ln.appendChild(sc);
+    var FCORPO=document.querySelector('[data-fluxo-corpo]'),FDLG=document.getElementById('fluxo-dlg'),cheia=FDLG&&FDLG.open;
+    if(cheia){FCORPO.innerHTML='';FCORPO.appendChild(ln);ESCW.appendChild(mk('div','esc-vazio','Fluxo aberto em tela cheia.'))}else ESCW.appendChild(ln);
     /* 5. executores e sistemas */
     var b5=mk('div','esc-bl esc-2');
     [['executores','Executores','Área interna ou parceiro que executa'],['sistemas','Sistemas e equipamentos','Sistema ou planilha usada']].forEach(function(c){
@@ -1838,9 +2212,12 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       var s=mk('span');var i=mk('i','esc-dot');i.setAttribute('data-s',z[0]);s.appendChild(i);s.appendChild(document.createTextNode(z[1]));lg.appendChild(s);
     });
     lg.appendChild(mk('span',null,'Clique na bolinha para mudar.'));
+    var aj=mk('button','icon-btn esc-ajuda leg-ajuda saude-ajuda','?');aj.type='button';aj.setAttribute('data-saude-ajuda','');aj.setAttribute('aria-label','O que significa o Health check');aj.title='O que significa o Health check';lg.appendChild(aj);
     ESCW.appendChild(lg);
-    if(foco){var f=ESCW.querySelectorAll(foco);if(f.length)f[f.length-1].focus()}
+    if(cheia)FCORPO.appendChild(lg.cloneNode(true));
+    if(foco){var f=(cheia?FCORPO:ESCW).querySelectorAll(foco);if(!f.length)f=ESCW.querySelectorAll(foco);if(f.length)f[f.length-1].focus()}
     desenharCv(); /* o TO-BE, o piloto e o monitoramento partem deste AS-IS */
+    desenharObs();
   }
   SELES.forEach(function(sel){sel.addEventListener('change',function(){ESC_DOR=sel.value;desenharEscopo();summarize();save()})});
 
@@ -1884,7 +2261,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     var d=escAtual();if(!d||!ESCW)return;
     var e=ESC[d.id]||{};
     var c=ESCW.cloneNode(true);
-    [].slice.call(c.querySelectorAll('.esc-add,.esc-del,.esc-par--add')).forEach(function(n){n.remove()});
+    [].slice.call(c.querySelectorAll('.esc-add,.esc-del,.esc-par--add,.saude-ajuda')).forEach(function(n){n.remove()});
     [].slice.call(c.querySelectorAll('[contenteditable]')).forEach(function(n){n.removeAttribute('contenteditable');n.removeAttribute('role');n.removeAttribute('tabindex')});
     [].slice.call(c.querySelectorAll('button.esc-dot')).forEach(function(b){var i=document.createElement('i');i.className='esc-dot';i.setAttribute('data-s',b.getAttribute('data-s')||'');b.replaceWith(i)});
     var fx=c.querySelector('.esc-fluxo');if(fx)[1,2,3,4].forEach(function(k){var l=document.createElement('div');l.className='esc-linha';l.style.top='calc(var(--esc-lh) * '+k+' - 1px)';fx.appendChild(l)});
@@ -1912,7 +2289,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   }
   var BPDF=document.querySelector('[data-esc-pdf]');if(BPDF)BPDF.addEventListener('click',gerarPdfEscopo);
   /* Passos do Mapeamento calculados a partir do canvas da dor mostrada */
-  if(ESCW){ESCW.addEventListener('input',function(){summarize()});ESCW.addEventListener('click',function(ev){if(ev.target.closest('button'))summarize()})}
+  [ESCW,document.querySelector('[data-fluxo-corpo]')].forEach(function(w){if(!w)return;w.addEventListener('input',function(){summarize()});w.addEventListener('click',function(ev){if(ev.target.closest('button'))summarize()})});
   function atualizarMap(){
     var d=escAtual(),e=d&&ESC[d.id];
     var marca=function(k,s,nota,titulo){
@@ -1947,16 +2324,14 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   desenharEscopo();
   /* ===== Mapeamento: observações livres no lugar do texto do exemplo, guardadas em x.obs ===== */
   /* observações do exemplo (o que antes era o texto fixo do card) */
-  var OBS_PADRAO=[
-    {t:'Caso acompanhado: a conciliação do último mês, do começo ao fim.'},
-    {t:'Baseline de 1 mês: 16 h por mês, 7 erros após o fechamento e 3 re-exportações do ERP.'},
-    {t:'Desperdício: o passo 1 (baixar o extrato) é refeito por causa de PDF ruim.'},
-    {t:'Exceções que geram investigação: pagamento agrupado e valor digitado errado.'}];
-  var OBS=OBS_PADRAO.map(function(o){return {t:o.t}}),OBSW=document.querySelector('[data-obs]');
+  var OBS=[],OBSW=document.querySelector('[data-obs]');
   var copiaObs=function(a){return (Array.isArray(a)?a:[]).map(function(o){return {t:sTxt(o&&o.t)}})};
   function desenharObs(foco){
     if(!OBSW)return;OBSW.innerHTML='';
-    OBSW.appendChild(mk('div','obs__rot','Observações'));
+    var dA=escAtual();if(!dA)return;
+    if(!ESC[dA.id])ESC[dA.id]=escNovo(dA);
+    if(!ESC[dA.id].obs)ESC[dA.id].obs=[];
+    OBS=ESC[dA.id].obs;
     var l=mk('div','obs__lista');
     if(!OBS.length)l.appendChild(mk('div','obs__vazio','Nenhuma observação ainda.'));
     OBS.forEach(function(o,i){
@@ -2360,12 +2735,12 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     marcaCv('mo-entregavel',comV.length&&mo.decisao?'c':!comV.length&&!mo.decisao?'f':'p',comV.length&&mo.decisao?'Painel com valores e decisão registrada.':'Falta: '+juntar([comV.length?null:'valores no painel de KPIs',mo.decisao?null:'decisão registrada'].filter(Boolean))+'.');
     marcaCv('mo-avancar',mo.decisao&&pd?'c':mo.decisao||pd?'p':'f',mo.decisao&&pd?rotOpc(DECIDE,mo.decisao)+'; próximo: '+(pd.dor.trim()||'sem nome')+'.':'Falta: '+juntar([mo.decisao?null:'decisão',pd?null:'próximo processo'].filter(Boolean))+'.');
   }
-  CV_OK=true;
+  CV_OK=true;desenharIniciativas();
   desenharCv();
   /* ao trocar de etapa, o TO-BE e os outros canvas pegam o que mudou no AS-IS */
   window.addEventListener('hashchange',function(){desenharCv()});
-  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.perguntas=copiaPerguntas(PERGUNTAS);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;o.obs=copiaObs(OBS);o.obsV=1;
-    var so=function(M,fn){var r={};Object.keys(M).forEach(function(id){if(achaDor(id))r[id]=fn(M[id])});return r};o.tobe=so(TOBE,copiaTobe);o.impl=so(IMPL,copiaImpl);o.mon=so(MON,copiaMon);return o}
+  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.perguntas=copiaPerguntas(PERGUNTAS);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;
+    var so=function(M,fn){var r={};Object.keys(M).forEach(function(id){if(achaDor(id))r[id]=fn(M[id])});return r};o.tobe=so(TOBE,copiaTobe);o.impl=so(IMPL,copiaImpl);o.mon=so(MON,copiaMon);var pa=copiaParado(PARADO);Object.keys(pa).forEach(function(k){pa[k]=so(pa[k],function(x){return x})});o.parado=pa;return o}
   function aplicarX(o){
     XS.forEach(function(e){var k=e.getAttribute('data-x');if(typeof o[k]==='string')e.innerText=o[k]});
     DEC_DOR=typeof o.decisaoDor==='string'?o.decisaoDor:'';
@@ -2384,8 +2759,13 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     }
     ESC=o.escopo&&typeof o.escopo==='object'?copiaEsc(o.escopo):{};ESC_DOR=sTxt(o.escopoDor);
     /* sem obsV: salvo antes das observações de exemplo; lista vazia ali recebe o exemplo */
-    OBS=Array.isArray(o.obs)&&(o.obs.length||o.obsV)?copiaObs(o.obs):copiaObs(OBS_PADRAO);desenharObs();
-    TOBE=porDor(o.tobe,copiaTobe);IMPL=porDor(o.impl,copiaImpl);MON=porDor(o.mon,copiaMon);
+    /* formato antigo: uma lista única de observações (x.obs). Vai para a dor escolhida na Decisão; sem obsV, lista vazia recebe o exemplo */
+    if(Array.isArray(o.obs)){
+      var obsAnt=o.obs.length||o.obsV?copiaObs(o.obs):copiaObs(OBS_PADRAO),dObs=dorP1()||DORES[0];
+      if(dObs){if(!ESC[dObs.id])ESC[dObs.id]=escNovo(dObs);if(!ESC[dObs.id].obs)ESC[dObs.id].obs=obsAnt}
+    }
+    Object.keys(ESC).forEach(function(id){if(!ESC[id].obs)ESC[id].obs=id==='d1'?copiaObs(OBS_PADRAO):[]});
+    TOBE=porDor(o.tobe,copiaTobe);IMPL=porDor(o.impl,copiaImpl);MON=porDor(o.mon,copiaMon);PARADO=copiaParado(o.parado);
     desenharDores();desenharEscopo();
   }
   /* Aprovações do patrocinador (portão para avançar), guardadas à parte: {ativar:'data ISO'} */
@@ -2731,6 +3111,55 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     abrirExcalidraw({arq:'bpmn-'+String(d.id).replace(/[^\w-]/g,'_')+'.excalidraw',titulo:'Fluxo BPMN · '+(d.dor.trim()||'Dor sem nome'),
       novo:'Novo esboço com raias e fluxo genérico',esqueleto:function(){return esqueletoBpmn(d)}});
   }
+  /* ===== "?" do Mapeamento: modal com o título e a descrição da dor escolhida (descrição editável, guardada no escopo) ===== */
+  (function(){
+    var dlg=document.getElementById('dor-dlg'),btn=document.querySelector('[data-esc-ajuda]');
+    if(!dlg||!btn)return;
+    var tit=dlg.querySelector('[data-dor-titulo]'),desc=dlg.querySelector('[data-dor-desc]'),dAtual=null;
+    btn.addEventListener('click',function(){
+      var d=escAtual();
+      if(!d){alert('Cadastre uma dor em Dores levantadas (Diagnóstico) primeiro.');return}
+      if(!ESC[d.id])ESC[d.id]=escNovo(d);
+      var e=ESC[d.id];
+      if(!e.descricao&&d.id==='d1')e.descricao=DESC_CONC;
+      dAtual=d;tit.textContent=d.dor.trim()||'Dor sem nome';desc.textContent=e.descricao||'';
+      dlg.showModal();
+    });
+    desc.addEventListener('input',function(){
+      if(!dAtual)return;
+      var t=desc.innerText.trim();if(!t)desc.textContent='';
+      ESC[dAtual.id].descricao=t;save();
+    });
+    dlg.querySelector('[data-fechar-dor]').addEventListener('click',function(){dlg.close()});
+    dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close()});
+  })();
+  /* "?" da legenda Impacto/Esforço/Risco (Dores levantadas) */
+  (function(){
+    var dlg=document.getElementById('leg-dlg'),btn=document.querySelector('[data-leg-ajuda]');
+    if(!dlg||!btn)return;
+    btn.addEventListener('click',function(){dlg.showModal()});
+    dlg.querySelector('[data-fechar-leg]').addEventListener('click',function(){dlg.close()});
+    dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close()});
+  })();
+  /* "?" da legenda Health check (Mapeamento AS-IS); a legenda é redesenhada, por isso delegação */
+  (function(){
+    var dlg=document.getElementById('saude-dlg');if(!dlg)return;
+    document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('[data-saude-ajuda]'))dlg.showModal()});
+    dlg.querySelector('[data-fechar-saude]').addEventListener('click',function(){dlg.close()});
+    dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close()});
+  })();
+  /* Tela cheia do fluxo AS-IS: o próprio desenharEscopo coloca as raias no diálogo enquanto ele está aberto */
+  (function(){
+    var dlg=document.getElementById('fluxo-dlg'),btn=document.querySelector('[data-esc-cheia]');
+    if(!dlg||!btn)return;
+    btn.addEventListener('click',function(){
+      var sel=document.querySelector('[data-esc-dor]'),op=sel&&sel.options[sel.selectedIndex];
+      dlg.querySelector('[data-fluxo-sub]').textContent=(op&&op.text?op.text+' · ':'')+'Clique nos textos para editar. As alterações valem também para a página.';
+      dlg.showModal();desenharEscopo();
+    });
+    dlg.querySelector('[data-fechar-fluxo]').addEventListener('click',function(){dlg.close()});
+    dlg.addEventListener('close',function(){dlg.querySelector('[data-fluxo-corpo]').innerHTML='';desenharEscopo()});
+  })();
   var BBPMN=document.querySelector('[data-esc-bpmn]');if(BBPMN)BBPMN.addEventListener('click',abrirBpmn);
   /* Depois de desenhado, a linha fica só com o botão (texto antigo "Desenhado no Excalidraw (...)" também some) */
   function ajustarOrg(){

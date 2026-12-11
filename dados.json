@@ -1,7 +1,7 @@
 {
   "app": "framework-implantacao-ia",
   "versao": 1,
-  "salvoEm": "2026-12-11T03:37:58.300Z",
+  "salvoEm": "2026-12-11T12:37:22.824Z",
   "exemplo": "Distribuidora Alfa (fictícia)",
   "aprovacoes": {
     "ativar": "2026-12-11T01:31:09.542Z"
@@ -58,6 +58,42 @@
         "risco": "Alto",
         "ret": "",
         "prio": "4"
+      },
+      {
+        "id": "dmxivzu6ci7p4",
+        "dor": "Prestação de Contas",
+        "horas": "",
+        "regra": "",
+        "dado": "",
+        "imp": "",
+        "esf": "",
+        "risco": "",
+        "ret": "",
+        "prio": ""
+      },
+      {
+        "id": "dmxiwadhe6pp1",
+        "dor": "Coleta de Extrato Bancário e Comprovantes",
+        "horas": "",
+        "regra": "",
+        "dado": "",
+        "imp": "",
+        "esf": "",
+        "risco": "",
+        "ret": "",
+        "prio": ""
+      },
+      {
+        "id": "dmxiwbuseddkr",
+        "dor": "Emissão de Documentos Fiscais",
+        "horas": "",
+        "regra": "",
+        "dado": "",
+        "imp": "",
+        "esf": "",
+        "risco": "",
+        "ret": "",
+        "prio": ""
       }
     ],
     "inv": [
@@ -72,22 +108,59 @@
     "decisaoDor": "",
     "pessoasLista": [
       {
-        "nome": "leo",
-        "funcao": ""
+        "nome": "Ana",
+        "funcao": "CFO",
+        "sid": "smxiwudjz"
       },
       {
-        "nome": "ana",
-        "funcao": ""
+        "nome": "João",
+        "funcao": "Analista Financeiro",
+        "sid": "smxiwuyvy"
       },
       {
-        "nome": "joao mi",
-        "funcao": ""
+        "nome": "Pedro",
+        "funcao": "Assistente Financeira",
+        "sid": "smxiwvfug"
       },
       {
-        "nome": "pedro",
-        "funcao": ""
+        "nome": "Júlia",
+        "funcao": "Gerente Financeira",
+        "sid": "smxiwurd3"
       }
     ],
+    "setor": [
+      {
+        "id": "smxiwudjz",
+        "nome": "Ana",
+        "funcao": "CFO"
+      },
+      {
+        "id": "smxiwurd3",
+        "nome": "Júlia",
+        "funcao": "Gerente Financeira"
+      },
+      {
+        "id": "smxiwuyvy",
+        "nome": "João",
+        "funcao": "Analista Financeiro"
+      },
+      {
+        "id": "smxiwvfug",
+        "nome": "Pedro",
+        "funcao": "Assistente Financeira"
+      },
+      {
+        "id": "smxiy7jir",
+        "nome": "Rafaela",
+        "funcao": "Gerente de Planejamento Financeiro"
+      },
+      {
+        "id": "smxiy85os",
+        "nome": "Renata",
+        "funcao": "Assistente de Controladoria"
+      }
+    ],
+    "perguntas": [],
     "escopo": {
       "d1": {
         "nome": "Conciliar extrato bancário com o ERP",
@@ -96,6 +169,7 @@
         "objetivo": "Garantir que o saldo do banco bata com os lançamentos do ERP, para fechar o mês com números confiáveis.",
         "inicio": "Mês encerrado e extrato do banco disponível",
         "resultado": "Conciliação fechada e enviada ao dono",
+        "descricao": "Processo que faz a conciliação dos recebimentos com os títulos a receber por depósito.",
         "clientes": [
           {
             "t": "Dono da empresa",
@@ -152,6 +226,20 @@
           {
             "t": "Planilha de conciliação",
             "s": "y"
+          }
+        ],
+        "obs": [
+          {
+            "t": "Caso acompanhado: a conciliação do último mês, do começo ao fim."
+          },
+          {
+            "t": "Baseline de 1 mês: 16 h por mês, 7 erros após o fechamento e 3 re-exportações do ERP."
+          },
+          {
+            "t": "Desperdício: o passo 1 (baixar o extrato) é refeito por causa de PDF ruim."
+          },
+          {
+            "t": "Exceções que geram investigação: pagamento agrupado e valor digitado errado."
           }
         ],
         "etapas": [
@@ -236,6 +324,7 @@
         "objetivo": "",
         "inicio": "",
         "resultado": "",
+        "descricao": "",
         "clientes": [],
         "indicadores": [
           {
@@ -246,6 +335,7 @@
         "reguladores": [],
         "executores": [],
         "sistemas": [],
+        "obs": [],
         "etapas": [
           {
             "nome": "",
@@ -262,6 +352,7 @@
         "objetivo": "",
         "inicio": "",
         "resultado": "",
+        "descricao": "",
         "clientes": [],
         "indicadores": [
           {
@@ -272,6 +363,7 @@
         "reguladores": [],
         "executores": [],
         "sistemas": [],
+        "obs": [],
         "etapas": [
           {
             "nome": "",
@@ -288,6 +380,7 @@
         "objetivo": "",
         "inicio": "",
         "resultado": "",
+        "descricao": "",
         "clientes": [],
         "indicadores": [
           {
@@ -298,6 +391,30 @@
         "reguladores": [],
         "executores": [],
         "sistemas": [],
+        "obs": [],
+        "etapas": [
+          {
+            "nome": "",
+            "s": "",
+            "ent": [],
+            "sai": []
+          }
+        ]
+      },
+      "dmxivzu6ci7p4": {
+        "nome": "Prestação de Contas",
+        "dono": "",
+        "donoS": "",
+        "objetivo": "",
+        "inicio": "",
+        "resultado": "",
+        "descricao": "",
+        "clientes": [],
+        "indicadores": [],
+        "reguladores": [],
+        "executores": [],
+        "sistemas": [],
+        "obs": [],
         "etapas": [
           {
             "nome": "",
@@ -309,21 +426,342 @@
       }
     },
     "escopoDor": "d1",
-    "obs": [
-      {
-        "t": "Caso acompanhado: a conciliação do último mês, do começo ao fim."
+    "tobe": {
+      "d1": {
+        "nome": "Conciliação assistida por IA",
+        "dono": "Quem faz a conciliação hoje",
+        "aprovado": "",
+        "pausa": "",
+        "excecao": "Financeiro (quem concilia)",
+        "revPadrao": "",
+        "destino": {
+          "Baixar o extrato": {
+            "d": "simplificar",
+            "m": "Só o CSV: o PDF ruim sai do processo."
+          },
+          "Exportar lançamentos do ERP": {
+            "d": "manter",
+            "m": "Exporta em CSV junto com o extrato."
+          },
+          "Casar linha por linha": {
+            "d": "automatizar",
+            "m": "A IA casa valor, data e nome."
+          },
+          "Investigar diferenças": {
+            "d": "manter",
+            "m": "Só os 5 a 10% que a IA não casou."
+          },
+          "Lançar tarifas e juros": {
+            "d": "automatizar",
+            "m": "Uma regra fixa separa tarifas e juros."
+          },
+          "Enviar para o dono": {
+            "d": "",
+            "m": ""
+          }
+        },
+        "etapas": [
+          {
+            "nome": "Exportar extrato e ERP (CSV)",
+            "quem": "pessoa",
+            "rev": "",
+            "s": ""
+          },
+          {
+            "nome": "Casar valor, data e nome",
+            "quem": "ia",
+            "rev": "A financeira confere as linhas casadas",
+            "s": ""
+          },
+          {
+            "nome": "Separar tarifas e juros",
+            "quem": "regra",
+            "rev": "",
+            "s": ""
+          },
+          {
+            "nome": "Investigar os 5 a 10% sem casamento",
+            "quem": "pessoa",
+            "rev": "",
+            "s": ""
+          },
+          {
+            "nome": "Aprovar e lançar",
+            "quem": "pessoa",
+            "rev": "Aprovação final antes de lançar",
+            "s": ""
+          }
+        ],
+        "kpis": [
+          {
+            "t": "Horas por mês na conciliação",
+            "base": "16 h",
+            "meta": "4 h"
+          },
+          {
+            "t": "Erros achados após o fechamento",
+            "base": "7",
+            "meta": "0"
+          },
+          {
+            "t": "% de linhas casadas sem ajuste",
+            "base": "",
+            "meta": ""
+          }
+        ],
+        "testes": []
       },
-      {
-        "t": "Baseline de 1 mês: 16 h por mês, 7 erros após o fechamento e 3 re-exportações do ERP."
+      "d3": {
+        "nome": "Relatório para o dono",
+        "dono": "",
+        "aprovado": "",
+        "pausa": "",
+        "excecao": "",
+        "revPadrao": "",
+        "destino": {},
+        "etapas": [],
+        "kpis": [
+          {
+            "t": "Horas por mês",
+            "base": "8 h",
+            "meta": ""
+          }
+        ],
+        "testes": []
       },
-      {
-        "t": "Desperdício: o passo 1 (baixar o extrato) é refeito por causa de PDF ruim."
+      "dmxivzu6ci7p4": {
+        "nome": "Prestação de Contas",
+        "dono": "",
+        "aprovado": "",
+        "pausa": "",
+        "excecao": "",
+        "revPadrao": "",
+        "destino": {},
+        "etapas": [],
+        "kpis": [],
+        "testes": []
       },
-      {
-        "t": "Exceções que geram investigação: pagamento agrupado e valor digitado errado."
+      "d4": {
+        "nome": "Responder cotações",
+        "dono": "",
+        "aprovado": "",
+        "pausa": "",
+        "excecao": "",
+        "revPadrao": "",
+        "destino": {},
+        "etapas": [],
+        "kpis": [
+          {
+            "t": "Horas por mês",
+            "base": "12 h",
+            "meta": ""
+          }
+        ],
+        "testes": []
       }
-    ],
-    "obsV": 1
+    },
+    "impl": {
+      "d1": {
+        "ferramenta": "Skill de conciliação (IA)",
+        "conta": "",
+        "exemplo": "",
+        "saida": "Aba de auditoria com a regra que casou cada linha",
+        "duracao": "30",
+        "inicio": "",
+        "procedimento": "",
+        "ciclos": [
+          {
+            "nome": "1º fechamento",
+            "modo": "paralelo",
+            "rev": "A financeira revisa 100% das linhas",
+            "nota": "",
+            "s": ""
+          }
+        ],
+        "log": [],
+        "treinados": [],
+        "res": {
+          "Horas por mês na conciliação": "",
+          "Erros achados após o fechamento": "",
+          "% de linhas casadas sem ajuste": ""
+        }
+      },
+      "d3": {
+        "ferramenta": "",
+        "conta": "",
+        "exemplo": "",
+        "saida": "",
+        "duracao": "",
+        "inicio": "",
+        "procedimento": "",
+        "ciclos": [
+          {
+            "nome": "1º ciclo",
+            "modo": "",
+            "rev": "",
+            "nota": "",
+            "s": ""
+          }
+        ],
+        "log": [],
+        "treinados": [],
+        "res": {
+          "Horas por mês": ""
+        }
+      },
+      "dmxivzu6ci7p4": {
+        "ferramenta": "",
+        "conta": "",
+        "exemplo": "",
+        "saida": "",
+        "duracao": "",
+        "inicio": "",
+        "procedimento": "",
+        "ciclos": [
+          {
+            "nome": "1º ciclo",
+            "modo": "",
+            "rev": "",
+            "nota": "",
+            "s": ""
+          }
+        ],
+        "log": [],
+        "treinados": [],
+        "res": {}
+      },
+      "d4": {
+        "ferramenta": "",
+        "conta": "",
+        "exemplo": "",
+        "saida": "",
+        "duracao": "",
+        "inicio": "",
+        "procedimento": "",
+        "ciclos": [
+          {
+            "nome": "1º ciclo",
+            "modo": "",
+            "rev": "",
+            "nota": "",
+            "s": ""
+          }
+        ],
+        "log": [],
+        "treinados": [],
+        "res": {
+          "Horas por mês": ""
+        }
+      }
+    },
+    "mon": {
+      "d1": {
+        "rotina": "Revisão mensal de 30 minutos",
+        "quem": "",
+        "decisao": "",
+        "data": "",
+        "porque": "",
+        "proximo": "d2",
+        "proxPorque": "",
+        "condicao": "Se o resultado se mantiver por 3 meses",
+        "meses": [
+          "Mês 1",
+          "Mês 2",
+          "Mês 3"
+        ],
+        "vals": {
+          "Horas por mês na conciliação": [
+            "",
+            "",
+            ""
+          ],
+          "Erros achados após o fechamento": [
+            "",
+            "",
+            ""
+          ],
+          "% de linhas casadas sem ajuste": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "correcoes": [],
+        "gatilhos": []
+      },
+      "d3": {
+        "rotina": "",
+        "quem": "",
+        "decisao": "",
+        "data": "",
+        "porque": "",
+        "proximo": "",
+        "proxPorque": "",
+        "condicao": "",
+        "meses": [
+          "Mês 1",
+          "Mês 2",
+          "Mês 3"
+        ],
+        "vals": {
+          "Horas por mês": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "correcoes": [],
+        "gatilhos": []
+      },
+      "dmxivzu6ci7p4": {
+        "rotina": "",
+        "quem": "",
+        "decisao": "",
+        "data": "",
+        "porque": "",
+        "proximo": "",
+        "proxPorque": "",
+        "condicao": "",
+        "meses": [
+          "Mês 1",
+          "Mês 2",
+          "Mês 3"
+        ],
+        "vals": {},
+        "correcoes": [],
+        "gatilhos": []
+      },
+      "d4": {
+        "rotina": "",
+        "quem": "",
+        "decisao": "",
+        "data": "",
+        "porque": "",
+        "proximo": "",
+        "proxPorque": "",
+        "condicao": "",
+        "meses": [
+          "Mês 1",
+          "Mês 2",
+          "Mês 3"
+        ],
+        "vals": {
+          "Horas por mês": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "correcoes": [],
+        "gatilhos": []
+      }
+    },
+    "parado": {
+      "asis": {},
+      "tobe": {},
+      "impl": {},
+      "mon": {}
+    }
   },
   "etapas": [
     {
@@ -362,7 +800,7 @@
         {
           "status": "Parcial",
           "item": "Entrevistar o dono e 3 a 5 pessoas",
-          "nota": "4 pessoas entrevistadas; falta o dono (função); 4 sem função."
+          "nota": "4 pessoas entrevistadas; falta o dono (função)."
         },
         {
           "status": "Coberto",
@@ -370,21 +808,21 @@
           "nota": "Dor escolhida (Conciliação bancária): 1 dado com local e responsável."
         },
         {
-          "status": "Coberto",
+          "status": "Parcial",
           "item": "Listar as dores",
-          "nota": "4 dores, cada uma com horas por mês."
+          "nota": "7 dores; 3 sem horas por mês."
         },
         {
-          "status": "Coberto",
+          "status": "Parcial",
           "item": "Classificar impacto, esforço e risco",
-          "nota": "Todas as 4 dores na matriz impacto × esforço."
+          "nota": "4 de 7 dores com impacto, esforço e risco."
         }
       ],
       "saidas": [
         {
-          "status": "Coberto",
+          "status": "Parcial",
           "item": "Entregável: lista priorizada de dores e inventário de dados",
-          "nota": "Dores priorizadas e inventário de dados registrado."
+          "nota": "Há horas e critérios; falta posição das dores."
         },
         {
           "status": "Coberto",
@@ -392,7 +830,10 @@
           "nota": "Conciliação bancária; fechar o mês em 2 dias; dona: Ana."
         }
       ],
-      "ajustes": []
+      "ajustes": [
+        "Classificar o risco de cada dor.",
+        "Definir a posição das 7 dores (1º a 7º)."
+      ]
     },
     {
       "etapa": "Mapeamento AS-IS",
@@ -448,52 +889,49 @@
       "objetivo": "Simplificar o processo e decidir o que é regra, o que é IA e o que é pessoa.",
       "passos": [
         {
-          "status": "Coberto",
+          "status": "Parcial",
           "item": "Remover o que não faz falta",
-          "nota": "O passo do PDF some: o extrato já entra em CSV."
+          "nota": "5 de 6 etapas do AS-IS com destino; sem destino: Enviar para o dono."
         },
         {
           "status": "Coberto",
           "item": "Marcar cada passo como regra, IA ou pessoa",
-          "nota": "5 passos classificados."
+          "nota": "5 etapas: 3 com pessoa, 1 com IA e 1 com regra fixa."
         },
         {
           "status": "Parcial",
           "item": "Definir os pontos de revisão humana",
-          "nota": "A pessoa investiga e aprova; o padrão de revisão não é nomeado."
+          "nota": "1 de 1 etapa com IA tem revisão; falta o padrão de revisão."
         },
         {
-          "status": "Parcial",
+          "status": "Falta",
           "item": "Definir quem pode pausar a IA",
-          "nota": "Exceções vão para a pessoa; ninguém tem o papel de pausar."
+          "nota": "Ninguém tem o papel de pausar a IA."
         },
         {
           "status": "Parcial",
           "item": "Escolher KPIs com meta",
-          "nota": "Horas (16 para 4) e erros (7 para 0) têm meta; o terceiro KPI não."
+          "nota": "2 de 3 KPIs com meta; sem meta: % de linhas casadas sem ajuste; sem baseline: % de linhas casadas sem ajuste."
         },
         {
           "status": "Falta",
           "item": "Testar no papel com 3 casos",
-          "nota": "Não é citado."
+          "nota": "Nenhum caso testado no papel."
         }
       ],
       "saidas": [
         {
-          "status": "Coberto",
+          "status": "Parcial",
           "item": "Entregável: mapa TO-BE, papéis e KPIs",
-          "nota": "Tabela de passos com responsável e 3 KPIs."
+          "nota": "Falta: meta e baseline de todos os KPIs."
         },
         {
           "status": "Parcial",
           "item": "Para avançar: dono aprova; nenhuma exceção sem responsável",
-          "nota": "Exceções têm responsável; a aprovação do dono não aparece."
+          "nota": "Falta: aprovação do dono."
         }
       ],
-      "ajustes": [
-        "O passo \"Enviar para o dono\" do AS-IS não tem par no TO-BE. Confirmar se foi removido de propósito.",
-        "Definir a meta do terceiro KPI e ligar um KPI ao resultado de negócio (fechar o mês em 2 dias)."
-      ]
+      "ajustes": []
     },
     {
       "etapa": "Implementação",
@@ -502,107 +940,101 @@
         {
           "status": "Parcial",
           "item": "Escolher a ferramenta depois do TO-BE",
-          "nota": "A skill vem do TO-BE; a conta corporativa não é citada."
+          "nota": "Skill de conciliação (IA); falta a conta e o acesso (corporativa?)."
         },
         {
           "status": "Falta",
           "item": "Configurar a skill com um exemplo da empresa",
-          "nota": "Não é citado."
+          "nota": "Falta o exemplo da empresa para configurar a skill."
         },
         {
           "status": "Coberto",
           "item": "Definir o formato da saída",
-          "nota": "Aba de auditoria com a regra de cada linha."
+          "nota": "Aba de auditoria com a regra que casou cada linha."
         },
         {
           "status": "Coberto",
           "item": "Rodar em paralelo no primeiro ciclo",
-          "nota": "No primeiro mês, ao lado do processo atual."
+          "nota": "O 1º ciclo roda em paralelo com o processo atual."
         },
         {
           "status": "Coberto",
           "item": "Revisar 100% da saída no início",
-          "nota": "A financeira revisa tudo e há um log de correções."
+          "nota": "A financeira revisa 100% das linhas; log de correções vazio."
         },
         {
           "status": "Falta",
           "item": "Treinar a equipe e documentar o procedimento",
-          "nota": "Não é citado."
+          "nota": "Ninguém treinado e procedimento não documentado."
         },
         {
-          "status": "Coberto",
+          "status": "Parcial",
           "item": "Completar o piloto de 30 a 60 dias",
-          "nota": "Piloto de 30 dias."
+          "nota": "Piloto de 30 dias, 1 ciclo; falta o resultado de 1 ciclo. Com processo mensal, 60 dias dão 2 ciclos para comparar."
         }
       ],
       "saidas": [
         {
           "status": "Parcial",
           "item": "Entregável: solução em uso, equipe treinada e log",
-          "nota": "Solução e log aparecem; o treinamento não."
+          "nota": "Falta: equipe treinada e log de correções."
         },
         {
-          "status": "Parcial",
+          "status": "Falta",
           "item": "Para avançar: KPI melhora sem aumentar o erro",
-          "nota": "Os KPIs existem; o exemplo não diz como avaliar o piloto."
+          "nota": "Sem resultado do piloto na avaliação."
         }
       ],
-      "ajustes": [
-        "Com processo mensal, 30 dias dão 1 comparação só. Considerar 60 dias, com 2 fechamentos.",
-        "Dizer como o piloto será avaliado: comparar horas e erros com o baseline."
-      ]
+      "ajustes": []
     },
     {
       "etapa": "Monitoramento",
       "objetivo": "Acompanhar os KPIs, aprender com as correções e decidir o que fazer a seguir.",
       "passos": [
         {
-          "status": "Coberto",
+          "status": "Falta",
           "item": "Acompanhar os KPIs contra o baseline",
-          "nota": "A revisão mensal compara com o baseline."
+          "nota": "Painel sem valores medidos."
+        },
+        {
+          "status": "Falta",
+          "item": "Registrar o que as pessoas corrigem e por quê",
+          "nota": "Nenhuma correção registrada."
         },
         {
           "status": "Parcial",
-          "item": "Registrar o que as pessoas corrigem e por quê",
-          "nota": "O log aparece na Implementação, não na revisão mensal."
-        },
-        {
-          "status": "Coberto",
           "item": "Fazer a revisão mensal de 30 minutos",
-          "nota": "Está no exemplo."
+          "nota": "Revisão mensal de 30 minutos; falta dizer quem participa."
         },
         {
-          "status": "Coberto",
+          "status": "Falta",
           "item": "Decidir: manter, ajustar ou parar",
-          "nota": "Está no exemplo."
+          "nota": "Decisão ainda não tomada."
         },
         {
           "status": "Falta",
           "item": "Atualizar a skill e o mapa quando algo mudar",
-          "nota": "Não é citado."
+          "nota": "Nenhuma mudança prevista nem responsável pela atualização."
         },
         {
-          "status": "Coberto",
+          "status": "Parcial",
           "item": "Escolher o próximo processo e recomeçar",
-          "nota": "Cobrança de atrasados, depois de 3 meses estáveis."
+          "nota": "Próximo: Cobrança de atrasados (se o resultado se mantiver por 3 meses); falta registrar por que vem antes dos outros."
         }
       ],
       "saidas": [
         {
-          "status": "Parcial",
+          "status": "Falta",
           "item": "Entregável: painel de KPIs e decisão registrada",
-          "nota": "A decisão aparece; o painel não."
+          "nota": "Falta: valores no painel de KPIs e decisão registrada."
         },
         {
-          "status": "Coberto",
+          "status": "Parcial",
           "item": "Para avançar: decisão tomada e próximo processo escolhido",
-          "nota": "Manter, ajustar ou parar, e a cobrança como próximo."
+          "nota": "Falta: decisão."
         }
       ],
-      "ajustes": [
-        "Registrar por que a cobrança (10 h) vem antes de cotações (12 h): regra e dados melhores.",
-        "Incluir quem atualiza a skill e o mapa quando banco, ERP ou regra mudarem."
-      ]
+      "ajustes": []
     }
   ],
   "estado": {
@@ -625,17 +1057,17 @@
       "Qual tarefa você repete toda semana que mais consome tempo ou gera retrabalho?",
       "<b>Decisão:</b> a conciliação ganha, com muitas horas, regra clara, dado pronto e baixo risco. Dona: quem faz a conciliação hoje. Resultado de negócio: fechar o mês em 2 dias.",
       "Entregável: lista priorizada de dores e inventário de dados",
-      "Dores priorizadas e inventário de dados registrado.",
+      "Há horas e critérios; falta posição das dores.",
       "Para avançar: processo escolhido, com resultado e responsável",
       "Conciliação bancária; fechar o mês em 2 dias; dona: Ana.",
       "Classificar o risco de cada dor.",
-      "Definir a posição das 4 dores (1º a 4º).",
+      "Definir a posição das 7 dores (1º a 7º).",
       "Entrevistar o dono e 3 a 5 pessoas",
-      "4 pessoas entrevistadas; falta o dono (função); 4 sem função.",
+      "4 pessoas entrevistadas; falta o dono (função).",
       "Inventariar sistemas, planilhas e responsáveis",
       "Dor escolhida (Conciliação bancária): 1 dado com local e responsável.",
       "Listar as dores",
-      "4 dores, cada uma com horas por mês.",
+      "7 dores; 3 sem horas por mês.",
       "Registrar como o trabalho acontece de fato e medir o ponto de partida.",
       "Entregável: mapa AS-IS e baseline",
       "Lista de 6 passos e 3 números de baseline.",
@@ -665,23 +1097,23 @@
       "Erros após o fechamento: meta <b>0</b>",
       "% de linhas casadas sem ajuste: <b>sem meta</b>",
       "Entregável: mapa TO-BE, papéis e KPIs",
-      "Tabela de passos com responsável e 3 KPIs.",
+      "Falta: meta e baseline de todos os KPIs.",
       "Para avançar: dono aprova; nenhuma exceção sem responsável",
-      "Exceções têm responsável; a aprovação do dono não aparece.",
+      "Falta: aprovação do dono.",
       "O passo \"Enviar para o dono\" do AS-IS não tem par no TO-BE. Confirmar se foi removido de propósito.",
       "Definir a meta do terceiro KPI e ligar um KPI ao resultado de negócio (fechar o mês em 2 dias).",
       "Remover o que não faz falta",
-      "O passo do PDF some: o extrato já entra em CSV.",
+      "5 de 6 etapas do AS-IS com destino; sem destino: Enviar para o dono.",
       "Marcar cada passo como regra, IA ou pessoa",
-      "5 passos classificados.",
+      "5 etapas: 3 com pessoa, 1 com IA e 1 com regra fixa.",
       "Definir os pontos de revisão humana",
-      "A pessoa investiga e aprova; o padrão de revisão não é nomeado.",
+      "1 de 1 etapa com IA tem revisão; falta o padrão de revisão.",
       "Definir quem pode pausar a IA",
-      "Exceções vão para a pessoa; ninguém tem o papel de pausar.",
+      "Ninguém tem o papel de pausar a IA.",
       "Escolher KPIs com meta",
-      "Horas (16 para 4) e erros (7 para 0) têm meta; o terceiro KPI não.",
+      "2 de 3 KPIs com meta; sem meta: % de linhas casadas sem ajuste; sem baseline: % de linhas casadas sem ajuste.",
       "Testar no papel com 3 casos",
-      "Não é citado.",
+      "Nenhum caso testado no papel.",
       "Pôr o novo processo para rodar em um piloto, com revisão e treinamento.",
       "30 dias",
       "IA em paralelo com o processo atual",
@@ -690,55 +1122,57 @@
       "O que foi corrigido",
       "Não informado",
       "Entregável: solução em uso, equipe treinada e log",
-      "Solução e log aparecem; o treinamento não.",
+      "Falta: equipe treinada e log de correções.",
       "Para avançar: KPI melhora sem aumentar o erro",
-      "Os KPIs existem; o exemplo não diz como avaliar o piloto.",
+      "Sem resultado do piloto na avaliação.",
       "Com processo mensal, 30 dias dão 1 comparação só. Considerar 60 dias, com 2 fechamentos.",
       "Dizer como o piloto será avaliado: comparar horas e erros com o baseline.",
       "Escolher a ferramenta depois do TO-BE",
-      "A skill vem do TO-BE; a conta corporativa não é citada.",
+      "Skill de conciliação (IA); falta a conta e o acesso (corporativa?).",
       "Configurar a skill com um exemplo da empresa",
-      "Não é citado.",
+      "Falta o exemplo da empresa para configurar a skill.",
       "Definir o formato da saída",
-      "Aba de auditoria com a regra de cada linha.",
+      "Aba de auditoria com a regra que casou cada linha.",
       "Rodar em paralelo no primeiro ciclo",
-      "No primeiro mês, ao lado do processo atual.",
+      "O 1º ciclo roda em paralelo com o processo atual.",
       "Revisar 100% da saída no início",
-      "A financeira revisa tudo e há um log de correções.",
+      "A financeira revisa 100% das linhas; log de correções vazio.",
       "Treinar a equipe e documentar o procedimento",
-      "Não é citado.",
+      "Ninguém treinado e procedimento não documentado.",
       "Completar o piloto de 30 a 60 dias",
-      "Piloto de 30 dias.",
+      "Piloto de 30 dias, 1 ciclo; falta o resultado de 1 ciclo. Com processo mensal, 60 dias dão 2 ciclos para comparar.",
       "Acompanhar os KPIs, aprender com as correções e decidir o que fazer a seguir.",
       "Revisão mensal de 30 minutos",
       "Resultado contra o baseline",
       "Manter, ajustar ou parar",
       "Cobrança de atrasados, se o resultado se mantiver por 3 meses",
       "Entregável: painel de KPIs e decisão registrada",
-      "A decisão aparece; o painel não.",
+      "Falta: valores no painel de KPIs e decisão registrada.",
       "Para avançar: decisão tomada e próximo processo escolhido",
-      "Manter, ajustar ou parar, e a cobrança como próximo.",
+      "Falta: decisão.",
       "Registrar por que a cobrança (10 h) vem antes de cotações (12 h): regra e dados melhores.",
       "Incluir quem atualiza a skill e o mapa quando banco, ERP ou regra mudarem.",
       "Acompanhar os KPIs contra o baseline",
-      "A revisão mensal compara com o baseline.",
+      "Painel sem valores medidos.",
       "Registrar o que as pessoas corrigem e por quê",
-      "O log aparece na Implementação, não na revisão mensal.",
+      "Nenhuma correção registrada.",
       "Fazer a revisão mensal de 30 minutos",
-      "Está no exemplo.",
+      "Revisão mensal de 30 minutos; falta dizer quem participa.",
       "Decidir: manter, ajustar ou parar",
-      "Está no exemplo.",
+      "Decisão ainda não tomada.",
       "Atualizar a skill e o mapa quando algo mudar",
-      "Não é citado.",
+      "Nenhuma mudança prevista nem responsável pela atualização.",
       "Escolher o próximo processo e recomeçar",
-      "Cobrança de atrasados, depois de 3 meses estáveis."
+      "Próximo: Cobrança de atrasados (se o resultado se mantiver por 3 meses); falta registrar por que vem antes dos outros."
     ],
     "s": [
       "c",
       "c",
       "c",
       "c",
+      "p",
       "c",
+      "p",
       "c",
       "p",
       "c",
@@ -749,33 +1183,31 @@
       "c",
       "c",
       "c",
-      "c",
-      "c",
-      "c",
-      "p",
-      "c",
-      "c",
       "p",
       "p",
+      "p",
+      "c",
       "p",
       "f",
       "p",
+      "f",
       "p",
+      "f",
       "p",
       "f",
       "c",
       "c",
       "c",
       "f",
-      "c",
       "p",
-      "c",
-      "c",
-      "p",
-      "c",
-      "c",
       "f",
-      "c"
+      "p",
+      "f",
+      "f",
+      "p",
+      "f",
+      "f",
+      "p"
     ],
     "g": [
       "Pessoa",
@@ -840,6 +1272,42 @@
           "risco": "Alto",
           "ret": "",
           "prio": "4"
+        },
+        {
+          "id": "dmxivzu6ci7p4",
+          "dor": "Prestação de Contas",
+          "horas": "",
+          "regra": "",
+          "dado": "",
+          "imp": "",
+          "esf": "",
+          "risco": "",
+          "ret": "",
+          "prio": ""
+        },
+        {
+          "id": "dmxiwadhe6pp1",
+          "dor": "Coleta de Extrato Bancário e Comprovantes",
+          "horas": "",
+          "regra": "",
+          "dado": "",
+          "imp": "",
+          "esf": "",
+          "risco": "",
+          "ret": "",
+          "prio": ""
+        },
+        {
+          "id": "dmxiwbuseddkr",
+          "dor": "Emissão de Documentos Fiscais",
+          "horas": "",
+          "regra": "",
+          "dado": "",
+          "imp": "",
+          "esf": "",
+          "risco": "",
+          "ret": "",
+          "prio": ""
         }
       ],
       "inv": [
@@ -854,22 +1322,59 @@
       "decisaoDor": "",
       "pessoasLista": [
         {
-          "nome": "leo",
-          "funcao": ""
+          "nome": "Ana",
+          "funcao": "CFO",
+          "sid": "smxiwudjz"
         },
         {
-          "nome": "ana",
-          "funcao": ""
+          "nome": "João",
+          "funcao": "Analista Financeiro",
+          "sid": "smxiwuyvy"
         },
         {
-          "nome": "joao mi",
-          "funcao": ""
+          "nome": "Pedro",
+          "funcao": "Assistente Financeira",
+          "sid": "smxiwvfug"
         },
         {
-          "nome": "pedro",
-          "funcao": ""
+          "nome": "Júlia",
+          "funcao": "Gerente Financeira",
+          "sid": "smxiwurd3"
         }
       ],
+      "setor": [
+        {
+          "id": "smxiwudjz",
+          "nome": "Ana",
+          "funcao": "CFO"
+        },
+        {
+          "id": "smxiwurd3",
+          "nome": "Júlia",
+          "funcao": "Gerente Financeira"
+        },
+        {
+          "id": "smxiwuyvy",
+          "nome": "João",
+          "funcao": "Analista Financeiro"
+        },
+        {
+          "id": "smxiwvfug",
+          "nome": "Pedro",
+          "funcao": "Assistente Financeira"
+        },
+        {
+          "id": "smxiy7jir",
+          "nome": "Rafaela",
+          "funcao": "Gerente de Planejamento Financeiro"
+        },
+        {
+          "id": "smxiy85os",
+          "nome": "Renata",
+          "funcao": "Assistente de Controladoria"
+        }
+      ],
+      "perguntas": [],
       "escopo": {
         "d1": {
           "nome": "Conciliar extrato bancário com o ERP",
@@ -878,6 +1383,7 @@
           "objetivo": "Garantir que o saldo do banco bata com os lançamentos do ERP, para fechar o mês com números confiáveis.",
           "inicio": "Mês encerrado e extrato do banco disponível",
           "resultado": "Conciliação fechada e enviada ao dono",
+          "descricao": "Processo que faz a conciliação dos recebimentos com os títulos a receber por depósito.",
           "clientes": [
             {
               "t": "Dono da empresa",
@@ -934,6 +1440,20 @@
             {
               "t": "Planilha de conciliação",
               "s": "y"
+            }
+          ],
+          "obs": [
+            {
+              "t": "Caso acompanhado: a conciliação do último mês, do começo ao fim."
+            },
+            {
+              "t": "Baseline de 1 mês: 16 h por mês, 7 erros após o fechamento e 3 re-exportações do ERP."
+            },
+            {
+              "t": "Desperdício: o passo 1 (baixar o extrato) é refeito por causa de PDF ruim."
+            },
+            {
+              "t": "Exceções que geram investigação: pagamento agrupado e valor digitado errado."
             }
           ],
           "etapas": [
@@ -1018,6 +1538,7 @@
           "objetivo": "",
           "inicio": "",
           "resultado": "",
+          "descricao": "",
           "clientes": [],
           "indicadores": [
             {
@@ -1028,6 +1549,7 @@
           "reguladores": [],
           "executores": [],
           "sistemas": [],
+          "obs": [],
           "etapas": [
             {
               "nome": "",
@@ -1044,6 +1566,7 @@
           "objetivo": "",
           "inicio": "",
           "resultado": "",
+          "descricao": "",
           "clientes": [],
           "indicadores": [
             {
@@ -1054,6 +1577,7 @@
           "reguladores": [],
           "executores": [],
           "sistemas": [],
+          "obs": [],
           "etapas": [
             {
               "nome": "",
@@ -1070,6 +1594,7 @@
           "objetivo": "",
           "inicio": "",
           "resultado": "",
+          "descricao": "",
           "clientes": [],
           "indicadores": [
             {
@@ -1080,6 +1605,30 @@
           "reguladores": [],
           "executores": [],
           "sistemas": [],
+          "obs": [],
+          "etapas": [
+            {
+              "nome": "",
+              "s": "",
+              "ent": [],
+              "sai": []
+            }
+          ]
+        },
+        "dmxivzu6ci7p4": {
+          "nome": "Prestação de Contas",
+          "dono": "",
+          "donoS": "",
+          "objetivo": "",
+          "inicio": "",
+          "resultado": "",
+          "descricao": "",
+          "clientes": [],
+          "indicadores": [],
+          "reguladores": [],
+          "executores": [],
+          "sistemas": [],
+          "obs": [],
           "etapas": [
             {
               "nome": "",
@@ -1091,21 +1640,342 @@
         }
       },
       "escopoDor": "d1",
-      "obs": [
-        {
-          "t": "Caso acompanhado: a conciliação do último mês, do começo ao fim."
+      "tobe": {
+        "d1": {
+          "nome": "Conciliação assistida por IA",
+          "dono": "Quem faz a conciliação hoje",
+          "aprovado": "",
+          "pausa": "",
+          "excecao": "Financeiro (quem concilia)",
+          "revPadrao": "",
+          "destino": {
+            "Baixar o extrato": {
+              "d": "simplificar",
+              "m": "Só o CSV: o PDF ruim sai do processo."
+            },
+            "Exportar lançamentos do ERP": {
+              "d": "manter",
+              "m": "Exporta em CSV junto com o extrato."
+            },
+            "Casar linha por linha": {
+              "d": "automatizar",
+              "m": "A IA casa valor, data e nome."
+            },
+            "Investigar diferenças": {
+              "d": "manter",
+              "m": "Só os 5 a 10% que a IA não casou."
+            },
+            "Lançar tarifas e juros": {
+              "d": "automatizar",
+              "m": "Uma regra fixa separa tarifas e juros."
+            },
+            "Enviar para o dono": {
+              "d": "",
+              "m": ""
+            }
+          },
+          "etapas": [
+            {
+              "nome": "Exportar extrato e ERP (CSV)",
+              "quem": "pessoa",
+              "rev": "",
+              "s": ""
+            },
+            {
+              "nome": "Casar valor, data e nome",
+              "quem": "ia",
+              "rev": "A financeira confere as linhas casadas",
+              "s": ""
+            },
+            {
+              "nome": "Separar tarifas e juros",
+              "quem": "regra",
+              "rev": "",
+              "s": ""
+            },
+            {
+              "nome": "Investigar os 5 a 10% sem casamento",
+              "quem": "pessoa",
+              "rev": "",
+              "s": ""
+            },
+            {
+              "nome": "Aprovar e lançar",
+              "quem": "pessoa",
+              "rev": "Aprovação final antes de lançar",
+              "s": ""
+            }
+          ],
+          "kpis": [
+            {
+              "t": "Horas por mês na conciliação",
+              "base": "16 h",
+              "meta": "4 h"
+            },
+            {
+              "t": "Erros achados após o fechamento",
+              "base": "7",
+              "meta": "0"
+            },
+            {
+              "t": "% de linhas casadas sem ajuste",
+              "base": "",
+              "meta": ""
+            }
+          ],
+          "testes": []
         },
-        {
-          "t": "Baseline de 1 mês: 16 h por mês, 7 erros após o fechamento e 3 re-exportações do ERP."
+        "d3": {
+          "nome": "Relatório para o dono",
+          "dono": "",
+          "aprovado": "",
+          "pausa": "",
+          "excecao": "",
+          "revPadrao": "",
+          "destino": {},
+          "etapas": [],
+          "kpis": [
+            {
+              "t": "Horas por mês",
+              "base": "8 h",
+              "meta": ""
+            }
+          ],
+          "testes": []
         },
-        {
-          "t": "Desperdício: o passo 1 (baixar o extrato) é refeito por causa de PDF ruim."
+        "dmxivzu6ci7p4": {
+          "nome": "Prestação de Contas",
+          "dono": "",
+          "aprovado": "",
+          "pausa": "",
+          "excecao": "",
+          "revPadrao": "",
+          "destino": {},
+          "etapas": [],
+          "kpis": [],
+          "testes": []
         },
-        {
-          "t": "Exceções que geram investigação: pagamento agrupado e valor digitado errado."
+        "d4": {
+          "nome": "Responder cotações",
+          "dono": "",
+          "aprovado": "",
+          "pausa": "",
+          "excecao": "",
+          "revPadrao": "",
+          "destino": {},
+          "etapas": [],
+          "kpis": [
+            {
+              "t": "Horas por mês",
+              "base": "12 h",
+              "meta": ""
+            }
+          ],
+          "testes": []
         }
-      ],
-      "obsV": 1
+      },
+      "impl": {
+        "d1": {
+          "ferramenta": "Skill de conciliação (IA)",
+          "conta": "",
+          "exemplo": "",
+          "saida": "Aba de auditoria com a regra que casou cada linha",
+          "duracao": "30",
+          "inicio": "",
+          "procedimento": "",
+          "ciclos": [
+            {
+              "nome": "1º fechamento",
+              "modo": "paralelo",
+              "rev": "A financeira revisa 100% das linhas",
+              "nota": "",
+              "s": ""
+            }
+          ],
+          "log": [],
+          "treinados": [],
+          "res": {
+            "Horas por mês na conciliação": "",
+            "Erros achados após o fechamento": "",
+            "% de linhas casadas sem ajuste": ""
+          }
+        },
+        "d3": {
+          "ferramenta": "",
+          "conta": "",
+          "exemplo": "",
+          "saida": "",
+          "duracao": "",
+          "inicio": "",
+          "procedimento": "",
+          "ciclos": [
+            {
+              "nome": "1º ciclo",
+              "modo": "",
+              "rev": "",
+              "nota": "",
+              "s": ""
+            }
+          ],
+          "log": [],
+          "treinados": [],
+          "res": {
+            "Horas por mês": ""
+          }
+        },
+        "dmxivzu6ci7p4": {
+          "ferramenta": "",
+          "conta": "",
+          "exemplo": "",
+          "saida": "",
+          "duracao": "",
+          "inicio": "",
+          "procedimento": "",
+          "ciclos": [
+            {
+              "nome": "1º ciclo",
+              "modo": "",
+              "rev": "",
+              "nota": "",
+              "s": ""
+            }
+          ],
+          "log": [],
+          "treinados": [],
+          "res": {}
+        },
+        "d4": {
+          "ferramenta": "",
+          "conta": "",
+          "exemplo": "",
+          "saida": "",
+          "duracao": "",
+          "inicio": "",
+          "procedimento": "",
+          "ciclos": [
+            {
+              "nome": "1º ciclo",
+              "modo": "",
+              "rev": "",
+              "nota": "",
+              "s": ""
+            }
+          ],
+          "log": [],
+          "treinados": [],
+          "res": {
+            "Horas por mês": ""
+          }
+        }
+      },
+      "mon": {
+        "d1": {
+          "rotina": "Revisão mensal de 30 minutos",
+          "quem": "",
+          "decisao": "",
+          "data": "",
+          "porque": "",
+          "proximo": "d2",
+          "proxPorque": "",
+          "condicao": "Se o resultado se mantiver por 3 meses",
+          "meses": [
+            "Mês 1",
+            "Mês 2",
+            "Mês 3"
+          ],
+          "vals": {
+            "Horas por mês na conciliação": [
+              "",
+              "",
+              ""
+            ],
+            "Erros achados após o fechamento": [
+              "",
+              "",
+              ""
+            ],
+            "% de linhas casadas sem ajuste": [
+              "",
+              "",
+              ""
+            ]
+          },
+          "correcoes": [],
+          "gatilhos": []
+        },
+        "d3": {
+          "rotina": "",
+          "quem": "",
+          "decisao": "",
+          "data": "",
+          "porque": "",
+          "proximo": "",
+          "proxPorque": "",
+          "condicao": "",
+          "meses": [
+            "Mês 1",
+            "Mês 2",
+            "Mês 3"
+          ],
+          "vals": {
+            "Horas por mês": [
+              "",
+              "",
+              ""
+            ]
+          },
+          "correcoes": [],
+          "gatilhos": []
+        },
+        "dmxivzu6ci7p4": {
+          "rotina": "",
+          "quem": "",
+          "decisao": "",
+          "data": "",
+          "porque": "",
+          "proximo": "",
+          "proxPorque": "",
+          "condicao": "",
+          "meses": [
+            "Mês 1",
+            "Mês 2",
+            "Mês 3"
+          ],
+          "vals": {},
+          "correcoes": [],
+          "gatilhos": []
+        },
+        "d4": {
+          "rotina": "",
+          "quem": "",
+          "decisao": "",
+          "data": "",
+          "porque": "",
+          "proximo": "",
+          "proxPorque": "",
+          "condicao": "",
+          "meses": [
+            "Mês 1",
+            "Mês 2",
+            "Mês 3"
+          ],
+          "vals": {
+            "Horas por mês": [
+              "",
+              "",
+              ""
+            ]
+          },
+          "correcoes": [],
+          "gatilhos": []
+        }
+      },
+      "parado": {
+        "asis": {},
+        "tobe": {},
+        "impl": {},
+        "mon": {}
+      }
     }
   }
 }
