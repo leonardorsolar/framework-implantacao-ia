@@ -1307,7 +1307,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
             <p class="legenda-escala"><b>Impacto</b> 1 pouco · 2 algum · 3 grande · 4 muito grande<span class="sep">|</span><b>Esforço</b> 1 dias · 2 semanas · 3 1–2 meses · 4 meses<span class="sep">|</span><b>Risco</b> (se a IA errar) <i class="r-b"></i>Baixo: fácil corrigir · <i class="r-m"></i>Médio: retrabalho/dinheiro · <i class="r-a"></i>Alto: cliente, fiscal ou caixa<button type="button" class="icon-btn esc-ajuda leg-ajuda" data-leg-ajuda aria-label="Como preencher Impacto, Esforço e Risco" title="Como preencher Impacto, Esforço e Risco">?</button></p>
           </div></div>
         <div class="cv cv--larga"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-dados"/></svg><span>Inventário de dados</span></div>
-          <div class="cv__corpo"><span class="cv__dica">Para cada dor, o dado que ela usa, onde ele está e quem cuida dele. Obrigatório para a dor escolhida na Decisão.</span>
+          <div class="cv__corpo"><span class="cv__dica">Para cada dor, o dado que ela usa, onde ele está e quem cuida dele. Obrigatório para o processo escolhido na Decisão: basta um dado completo de uma das dores dele.</span>
             <table class="inv">
               <thead><tr><th>Dor</th><th>Dado / sistema</th><th>Onde está</th><th>Responsável</th><th>Situação</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead>
               <tbody data-inv></tbody>
@@ -1319,7 +1319,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
             <div class="cv__corpo">
               <p data-decisao hidden><b>Decisão:</b> a conciliação ganha, com muitas horas, regra clara, dado pronto e baixo risco. Dona: quem faz a conciliação hoje. Resultado de negócio: fechar o mês em 2 dias.</p>
               <div class="dec">
-                <div class="dec__item"><span class="dec__rot">Dor escolhida</span><select class="dec__sel" data-dec-dor aria-label="Dor escolhida"></select><span class="cv__dica" data-dec-aviso hidden></span></div>
+                <div class="dec__item"><span class="dec__rot">Oportunidade principal <small>(opcional)</small></span><select class="dec__sel" data-dec-dor aria-label="Oportunidade principal"></select><span class="cv__dica" data-dec-aviso hidden></span></div>
                 <div class="dec__item"><span class="dec__rot">Por quê</span><span class="dec__auto" data-dec-porque></span><button type="button" class="btn btn--pequeno dec__matriz" data-abrir-matriz><svg class="icon" width="14" height="14"><use href="#i-matriz"/></svg>Matriz impacto × esforço</button></div>
                 <div class="dec__item"><span class="dec__rot">Dona do processo</span><div class="cv__texto dec__campo" contenteditable="plaintext-only" data-x="dona" aria-label="Dona do processo">Quem faz a conciliação hoje</div></div>
                 <div class="dec__item"><span class="dec__rot">Resultado esperado</span><div class="cv__texto dec__campo" contenteditable="plaintext-only" data-x="resultado" aria-label="Resultado esperado">Fechar o mês em 2 dias</div></div>
@@ -1356,7 +1356,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <div class="actions"><a class="btn" href="#/diagnostico"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/redesenho">Próxima etapa<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
       <div class="card info-larga esc-card" data-esc-card data-ini-alvo="asis"><h3>Diagrama de escopo - Baseado no SIPOC / IGOE</h3>
-        <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada a mapear"></select><button type="button" class="btn btn--pequeno esc-pdf" data-esc-pdf title="Abre o diagrama completo para imprimir ou salvar em PDF"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Gerar PDF</button><button type="button" class="btn btn--pequeno" data-esc-bpmn title="Abre no Excalidraw o template Jornada do usuário para a dor escolhida"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 12h20M7 4v16"/><circle cx="10" cy="8" r="1.4"/><rect x="13" y="6.5" width="5" height="3" rx=".6"/><path d="M15.5 14.2l1.8 1.8-1.8 1.8-1.8-1.8z"/></svg>Jornada</button><button type="button" class="btn btn--pequeno" data-esc-cheia title="Abre o fluxo BPMN em tela cheia para visualizar e editar melhor"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fluxo BPMN</button><button type="button" class="icon-btn esc-ajuda" data-esc-ajuda aria-label="Sobre esta dor" title="Sobre esta dor">?</button><span class="cv__dica">Escolha a dor do Diagnóstico e preencha o canvas do processo. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
+        <div class="esc-topo"><span class="dec__rot">Processo</span><select class="dec__sel" data-esc-dor aria-label="Processo a mapear"></select><button type="button" class="btn btn--pequeno esc-pdf" data-esc-pdf title="Abre o diagrama completo para imprimir ou salvar em PDF"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Gerar PDF</button><button type="button" class="btn btn--pequeno" data-esc-bpmn title="Abre no Excalidraw o template Jornada do usuário para o processo escolhido"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 12h20M7 4v16"/><circle cx="10" cy="8" r="1.4"/><rect x="13" y="6.5" width="5" height="3" rx=".6"/><path d="M15.5 14.2l1.8 1.8-1.8 1.8-1.8-1.8z"/></svg>Jornada</button><button type="button" class="btn btn--pequeno" data-esc-cheia title="Abre o fluxo BPMN em tela cheia para visualizar e editar melhor"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fluxo BPMN</button><button type="button" class="icon-btn esc-ajuda" data-esc-ajuda aria-label="Sobre este processo" title="Sobre este processo">?</button><span class="cv__dica">Escolha o processo e preencha o canvas dele. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
         <div class="esc" data-esc></div>
         <div class="obs-dor"><h3>Observações do mapeamento</h3>
           <div class="obs" data-obs></div>
@@ -1396,7 +1396,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <div class="actions"><a class="btn" href="#/mapeamento"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/implementacao">Próxima etapa<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
       <div class="card info-larga esc-card" data-cv-card="tobe" data-ini-alvo="tobe"><h3>Canvas do TO-BE</h3>
-        <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada a redesenhar"></select><span class="cv__dica">A mesma dor do Mapeamento. Dê um destino a cada etapa do AS-IS, monte o fluxo novo (quem faz e onde a pessoa revisa), defina KPIs com meta e teste no papel. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
+        <div class="esc-topo"><span class="dec__rot">Processo</span><select class="dec__sel" data-esc-dor aria-label="Processo a redesenhar"></select><span class="cv__dica">O mesmo processo do Mapeamento. Dê um destino a cada etapa do AS-IS, monte o fluxo novo (quem faz e onde a pessoa revisa), defina KPIs com meta e teste no papel. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
         <div class="esc" data-cv="tobe"></div>
       </div>
       <div class="cols">
@@ -1445,7 +1445,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <div class="actions"><a class="btn" href="#/redesenho"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/monitoramento">Próxima etapa<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
       <div class="card info-larga esc-card" data-cv-card="impl" data-ini-alvo="impl"><h3>Canvas do piloto</h3>
-        <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada em piloto"></select><span class="cv__dica">Ferramenta, ciclos do piloto, log de correções, treinamento e avaliação contra o baseline. Os KPIs vêm do TO-BE. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
+        <div class="esc-topo"><span class="dec__rot">Processo</span><select class="dec__sel" data-esc-dor aria-label="Processo em piloto"></select><span class="cv__dica">Ferramenta, ciclos do piloto, log de correções, treinamento e avaliação contra o baseline. Os KPIs vêm do TO-BE. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
         <div class="esc" data-cv="impl"></div>
       </div>
       <div class="cols">
@@ -1492,7 +1492,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <div class="actions"><a class="btn" href="#/implementacao"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/">Visão geral<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
       <div class="card info-larga esc-card" data-cv-card="mon" data-ini-alvo="mon"><h3>Canvas do monitoramento</h3>
-        <div class="esc-topo"><span class="dec__rot">Dor levantada</span><select class="dec__sel" data-esc-dor aria-label="Dor levantada em monitoramento"></select><span class="cv__dica">Painel de KPIs mês a mês, rotina de revisão, correções, manutenção e a decisão. Os KPIs vêm do TO-BE. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
+        <div class="esc-topo"><span class="dec__rot">Processo</span><select class="dec__sel" data-esc-dor aria-label="Processo em monitoramento"></select><span class="cv__dica">Painel de KPIs mês a mês, rotina de revisão, correções, manutenção e a decisão. Os KPIs vêm do TO-BE. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
         <div class="esc" data-cv="mon"></div>
       </div>
       <div class="cols">
@@ -2117,8 +2117,14 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var copiaInv=function(a){return a.map(function(v){var o={};['dor','dado','onde','resp','sit'].forEach(function(k){o[k]=typeof v[k]==='string'?v[k]:''});return o})};
   var dorPrio1=function(){for(var i=0;i<DORES.length;i++)if(DORES[i].prio.trim()==='1')return DORES[i];return null};
   var achaDor=function(id){for(var i=0;i<DORES.length;i++)if(DORES[i].id===id)return DORES[i];return null};
-  /* dor escolhida na Decisão: a marcada no seletor; se "seguir a prioridade 1", a de prioridade 1 (ou a do exemplo) */
-  var dorP1=function(){return (DEC_DOR&&achaDor(DEC_DOR))||dorPrio1()||DORES.filter(function(d){return d.win})[0]||null};
+  /* oportunidade principal da Decisão: a marcada no seletor; senão a de menor posição do processo escolhido; senão a posição 1º (ou a do exemplo) */
+  var dorP1=function(){
+    var d=DEC_DOR&&achaDor(DEC_DOR);if(d)return d;
+    if(typeof DEC_PROC==='string'&&DEC_PROC&&typeof ARQ==='object'&&ARQ&&achaProc(DEC_PROC)){
+      var ds=DORES.filter(function(x){return x.proc===DEC_PROC&&x.dor.trim()}).sort(function(a,b){return posNum(a)-posNum(b)});
+      if(ds.length)return ds[0];
+    }
+    return dorPrio1()||DORES.filter(function(d){return d.win})[0]||null};
   var ordemDor=function(id){
     for(var i=0;i<DORES.length;i++)if(DORES[i].id===id){var n=parseInt(DORES[i].prio,10);return isNaN(n)?1000+i:n}
     return 99999;
@@ -2178,20 +2184,30 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var SELD=document.querySelector('[data-dec-dor]');
   function desenharDec(){
     if(!SELD)return;
-    var p1=dorPrio1(),e=dorP1();
-    SELD.innerHTML='';
-    var o0=document.createElement('option');o0.value='';o0.textContent='Seguir a posição 1º'+(p1?' ('+(p1.dor.trim()||'sem nome')+')':'');SELD.appendChild(o0);
-    DORES.forEach(function(d,k){var o=document.createElement('option');o.value=d.id;o.textContent=d.dor.trim()||('Dor '+(k+1));SELD.appendChild(o)});
+    var pp=typeof DEC_PROC==='string'&&DEC_PROC&&typeof ARQ==='object'&&ARQ?achaProc(DEC_PROC):null;
+    if(pp&&DEC_DOR&&(!achaDor(DEC_DOR)||achaDor(DEC_DOR).proc!==DEC_PROC))DEC_DOR='';
     if(DEC_DOR&&!achaDor(DEC_DOR))DEC_DOR='';
-    SELD.value=DEC_DOR;
+    var lista=pp?DORES.filter(function(d){return d.proc===DEC_PROC&&d.dor.trim()}).sort(function(a,b){return posNum(a)-posNum(b)}):DORES;
+    var p1=pp?lista[0]||null:dorPrio1(),e=dorP1();
+    SELD.innerHTML='';
+    var o0=document.createElement('option');o0.value='';o0.textContent=(pp?'Menor posição':'Seguir a posição 1º')+(p1?' ('+(p1.dor.trim()||'sem nome')+')':'');SELD.appendChild(o0);
+    lista.forEach(function(d,k){var o=document.createElement('option');o.value=d.id;o.textContent=d.dor.trim()||('Dor '+(k+1));SELD.appendChild(o)});
+    SELD.value=DEC_DOR;SELD.disabled=!!pp&&!lista.length;
     var av=document.querySelector('[data-dec-aviso]');
-    var fora=!!(DEC_DOR&&p1&&p1.id!==DEC_DOR);
+    var fora=!pp&&!!(DEC_DOR&&p1&&p1.id!==DEC_DOR);
     av.hidden=!fora;av.textContent=fora?'Atenção: não é a dor na posição 1º ('+p1.dor.trim()+').':'';
     var pq=document.querySelector('[data-dec-porque]');
-    if(!e){pq.textContent='Escolha uma dor ou defina a posição 1º.';pq.style.color='var(--color-text-muted)'}
+    var v=function(x){return x.trim()||'—'};
+    if(pp){
+      var c=calorProc(pp.p),rs=c.dores.reduce(function(m,d){return (RISCO_N[d.risco]||0)>(RISCO_N[m]||0)?d.risco:m},'');
+      pq.style.color=c.dores.length?'':'var(--color-text-muted)';
+      pq.textContent=!c.dores.length?'Este processo ainda não tem dor ligada.':
+        c.dores.length+(c.dores.length===1?' dor':' dores')+' · '+(c.horas?fmtH(c.horas):'sem horas')+' · maior risco: '+(rs||'—').toLowerCase()+
+        (e&&e.proc===DEC_PROC?' · principal: '+e.dor.trim()+(quadrante(e)?' ('+quadrante(e).nome.toLowerCase()+')':''):'');
+    }
+    else if(!e){pq.textContent='Escolha um processo ou defina a posição 1º.';pq.style.color='var(--color-text-muted)'}
     else{
       pq.style.color='';
-      var v=function(x){return x.trim()||'—'};
       var q=quadrante(e);
       pq.textContent=(q?'Impacto '+e.imp+' · esforço '+e.esf+' ('+q.nome.toLowerCase()+')':'Fora da matriz (sem impacto/esforço)')+' · risco: '+v(e.risco).toLowerCase()+' · retorno: '+v(e.ret)+' · '+v(e.horas)+' h/mês';
     }
@@ -2956,7 +2972,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   })();
   desenharArq();
   /* ===== Fase 2: mapa de calor dos processos, processo escolhido na Decisão e aprovação do portão do Diagnóstico ===== */
-  var DEC_PROC=''; /* processo escolhido; vazio = o processo da dor escolhida */
+  var DEC_PROC=''; /* processo escolhido; vazio = o processo da dor na posição 1º */
   var CALOR_ROT={r:'Vermelho',l:'Laranja',a:'Amarelo','0':'Sem dor ligada'};
   var horasNum=function(t){var n=parseFloat(String(t||'').replace(',','.').replace(/[^\d.]/g,''));return isNaN(n)?0:n};
   /* dores de um processo e a cor: vermelho >10 h/mês ou risco alto; laranja 4 a 10 h/mês ou risco médio; amarelo abaixo disso */
@@ -2973,13 +2989,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var x=achaProc(DEC_PROC);if(x)return x;
     var e=dorP1();return e?achaProc(e.proc):null;
   }
-  /* escolher um processo: a dor escolhida passa a ser a principal dele (menor posição; empate: mais horas) */
+  /* escolher um processo: a oportunidade marcada só fica se for dele; senão vale a de menor posição */
   function escolherProc(id){
     DEC_PROC=id||'';
     var x=achaProc(DEC_PROC);
     if(x){
-      var ds=calorProc(x.p).dores.slice().sort(function(a,b){return (posNum(a)-posNum(b))||(horasNum(b.horas)-horasNum(a.horas))});
-      if(ds.length&&!(dorP1()&&dorP1().proc===x.p.id))DEC_DOR=ds[0].id;
+      var dd=DEC_DOR&&achaDor(DEC_DOR);
+      if(dd&&dd.proc!==x.p.id)DEC_DOR='';
     }
     marcarEscolhida();desenharInv();desenharDec();summarize();save();
   }
@@ -3029,7 +3045,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     if(sem)CALOR.appendChild(ce('div','calor-sem',sem+(sem===1?' dor sem processo não aparece':' dores sem processo não aparecem')+' no mapa. Ligue cada uma a um processo na tabela de dores.'));
   }
 
-  /* --- "Processo escolhido" na Decisão, antes de "Dor escolhida" --- */
+  /* --- "Processo escolhido" na Decisão, antes de "Oportunidade principal" --- */
   var SELPROC=null,PROC_AVISO=null;
   (function(){
     if(!SELD)return;var item=SELD.closest('.dec__item');if(!item)return;
@@ -3039,14 +3055,14 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     w.appendChild(SELPROC);PROC_AVISO=ce('span','cv__dica');PROC_AVISO.hidden=true;w.appendChild(PROC_AVISO);
     item.parentNode.insertBefore(w,item);
     /* escolher a dor à mão: o processo passa a ser o dela */
-    SELD.addEventListener('change',function(){DEC_PROC='';desenharDecProc();summarize();save()}); /* roda depois do ouvinte original: recalcula o portão com o processo novo */
+    SELD.addEventListener('change',function(){var d=achaDor(SELD.value);if(d&&d.proc&&achaProc(d.proc))DEC_PROC=d.proc;desenharDecProc();summarize();save()}); /* roda depois do ouvinte original: recalcula o portão com o processo novo */
   })();
   function desenharDecProc(){
     if(!SELPROC||typeof ARQ!=='object'||!ARQ)return;
     if(DEC_PROC&&!achaProc(DEC_PROC))DEC_PROC='';
     var e=dorP1(),pe=e?achaProc(e.proc):null;
     SELPROC.innerHTML='';
-    var o0=ce('option',null,arqProcs().length?'O processo da dor escolhida'+(pe?' ('+(pe.p.nome.trim()||'sem nome')+')':''):'Desenhe a arquitetura no Ativar');o0.value='';SELPROC.appendChild(o0);
+    var o0=ce('option',null,arqProcs().length?'Seguir a posição 1º'+(pe?' ('+(pe.p.nome.trim()||'sem nome')+')':''):'Desenhe a arquitetura no Ativar');o0.value='';SELPROC.appendChild(o0);
     ARQ.macros.forEach(function(m){
       if(!m.procs.length)return;
       var g=ce('optgroup');g.label=m.nome.trim()||'(sem nome)';
@@ -3056,14 +3072,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     SELPROC.value=DEC_PROC;SELPROC.disabled=!arqProcs().length;
     var x=achaProc(DEC_PROC),msg='';
     if(x&&!calorProc(x.p).dores.length)msg='Este processo não tem dor ligada. Ligue uma dor a ele na tabela de dores.';
-    else if(x&&e&&e.proc!==x.p.id)msg='A dor escolhida é de outro processo.';
-    else if(!procEscolhido()&&e&&arqProcs().length)msg='A dor escolhida não está ligada a um processo.';
+    else if(!procEscolhido()&&e&&arqProcs().length)msg='A dor na posição 1º não está ligada a um processo. Escolha o processo aqui ou ligue a dor na tabela.';
     PROC_AVISO.hidden=!msg;PROC_AVISO.textContent=msg;
   }
 
   /* --- Aprovação do portão do Diagnóstico (dona ou patrocinador), guardada em APROV.diag e APROV.diagSel --- */
-  var selDiag=function(){var p=procEscolhido(),e=dorP1();return (p?p.p.id:'')+'|'+(e?e.id:'')};
-  var aprovDiagOk=function(){return !!APROV.diag&&APROV.diagSel===selDiag()};
+  var selDiag=function(){var p=procEscolhido(),e=dorP1();return p?p.p.id:'|'+(e?e.id:'')};
+  var aprovDiagOk=function(){if(!APROV.diag||typeof APROV.diagSel!=='string')return false;var s=selDiag();return APROV.diagSel===s||(s.charAt(0)!=='|'&&APROV.diagSel.split('|')[0]===s)};
   function botaoDiag(r,pode){
     var box=r.querySelector('.aprovacao');
     if(!box){box=ce('div','aprovacao');r.querySelector('.n').parentNode.appendChild(box)}
@@ -3071,7 +3086,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     if(aprovDiagOk()){
       box.innerHTML='<span class="aprovacao__ok">'+icone('i-check')+'Aprovado</span><button type="button" class="btn btn--pequeno" data-aprovar-diag="desfazer">Desfazer</button>';
     }else{
-      var dica=!pode?'Escolha o processo e a dor e preencha resultado e dona antes de aprovar.':(APROV.diag?'A escolha mudou depois da aprovação; aprove de novo.':'');
+      var dica=!pode?'Escolha o processo e preencha resultado e dona antes de aprovar.':(APROV.diag?'A escolha mudou depois da aprovação; aprove de novo.':'');
       box.innerHTML='<button type="button" class="btn btn--primary btn--pequeno" data-aprovar-diag="sim"'+(pode?'':' disabled')+'>'+icone('i-check')+'Dona ou patrocinador aprova</button>'+(dica?'<span class="aprovacao__dica">'+dica+'</span>':'');
     }
     if(foco){var b=box.querySelector('button:not([disabled])');if(b)b.focus()}
@@ -3846,7 +3861,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       r.querySelector('.n').textContent=nota;if(titulo)r.querySelector('b').textContent=titulo;
     };
     var cheio=function(t){return !!(t&&t.trim())};
-    if(!e){['map-limites','map-passos','map-desperdicio','map-baseline'].forEach(function(k){marca(k,'f','Sem dor escolhida no Diagrama de escopo.')});return}
+    if(!e){['map-limites','map-passos','map-desperdicio','map-baseline'].forEach(function(k){marca(k,'f','Sem processo escolhido no Diagrama de escopo.')});return}
     /* 1. início, fim e resultado */
     var ini=cheio(e.inicio),fim=cheio(e.resultado);
     marca('map-limites',ini&&fim?'c':ini||fim?'p':'f',
@@ -5404,12 +5419,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var r=$p('[data-passo="inventario"]'),p1=dorP1(),ok=false,st,nota;
     var comp=INV.filter(invCompleta);
     if(!INV.length){st='f';nota='Nenhum dado inventariado.'}
-    else if(!p1){st='p';nota=INV.length+(INV.length===1?' dado registrado':' dados registrados')+'; escolha a dor na Decisão para conferir.'}
+    else if(!p1){st='p';nota=INV.length+(INV.length===1?' dado registrado':' dados registrados')+'; escolha o processo na Decisão para conferir.'}
     else{
       var dp=comp.filter(function(v){if(v.dor===p1.id)return true;var o=p1.proc&&achaDor(v.dor);return !!(o&&o.proc===p1.proc)}); /* dado de outra dor do mesmo processo também vale */
       ok=dp.length>0;st=ok?'c':'p';
-      nota=ok?'Dor escolhida ('+p1.dor+'): '+dp.length+(dp.length===1?' dado':' dados')+' com local e responsável.'
-             :'Falta o dado da dor escolhida ('+p1.dor+'), com onde está e responsável.';
+      var pn=p1.proc&&achaProc(p1.proc)?'Processo '+(achaProc(p1.proc).p.nome.trim()||'sem nome'):'Dor '+p1.dor.trim();
+      nota=ok?pn+': '+dp.length+(dp.length===1?' dado':' dados')+' com local e responsável.'
+             :'Falta o dado do processo escolhido ('+pn.replace(/^(Processo|Dor) /,'')+'), com onde está e responsável.';
     }
     if(r){setStatus(r,st);r.querySelector('.n').textContent=nota;var c=r.querySelector('.chip');c.removeAttribute('role');c.removeAttribute('tabindex');c.title='Calculado a partir do inventário de dados'}
     avisoInv();
@@ -5420,12 +5436,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var e=dorP1(),dona=$p('[data-x="dona"]').innerText.trim(),res=$p('[data-x="resultado"]').innerText.trim();
     var temArq=typeof ARQ==='object'&&!!ARQ&&arqProcs().length>0,pr=temArq?procEscolhido():null;
     if(temArq)desenharDecProc();
-    var falta=[temArq&&!pr?'processo escolhido':null,e?null:'dor escolhida',res?null:'resultado esperado',dona?null:'dona do processo'].filter(Boolean);
+    var semDor=!!pr&&!calorProc(pr.p).dores.length;
+    var falta=[temArq&&!pr?'processo escolhido':null,semDor?'uma dor ligada ao processo':null,!temArq&&!e?'dor escolhida':null,res?null:'resultado esperado',dona?null:'dona do processo'].filter(Boolean);
     var ap=!falta.length&&aprovDiagOk();
     setStatus(r,ap?'c':'p');
     var c=r.querySelector('.chip');c.removeAttribute('role');c.removeAttribute('tabindex');c.title='Calculado a partir da Decisão';
     r.querySelector('b').textContent='Para avançar: processo escolhido, com resultado e responsável, aprovado pela dona ou patrocinador';
-    r.querySelector('.n').textContent=falta.length?'Falta: '+falta.join(', ')+'.':((pr?(pr.p.nome.trim()||'Processo sem nome')+' › ':'')+e.dor.trim()+'; '+res.charAt(0).toLowerCase()+res.slice(1).replace(/\.$/,'')+'; dona: '+dona.replace(/\.$/,'')+'.'+
+    r.querySelector('.n').textContent=falta.length?'Falta: '+falta.join(', ')+'.':((pr?(pr.p.nome.trim()||'Processo sem nome')+(e&&e.proc===pr.p.id?' (oportunidade principal: '+e.dor.trim()+')':''):e.dor.trim())+'; '+res.charAt(0).toLowerCase()+res.slice(1).replace(/\.$/,'')+'; dona: '+dona.replace(/\.$/,'')+'.'+
       (ap?' Aprovado em '+new Date(APROV.diag).toLocaleDateString('pt-BR')+'.':' Falta a aprovação.'));
     botaoDiag(r,!falta.length);
   }
@@ -5448,7 +5465,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       ld.querySelector('.n').textContent=!n?'Nenhuma dor listada.':n+(n===1?' dor':' dores')+(sh?'; '+sh+' sem horas por mês.':', cada uma com horas por mês.');}if(lp)lp.textContent='Definir a posição '+(n===1?'da dor (1º).':'das '+n+' dores (1º a '+n+'º).');
     var fx=$p('[data-aj="risco"]');if(fx){var box=fx.closest('.fix');box.hidden=![].slice.call(box.querySelectorAll('li')).some(function(l){return !l.hidden})}
     var r=$p('[data-auto="diag-entregavel"]');if(!r)return;
-    var falta=[prio?null:'posição das dores',dp===false?'ligar as dores aos processos':null,inv?null:'inventário da dor escolhida'].filter(Boolean);
+    var falta=[prio?null:'posição das dores',dp===false?'ligar as dores aos processos':null,inv?null:'inventário do processo escolhido'].filter(Boolean);
     setStatus(r,falta.length?'p':'c');
     var c=r.querySelector('.chip');c.removeAttribute('role');c.removeAttribute('tabindex');c.title='Calculado a partir do canvas do Diagnóstico';
     r.querySelector('.n').textContent=falta.length?'Há horas e critérios; falta '+falta.join(' e ')+'.':'Dores priorizadas e inventário de dados registrado.';
