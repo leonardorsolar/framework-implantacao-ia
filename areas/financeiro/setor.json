@@ -1,0 +1,41 @@
+{
+  "area": "Financeiro",
+  "setor": [
+    {
+      "id": "smxiwudjz",
+      "nome": "Ana",
+      "funcao": "CFO",
+      "canvas": {}
+    },
+    {
+      "id": "smxiwurd3",
+      "nome": "Júlia",
+      "funcao": "Gerente Financeira",
+      "canvas": {}
+    },
+    {
+      "id": "smxiwuyvy",
+      "nome": "João",
+      "funcao": "Analista Financeiro",
+      "canvas": {}
+    },
+    {
+      "id": "smxiwvfug",
+      "nome": "Pedro",
+      "funcao": "Assistente Financeira",
+      "canvas": {}
+    },
+    {
+      "id": "smxiy7jir",
+      "nome": "Rafaela",
+      "funcao": "Gerente de Planejamento Financeiro",
+      "canvas": {}
+    },
+    {
+      "id": "smxiy85os",
+      "nome": "Renata",
+      "funcao": "Assistente de Controladoria",
+      "canvas": {}
+    }
+  ]
+}

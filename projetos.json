@@ -3,11 +3,15 @@
   "projetos": [
     {
       "id": "p1",
-      "nome": "",
+      "nome": "Rotinas financeiras com IA-2026-2",
       "area": "Financeiro",
       "tipo": "ciclo",
       "urgente": false,
-      "criado": "2026-12-11T16:09:20.121Z"
+      "criado": "2026-12-11T16:09:20.121Z",
+      "resumo": {
+        "etapa": "Diagnóstico",
+        "dores": 7
+      }
     }
   ]
 }

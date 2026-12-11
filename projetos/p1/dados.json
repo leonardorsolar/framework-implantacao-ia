@@ -1,7 +1,7 @@
 {
   "app": "framework-implantacao-ia",
   "versao": 1,
-  "salvoEm": "2026-12-11T16:09:20.215Z",
+  "salvoEm": "2026-12-11T17:08:30.540Z",
   "exemplo": "Distribuidora Alfa (fictícia)",
   "aprovacoes": {
     "ativar": "2026-12-11T01:31:09.542Z"
@@ -18,6 +18,7 @@
         "dado": "Extrato + ERP",
         "imp": "1",
         "esf": "2",
+        "freq": "",
         "risco": "Baixo",
         "ret": "",
         "prio": "1",
@@ -31,6 +32,7 @@
         "dado": "Disperso",
         "imp": "1",
         "esf": "3",
+        "freq": "",
         "risco": "Médio",
         "ret": "",
         "prio": "2"
@@ -43,6 +45,7 @@
         "dado": "Sim",
         "imp": "2",
         "esf": "1",
+        "freq": "",
         "risco": "Médio",
         "ret": "",
         "prio": "3"
@@ -55,6 +58,7 @@
         "dado": "Não",
         "imp": "4",
         "esf": "3",
+        "freq": "",
         "risco": "Alto",
         "ret": "",
         "prio": "4"
@@ -67,9 +71,10 @@
         "dado": "",
         "imp": "",
         "esf": "",
+        "freq": "",
         "risco": "",
         "ret": "",
-        "prio": ""
+        "prio": "5"
       },
       {
         "id": "dmxiwadhe6pp1",
@@ -79,9 +84,10 @@
         "dado": "",
         "imp": "",
         "esf": "",
+        "freq": "",
         "risco": "",
         "ret": "",
-        "prio": ""
+        "prio": "6"
       },
       {
         "id": "dmxiwbuseddkr",
@@ -91,9 +97,10 @@
         "dado": "",
         "imp": "",
         "esf": "",
+        "freq": "",
         "risco": "",
         "ret": "",
-        "prio": ""
+        "prio": "7"
       }
     ],
     "inv": [
@@ -171,14 +178,155 @@
       "resp": "",
       "objetivo": "",
       "justificativa": "",
-      "meses": 5,
-      "unid": "quinzena",
+      "meses": 15,
+      "unid": "semana",
+      "metas": {
+        "asis": 1,
+        "tobe": 1
+      },
+      "pd": {
+        "d1": [
+          "",
+          "asis,tobe",
+          "tobe,impl",
+          "impl",
+          "impl,mon",
+          "mon",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "d3": [
+          "",
+          "asis",
+          "asis",
+          "tobe,impl",
+          "impl",
+          "impl",
+          "impl",
+          "impl,mon",
+          "mon",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "d2": [
+          "",
+          "",
+          "",
+          "asis,tobe",
+          "tobe,impl",
+          "impl,mon",
+          "mon",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "d4": [
+          "",
+          "",
+          "",
+          "asis",
+          "asis,tobe",
+          "tobe,impl",
+          "impl",
+          "impl",
+          "impl,mon",
+          "mon",
+          "mon",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "dmxivzu6ci7p4": [
+          "",
+          "",
+          "",
+          "",
+          "asis",
+          "asis,tobe",
+          "",
+          "impl",
+          "impl",
+          "impl,mon",
+          "mon",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "dmxiwadhe6pp1": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "asis",
+          "tobe",
+          "",
+          "impl",
+          "impl",
+          "impl,mon",
+          "mon",
+          "mon",
+          "",
+          ""
+        ],
+        "dmxiwbuseddkr": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "asis",
+          "tobe",
+          "",
+          "",
+          "impl",
+          "impl,mon",
+          "mon",
+          "mon",
+          "",
+          ""
+        ]
+      },
+      "cap": {
+        "asis": 1,
+        "tobe": 1,
+        "impl": 2,
+        "mon": 3
+      },
       "crono": [
         {
           "etapa": "Ativar",
           "marco": "Área e organograma definidos",
           "m": [
             1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
             0,
             0,
             0,
@@ -189,50 +337,37 @@
           "etapa": "Diagnóstico",
           "marco": "Dor priorizada",
           "m": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "etapa": "Mapeamento AS-IS",
-          "marco": "Processo atual mapeado",
-          "m": [
-            0,
+            1,
+            1,
             1,
             0,
             0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ]
         },
         {
-          "etapa": "Redesenho TO-BE",
-          "marco": "Processo futuro desenhado",
-          "m": [
-            0,
-            0,
-            1,
-            0,
-            0
-          ]
-        },
-        {
-          "etapa": "Implementação",
-          "marco": "Piloto implantado",
+          "etapa": "",
+          "marco": "",
           "m": [
             0,
             0,
             0,
-            1,
-            0
-          ]
-        },
-        {
-          "etapa": "Monitoramento",
-          "marco": "Indicador monitorado",
-          "m": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
             0,
             0,
             0,
@@ -243,7 +378,255 @@
       ],
       "equipe": [],
       "premissas": [],
-      "riscos": []
+      "riscos": [],
+      "inicio": "2026-12-01"
+    },
+    "fora": {},
+    "report": {
+      "edicoes": [
+        {
+          "data": "2026-12-11",
+          "nome": "Rotinas financeiras com IA-2026-2",
+          "semNome": false,
+          "area": "Financeiro",
+          "tipo": "ciclo",
+          "urgente": false,
+          "objetivo": "",
+          "justificativa": "",
+          "resp": "",
+          "dona": "Ana",
+          "inicio": "01/12/2026",
+          "termino": "01/03/2027",
+          "real": 36,
+          "partes": [
+            {
+              "rot": "Ativar",
+              "v": 1,
+              "det": "entregável concluído"
+            },
+            {
+              "rot": "Diagnóstico",
+              "v": 1,
+              "det": "entregável concluído"
+            },
+            {
+              "rot": "Mapeamento AS-IS",
+              "v": 0.14285714285714285,
+              "det": "1 de 7 dores concluídas"
+            },
+            {
+              "rot": "Redesenho TO-BE",
+              "v": 0,
+              "det": "0 de 7 dores concluídas"
+            },
+            {
+              "rot": "Implementação",
+              "v": 0,
+              "det": "0 de 7 dores concluídas"
+            },
+            {
+              "rot": "Monitoramento",
+              "v": 0,
+              "det": "0 de 7 dores concluídas"
+            }
+          ],
+          "plan": 18,
+          "farol": {
+            "k": "ok",
+            "t": "No prazo"
+          },
+          "curva": [
+            17,
+            19,
+            40,
+            45,
+            52,
+            69,
+            76,
+            79,
+            83,
+            86,
+            95,
+            95,
+            100,
+            100,
+            100
+          ],
+          "unid": "Semana",
+          "pos": 1.4285714285714286,
+          "serie": [],
+          "entregas": [
+            {
+              "etapa": "Ativar",
+              "s": "c",
+              "item": "organograma e área",
+              "nota": "Organograma e área definidos."
+            },
+            {
+              "etapa": "Diagnóstico",
+              "s": "c",
+              "item": "lista priorizada de dores e inventário de dados",
+              "nota": "Dores priorizadas e inventário de dados registrado."
+            }
+          ],
+          "etapas": [
+            {
+              "k": "asis",
+              "etapa": "Mapeamento AS-IS",
+              "verbo": "mapeadas",
+              "meta": 7,
+              "escopo": 7,
+              "conc": 1,
+              "and": 0,
+              "pausada": 0,
+              "nao": 6,
+              "pausadas": []
+            },
+            {
+              "k": "tobe",
+              "etapa": "Redesenho TO-BE",
+              "verbo": "redesenhadas",
+              "meta": 7,
+              "escopo": 7,
+              "conc": 0,
+              "and": 3,
+              "pausada": 0,
+              "nao": 4,
+              "pausadas": []
+            },
+            {
+              "k": "impl",
+              "etapa": "Implementação",
+              "verbo": "implantadas",
+              "meta": 7,
+              "escopo": 7,
+              "conc": 0,
+              "and": 1,
+              "pausada": 0,
+              "nao": 6,
+              "pausadas": []
+            },
+            {
+              "k": "mon",
+              "etapa": "Monitoramento",
+              "verbo": "monitoradas",
+              "meta": 7,
+              "escopo": 7,
+              "conc": 0,
+              "and": 0,
+              "pausada": 0,
+              "nao": 7,
+              "pausadas": []
+            }
+          ],
+          "plano": true,
+          "fora": [],
+          "levantadas": 7,
+          "iniciativas": [
+            {
+              "dor": "Conciliação bancária",
+              "horas": "16",
+              "etapa": "Implementação",
+              "sit": "Em piloto",
+              "cls": "at",
+              "plan": "AS-IS + TO-BE",
+              "prazo": {
+                "k": "ok",
+                "t": "No prazo"
+              },
+              "ini": "08/12/2026",
+              "fim": "11/01/2027"
+            },
+            {
+              "dor": "Relatório para o dono",
+              "horas": "8",
+              "etapa": "Redesenho TO-BE",
+              "sit": "Em andamento",
+              "cls": "at",
+              "plan": "AS-IS",
+              "prazo": {
+                "k": "ok",
+                "t": "No prazo"
+              },
+              "ini": "08/12/2026",
+              "fim": "01/02/2027"
+            },
+            {
+              "dor": "Cobrança de atrasados",
+              "horas": "10",
+              "etapa": "Diagnóstico",
+              "sit": "Não iniciada",
+              "cls": "",
+              "plan": "Aguardando",
+              "prazo": {
+                "k": "ok",
+                "t": "No prazo"
+              },
+              "ini": "22/12/2026",
+              "fim": "18/01/2027"
+            },
+            {
+              "dor": "Responder cotações",
+              "horas": "12",
+              "etapa": "Redesenho TO-BE",
+              "sit": "Em andamento",
+              "cls": "at",
+              "plan": "Aguardando",
+              "prazo": {
+                "k": "ok",
+                "t": "No prazo"
+              },
+              "ini": "22/12/2026",
+              "fim": "15/02/2027"
+            },
+            {
+              "dor": "Prestação de Contas",
+              "horas": "",
+              "etapa": "Diagnóstico",
+              "sit": "Não iniciada",
+              "cls": "",
+              "plan": "Aguardando",
+              "prazo": {
+                "k": "ok",
+                "t": "No prazo"
+              },
+              "ini": "29/12/2026",
+              "fim": "15/02/2027"
+            },
+            {
+              "dor": "Coleta de Extrato Bancário e Comprovantes",
+              "horas": "",
+              "etapa": "Diagnóstico",
+              "sit": "Não iniciada",
+              "cls": "",
+              "plan": "Aguardando",
+              "prazo": {
+                "k": "ok",
+                "t": "No prazo"
+              },
+              "ini": "05/01/2027",
+              "fim": "01/03/2027"
+            },
+            {
+              "dor": "Emissão de Documentos Fiscais",
+              "horas": "",
+              "etapa": "Diagnóstico",
+              "sit": "Não iniciada",
+              "cls": "",
+              "plan": "Aguardando",
+              "prazo": {
+                "k": "ok",
+                "t": "No prazo"
+              },
+              "ini": "05/01/2027",
+              "fim": "01/03/2027"
+            }
+          ],
+          "open": [],
+          "highlights": ""
+        }
+      ],
+      "rascunho": ""
     },
     "perguntas": [],
     "escopo": {
@@ -935,9 +1318,9 @@
       ],
       "saidas": [
         {
-          "status": "Parcial",
+          "status": "Coberto",
           "item": "Entregável: lista priorizada de dores e inventário de dados",
-          "nota": "Há horas e critérios; falta posição das dores."
+          "nota": "Dores priorizadas e inventário de dados registrado."
         },
         {
           "status": "Coberto",
@@ -946,8 +1329,7 @@
         }
       ],
       "ajustes": [
-        "Classificar o risco de cada dor.",
-        "Definir a posição das 7 dores (1º a 7º)."
+        "Classificar o risco de cada dor."
       ]
     },
     {
@@ -1172,7 +1554,7 @@
       "Qual tarefa você repete toda semana que mais consome tempo ou gera retrabalho?",
       "<b>Decisão:</b> a conciliação ganha, com muitas horas, regra clara, dado pronto e baixo risco. Dona: quem faz a conciliação hoje. Resultado de negócio: fechar o mês em 2 dias.",
       "Entregável: lista priorizada de dores e inventário de dados",
-      "Há horas e critérios; falta posição das dores.",
+      "Dores priorizadas e inventário de dados registrado.",
       "Para avançar: processo escolhido, com resultado e responsável",
       "Conciliação bancária; fechar o mês em 2 dias; dona: Ana.",
       "Classificar o risco de cada dor.",
@@ -1285,7 +1667,7 @@
       "c",
       "c",
       "c",
-      "p",
+      "c",
       "c",
       "p",
       "c",
@@ -1347,6 +1729,7 @@
           "dado": "Extrato + ERP",
           "imp": "1",
           "esf": "2",
+          "freq": "",
           "risco": "Baixo",
           "ret": "",
           "prio": "1",
@@ -1360,6 +1743,7 @@
           "dado": "Disperso",
           "imp": "1",
           "esf": "3",
+          "freq": "",
           "risco": "Médio",
           "ret": "",
           "prio": "2"
@@ -1372,6 +1756,7 @@
           "dado": "Sim",
           "imp": "2",
           "esf": "1",
+          "freq": "",
           "risco": "Médio",
           "ret": "",
           "prio": "3"
@@ -1384,6 +1769,7 @@
           "dado": "Não",
           "imp": "4",
           "esf": "3",
+          "freq": "",
           "risco": "Alto",
           "ret": "",
           "prio": "4"
@@ -1396,9 +1782,10 @@
           "dado": "",
           "imp": "",
           "esf": "",
+          "freq": "",
           "risco": "",
           "ret": "",
-          "prio": ""
+          "prio": "5"
         },
         {
           "id": "dmxiwadhe6pp1",
@@ -1408,9 +1795,10 @@
           "dado": "",
           "imp": "",
           "esf": "",
+          "freq": "",
           "risco": "",
           "ret": "",
-          "prio": ""
+          "prio": "6"
         },
         {
           "id": "dmxiwbuseddkr",
@@ -1420,9 +1808,10 @@
           "dado": "",
           "imp": "",
           "esf": "",
+          "freq": "",
           "risco": "",
           "ret": "",
-          "prio": ""
+          "prio": "7"
         }
       ],
       "inv": [
@@ -1500,14 +1889,155 @@
         "resp": "",
         "objetivo": "",
         "justificativa": "",
-        "meses": 5,
-        "unid": "quinzena",
+        "meses": 15,
+        "unid": "semana",
+        "metas": {
+          "asis": 1,
+          "tobe": 1
+        },
+        "pd": {
+          "d1": [
+            "",
+            "asis,tobe",
+            "tobe,impl",
+            "impl",
+            "impl,mon",
+            "mon",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "d3": [
+            "",
+            "asis",
+            "asis",
+            "tobe,impl",
+            "impl",
+            "impl",
+            "impl",
+            "impl,mon",
+            "mon",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "d2": [
+            "",
+            "",
+            "",
+            "asis,tobe",
+            "tobe,impl",
+            "impl,mon",
+            "mon",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "d4": [
+            "",
+            "",
+            "",
+            "asis",
+            "asis,tobe",
+            "tobe,impl",
+            "impl",
+            "impl",
+            "impl,mon",
+            "mon",
+            "mon",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dmxivzu6ci7p4": [
+            "",
+            "",
+            "",
+            "",
+            "asis",
+            "asis,tobe",
+            "",
+            "impl",
+            "impl",
+            "impl,mon",
+            "mon",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dmxiwadhe6pp1": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "asis",
+            "tobe",
+            "",
+            "impl",
+            "impl",
+            "impl,mon",
+            "mon",
+            "mon",
+            "",
+            ""
+          ],
+          "dmxiwbuseddkr": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "asis",
+            "tobe",
+            "",
+            "",
+            "impl",
+            "impl,mon",
+            "mon",
+            "mon",
+            "",
+            ""
+          ]
+        },
+        "cap": {
+          "asis": 1,
+          "tobe": 1,
+          "impl": 2,
+          "mon": 3
+        },
         "crono": [
           {
             "etapa": "Ativar",
             "marco": "Área e organograma definidos",
             "m": [
               1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
               0,
               0,
               0,
@@ -1518,50 +2048,37 @@
             "etapa": "Diagnóstico",
             "marco": "Dor priorizada",
             "m": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "etapa": "Mapeamento AS-IS",
-            "marco": "Processo atual mapeado",
-            "m": [
-              0,
+              1,
+              1,
               1,
               0,
               0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
               0
             ]
           },
           {
-            "etapa": "Redesenho TO-BE",
-            "marco": "Processo futuro desenhado",
-            "m": [
-              0,
-              0,
-              1,
-              0,
-              0
-            ]
-          },
-          {
-            "etapa": "Implementação",
-            "marco": "Piloto implantado",
+            "etapa": "",
+            "marco": "",
             "m": [
               0,
               0,
               0,
-              1,
-              0
-            ]
-          },
-          {
-            "etapa": "Monitoramento",
-            "marco": "Indicador monitorado",
-            "m": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
               0,
               0,
               0,
@@ -1572,7 +2089,255 @@
         ],
         "equipe": [],
         "premissas": [],
-        "riscos": []
+        "riscos": [],
+        "inicio": "2026-12-01"
+      },
+      "fora": {},
+      "report": {
+        "edicoes": [
+          {
+            "data": "2026-12-11",
+            "nome": "Rotinas financeiras com IA-2026-2",
+            "semNome": false,
+            "area": "Financeiro",
+            "tipo": "ciclo",
+            "urgente": false,
+            "objetivo": "",
+            "justificativa": "",
+            "resp": "",
+            "dona": "Ana",
+            "inicio": "01/12/2026",
+            "termino": "01/03/2027",
+            "real": 36,
+            "partes": [
+              {
+                "rot": "Ativar",
+                "v": 1,
+                "det": "entregável concluído"
+              },
+              {
+                "rot": "Diagnóstico",
+                "v": 1,
+                "det": "entregável concluído"
+              },
+              {
+                "rot": "Mapeamento AS-IS",
+                "v": 0.14285714285714285,
+                "det": "1 de 7 dores concluídas"
+              },
+              {
+                "rot": "Redesenho TO-BE",
+                "v": 0,
+                "det": "0 de 7 dores concluídas"
+              },
+              {
+                "rot": "Implementação",
+                "v": 0,
+                "det": "0 de 7 dores concluídas"
+              },
+              {
+                "rot": "Monitoramento",
+                "v": 0,
+                "det": "0 de 7 dores concluídas"
+              }
+            ],
+            "plan": 18,
+            "farol": {
+              "k": "ok",
+              "t": "No prazo"
+            },
+            "curva": [
+              17,
+              19,
+              40,
+              45,
+              52,
+              69,
+              76,
+              79,
+              83,
+              86,
+              95,
+              95,
+              100,
+              100,
+              100
+            ],
+            "unid": "Semana",
+            "pos": 1.4285714285714286,
+            "serie": [],
+            "entregas": [
+              {
+                "etapa": "Ativar",
+                "s": "c",
+                "item": "organograma e área",
+                "nota": "Organograma e área definidos."
+              },
+              {
+                "etapa": "Diagnóstico",
+                "s": "c",
+                "item": "lista priorizada de dores e inventário de dados",
+                "nota": "Dores priorizadas e inventário de dados registrado."
+              }
+            ],
+            "etapas": [
+              {
+                "k": "asis",
+                "etapa": "Mapeamento AS-IS",
+                "verbo": "mapeadas",
+                "meta": 7,
+                "escopo": 7,
+                "conc": 1,
+                "and": 0,
+                "pausada": 0,
+                "nao": 6,
+                "pausadas": []
+              },
+              {
+                "k": "tobe",
+                "etapa": "Redesenho TO-BE",
+                "verbo": "redesenhadas",
+                "meta": 7,
+                "escopo": 7,
+                "conc": 0,
+                "and": 3,
+                "pausada": 0,
+                "nao": 4,
+                "pausadas": []
+              },
+              {
+                "k": "impl",
+                "etapa": "Implementação",
+                "verbo": "implantadas",
+                "meta": 7,
+                "escopo": 7,
+                "conc": 0,
+                "and": 1,
+                "pausada": 0,
+                "nao": 6,
+                "pausadas": []
+              },
+              {
+                "k": "mon",
+                "etapa": "Monitoramento",
+                "verbo": "monitoradas",
+                "meta": 7,
+                "escopo": 7,
+                "conc": 0,
+                "and": 0,
+                "pausada": 0,
+                "nao": 7,
+                "pausadas": []
+              }
+            ],
+            "plano": true,
+            "fora": [],
+            "levantadas": 7,
+            "iniciativas": [
+              {
+                "dor": "Conciliação bancária",
+                "horas": "16",
+                "etapa": "Implementação",
+                "sit": "Em piloto",
+                "cls": "at",
+                "plan": "AS-IS + TO-BE",
+                "prazo": {
+                  "k": "ok",
+                  "t": "No prazo"
+                },
+                "ini": "08/12/2026",
+                "fim": "11/01/2027"
+              },
+              {
+                "dor": "Relatório para o dono",
+                "horas": "8",
+                "etapa": "Redesenho TO-BE",
+                "sit": "Em andamento",
+                "cls": "at",
+                "plan": "AS-IS",
+                "prazo": {
+                  "k": "ok",
+                  "t": "No prazo"
+                },
+                "ini": "08/12/2026",
+                "fim": "01/02/2027"
+              },
+              {
+                "dor": "Cobrança de atrasados",
+                "horas": "10",
+                "etapa": "Diagnóstico",
+                "sit": "Não iniciada",
+                "cls": "",
+                "plan": "Aguardando",
+                "prazo": {
+                  "k": "ok",
+                  "t": "No prazo"
+                },
+                "ini": "22/12/2026",
+                "fim": "18/01/2027"
+              },
+              {
+                "dor": "Responder cotações",
+                "horas": "12",
+                "etapa": "Redesenho TO-BE",
+                "sit": "Em andamento",
+                "cls": "at",
+                "plan": "Aguardando",
+                "prazo": {
+                  "k": "ok",
+                  "t": "No prazo"
+                },
+                "ini": "22/12/2026",
+                "fim": "15/02/2027"
+              },
+              {
+                "dor": "Prestação de Contas",
+                "horas": "",
+                "etapa": "Diagnóstico",
+                "sit": "Não iniciada",
+                "cls": "",
+                "plan": "Aguardando",
+                "prazo": {
+                  "k": "ok",
+                  "t": "No prazo"
+                },
+                "ini": "29/12/2026",
+                "fim": "15/02/2027"
+              },
+              {
+                "dor": "Coleta de Extrato Bancário e Comprovantes",
+                "horas": "",
+                "etapa": "Diagnóstico",
+                "sit": "Não iniciada",
+                "cls": "",
+                "plan": "Aguardando",
+                "prazo": {
+                  "k": "ok",
+                  "t": "No prazo"
+                },
+                "ini": "05/01/2027",
+                "fim": "01/03/2027"
+              },
+              {
+                "dor": "Emissão de Documentos Fiscais",
+                "horas": "",
+                "etapa": "Diagnóstico",
+                "sit": "Não iniciada",
+                "cls": "",
+                "plan": "Aguardando",
+                "prazo": {
+                  "k": "ok",
+                  "t": "No prazo"
+                },
+                "ini": "05/01/2027",
+                "fim": "01/03/2027"
+              }
+            ],
+            "open": [],
+            "highlights": ""
+          }
+        ],
+        "rascunho": ""
       },
       "perguntas": [],
       "escopo": {
