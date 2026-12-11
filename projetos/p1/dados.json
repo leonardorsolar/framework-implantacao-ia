@@ -1,7 +1,7 @@
 {
   "app": "framework-implantacao-ia",
   "versao": 1,
-  "salvoEm": "2026-12-11T19:03:27.347Z",
+  "salvoEm": "2026-12-11T19:36:02.005Z",
   "exemplo": "Distribuidora Alfa (fictícia)",
   "aprovacoes": {
     "ativar": "2026-12-11T01:31:09.542Z"
@@ -205,7 +205,7 @@
         "tobe": 1
       },
       "pd": {
-        "d1": [
+        "pfin0conciliar": [
           "",
           "asis,tobe",
           "tobe,impl",
@@ -222,7 +222,7 @@
           "",
           ""
         ],
-        "d3": [
+        "pfin0relatorio": [
           "",
           "asis",
           "asis",
@@ -239,7 +239,7 @@
           "",
           ""
         ],
-        "d2": [
+        "pfin0cobranca1": [
           "",
           "",
           "",
@@ -256,7 +256,7 @@
           "",
           ""
         ],
-        "d4": [
+        "pmxjc10x5typa": [
           "",
           "",
           "",
@@ -273,7 +273,7 @@
           "",
           ""
         ],
-        "dmxivzu6ci7p4": [
+        "pfin0prestacao": [
           "",
           "",
           "",
@@ -290,7 +290,7 @@
           "",
           ""
         ],
-        "dmxiwadhe6pp1": [
+        "pfin0coletaext": [
           "",
           "",
           "",
@@ -307,7 +307,7 @@
           "",
           ""
         ],
-        "dmxiwbuseddkr": [
+        "pmxjc13chzwer": [
           "",
           "",
           "",
@@ -819,7 +819,7 @@
       }
     },
     "escopo": {
-      "d1": {
+      "pfin0conciliar": {
         "nome": "Conciliar extrato bancário com o ERP",
         "dono": "Ana",
         "donoS": "y",
@@ -992,7 +992,7 @@
           }
         ]
       },
-      "d3": {
+      "pfin0relatorio": {
         "nome": "Relatório para o dono",
         "dono": "",
         "donoS": "",
@@ -1022,7 +1022,7 @@
           }
         ]
       },
-      "d2": {
+      "pfin0cobranca1": {
         "nome": "Cobrança de atrasados",
         "dono": "",
         "donoS": "",
@@ -1052,7 +1052,7 @@
           }
         ]
       },
-      "d4": {
+      "pmxjc10x5typa": {
         "nome": "Responder cotações",
         "dono": "",
         "donoS": "",
@@ -1082,7 +1082,7 @@
           }
         ]
       },
-      "dmxivzu6ci7p4": {
+      "pfin0prestacao": {
         "nome": "Prestação de Contas",
         "dono": "",
         "donoS": "",
@@ -1108,9 +1108,22 @@
         ]
       }
     },
-    "escopoDor": "d1",
+    "escopoDor": "pfin0conciliar",
+    "chaveIni": "proc",
+    "legado": {
+      "escopo": {},
+      "tobe": {},
+      "mon": {}
+    },
+    "jornadas": {
+      "pfin0conciliar": "jornada-d1.excalidraw",
+      "pfin0relatorio": "jornada-d3.excalidraw",
+      "pfin0cobranca1": "jornada-d2.excalidraw",
+      "pmxjc10x5typa": "jornada-d4.excalidraw",
+      "pfin0prestacao": "jornada-dmxivzu6ci7p4.excalidraw"
+    },
     "tobe": {
-      "d1": {
+      "pfin0conciliar": {
         "nome": "Conciliação assistida por IA",
         "dono": "Quem faz a conciliação hoje",
         "aprovado": "",
@@ -1198,7 +1211,7 @@
         ],
         "testes": []
       },
-      "d3": {
+      "pfin0relatorio": {
         "nome": "Relatório para o dono",
         "dono": "",
         "aprovado": "",
@@ -1216,19 +1229,7 @@
         ],
         "testes": []
       },
-      "dmxivzu6ci7p4": {
-        "nome": "Prestação de Contas",
-        "dono": "",
-        "aprovado": "",
-        "pausa": "",
-        "excecao": "",
-        "revPadrao": "",
-        "destino": {},
-        "etapas": [],
-        "kpis": [],
-        "testes": []
-      },
-      "d4": {
+      "pmxjc10x5typa": {
         "nome": "Responder cotações",
         "dono": "",
         "aprovado": "",
@@ -1244,6 +1245,18 @@
             "meta": ""
           }
         ],
+        "testes": []
+      },
+      "pfin0prestacao": {
+        "nome": "Prestação de Contas",
+        "dono": "",
+        "aprovado": "",
+        "pausa": "",
+        "excecao": "",
+        "revPadrao": "",
+        "destino": {},
+        "etapas": [],
+        "kpis": [],
         "testes": []
       }
     },
@@ -1342,13 +1355,13 @@
       }
     },
     "mon": {
-      "d1": {
+      "pfin0conciliar": {
         "rotina": "Revisão mensal de 30 minutos",
         "quem": "",
         "decisao": "",
         "data": "",
         "porque": "",
-        "proximo": "d2",
+        "proximo": "pfin0cobranca1",
         "proxPorque": "",
         "condicao": "Se o resultado se mantiver por 3 meses",
         "meses": [
@@ -1376,7 +1389,7 @@
         "correcoes": [],
         "gatilhos": []
       },
-      "d3": {
+      "pfin0relatorio": {
         "rotina": "",
         "quem": "",
         "decisao": "",
@@ -1400,7 +1413,31 @@
         "correcoes": [],
         "gatilhos": []
       },
-      "dmxivzu6ci7p4": {
+      "pmxjc10x5typa": {
+        "rotina": "",
+        "quem": "",
+        "decisao": "",
+        "data": "",
+        "porque": "",
+        "proximo": "",
+        "proxPorque": "",
+        "condicao": "",
+        "meses": [
+          "Mês 1",
+          "Mês 2",
+          "Mês 3"
+        ],
+        "vals": {
+          "Horas por mês": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "correcoes": [],
+        "gatilhos": []
+      },
+      "pfin0prestacao": {
         "rotina": "",
         "quem": "",
         "decisao": "",
@@ -1415,30 +1452,6 @@
           "Mês 3"
         ],
         "vals": {},
-        "correcoes": [],
-        "gatilhos": []
-      },
-      "d4": {
-        "rotina": "",
-        "quem": "",
-        "decisao": "",
-        "data": "",
-        "porque": "",
-        "proximo": "",
-        "proxPorque": "",
-        "condicao": "",
-        "meses": [
-          "Mês 1",
-          "Mês 2",
-          "Mês 3"
-        ],
-        "vals": {
-          "Horas por mês": [
-            "",
-            "",
-            ""
-          ]
-        },
         "correcoes": [],
         "gatilhos": []
       }
@@ -1466,19 +1479,19 @@
           "nota": "Informado: Financeiro"
         },
         {
-          "status": "Parcial",
-          "item": "Levantar as atividades com a responsável da área (reunião e formulário)",
-          "nota": "Arquitetura montada sem atividades no Canvas das pessoas."
-        },
-        {
           "status": "Coberto",
-          "item": "Desenhar a arquitetura de processos",
+          "item": "Desenhar a arquitetura de processos com a responsável da área (reunião e formulário de atividades)",
           "nota": "4 macroprocessos e 9 processos."
         },
         {
           "status": "Falta",
           "item": "Validar a arquitetura com a dona do setor",
           "nota": "Falta a validação da dona."
+        },
+        {
+          "status": "Falta",
+          "item": "Ligar as atividades de cada pessoa aos processos (Canvas da pessoa)",
+          "nota": "Nenhuma atividade no Canvas das pessoas. Abra o Canvas de cada pessoa em Pessoas do setor."
         }
       ],
       "saidas": [
@@ -1507,7 +1520,7 @@
         {
           "status": "Coberto",
           "item": "Inventariar sistemas, planilhas e responsáveis",
-          "nota": "Dor escolhida (Conciliação bancária): 1 dado com local e responsável."
+          "nota": "Processo Conciliar extrato bancário: 1 dado com local e responsável."
         },
         {
           "status": "Parcial",
@@ -1534,7 +1547,7 @@
         {
           "status": "Parcial",
           "item": "Para avançar: processo escolhido, com resultado e responsável, aprovado pela dona ou patrocinador",
-          "nota": "Conciliar extrato bancário › Conciliação bancária; fechar o mês em 2 dias; dona: Ana. Falta a aprovação."
+          "nota": "Conciliar extrato bancário (oportunidade principal: Conciliação bancária); fechar o mês em 2 dias; dona: Ana. Falta a aprovação."
         }
       ],
       "ajustes": [
@@ -1726,7 +1739,7 @@
         {
           "status": "Parcial",
           "item": "Escolher o próximo processo e recomeçar",
-          "nota": "Próximo: Cobrança de atrasados (se o resultado se mantiver por 3 meses); falta registrar por que vem antes dos outros."
+          "nota": "Próximo: Cobrar clientes em atraso (se o resultado se mantiver por 3 meses); falta registrar por que vem antes dos outros."
         }
       ],
       "saidas": [
@@ -1766,13 +1779,13 @@
       "Entregável: lista priorizada de dores e inventário de dados",
       "Há horas e critérios; falta posição das dores.",
       "Para avançar: processo escolhido, com resultado e responsável, aprovado pela dona ou patrocinador",
-      "Conciliar extrato bancário › Conciliação bancária; fechar o mês em 2 dias; dona: Ana. Falta a aprovação.",
+      "Conciliar extrato bancário (oportunidade principal: Conciliação bancária); fechar o mês em 2 dias; dona: Ana. Falta a aprovação.",
       "Classificar o risco de cada dor.",
       "Definir a posição das 8 dores (1º a 8º).",
       "Entrevistar o dono e 3 a 5 pessoas",
       "4 pessoas entrevistadas; falta o dono (função).",
       "Inventariar sistemas, planilhas e responsáveis",
-      "Dor escolhida (Conciliação bancária): 1 dado com local e responsável.",
+      "Processo Conciliar extrato bancário: 1 dado com local e responsável.",
       "Listar as dores",
       "8 dores; 3 sem horas por mês.",
       "Registrar como o trabalho acontece de fato e medir o ponto de partida.",
@@ -1870,7 +1883,7 @@
       "Atualizar a skill e o mapa quando algo mudar",
       "Nenhuma mudança prevista nem responsável pela atualização.",
       "Escolher o próximo processo e recomeçar",
-      "Próximo: Cobrança de atrasados (se o resultado se mantiver por 3 meses); falta registrar por que vem antes dos outros."
+      "Próximo: Cobrar clientes em atraso (se o resultado se mantiver por 3 meses); falta registrar por que vem antes dos outros."
     ],
     "s": [
       "c",
@@ -2126,7 +2139,7 @@
           "tobe": 1
         },
         "pd": {
-          "d1": [
+          "pfin0conciliar": [
             "",
             "asis,tobe",
             "tobe,impl",
@@ -2143,7 +2156,7 @@
             "",
             ""
           ],
-          "d3": [
+          "pfin0relatorio": [
             "",
             "asis",
             "asis",
@@ -2160,7 +2173,7 @@
             "",
             ""
           ],
-          "d2": [
+          "pfin0cobranca1": [
             "",
             "",
             "",
@@ -2177,7 +2190,7 @@
             "",
             ""
           ],
-          "d4": [
+          "pmxjc10x5typa": [
             "",
             "",
             "",
@@ -2194,7 +2207,7 @@
             "",
             ""
           ],
-          "dmxivzu6ci7p4": [
+          "pfin0prestacao": [
             "",
             "",
             "",
@@ -2211,7 +2224,7 @@
             "",
             ""
           ],
-          "dmxiwadhe6pp1": [
+          "pfin0coletaext": [
             "",
             "",
             "",
@@ -2228,7 +2241,7 @@
             "",
             ""
           ],
-          "dmxiwbuseddkr": [
+          "pmxjc13chzwer": [
             "",
             "",
             "",
@@ -2740,7 +2753,7 @@
         }
       },
       "escopo": {
-        "d1": {
+        "pfin0conciliar": {
           "nome": "Conciliar extrato bancário com o ERP",
           "dono": "Ana",
           "donoS": "y",
@@ -2913,7 +2926,7 @@
             }
           ]
         },
-        "d3": {
+        "pfin0relatorio": {
           "nome": "Relatório para o dono",
           "dono": "",
           "donoS": "",
@@ -2943,7 +2956,7 @@
             }
           ]
         },
-        "d2": {
+        "pfin0cobranca1": {
           "nome": "Cobrança de atrasados",
           "dono": "",
           "donoS": "",
@@ -2973,7 +2986,7 @@
             }
           ]
         },
-        "d4": {
+        "pmxjc10x5typa": {
           "nome": "Responder cotações",
           "dono": "",
           "donoS": "",
@@ -3003,7 +3016,7 @@
             }
           ]
         },
-        "dmxivzu6ci7p4": {
+        "pfin0prestacao": {
           "nome": "Prestação de Contas",
           "dono": "",
           "donoS": "",
@@ -3029,9 +3042,22 @@
           ]
         }
       },
-      "escopoDor": "d1",
+      "escopoDor": "pfin0conciliar",
+      "chaveIni": "proc",
+      "legado": {
+        "escopo": {},
+        "tobe": {},
+        "mon": {}
+      },
+      "jornadas": {
+        "pfin0conciliar": "jornada-d1.excalidraw",
+        "pfin0relatorio": "jornada-d3.excalidraw",
+        "pfin0cobranca1": "jornada-d2.excalidraw",
+        "pmxjc10x5typa": "jornada-d4.excalidraw",
+        "pfin0prestacao": "jornada-dmxivzu6ci7p4.excalidraw"
+      },
       "tobe": {
-        "d1": {
+        "pfin0conciliar": {
           "nome": "Conciliação assistida por IA",
           "dono": "Quem faz a conciliação hoje",
           "aprovado": "",
@@ -3119,7 +3145,7 @@
           ],
           "testes": []
         },
-        "d3": {
+        "pfin0relatorio": {
           "nome": "Relatório para o dono",
           "dono": "",
           "aprovado": "",
@@ -3137,19 +3163,7 @@
           ],
           "testes": []
         },
-        "dmxivzu6ci7p4": {
-          "nome": "Prestação de Contas",
-          "dono": "",
-          "aprovado": "",
-          "pausa": "",
-          "excecao": "",
-          "revPadrao": "",
-          "destino": {},
-          "etapas": [],
-          "kpis": [],
-          "testes": []
-        },
-        "d4": {
+        "pmxjc10x5typa": {
           "nome": "Responder cotações",
           "dono": "",
           "aprovado": "",
@@ -3165,6 +3179,18 @@
               "meta": ""
             }
           ],
+          "testes": []
+        },
+        "pfin0prestacao": {
+          "nome": "Prestação de Contas",
+          "dono": "",
+          "aprovado": "",
+          "pausa": "",
+          "excecao": "",
+          "revPadrao": "",
+          "destino": {},
+          "etapas": [],
+          "kpis": [],
           "testes": []
         }
       },
@@ -3263,13 +3289,13 @@
         }
       },
       "mon": {
-        "d1": {
+        "pfin0conciliar": {
           "rotina": "Revisão mensal de 30 minutos",
           "quem": "",
           "decisao": "",
           "data": "",
           "porque": "",
-          "proximo": "d2",
+          "proximo": "pfin0cobranca1",
           "proxPorque": "",
           "condicao": "Se o resultado se mantiver por 3 meses",
           "meses": [
@@ -3297,7 +3323,7 @@
           "correcoes": [],
           "gatilhos": []
         },
-        "d3": {
+        "pfin0relatorio": {
           "rotina": "",
           "quem": "",
           "decisao": "",
@@ -3321,7 +3347,31 @@
           "correcoes": [],
           "gatilhos": []
         },
-        "dmxivzu6ci7p4": {
+        "pmxjc10x5typa": {
+          "rotina": "",
+          "quem": "",
+          "decisao": "",
+          "data": "",
+          "porque": "",
+          "proximo": "",
+          "proxPorque": "",
+          "condicao": "",
+          "meses": [
+            "Mês 1",
+            "Mês 2",
+            "Mês 3"
+          ],
+          "vals": {
+            "Horas por mês": [
+              "",
+              "",
+              ""
+            ]
+          },
+          "correcoes": [],
+          "gatilhos": []
+        },
+        "pfin0prestacao": {
           "rotina": "",
           "quem": "",
           "decisao": "",
@@ -3336,30 +3386,6 @@
             "Mês 3"
           ],
           "vals": {},
-          "correcoes": [],
-          "gatilhos": []
-        },
-        "d4": {
-          "rotina": "",
-          "quem": "",
-          "decisao": "",
-          "data": "",
-          "porque": "",
-          "proximo": "",
-          "proxPorque": "",
-          "condicao": "",
-          "meses": [
-            "Mês 1",
-            "Mês 2",
-            "Mês 3"
-          ],
-          "vals": {
-            "Horas por mês": [
-              "",
-              "",
-              ""
-            ]
-          },
           "correcoes": [],
           "gatilhos": []
         }
