@@ -947,13 +947,13 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
             <dd class="cv__valor na" data-liga="area">Não informada</dd></div>
         </dl>
         <div class="cv cv--larga cv-setor"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pessoas"/></svg><span>Pessoas do setor</span></div>
-          <div class="cv__corpo"><span class="cv__dica">Cadastre cada pessoa da área escolhida e a função dela. No primeiro encontro, use o botão Canvas para mapear o que ela faz. No Diagnóstico, escolha quais foram entrevistadas.</span>
+          <div class="cv__corpo"><span class="cv__dica">Cadastre cada pessoa da área e a função dela. A lista é da área: vale para todos os projetos dela. No primeiro encontro, use o botão Canvas para mapear o que ela faz. No Diagnóstico, escolha quais foram entrevistadas.</span>
             <table class="pessoas"><thead><tr><th>Nome</th><th>Função</th><th class="pc-col">Canvas</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead><tbody data-setor></tbody></table>
             <button type="button" class="btn btn--pequeno dor-add" data-setor-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar pessoa do setor</button>
           </div></div>
         <div class="cv-dois cv-setor">
           <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-objetivo"/></svg><span>Metas do setor</span></div>
-            <div class="cv__corpo"><span class="cv__dica">Desdobre o objetivo da empresa em metas do setor e de cada pessoa (OKR: objetivo + resultados-chave). O modelo já traz as pessoas cadastradas acima.</span>
+            <div class="cv__corpo"><span class="cv__dica">Desdobre o objetivo da empresa em metas do setor e de cada pessoa (OKR: objetivo + resultados-chave). O diagrama é da área e vale para todos os projetos dela.</span>
               <div><button type="button" class="btn btn--pequeno dor-add" data-metas title="Abrir as metas do setor no Excalidraw"><svg class="icon" width="14" height="14"><use href="#i-org"/></svg>Abrir metas no Excalidraw</button></div>
             </div></div>
           <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-decisao"/></svg><span>Termo de abertura do projeto</span></div>
@@ -1276,7 +1276,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
 
   <dialog class="matriz-dlg pj-dlg" id="pj-dlg" aria-labelledby="pj-titulo">
     <div class="matriz-topo">
-      <div><h2 id="pj-titulo">Novo projeto</h2><p class="matriz-sub">O projeto começa no Ativar. As pessoas do setor vêm do último projeto da mesma área.</p></div>
+      <div><h2 id="pj-titulo">Novo projeto</h2><p class="matriz-sub">O projeto começa no Ativar. As pessoas do setor e as metas são da área: um projeto novo numa área existente já as encontra.</p></div>
       <button type="button" class="icon-btn" data-pj-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
     </div>
     <form class="pj-form" data-pj-form novalidate>
@@ -1691,6 +1691,11 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     if(n)n.textContent=nomeProj(p);
   }
   var KEY=chaveProj(PROJ.atual);
+  /* ===== Dados da área (compartilhados entre os projetos da mesma área): pessoas do setor e metas =====
+     localStorage fw-area:<slug> e arquivo areas/<slug>/setor.json */
+  function slugArea(a){return String(a||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'sem-area'}
+  var AREA_SLUG=slugArea(projAtual().area),AREA_KEY='fw-area:'+AREA_SLUG,ULT_AREA='';
+  function lerArea(){try{var a=JSON.parse(localStorage.getItem(AREA_KEY)||'null');return a&&Array.isArray(a.setor)?a:null}catch(e){return null}}
   var EDIT=[].slice.call(document.querySelectorAll('.stage .goal,.card dd:not(.dd-acao),.card dd.dd-acao > .ed,.card td:not(:has(.tag)):not([data-x]):not([data-col]),.card p:not(.legenda-escala):not(.inv-vazio),.card li,.chips span,.fix li,.row b,.row .n'));
   var CHIPS=[].slice.call(document.querySelectorAll('.row .chip'));
   var TAGS=[].slice.call(document.querySelectorAll('td .tag'));
@@ -3398,7 +3403,8 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     if(Array.isArray(o.pessoasLista))PESSOAS=copiaPessoas(o.pessoasLista);
     else if(typeof o.pessoas==='string')PESSOAS=o.pessoas.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean).map(function(l){ /* formato antigo: "Nome (função)" ou "Nome - função" */
       var m=l.match(/^(.*?)\s*\((.*)\)\s*$/)||l.match(/^(.*?)\s*[-–,:]\s*(.+)$/);return m?{nome:m[1].trim(),funcao:m[2].trim()}:{nome:l,funcao:''}});
-    SETOR=Array.isArray(o.setor)?copiaSetor(o.setor):[];desenharSetor();
+    var da=lerArea(); /* a área manda: o que está em x.setor é só a cópia de quando o projeto foi salvo */
+    SETOR=da?copiaSetor(da.setor):Array.isArray(o.setor)?copiaSetor(o.setor):[];desenharSetor();
     TERMO=copiaTermo(o.termo);mostrarTermoProg();
     desenharPessoas();
     PERGUNTAS=Array.isArray(o.perguntas)?copiaPerguntas(o.perguntas):[];desenharPerguntas();
@@ -3434,8 +3440,14 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   }
   function save(){
     try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}
+    salvarArea();
     atualizarResumo(true);
     agendarArquivo();
+  }
+  /* a área só passa a existir quando alguém cadastra a primeira pessoa (evita uma lista vazia apagar a de outro projeto) */
+  function salvarArea(){
+    if(!SETOR.length&&!lerArea())return;
+    try{localStorage.setItem(AREA_KEY,JSON.stringify({area:projAtual().area,setor:copiaSetor(SETOR)}))}catch(e){}
   }
   /* resumo do projeto aberto para a tela Projetos: etapa atual, nº de dores e nome do termo */
   function atualizarResumo(salvou){
@@ -3589,10 +3601,19 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     ix.projetos.forEach(function(q){if(q&&q.id&&!achaProj(q.id))PROJ.lista.push(q)});
     salvarProj();mostrarProj();desenharProjetos();
   }
+  function pastaArea(criar){
+    return pasta.getDirectoryHandle('areas',{create:criar}).then(function(d){return d.getDirectoryHandle(AREA_SLUG,{create:criar})});
+  }
+  function gravarArea(){
+    var a=lerArea();if(!pasta||!pastaOk||!a)return Promise.resolve();
+    var txt=JSON.stringify(a,null,2)+'\n';if(txt===ULT_AREA)return Promise.resolve();
+    ULT_AREA=txt;
+    return escrever(pastaArea(true).then(function(d){return d.getFileHandle('setor.json',{create:true})}),txt);
+  }
   function gravarArquivo(obj,id){
     if(!pasta||!pastaOk)return Promise.resolve();
     return escrever(pastaProjeto(true,id).then(function(d){return d.getFileHandle('dados.json',{create:true})}),JSON.stringify(obj,null,2)+'\n')
-      .then(gravarIndice)
+      .then(gravarIndice).then(gravarArea)
       .then(function(){ultimoSalvo=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});erroPasta('');mostrarPasta()})
       .catch(function(e){erroPasta('Não foi possível gravar '+ARQUIVO+': '+e.message)});
   }
@@ -3604,6 +3625,9 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   /* Ao conectar: se o arquivo existe, carrega dele; se não, cria com o que está na tela */
   function sincronizar(){
     return lerJSON(pasta.getFileHandle('projetos.json')).then(mesclarIndice,function(){})
+      .then(function(){return lerJSON(pastaArea(false).then(function(d){return d.getFileHandle('setor.json')})).then(function(a){
+        if(a&&Array.isArray(a.setor)){try{localStorage.setItem(AREA_KEY,JSON.stringify(a))}catch(e){}ULT_AREA=JSON.stringify(a,null,2)+'\n'}
+      },function(){})})
       .then(function(){
         return lerJSON(pastaProjeto(false).then(function(d){return d.getFileHandle('dados.json')})).catch(function(e){
           /* projeto antigo (p1): na primeira vez lê o dados.json da raiz e passa a gravar em projetos/p1/ */
@@ -3676,11 +3700,13 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   }
   /* o organograma é da empresa (.aes/diagrams); os demais diagramas são do projeto (projetos/<id>/diagrams) */
   function pastaAes(criar){return pasta.getDirectoryHandle('.aes',{create:criar}).then(function(d){return d.getDirectoryHandle('diagrams',{create:criar})})}
+  var ARQ_AREA={'metas-setor.excalidraw':1}; /* diagramas da área: areas/<slug>/diagrams */
   function pastaDiagramas(criar,arq){
     if(arq===ORG_ARQ)return pastaAes(criar);
+    if(ARQ_AREA[arq])return pastaArea(criar).then(function(d){return d.getDirectoryHandle('diagrams',{create:criar})});
     return pastaProjeto(criar).then(function(d){return d.getDirectoryHandle('diagrams',{create:criar})});
   }
-  function caminhoDiag(arq){return arq===ORG_ARQ?ORG_DIR+'/'+arq:'projetos/'+PROJ.atual+'/diagrams/'+arq}
+  function caminhoDiag(arq){return arq===ORG_ARQ?ORG_DIR+'/'+arq:ARQ_AREA[arq]?'areas/'+AREA_SLUG+'/diagrams/'+arq:'projetos/'+PROJ.atual+'/diagrams/'+arq}
   function temaEscuro(){
     var t=document.documentElement.getAttribute('data-theme');
     return t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches);
@@ -3689,10 +3715,16 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
      op: {arq, titulo, novo (status quando não há arquivo), esqueleto(), aoSalvar()} */
   function lerDiagrama(arq){
     if(!pasta||!pastaOk)return Promise.resolve(null);
-    return lerJSON(pastaDiagramas(false,arq).then(function(d){return d.getFileHandle(arq)})).catch(function(){
-      /* projeto antigo (p1): diagramas feitos antes da carteira ficaram em .aes/diagrams */
-      if(PROJ.atual!=='p1'||arq===ORG_ARQ)return null;
-      return lerJSON(pastaAes(false).then(function(d){return d.getFileHandle(arq)})).catch(function(){return null});
+    var de=function(pd){return lerJSON(pd.then(function(d){return d.getFileHandle(arq)}))};
+    return de(pastaDiagramas(false,arq)).catch(function(){
+      if(arq===ORG_ARQ)return null;
+      /* metas feitas antes de virarem da área ficaram na pasta do projeto */
+      var proj=ARQ_AREA[arq]?de(pastaProjeto(false).then(function(d){return d.getDirectoryHandle('diagrams')})):Promise.reject();
+      return proj.catch(function(){
+        /* projeto antigo (p1): diagramas feitos antes da carteira ficaram em .aes/diagrams */
+        if(PROJ.atual!=='p1')return null;
+        return de(pastaAes(false)).catch(function(){return null});
+      });
     });
   }
   function abrirExcalidraw(op){
