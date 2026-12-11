@@ -1,7 +1,7 @@
 {
   "app": "framework-implantacao-ia",
   "versao": 1,
-  "salvoEm": "2026-12-11T17:44:29.792Z",
+  "salvoEm": "2026-12-11T18:58:19.856Z",
   "exemplo": "Distribuidora Alfa (fictícia)",
   "aprovacoes": {
     "ativar": "2026-12-11T01:31:09.542Z"
@@ -22,7 +22,8 @@
         "risco": "Baixo",
         "ret": "",
         "prio": "1",
-        "win": true
+        "win": true,
+        "proc": "pfin0conciliar"
       },
       {
         "id": "d3",
@@ -35,7 +36,8 @@
         "freq": "",
         "risco": "Médio",
         "ret": "",
-        "prio": "2"
+        "prio": "2",
+        "proc": "pfin0relatorio"
       },
       {
         "id": "d2",
@@ -48,7 +50,8 @@
         "freq": "",
         "risco": "Médio",
         "ret": "",
-        "prio": "3"
+        "prio": "3",
+        "proc": "pfin0cobranca1"
       },
       {
         "id": "d4",
@@ -61,7 +64,8 @@
         "freq": "",
         "risco": "Alto",
         "ret": "",
-        "prio": "4"
+        "prio": "4",
+        "proc": "pmxjc10x5typa"
       },
       {
         "id": "dmxivzu6ci7p4",
@@ -74,7 +78,8 @@
         "freq": "",
         "risco": "",
         "ret": "",
-        "prio": "5"
+        "prio": "5",
+        "proc": "pfin0prestacao"
       },
       {
         "id": "dmxiwadhe6pp1",
@@ -87,7 +92,8 @@
         "freq": "",
         "risco": "",
         "ret": "",
-        "prio": "6"
+        "prio": "6",
+        "proc": "pfin0coletaext"
       },
       {
         "id": "dmxiwbuseddkr",
@@ -100,7 +106,21 @@
         "freq": "",
         "risco": "",
         "ret": "",
-        "prio": "7"
+        "prio": "7",
+        "proc": "pmxjc13chzwer"
+      },
+      {
+        "id": "dmxjc6yse3l5d",
+        "dor": "",
+        "horas": "",
+        "regra": "",
+        "dado": "",
+        "imp": "",
+        "esf": "",
+        "freq": "",
+        "risco": "",
+        "ret": "",
+        "prio": ""
       }
     ],
     "inv": [
@@ -112,7 +132,7 @@
         "sit": "Pronto"
       }
     ],
-    "decisaoDor": "",
+    "decisaoDor": "d1",
     "pessoasLista": [
       {
         "nome": "Ana",
@@ -608,6 +628,196 @@
       "rascunho": ""
     },
     "perguntas": [],
+    "decisaoProc": "pfin0conciliar",
+    "arquitetura": {
+      "macros": [
+        {
+          "id": "mmxjc0u9uleip",
+          "nome": "GERIR CONTAS A RECEBER",
+          "tipo": "ciclo",
+          "procs": [
+            {
+              "id": "pmxjc10x5typa",
+              "nome": "Responder cotações de clientes"
+            },
+            {
+              "id": "pmxjc13chzwer",
+              "nome": "Emitir documentos fiscais"
+            },
+            {
+              "id": "pfin0cobranca1",
+              "nome": "Cobrar clientes em atraso"
+            }
+          ]
+        },
+        {
+          "id": "mmxjc16bmd5pj",
+          "nome": "GERIR CONTAS A PAGAR",
+          "tipo": "ciclo",
+          "procs": [
+            {
+              "id": "pmxjc1r6i0vdi",
+              "nome": "Lançar notas fiscais"
+            },
+            {
+              "id": "pmxjc1znn733v",
+              "nome": "Programar pagamentos"
+            }
+          ]
+        },
+        {
+          "id": "mfin0tesouraria",
+          "nome": "GERIR TESOURARIA",
+          "tipo": "ciclo",
+          "procs": [
+            {
+              "id": "pfin0coletaext",
+              "nome": "Coletar extratos bancários e comprovantes"
+            },
+            {
+              "id": "pfin0conciliar",
+              "nome": "Conciliar extrato bancário"
+            }
+          ]
+        },
+        {
+          "id": "mfin0controlad",
+          "nome": "CONTROLADORIA E PRESTAÇÃO DE CONTAS",
+          "tipo": "apoio",
+          "procs": [
+            {
+              "id": "pfin0relatorio",
+              "nome": "Elaborar relatório gerencial para o dono"
+            },
+            {
+              "id": "pfin0prestacao",
+              "nome": "Prestar contas"
+            }
+          ]
+        }
+      ],
+      "validada": "",
+      "alterada": "2026-12-11T18:43:43.000Z"
+    },
+    "roteiros": {
+      "ativ": {
+        "titulo": "Atividades do setor",
+        "desc": "Queremos entender o que o setor faz no dia a dia. Responda com suas palavras; não precisa ser perfeito.",
+        "itens": [
+          {
+            "p": "Seu nome e função",
+            "tipo": "curta",
+            "ajuda": "",
+            "opc": "",
+            "obrig": true
+          },
+          {
+            "p": "Quais atividades o setor faz?",
+            "tipo": "paragrafo",
+            "ajuda": "Uma por linha, começando com um verbo. Ex.: Conciliar o extrato bancário com o ERP",
+            "opc": "",
+            "obrig": true
+          },
+          {
+            "p": "Com que frequência cada atividade acontece e quem faz?",
+            "tipo": "paragrafo",
+            "ajuda": "Ex.: Conciliar o extrato – mensal – João",
+            "opc": "",
+            "obrig": false
+          },
+          {
+            "p": "O que cada atividade recebe para começar e o que entrega no fim?",
+            "tipo": "paragrafo",
+            "ajuda": "Ex.: recebe o extrato do banco; entrega a conciliação fechada para a controladoria",
+            "opc": "",
+            "obrig": false
+          },
+          {
+            "p": "Quais atividades acontecem só em períodos específicos?",
+            "tipo": "paragrafo",
+            "ajuda": "Ex.: fechamento do mês, fim de ano, auditoria",
+            "opc": "",
+            "obrig": false
+          },
+          {
+            "p": "Quais sistemas e planilhas o setor usa?",
+            "tipo": "paragrafo",
+            "ajuda": "",
+            "opc": "",
+            "obrig": false
+          }
+        ]
+      },
+      "colab": {
+        "titulo": "Levantamento de dores do setor",
+        "desc": "Queremos saber onde o trabalho consome mais tempo ou gera erro. Os números podem ser aproximados.",
+        "itens": [
+          {
+            "p": "Seu nome e função",
+            "tipo": "curta",
+            "ajuda": "",
+            "opc": "",
+            "obrig": true
+          },
+          {
+            "p": "Em quais processos você atua?",
+            "tipo": "processos",
+            "ajuda": "",
+            "opc": "",
+            "obrig": true
+          },
+          {
+            "p": "Quantas horas por mês você gasta em cada um, aproximadamente?",
+            "tipo": "paragrafo",
+            "ajuda": "Ex.: Conciliar o extrato – 16 h",
+            "opc": "",
+            "obrig": false
+          },
+          {
+            "p": "Onde você mais perde tempo?",
+            "tipo": "paragrafo",
+            "ajuda": "",
+            "opc": "",
+            "obrig": false
+          },
+          {
+            "p": "Onde costumam acontecer erros ou retrabalho? Com que frequência?",
+            "tipo": "paragrafo",
+            "ajuda": "",
+            "opc": "",
+            "obrig": false
+          },
+          {
+            "p": "Se algo der errado nessas atividades, o que é afetado?",
+            "tipo": "caixas",
+            "ajuda": "",
+            "opc": "Cliente\nFiscal / tributário\nCaixa / pagamentos\nOutras áreas\nNada relevante",
+            "obrig": false
+          },
+          {
+            "p": "Quais indicadores você acompanha ou pelos quais é cobrado(a)? Qual o valor hoje?",
+            "tipo": "paragrafo",
+            "ajuda": "Ex.: Tempo de fechamento do mês: 5 dias",
+            "opc": "",
+            "obrig": false
+          },
+          {
+            "p": "Quais sistemas e planilhas você usa nessas atividades?",
+            "tipo": "paragrafo",
+            "ajuda": "",
+            "opc": "",
+            "obrig": false
+          },
+          {
+            "p": "Se pudesse tirar uma atividade da sua mão, qual seria? Por quê?",
+            "tipo": "paragrafo",
+            "ajuda": "",
+            "opc": "",
+            "obrig": false
+          }
+        ]
+      }
+    },
     "escopo": {
       "d1": {
         "nome": "Conciliar extrato bancário com o ERP",
@@ -1254,18 +1464,33 @@
           "status": "Coberto",
           "item": "Escolher a área para começar",
           "nota": "Informado: Financeiro"
+        },
+        {
+          "status": "Parcial",
+          "item": "Levantar as atividades com a responsável da área (reunião e formulário)",
+          "nota": "Arquitetura montada sem atividades no Canvas das pessoas."
+        },
+        {
+          "status": "Coberto",
+          "item": "Desenhar a arquitetura de processos",
+          "nota": "4 macroprocessos e 9 processos."
+        },
+        {
+          "status": "Falta",
+          "item": "Validar a arquitetura com a dona do setor",
+          "nota": "Falta a validação da dona."
         }
       ],
       "saidas": [
         {
           "status": "Coberto",
-          "item": "Entregável: organograma e área",
-          "nota": "Organograma e área definidos."
+          "item": "Entregável: organograma, área e arquitetura de processos",
+          "nota": "Organograma, área e arquitetura de processos definidos."
         },
         {
-          "status": "Coberto",
-          "item": "Para avançar: área confirmada pelo patrocinador",
-          "nota": "Área confirmada pelo patrocinador em 10/12/2026."
+          "status": "Parcial",
+          "item": "Para avançar: área confirmada pelo patrocinador e arquitetura validada pela dona",
+          "nota": "Falta a arquitetura validada pela dona."
         }
       ],
       "ajustes": []
@@ -1287,28 +1512,34 @@
         {
           "status": "Parcial",
           "item": "Listar as dores",
-          "nota": "7 dores; 3 sem horas por mês."
+          "nota": "8 dores; 3 sem horas por mês."
         },
         {
           "status": "Parcial",
           "item": "Classificar impacto, esforço e risco",
-          "nota": "4 de 7 dores com impacto, esforço e risco."
+          "nota": "4 de 8 dores com impacto, esforço e risco."
+        },
+        {
+          "status": "Coberto",
+          "item": "Ligar cada dor a um processo (mapa de calor)",
+          "nota": "Todas as 7 dores ligadas a um processo."
         }
       ],
       "saidas": [
         {
-          "status": "Coberto",
+          "status": "Parcial",
           "item": "Entregável: lista priorizada de dores e inventário de dados",
-          "nota": "Dores priorizadas e inventário de dados registrado."
+          "nota": "Há horas e critérios; falta posição das dores."
         },
         {
-          "status": "Coberto",
-          "item": "Para avançar: processo escolhido, com resultado e responsável",
-          "nota": "Conciliação bancária; fechar o mês em 2 dias; dona: Ana."
+          "status": "Parcial",
+          "item": "Para avançar: processo escolhido, com resultado e responsável, aprovado pela dona ou patrocinador",
+          "nota": "Conciliar extrato bancário › Conciliação bancária; fechar o mês em 2 dias; dona: Ana. Falta a aprovação."
         }
       ],
       "ajustes": [
-        "Classificar o risco de cada dor."
+        "Classificar o risco de cada dor.",
+        "Definir a posição das 8 dores (1º a 8º)."
       ]
     },
     {
@@ -1519,10 +1750,10 @@
       "Distribuidora Alfa, 12 pessoas",
       "",
       "Financeiro",
-      "Entregável: organograma e área",
-      "Organograma e área definidos.",
-      "Para avançar: área confirmada pelo patrocinador",
-      "Área confirmada pelo patrocinador em 10/12/2026.",
+      "Entregável: organograma, área e arquitetura de processos",
+      "Organograma, área e arquitetura de processos definidos.",
+      "Para avançar: área confirmada pelo patrocinador e arquitetura validada pela dona",
+      "Falta a arquitetura validada pela dona.",
       "Organograma e área já estão no exemplo.",
       "O critério para avançar cita o patrocinador, mas o passo de apoio da direção foi removido. Reincluir o passo ou trocar o critério.",
       "Desenhar o organograma da empresa",
@@ -1533,17 +1764,17 @@
       "Qual tarefa você repete toda semana que mais consome tempo ou gera retrabalho?",
       "<b>Decisão:</b> a conciliação ganha, com muitas horas, regra clara, dado pronto e baixo risco. Dona: quem faz a conciliação hoje. Resultado de negócio: fechar o mês em 2 dias.",
       "Entregável: lista priorizada de dores e inventário de dados",
-      "Dores priorizadas e inventário de dados registrado.",
-      "Para avançar: processo escolhido, com resultado e responsável",
-      "Conciliação bancária; fechar o mês em 2 dias; dona: Ana.",
+      "Há horas e critérios; falta posição das dores.",
+      "Para avançar: processo escolhido, com resultado e responsável, aprovado pela dona ou patrocinador",
+      "Conciliar extrato bancário › Conciliação bancária; fechar o mês em 2 dias; dona: Ana. Falta a aprovação.",
       "Classificar o risco de cada dor.",
-      "Definir a posição das 7 dores (1º a 7º).",
+      "Definir a posição das 8 dores (1º a 8º).",
       "Entrevistar o dono e 3 a 5 pessoas",
       "4 pessoas entrevistadas; falta o dono (função).",
       "Inventariar sistemas, planilhas e responsáveis",
       "Dor escolhida (Conciliação bancária): 1 dado com local e responsável.",
       "Listar as dores",
-      "7 dores; 3 sem horas por mês.",
+      "8 dores; 3 sem horas por mês.",
       "Registrar como o trabalho acontece de fato e medir o ponto de partida.",
       "Entregável: mapa AS-IS e baseline",
       "Lista de 6 passos e 3 números de baseline.",
@@ -1643,11 +1874,11 @@
     ],
     "s": [
       "c",
+      "p",
       "c",
       "c",
-      "c",
-      "c",
-      "c",
+      "p",
+      "p",
       "p",
       "c",
       "p",
@@ -1712,7 +1943,8 @@
           "risco": "Baixo",
           "ret": "",
           "prio": "1",
-          "win": true
+          "win": true,
+          "proc": "pfin0conciliar"
         },
         {
           "id": "d3",
@@ -1725,7 +1957,8 @@
           "freq": "",
           "risco": "Médio",
           "ret": "",
-          "prio": "2"
+          "prio": "2",
+          "proc": "pfin0relatorio"
         },
         {
           "id": "d2",
@@ -1738,7 +1971,8 @@
           "freq": "",
           "risco": "Médio",
           "ret": "",
-          "prio": "3"
+          "prio": "3",
+          "proc": "pfin0cobranca1"
         },
         {
           "id": "d4",
@@ -1751,7 +1985,8 @@
           "freq": "",
           "risco": "Alto",
           "ret": "",
-          "prio": "4"
+          "prio": "4",
+          "proc": "pmxjc10x5typa"
         },
         {
           "id": "dmxivzu6ci7p4",
@@ -1764,7 +1999,8 @@
           "freq": "",
           "risco": "",
           "ret": "",
-          "prio": "5"
+          "prio": "5",
+          "proc": "pfin0prestacao"
         },
         {
           "id": "dmxiwadhe6pp1",
@@ -1777,7 +2013,8 @@
           "freq": "",
           "risco": "",
           "ret": "",
-          "prio": "6"
+          "prio": "6",
+          "proc": "pfin0coletaext"
         },
         {
           "id": "dmxiwbuseddkr",
@@ -1790,7 +2027,21 @@
           "freq": "",
           "risco": "",
           "ret": "",
-          "prio": "7"
+          "prio": "7",
+          "proc": "pmxjc13chzwer"
+        },
+        {
+          "id": "dmxjc6yse3l5d",
+          "dor": "",
+          "horas": "",
+          "regra": "",
+          "dado": "",
+          "imp": "",
+          "esf": "",
+          "freq": "",
+          "risco": "",
+          "ret": "",
+          "prio": ""
         }
       ],
       "inv": [
@@ -1802,7 +2053,7 @@
           "sit": "Pronto"
         }
       ],
-      "decisaoDor": "",
+      "decisaoDor": "d1",
       "pessoasLista": [
         {
           "nome": "Ana",
@@ -2298,6 +2549,196 @@
         "rascunho": ""
       },
       "perguntas": [],
+      "decisaoProc": "pfin0conciliar",
+      "arquitetura": {
+        "macros": [
+          {
+            "id": "mmxjc0u9uleip",
+            "nome": "GERIR CONTAS A RECEBER",
+            "tipo": "ciclo",
+            "procs": [
+              {
+                "id": "pmxjc10x5typa",
+                "nome": "Responder cotações de clientes"
+              },
+              {
+                "id": "pmxjc13chzwer",
+                "nome": "Emitir documentos fiscais"
+              },
+              {
+                "id": "pfin0cobranca1",
+                "nome": "Cobrar clientes em atraso"
+              }
+            ]
+          },
+          {
+            "id": "mmxjc16bmd5pj",
+            "nome": "GERIR CONTAS A PAGAR",
+            "tipo": "ciclo",
+            "procs": [
+              {
+                "id": "pmxjc1r6i0vdi",
+                "nome": "Lançar notas fiscais"
+              },
+              {
+                "id": "pmxjc1znn733v",
+                "nome": "Programar pagamentos"
+              }
+            ]
+          },
+          {
+            "id": "mfin0tesouraria",
+            "nome": "GERIR TESOURARIA",
+            "tipo": "ciclo",
+            "procs": [
+              {
+                "id": "pfin0coletaext",
+                "nome": "Coletar extratos bancários e comprovantes"
+              },
+              {
+                "id": "pfin0conciliar",
+                "nome": "Conciliar extrato bancário"
+              }
+            ]
+          },
+          {
+            "id": "mfin0controlad",
+            "nome": "CONTROLADORIA E PRESTAÇÃO DE CONTAS",
+            "tipo": "apoio",
+            "procs": [
+              {
+                "id": "pfin0relatorio",
+                "nome": "Elaborar relatório gerencial para o dono"
+              },
+              {
+                "id": "pfin0prestacao",
+                "nome": "Prestar contas"
+              }
+            ]
+          }
+        ],
+        "validada": "",
+        "alterada": "2026-12-11T18:43:43.000Z"
+      },
+      "roteiros": {
+        "ativ": {
+          "titulo": "Atividades do setor",
+          "desc": "Queremos entender o que o setor faz no dia a dia. Responda com suas palavras; não precisa ser perfeito.",
+          "itens": [
+            {
+              "p": "Seu nome e função",
+              "tipo": "curta",
+              "ajuda": "",
+              "opc": "",
+              "obrig": true
+            },
+            {
+              "p": "Quais atividades o setor faz?",
+              "tipo": "paragrafo",
+              "ajuda": "Uma por linha, começando com um verbo. Ex.: Conciliar o extrato bancário com o ERP",
+              "opc": "",
+              "obrig": true
+            },
+            {
+              "p": "Com que frequência cada atividade acontece e quem faz?",
+              "tipo": "paragrafo",
+              "ajuda": "Ex.: Conciliar o extrato – mensal – João",
+              "opc": "",
+              "obrig": false
+            },
+            {
+              "p": "O que cada atividade recebe para começar e o que entrega no fim?",
+              "tipo": "paragrafo",
+              "ajuda": "Ex.: recebe o extrato do banco; entrega a conciliação fechada para a controladoria",
+              "opc": "",
+              "obrig": false
+            },
+            {
+              "p": "Quais atividades acontecem só em períodos específicos?",
+              "tipo": "paragrafo",
+              "ajuda": "Ex.: fechamento do mês, fim de ano, auditoria",
+              "opc": "",
+              "obrig": false
+            },
+            {
+              "p": "Quais sistemas e planilhas o setor usa?",
+              "tipo": "paragrafo",
+              "ajuda": "",
+              "opc": "",
+              "obrig": false
+            }
+          ]
+        },
+        "colab": {
+          "titulo": "Levantamento de dores do setor",
+          "desc": "Queremos saber onde o trabalho consome mais tempo ou gera erro. Os números podem ser aproximados.",
+          "itens": [
+            {
+              "p": "Seu nome e função",
+              "tipo": "curta",
+              "ajuda": "",
+              "opc": "",
+              "obrig": true
+            },
+            {
+              "p": "Em quais processos você atua?",
+              "tipo": "processos",
+              "ajuda": "",
+              "opc": "",
+              "obrig": true
+            },
+            {
+              "p": "Quantas horas por mês você gasta em cada um, aproximadamente?",
+              "tipo": "paragrafo",
+              "ajuda": "Ex.: Conciliar o extrato – 16 h",
+              "opc": "",
+              "obrig": false
+            },
+            {
+              "p": "Onde você mais perde tempo?",
+              "tipo": "paragrafo",
+              "ajuda": "",
+              "opc": "",
+              "obrig": false
+            },
+            {
+              "p": "Onde costumam acontecer erros ou retrabalho? Com que frequência?",
+              "tipo": "paragrafo",
+              "ajuda": "",
+              "opc": "",
+              "obrig": false
+            },
+            {
+              "p": "Se algo der errado nessas atividades, o que é afetado?",
+              "tipo": "caixas",
+              "ajuda": "",
+              "opc": "Cliente\nFiscal / tributário\nCaixa / pagamentos\nOutras áreas\nNada relevante",
+              "obrig": false
+            },
+            {
+              "p": "Quais indicadores você acompanha ou pelos quais é cobrado(a)? Qual o valor hoje?",
+              "tipo": "paragrafo",
+              "ajuda": "Ex.: Tempo de fechamento do mês: 5 dias",
+              "opc": "",
+              "obrig": false
+            },
+            {
+              "p": "Quais sistemas e planilhas você usa nessas atividades?",
+              "tipo": "paragrafo",
+              "ajuda": "",
+              "opc": "",
+              "obrig": false
+            },
+            {
+              "p": "Se pudesse tirar uma atividade da sua mão, qual seria? Por quê?",
+              "tipo": "paragrafo",
+              "ajuda": "",
+              "opc": "",
+              "obrig": false
+            }
+          ]
+        }
+      },
       "escopo": {
         "d1": {
           "nome": "Conciliar extrato bancário com o ERP",

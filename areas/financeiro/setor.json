@@ -37,5 +37,194 @@
       "funcao": "Assistente de Controladoria",
       "canvas": {}
     }
-  ]
+  ],
+  "arquitetura": {
+    "macros": [
+      {
+        "id": "mmxjc0u9uleip",
+        "nome": "GERIR CONTAS A RECEBER",
+        "tipo": "ciclo",
+        "procs": [
+          {
+            "id": "pmxjc10x5typa",
+            "nome": "Responder cotações de clientes"
+          },
+          {
+            "id": "pmxjc13chzwer",
+            "nome": "Emitir documentos fiscais"
+          },
+          {
+            "id": "pfin0cobranca1",
+            "nome": "Cobrar clientes em atraso"
+          }
+        ]
+      },
+      {
+        "id": "mmxjc16bmd5pj",
+        "nome": "GERIR CONTAS A PAGAR",
+        "tipo": "ciclo",
+        "procs": [
+          {
+            "id": "pmxjc1r6i0vdi",
+            "nome": "Lançar notas fiscais"
+          },
+          {
+            "id": "pmxjc1znn733v",
+            "nome": "Programar pagamentos"
+          }
+        ]
+      },
+      {
+        "id": "mfin0tesouraria",
+        "nome": "GERIR TESOURARIA",
+        "tipo": "ciclo",
+        "procs": [
+          {
+            "id": "pfin0coletaext",
+            "nome": "Coletar extratos bancários e comprovantes"
+          },
+          {
+            "id": "pfin0conciliar",
+            "nome": "Conciliar extrato bancário"
+          }
+        ]
+      },
+      {
+        "id": "mfin0controlad",
+        "nome": "CONTROLADORIA E PRESTAÇÃO DE CONTAS",
+        "tipo": "apoio",
+        "procs": [
+          {
+            "id": "pfin0relatorio",
+            "nome": "Elaborar relatório gerencial para o dono"
+          },
+          {
+            "id": "pfin0prestacao",
+            "nome": "Prestar contas"
+          }
+        ]
+      }
+    ],
+    "validada": "",
+    "alterada": "2026-12-11T18:43:43.000Z"
+  },
+  "roteiros": {
+    "ativ": {
+      "titulo": "Atividades do setor",
+      "desc": "Queremos entender o que o setor faz no dia a dia. Responda com suas palavras; não precisa ser perfeito.",
+      "itens": [
+        {
+          "p": "Seu nome e função",
+          "tipo": "curta",
+          "ajuda": "",
+          "opc": "",
+          "obrig": true
+        },
+        {
+          "p": "Quais atividades o setor faz?",
+          "tipo": "paragrafo",
+          "ajuda": "Uma por linha, começando com um verbo. Ex.: Conciliar o extrato bancário com o ERP",
+          "opc": "",
+          "obrig": true
+        },
+        {
+          "p": "Com que frequência cada atividade acontece e quem faz?",
+          "tipo": "paragrafo",
+          "ajuda": "Ex.: Conciliar o extrato – mensal – João",
+          "opc": "",
+          "obrig": false
+        },
+        {
+          "p": "O que cada atividade recebe para começar e o que entrega no fim?",
+          "tipo": "paragrafo",
+          "ajuda": "Ex.: recebe o extrato do banco; entrega a conciliação fechada para a controladoria",
+          "opc": "",
+          "obrig": false
+        },
+        {
+          "p": "Quais atividades acontecem só em períodos específicos?",
+          "tipo": "paragrafo",
+          "ajuda": "Ex.: fechamento do mês, fim de ano, auditoria",
+          "opc": "",
+          "obrig": false
+        },
+        {
+          "p": "Quais sistemas e planilhas o setor usa?",
+          "tipo": "paragrafo",
+          "ajuda": "",
+          "opc": "",
+          "obrig": false
+        }
+      ]
+    },
+    "colab": {
+      "titulo": "Levantamento de dores do setor",
+      "desc": "Queremos saber onde o trabalho consome mais tempo ou gera erro. Os números podem ser aproximados.",
+      "itens": [
+        {
+          "p": "Seu nome e função",
+          "tipo": "curta",
+          "ajuda": "",
+          "opc": "",
+          "obrig": true
+        },
+        {
+          "p": "Em quais processos você atua?",
+          "tipo": "processos",
+          "ajuda": "",
+          "opc": "",
+          "obrig": true
+        },
+        {
+          "p": "Quantas horas por mês você gasta em cada um, aproximadamente?",
+          "tipo": "paragrafo",
+          "ajuda": "Ex.: Conciliar o extrato – 16 h",
+          "opc": "",
+          "obrig": false
+        },
+        {
+          "p": "Onde você mais perde tempo?",
+          "tipo": "paragrafo",
+          "ajuda": "",
+          "opc": "",
+          "obrig": false
+        },
+        {
+          "p": "Onde costumam acontecer erros ou retrabalho? Com que frequência?",
+          "tipo": "paragrafo",
+          "ajuda": "",
+          "opc": "",
+          "obrig": false
+        },
+        {
+          "p": "Se algo der errado nessas atividades, o que é afetado?",
+          "tipo": "caixas",
+          "ajuda": "",
+          "opc": "Cliente\nFiscal / tributário\nCaixa / pagamentos\nOutras áreas\nNada relevante",
+          "obrig": false
+        },
+        {
+          "p": "Quais indicadores você acompanha ou pelos quais é cobrado(a)? Qual o valor hoje?",
+          "tipo": "paragrafo",
+          "ajuda": "Ex.: Tempo de fechamento do mês: 5 dias",
+          "opc": "",
+          "obrig": false
+        },
+        {
+          "p": "Quais sistemas e planilhas você usa nessas atividades?",
+          "tipo": "paragrafo",
+          "ajuda": "",
+          "opc": "",
+          "obrig": false
+        },
+        {
+          "p": "Se pudesse tirar uma atividade da sua mão, qual seria? Por quê?",
+          "tipo": "paragrafo",
+          "ajuda": "",
+          "opc": "",
+          "obrig": false
+        }
+      ]
+    }
+  }
 }
