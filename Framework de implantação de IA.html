@@ -250,6 +250,8 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .dor-pos{width:72px}
 .pessoas{margin-top:6px}
 .pessoas td[data-col="nome"]{width:45%}
+.perguntas{margin-top:6px}
+.perguntas td{border-top:none}
 .dec__matriz{align-self:flex-start;margin-top:6px}
 .dd{margin:0 0 24px;padding:16px 20px 18px;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface)}
 .dd-svg{display:block;width:100%;height:auto}
@@ -704,7 +706,10 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
       <div class="card info-larga"><h3>Dados do exemplo</h3>
         <div class="cv-dois">
           <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pergunta"/></svg><span>Pergunta feita</span></div>
-            <div class="cv__corpo"><p>Qual tarefa você repete toda semana que mais consome tempo ou gera retrabalho?</p></div></div>
+            <div class="cv__corpo"><p>Qual tarefa você repete toda semana que mais consome tempo ou gera retrabalho?</p>
+              <table class="perguntas"><tbody data-perguntas></tbody></table>
+              <button type="button" class="btn btn--pequeno dor-add" data-pergunta-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar pergunta</button>
+            </div></div>
           <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pessoas"/></svg><span>Pessoas entrevistadas</span></div>
             <div class="cv__corpo"><span class="cv__dica">Quem foi ouvido e a função de cada um. O ideal é o dono e mais 3 a 5 pessoas.</span>
               <table class="pessoas"><thead><tr><th>Nome</th><th>Função</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead><tbody data-pessoas></tbody></table>
@@ -1541,6 +1546,34 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   var addP=document.querySelector('[data-pessoa-add]');
   if(addP)addP.addEventListener('click',function(){PESSOAS.push({nome:'',funcao:''});desenharPessoas(true);save()});
   desenharPessoas();
+  /* Perguntas feitas a mais (além da principal), guardadas em x.perguntas */
+  var PERGUNTAS=[],TBQ=document.querySelector('[data-perguntas]');
+  var copiaPerguntas=function(a){return a.filter(function(v){return typeof v==='string'})};
+  function desenharPerguntas(foco){
+    if(!TBQ)return;TBQ.innerHTML='';
+    PERGUNTAS.forEach(function(v,i){
+      var tr=document.createElement('tr');
+      var td=document.createElement('td');td.className='x-cel';td.setAttribute('data-col','perg');
+      td.contentEditable='plaintext-only';td.spellcheck=false;td.setAttribute('aria-label','Pergunta '+(i+2));td.textContent=v;
+      td.addEventListener('input',function(){PERGUNTAS[i]=td.innerText.replace(/\n+/g,' ').trim();save()});
+      td.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();document.querySelector('[data-pergunta-add]').click()}});
+      td.addEventListener('paste',function(ev){ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text').replace(/\s+/g,' '))});
+      tr.appendChild(td);
+      var ta=document.createElement('td');ta.className='dor-acao';
+      var b=document.createElement('button');b.type='button';b.className='dor-del';b.title='Excluir esta pergunta';
+      b.setAttribute('aria-label','Excluir a pergunta '+(i+2));
+      b.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-x"/></svg>';
+      b.addEventListener('click',function(){
+        if(PERGUNTAS[i]&&!confirm('Excluir "'+PERGUNTAS[i]+'"?'))return;
+        PERGUNTAS.splice(i,1);desenharPerguntas();save();
+      });
+      ta.appendChild(b);tr.appendChild(ta);TBQ.appendChild(tr);
+    });
+    if(foco){var u=TBQ.rows[TBQ.rows.length-1];if(u)u.cells[0].focus()}
+  }
+  var addQ=document.querySelector('[data-pergunta-add]');
+  if(addQ)addQ.addEventListener('click',function(){PERGUNTAS.push('');desenharPerguntas(true);save()});
+  desenharPerguntas();
   desenharDores();
   /* ===== Mapeamento: Diagrama de escopo por dor, guardado em x.escopo {idDaDor:{...}} e x.escopoDor =====
      Gerado aqui (sem p/li/td fixos) para não mexer na ordem dos textos salvos. */
@@ -2267,7 +2300,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   desenharCv();
   /* ao trocar de etapa, o TO-BE e os outros canvas pegam o que mudou no AS-IS */
   window.addEventListener('hashchange',function(){desenharCv()});
-  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;o.obs=copiaObs(OBS);o.obsV=1;
+  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.perguntas=copiaPerguntas(PERGUNTAS);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;o.obs=copiaObs(OBS);o.obsV=1;
     var so=function(M,fn){var r={};Object.keys(M).forEach(function(id){if(achaDor(id))r[id]=fn(M[id])});return r};o.tobe=so(TOBE,copiaTobe);o.impl=so(IMPL,copiaImpl);o.mon=so(MON,copiaMon);return o}
   function aplicarX(o){
     XS.forEach(function(e){var k=e.getAttribute('data-x');if(typeof o[k]==='string')e.innerText=o[k]});
@@ -2276,6 +2309,7 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
     else if(typeof o.pessoas==='string')PESSOAS=o.pessoas.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean).map(function(l){ /* formato antigo: "Nome (função)" ou "Nome - função" */
       var m=l.match(/^(.*?)\s*\((.*)\)\s*$/)||l.match(/^(.*?)\s*[-–,:]\s*(.+)$/);return m?{nome:m[1].trim(),funcao:m[2].trim()}:{nome:l,funcao:''}});
     desenharPessoas();
+    PERGUNTAS=Array.isArray(o.perguntas)?copiaPerguntas(o.perguntas):[];desenharPerguntas();
     if(Array.isArray(o.dores))DORES=copiaDores(o.dores);
     else DORES.forEach(function(d,i){if(typeof o['risco-'+i]==='string')d.risco=o['risco-'+i];if(typeof o['prio-'+i]==='string')d.prio=o['prio-'+i]}); /* formato antigo */
     if(Array.isArray(o.inv))INV=copiaInv(o.inv);
