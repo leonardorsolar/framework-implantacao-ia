@@ -1,0 +1,13 @@
+{
+  "app": "framework-implantacao-ia",
+  "projetos": [
+    {
+      "id": "p1",
+      "nome": "",
+      "area": "Financeiro",
+      "tipo": "ciclo",
+      "urgente": false,
+      "criado": "2026-12-11T16:09:20.121Z"
+    }
+  ]
+}

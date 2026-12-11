@@ -3574,16 +3574,19 @@ dialog.board::backdrop{background:rgba(0,0,0,.6)}
   function lerJSON(pfh){return pfh.then(function(fh){return fh.getFile()}).then(function(f){return f.text()}).then(function(t){return JSON.parse(t)})}
   function escrever(pfh,txt){return pfh.then(function(fh){return fh.createWritable()}).then(function(w){return w.write(txt).then(function(){return w.close()})})}
   /* projetos.json na raiz: a lista de projetos (só é regravado quando muda) */
+  /* só campos estáveis: a data de "atualizado" fica no navegador, para não regravar o índice a cada edição */
+  function indiceEstavel(){return PROJ.lista.map(function(p){
+    var o={id:p.id,nome:p.nome||'',area:p.area||'',tipo:p.tipo||'ciclo',urgente:!!p.urgente,criado:p.criado};
+    if(p.dor)o.dor=p.dor;if(p.resumo)o.resumo={etapa:p.resumo.etapa,dores:p.resumo.dores};return o})}
   function gravarIndice(){
-    var lista=JSON.stringify(PROJ.lista);
+    var ix=indiceEstavel(),lista=JSON.stringify(ix);
     if(!pasta||!pastaOk||lista===ULT_INDICE)return Promise.resolve();
     ULT_INDICE=lista;
-    return escrever(pasta.getFileHandle('projetos.json',{create:true}),JSON.stringify({app:'framework-implantacao-ia',projetos:PROJ.lista},null,2)+'\n');
+    return escrever(pasta.getFileHandle('projetos.json',{create:true}),JSON.stringify({app:'framework-implantacao-ia',projetos:ix},null,2)+'\n');
   }
   function mesclarIndice(ix){
     if(!ix||!Array.isArray(ix.projetos))return;
     ix.projetos.forEach(function(q){if(q&&q.id&&!achaProj(q.id))PROJ.lista.push(q)});
-    ULT_INDICE=JSON.stringify(ix.projetos);
     salvarProj();mostrarProj();desenharProjetos();
   }
   function gravarArquivo(obj,id){

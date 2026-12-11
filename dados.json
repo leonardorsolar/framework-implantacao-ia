@@ -1,7 +1,7 @@
 {
   "app": "framework-implantacao-ia",
   "versao": 1,
-  "salvoEm": "2026-12-11T14:22:20.244Z",
+  "salvoEm": "2026-12-11T15:57:56.846Z",
   "exemplo": "Distribuidora Alfa (fictícia)",
   "aprovacoes": {
     "ativar": "2026-12-11T01:31:09.542Z"
@@ -166,6 +166,85 @@
         "canvas": {}
       }
     ],
+    "termo": {
+      "nome": "",
+      "resp": "",
+      "objetivo": "",
+      "justificativa": "",
+      "meses": 5,
+      "unid": "quinzena",
+      "crono": [
+        {
+          "etapa": "Ativar",
+          "marco": "Área e organograma definidos",
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "etapa": "Diagnóstico",
+          "marco": "Dor priorizada",
+          "m": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "etapa": "Mapeamento AS-IS",
+          "marco": "Processo atual mapeado",
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "etapa": "Redesenho TO-BE",
+          "marco": "Processo futuro desenhado",
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "etapa": "Implementação",
+          "marco": "Piloto implantado",
+          "m": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "etapa": "Monitoramento",
+          "marco": "Indicador monitorado",
+          "m": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "equipe": [],
+      "premissas": [],
+      "riscos": []
+    },
     "perguntas": [],
     "escopo": {
       "d1": {
@@ -1416,6 +1495,85 @@
           "canvas": {}
         }
       ],
+      "termo": {
+        "nome": "",
+        "resp": "",
+        "objetivo": "",
+        "justificativa": "",
+        "meses": 5,
+        "unid": "quinzena",
+        "crono": [
+          {
+            "etapa": "Ativar",
+            "marco": "Área e organograma definidos",
+            "m": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "etapa": "Diagnóstico",
+            "marco": "Dor priorizada",
+            "m": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "etapa": "Mapeamento AS-IS",
+            "marco": "Processo atual mapeado",
+            "m": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "etapa": "Redesenho TO-BE",
+            "marco": "Processo futuro desenhado",
+            "m": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "etapa": "Implementação",
+            "marco": "Piloto implantado",
+            "m": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "etapa": "Monitoramento",
+            "marco": "Indicador monitorado",
+            "m": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "equipe": [],
+        "premissas": [],
+        "riscos": []
+      },
       "perguntas": [],
       "escopo": {
         "d1": {
