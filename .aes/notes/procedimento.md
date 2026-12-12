@@ -2,13 +2,51 @@
 
 Regra de ouro: **um encontro por pessoa**. Cada conversa tem um objetivo e alimenta uma tela do app; nada é perguntado duas vezes.
 
+### Antes do Ativar: colete o maáximo de finformaçẽos da empresa e preencha os dados na página Empresa. Quando tiver contato com RH, valide estes dados.
+
+### Antes do Ativar: conversa com o diretor e criação do projeto
+
+É a criação do projeto que marca o **início** do trabalho. No app, os passos aparecem em **Projetos › Passos do framework**.
+
+1. **Conversa com o diretor.** Uma conversa só, com as perguntas abaixo.
+
+   | # | Pergunta | Onde registrar |
+   |---|---|---|
+   | | **Para criar o projeto** | |
+   | 1 | Em que área vamos começar? | Novo projeto › Área |
+   | 2 | Já existe um problema urgente definido, ou vamos levantar as dores da área? | Novo projeto › Tipo: Direcionado (urgente) ou Ciclo da área |
+   | 3 | Que resultado você espera, com número e prazo? | Termo de abertura › Objetivo |
+   | 4 | Por que essa área, e por que agora? | Termo de abertura › Justificativa |
+   | 5 | Quem patrocina o projeto e aprova as decisões? | Termo de abertura › Responsável (patrocinador) |
+   | 6 | Quem responde pela área no dia a dia? | Dona da área (valida a arquitetura no Ativar) |
+   | 7 | Quem do RH pode me passar informações do organograma da empresa ou setor? | Ativar › passo 3 (RH) |
+
+2. **Criar o projeto:** Projetos › Novo projeto (tipo, área e, se já tiver, o nome).
+3. **Preencher o Termo de abertura** com as respostas do diretor: objetivo (resultado com número e prazo), justificativa e responsável (patrocinador).
+4. **Abrir o Ativar:** no cartão do projeto, clique em **Continuar**.
+
+### Passo a passo resumido (Ativar)
+
+A mesma lista aparece no app em **Ativar › Passos do framework**, com o status calculado a partir do que foi preenchido.
+
+| Passo | O que fazer | Fica Coberto quando |
+|---|---|---|
+| 1.1 | **Informações › Empresa:** nome e número de pessoas | O campo Empresa está preenchido |
+| 1.2 | **Informações › Organograma:** Registrar organograma › o topo (ex.: Diretor) › as áreas abaixo dele › Concluir | Há áreas cadastradas |
+| 1.3 | **Informações › Área escolhida:** igual ao nome da área no organograma (ela fica verde) | O campo está preenchido |
+| 2 | **Reunião com a dona da área:** metas do setor e formulário de atividades (um encontro só) | Há atividades levantadas ou arquitetura começada |
+| 3 | **RH:** pessoas da área (nome e função) › Pessoas do setor | Todas as pessoas têm função |
+| 4 | **Arquitetura de processos:** atividades › processos › macroprocessos | Todos os macroprocessos têm processos (3 ou mais no total) |
+| 5 | **Dona valida** a arquitetura (portão do Ativar) | A dona validou, e nada mudou depois |
+| 6 | **Canvas de cada pessoa:** atividades ligadas aos processos | Todas as atividades estão ligadas a um processo |
+
 ### 1. Ativar (enquadrar a área)
 
 | # | Passo | Com quem | Onde fica no app |
 |---|---|---|---|
-| 1 | **Reunião com a direção:** em que área atuar, quem é o patrocinador e qual resultado se espera (ex.: "fechar o mês em 2 dias"). | Direção | Informações (área), Metas do setor, Termo de abertura |
-| 2 | **RH:** organograma da área e lista de pessoas e funções. | RH | Organograma, Pessoas do setor (só nome e função) |
-| 3 | **Reunião com a responsável da área + formulário de atividades:** o que o setor faz, com que frequência, quem faz, o que recebe e o que entrega. Pedir **atividades**, não processos. | Responsável da área | Roteiro do formulário de atividades |
+| 1 | **Informações:** preencher **Empresa** (nome e número de pessoas), **Organograma** (respostas do diretor; botão "Registrar organograma": primeiro o topo, ex.: Diretor; depois as **áreas**, cada uma com a quem responde e, se quiser, o responsável. A área do projeto aparece em verde. O desenho no Excalidraw é gerado do cadastro. Cargos e pessoas da área ficam para o passo 3, RH) e **Área escolhida**. | Você (com as respostas do diretor) | Ativar › Informações |
+| 2 | **Reunião com a dona da área (um encontro só):** as **metas do setor** e o **formulário de atividades**: o que o setor faz, com que frequência, quem faz, o que recebe e o que entrega. Pedir **atividades**, não processos. | Dona da área | Metas do setor, Roteiro do formulário de atividades |
+| 3 | **RH:** lista de pessoas da área e suas funções. O organograma das áreas já foi feito no passo 1. | RH | Pessoas do setor (só nome e função) |
 | 4 | **Arquitetura de processos:** agrupar as atividades em processos (verbo + objeto) e os processos em macroprocessos. | Você | Arquitetura de processos |
 | 5 | **Validar com a dona do setor.** | Dona do setor | Botão "Dona validou" |
 | 6 | **Canvas de cada pessoa (30 a 40 min, com a arquitetura na mão):** papel, atividades (cada uma **ligada a um processo**), KPIs, OKRs e o que quer automatizar. Atividade que não cabe em nenhum processo vira processo novo em "A classificar" e volta para a dona validar. | Cada pessoa do setor | Pessoas do setor › Canvas |

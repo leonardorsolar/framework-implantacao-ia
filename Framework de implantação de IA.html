@@ -190,6 +190,20 @@ button.case-box:hover{background:var(--color-hover)}
 .pj{display:flex;flex-direction:column;gap:var(--space-3);padding:20px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .15s,transform .15s,border-color .15s}
 .pj:hover{border-color:var(--color-text-muted);box-shadow:0 10px 24px rgba(0,0,0,.09);transform:translateY(-2px)}
 .pj.is-atual{border-color:var(--color-text);box-shadow:0 0 0 1px var(--color-text),0 10px 24px rgba(0,0,0,.08)}
+.pj-abas{display:flex;flex-wrap:wrap;gap:var(--space-4);border-bottom:1px solid var(--color-active);margin-top:var(--space-4)}
+.pj-abas button{font:inherit;font-size:13px;font-weight:600;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 2px;cursor:pointer;color:var(--color-text-muted)}
+.pj-abas button:hover{color:var(--color-text)}
+.pj-abas button[aria-pressed="true"]{color:var(--color-text);border-bottom-color:var(--color-text)}
+.pj-abas span{margin-left:6px;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--color-active)}
+.pj-quadro{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-3);margin-top:var(--space-4);align-items:stretch}
+.pj-col{display:flex;flex-direction:column;gap:var(--space-3);min-width:0;min-height:160px;padding:var(--space-3);background:var(--color-surface);border:1px dashed var(--color-border);border-radius:var(--radius-lg)}
+.pj-col.is-alvo{border-color:var(--color-text);background:var(--color-active)}
+.pj-col .pj-area{margin:0}
+.pj-col__vazio{font-size:12px;color:var(--color-text-muted);margin:0}
+.pj-col .pj{padding:14px;background:var(--color-bg);cursor:grab}
+.pj-col .pj.is-arrastando{opacity:.5}
+.pj-col .pj__acao{flex-wrap:wrap}
+.pj__situacao{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--color-text-muted)}
 .pj__chips{display:flex;flex-wrap:wrap;gap:6px}
 .pj__chip{font-size:11px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--color-active);color:var(--color-text-muted)}
 .pj__chip.urg{background:var(--bad);color:#fff}
@@ -375,8 +389,9 @@ button.case-box:hover{background:var(--color-hover)}
 .emp-obj-linha input{flex:1;min-width:0}
 [data-page="projetos"] .emp-bloco{margin-bottom:var(--space-6)}
 .emp-ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2)}
-.emp-ind label{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px;color:var(--color-text-muted)}
-.emp-bloco .emp-ind input{font-size:28px;font-weight:600;text-align:center}
+.emp-ind-nota{margin:var(--space-2) 0 0;text-align:center}
+.emp-ind div{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px;color:var(--color-text-muted)}
+.emp-ind b{display:block;width:100%;padding:4px;font-size:28px;font-weight:600;color:var(--color-text);background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md)}
 @media (max-width:700px){.emp-campos,.emp-ver{grid-template-columns:1fr}.emp-ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .passos-botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--space-2)}
 .passos-botoes .passos-btn{margin-top:0}
@@ -415,6 +430,20 @@ button.case-box:hover{background:var(--color-hover)}
 .ent-matriz+.emp-bloco{margin-top:var(--space-2)}
 .prox-aviso{margin:var(--space-4) 0 0;padding:8px 12px;border:1px solid var(--color-border);border-left:3px solid var(--color-brand);border-radius:var(--radius-md);background:var(--color-surface);font-size:var(--text-sm)}
 .prox-aviso a{margin-left:6px;font-weight:600}
+.via-opcoes{display:flex;flex-direction:column;gap:var(--space-3);margin:var(--space-3) 0}
+.via-op{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:inherit;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4);cursor:pointer}
+.via-op:hover,.via-op:focus-visible{border-color:var(--color-text)}
+.via-op span{font-size:var(--text-sm);color:var(--color-text-muted)}
+.imp-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-3);margin-top:var(--space-4)}
+.imp-card{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface);padding:var(--space-4)}
+.imp-fase{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4);padding-bottom:6px;border-bottom:2px solid #e0a800}
+.imp-fase:first-child{margin-top:0}
+.imp-fase h2{margin:0;font-size:18px}
+.imp-fase p{margin:2px 0 0;font-size:var(--text-sm);color:var(--color-text-muted)}
+.imp-card h3{margin:0;font-size:15px}
+.imp-card p{margin:0;flex:1;font-size:var(--text-sm);color:var(--color-text-muted)}
+.rap-passo{border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);margin-top:var(--space-4)}
+.rap-passo h3{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0;font-size:var(--text-sm)}
 .adoc-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-3)}
 .adoc-campo{display:flex;flex-direction:column;gap:4px;font-size:var(--text-sm);font-weight:600;margin-top:var(--space-3)}
 .adoc-campo small{font-weight:400;color:var(--color-text-muted)}
@@ -892,6 +921,20 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .dd-rot text{font-size:12px;font-weight:600;letter-spacing:.03em;fill:var(--color-text-muted);dominant-baseline:middle}
 .dd-rot text:not([text-anchor]){text-anchor:middle}
 .dd-marco rect{fill:#8a8a8a}
+.step-num.dd-num-marco{color:#8a8a8a}
+.dd-ativ{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-2);text-align:center;overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:1300px){.dd-ativ{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:800px){.dd-ativ{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.dd-ativ{grid-template-columns:1fr}}
+.dd-ativ__col{display:flex;flex-direction:column;background:var(--color-surface);border:1px solid var(--color-border);border-top:3px solid #f5a93b;border-radius:var(--radius-lg);overflow:hidden}
+.dd-ativ__head{padding:var(--space-4) var(--space-2);border-bottom:1px solid var(--color-border);min-height:120px}
+.dd-ativ__head span{font-size:var(--text-xs);font-weight:600;color:var(--color-text-muted)}
+.dd-ativ__head h3{margin:0 0 4px;font-size:var(--text-sm);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.dd-ativ__head p{margin:0;font-size:var(--text-xs);color:var(--color-text-muted)}
+.dd-ativ ul{list-style:none;margin:0;padding:0}
+.dd-ativ li{padding:var(--space-4) var(--space-2) 0;font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.45}
+.dd-ativ li:last-child{padding-bottom:var(--space-4)}
+.dd-ativ li b{display:block;margin-bottom:4px;font-weight:600;text-transform:uppercase;color:var(--color-text)}
 .dd-marco-rot text{font-size:11px;font-weight:600;letter-spacing:.04em;fill:var(--color-text-muted);text-anchor:middle}
 .dd-perg{display:grid;grid-template-columns:31% 1fr;gap:24px;margin-top:6px;font-size:var(--text-base,15px);line-height:1.45;color:var(--color-text)}
 .dd-perg__o{text-align:center}
@@ -1450,6 +1493,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <li><a class="nav__item" href="#/entradas" data-link><svg class="icon" width="18" height="18"><use href="#i-notas"/></svg><span class="lbl">Entradas</span></a></li>
         <li><a class="nav__item" href="#/projetos" data-link><svg class="icon" width="18" height="18"><use href="#i-org"/></svg><span class="lbl">Projetos</span></a></li>
       </ul>
+      <div data-nav-grupo="levantamento">
       <div class="nav__label">Levantamento de área</div>
       <ul>
         <li><a class="nav__item" href="#/discovery/pessoas" data-link data-lev-nav="0" title="Levantamento: Pessoas"><span class="step-num">1</span><span class="lbl">Pessoas</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
@@ -1457,6 +1501,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <li><a class="nav__item" href="#/discovery/dores" data-link data-lev-nav="2" title="Levantamento: Dores"><span class="step-num">3</span><span class="lbl">Dores</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
         <li><a class="nav__item" href="#/discovery/prioridade" data-link data-lev-nav="3" title="Levantamento: Prioridade"><span class="step-num">4</span><span class="lbl">Prioridade</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
       </ul>
+      </div>
+      <div data-nav-grupo="processo">
       <div class="nav__label">Projeto de processo</div>
       <ul>
         <li><a class="nav__item" href="#/ativar" data-link data-cnt="0"><span class="step-num">1</span><span class="lbl">Ativar</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
@@ -1466,6 +1512,22 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <li><a class="nav__item" href="#/implementacao" data-link data-cnt="4"><span class="step-num">5</span><span class="lbl">Implementação</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
         <li><a class="nav__item" href="#/monitoramento" data-link data-cnt="5"><span class="step-num">6</span><span class="lbl">Monitoramento</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
       </ul>
+      </div>
+      <div data-nav-grupo="rapido">
+      <div class="nav__label">Ciclo rápido</div>
+      <ul>
+        <li><a class="nav__item" href="#/rapido/entender" data-link data-rap-nav="0" title="Ciclo rápido: Entender"><span class="step-num">1</span><span class="lbl">Entender</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+        <li><a class="nav__item" href="#/rapido/testar" data-link data-rap-nav="1" title="Ciclo rápido: Testar"><span class="step-num">2</span><span class="lbl">Testar</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+        <li><a class="nav__item" href="#/rapido/operar" data-link data-rap-nav="2" title="Ciclo rápido: Operar"><span class="step-num">3</span><span class="lbl">Operar</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+      </ul>
+      </div>
+      <div data-nav-grupo="impressao">
+      <div class="nav__label">Impressão</div>
+      <ul>
+        <li><a class="nav__item" href="#/impressao" data-link title="Canvas para imprimir"><svg class="icon" width="16" height="16"><use href="#i-canvas"/></svg><span class="lbl">Canvas para imprimir</span></a></li>
+      </ul>
+      </div>
+      <div data-nav-grupo="adocao">
       <div class="nav__label">Projeto de adoção</div>
       <ul>
         <li><a class="nav__item" href="#/adocao/termo" data-link data-adoc-nav="0" title="Adoção: Termo"><span class="step-num">1</span><span class="lbl">Termo</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
@@ -1473,6 +1535,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <li><a class="nav__item" href="#/adocao/treinamento" data-link data-adoc-nav="2" title="Adoção: Treinamento"><span class="step-num">3</span><span class="lbl">Treinamento</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
         <li><a class="nav__item" href="#/adocao/uso" data-link data-adoc-nav="3" title="Adoção: Uso"><span class="step-num">4</span><span class="lbl">Uso</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
       </ul>
+      </div>
       <ul style="margin-top:var(--space-4)">
         <li><a class="nav__item" href="#/" data-link><svg class="icon" width="18" height="18"><use href="#i-home"/></svg><span class="lbl">Metodologia</span></a></li>
         <li><a class="nav__item" href="#/objetivos" data-link><svg class="icon" width="18" height="18"><use href="#i-cv-objetivo"/></svg><span class="lbl">Objetivos</span></a></li>
@@ -1503,12 +1566,6 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
           <h1 class="page__title">Metodologia</h1>
           <p class="page__subtitle">Ajudamos empresas a implementar IA para reduzir custos e aumentar receita, com soluções prontas, mentorias e implementação.</p>
         </div>
-      </div>
-
-      <div class="stat-grid" aria-label="Cobertura do exemplo">
-        <div class="stat stat--c"><div class="stat__label">Cobertos</div><div class="stat__value" id="nc">14</div></div>
-        <div class="stat stat--p"><div class="stat__label">Parciais</div><div class="stat__value" id="np">13</div></div>
-        <div class="stat stat--f"><div class="stat__label">Faltando</div><div class="stat__value" id="nf">7</div></div>
       </div>
 
       <h2 class="section-title section-title--sub">Método Do Problema à Solução</h2>
@@ -1545,14 +1602,90 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         </div>
       </figure>
 
+      <h2 class="section-title">O que acontece em cada etapa do gráfico</h2>
+      <div class="stage-list">
+        <div class="setting"><div class="setting__main"><span class="step-num">1</span><div><div class="setting__name">Desafio</div><div class="setting__desc">Defina o resultado a ser alcançado, delimite o escopo de atuação e identifique os stakeholders envolvidos.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num">2</span><div><div class="setting__name">Imersão</div><div class="setting__desc">Construa os processos e crie um diagnóstico qualitativo e quantitativo.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num dd-num-marco" aria-hidden="true">◆</span><div><div class="setting__name">Marco: Confirme o desafio</div><div class="setting__desc">Fecha o entendimento do que precisa ser melhorado antes de partir para as soluções.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num">3</span><div><div class="setting__name">Solução</div><div class="setting__desc">Proponha e priorize soluções que entreguem resultado.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num">4</span><div><div class="setting__name">Experimentação</div><div class="setting__desc">Prototipe e aprenda.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num dd-num-marco" aria-hidden="true">◆</span><div><div class="setting__name">Marco: Gere o 1º impacto</div><div class="setting__desc">Entregue o primeiro resultado antes de ampliar a implantação.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num">5</span><div><div class="setting__name">Implantação</div><div class="setting__desc">Coloque em prática as soluções propostas, acompanhe e cuide da gestão de mudanças.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num">6</span><div><div class="setting__name">Estabilização</div><div class="setting__desc">Monitore até estabilizar no patamar de desempenho desejado.</div></div></div></div>
+      </div>
+
       <h2 class="section-title">Etapas</h2>
       <div class="stage-list">
-        <a class="setting" href="#/ativar" data-cnt="0"><div class="setting__main"><span class="step-num">1</span><div><div class="setting__name">Ativar</div><div class="setting__desc">Onde começar, quem lidera e como acompanhar.</div></div></div><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a>
-        <a class="setting" href="#/diagnostico" data-cnt="1"><div class="setting__main"><span class="step-num">2</span><div><div class="setting__name">Diagnóstico</div><div class="setting__desc">Onde a empresa perde tempo ou dinheiro, e que dado existe.</div></div></div><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a>
-        <a class="setting" href="#/mapeamento" data-cnt="2"><div class="setting__main"><span class="step-num">3</span><div><div class="setting__name">Mapeamento AS-IS</div><div class="setting__desc">Como o trabalho acontece de fato e o ponto de partida.</div></div></div><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a>
-        <a class="setting" href="#/redesenho" data-cnt="3"><div class="setting__main"><span class="step-num">4</span><div><div class="setting__name">Redesenho TO-BE</div><div class="setting__desc">O que é regra, o que é IA e o que é pessoa.</div></div></div><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a>
-        <a class="setting" href="#/implementacao" data-cnt="4"><div class="setting__main"><span class="step-num">5</span><div><div class="setting__name">Implementação</div><div class="setting__desc">Piloto com revisão e treinamento.</div></div></div><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a>
-        <a class="setting" href="#/monitoramento" data-cnt="5"><div class="setting__main"><span class="step-num">6</span><div><div class="setting__name">Monitoramento</div><div class="setting__desc">KPIs, correções e a próxima decisão.</div></div></div><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a>
+        <div class="setting"><div class="setting__main"><span class="step-num">1</span><div><div class="setting__name">Ativar</div><div class="setting__desc">Onde começar, quem lidera e como acompanhar.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num">2</span><div><div class="setting__name">Diagnóstico</div><div class="setting__desc">Onde a empresa perde tempo ou dinheiro, e que dado existe.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num">3</span><div><div class="setting__name">Mapeamento AS-IS</div><div class="setting__desc">Como o trabalho acontece de fato e o ponto de partida.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num">4</span><div><div class="setting__name">Redesenho TO-BE</div><div class="setting__desc">O que é regra, o que é IA e o que é pessoa.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num">5</span><div><div class="setting__name">Implementação</div><div class="setting__desc">Piloto com revisão e treinamento.</div></div></div></div>
+        <div class="setting"><div class="setting__main"><span class="step-num">6</span><div><div class="setting__name">Monitoramento</div><div class="setting__desc">KPIs, correções e a próxima decisão.</div></div></div></div>
+      </div>
+
+      <h2 class="section-title">Atividades de cada etapa</h2>
+      <div class="dd-ativ">
+        <div class="dd-ativ__col">
+          <div class="dd-ativ__head"><span>1</span><h3>Desafio</h3><p>Enquadre o desafio e o escopo de atuação</p></div>
+          <ul>
+            <li><b>Ganhos de desempenho</b>Determine os indicadores que irão tangibilizar o legado deixado</li>
+            <li><b>Planejamento da transformação</b>Desenvolva os mecanismos de gestão do seu projeto de transformação</li>
+            <li><b>Escopo de processos</b>Delimite os processos que serão impactados e suas interfaces</li>
+            <li><b>Definição da rota</b>Selecione técnicas e ferramentas para atacar os problemas</li>
+            <li><b>Stakeholders impactados</b>Analise os stakeholders que devem ser envolvidos para o sucesso da iniciativa</li>
+          </ul>
+        </div>
+        <div class="dd-ativ__col">
+          <div class="dd-ativ__head"><span>2</span><h3>Imersão</h3><p>Mergulhe nos processos e quantifique o desafio</p></div>
+          <ul>
+            <li><b>Coleta de dados</b>Promova a coleta de dados essenciais para o entendimento da situação atual</li>
+            <li><b>Modelagem de processos</b>Represente a situação atual dos fluxos de trabalho por meio de modelos AS IS</li>
+            <li><b>Análise da situação atual</b>Extraia aprendizado dos dados e modelos por meio de técnicas de análise</li>
+            <li><b>Consolidação de dores</b>Consolide as principais dores que impedem o alcance dos ganhos desejados</li>
+            <li><b>Confirmação do desafio</b>Sintetize o desafio e engaje os stakeholders para o aprendizado da imersão</li>
+          </ul>
+        </div>
+        <div class="dd-ativ__col">
+          <div class="dd-ativ__head"><span>3</span><h3>Solução</h3><p>Proponha melhorias em direção ao alcance dos ganhos determinados</p></div>
+          <ul>
+            <li><b>Ideação colaborativa</b>Promova workshops de ideação para estimular alternativas de melhorias</li>
+            <li><b>Detalhamento de melhorias</b>Descreva em detalhes o significado das propostas de melhoria</li>
+            <li><b>Análise de esforço e impacto</b>Analise o esforço para a implantação das melhorias e o impacto nos ganhos</li>
+            <li><b>Direcionamentos para implantação</b>Defina prioridades, sequência de implantação e estratégia de experimentação</li>
+            <li><b>Redesenho de processos</b>Desenvolva modelos TO BE a fim de estruturar uma referência para a implantação</li>
+          </ul>
+        </div>
+        <div class="dd-ativ__col">
+          <div class="dd-ativ__head"><span>4</span><h3>Experimentação</h3><p>Teste, aprenda, gere resultados e mobilize pessoas</p></div>
+          <ul>
+            <li><b>Hipóteses para teste</b>Determine hipóteses que precisam ser testadas antes de implantar melhorias</li>
+            <li><b>Protótipos de baixo investimento</b>Utilize protótipos para testar hipóteses e aprender com os erros</li>
+            <li><b>Coleta de feedbacks</b>Coloque em prática um piloto controlado para pré-implantação das melhorias</li>
+            <li><b>Piloto controlado</b>Coloque em prática um piloto controlado para pré-implantação das melhorias</li>
+            <li><b>Geração do 1º impacto</b>Mensure e demonstre os aprendizados e impactos gerados pelos experimentos</li>
+          </ul>
+        </div>
+        <div class="dd-ativ__col">
+          <div class="dd-ativ__head"><span>5</span><h3>Implantação</h3><p>Faça acontecer e torne as soluções escaláveis na prática</p></div>
+          <ul>
+            <li><b>Preparação da implantação</b>Pactue atividades, prazos e responsáveis em conjunto com as pessoas</li>
+            <li><b>Engajamento de pessoas</b>Analise os stakeholders e aplique mecanismos de comunicação e reconhecimento</li>
+            <li><b>Faça acontecer</b>Desbloqueie qualquer impedimento à mudança e implemente as soluções</li>
+            <li><b>Treinamento e competências</b>Forme competências nos atores dos processos para garantir os resultados</li>
+            <li><b>Status-report sistemático</b>Controle sistematicamente o avanço da transformação e resultados alcançados</li>
+          </ul>
+        </div>
+        <div class="dd-ativ__col">
+          <div class="dd-ativ__head"><span>6</span><h3>Estabilização</h3><p>Encerre o projeto e institua ritos de gestão da rotina</p></div>
+          <ul>
+            <li><b>Perenidade dos resultados</b>Estabilize as incertezas e garanta a sustentação dos resultados alcançados</li>
+            <li><b>Controle de desempenho</b>Mensure o desempenho dos processos por meio de indicadores</li>
+            <li><b>Padronização de processos</b>Padronize os processos para garantir uma referência para a gestão da rotina</li>
+            <li><b>Ativação da governança</b>Estabeleça as responsabilidades e regras para aplicação da governança processual</li>
+            <li><b>Celebração de resultados</b>Promova o encerramento do projeto e inaugure a gestão da rotina</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -1866,16 +1999,23 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
 
     <section class="page" data-page="projetos" data-title="Projetos" hidden>
       <div class="page__head">
-        <div><div class="page__eyebrow">Carteira</div><h1 class="page__title">Projetos</h1><p class="page__subtitle">Cada tipo tem seu caminho: o levantamento fica no Discovery, o processo passa pelas 6 etapas e a adoção tem 4. Escolha um para continuar ou cadastre um novo.</p></div>
+        <div><div class="page__eyebrow">Carteira</div><h1 class="page__title">Projetos</h1><p class="page__subtitle">Cada tipo tem seu caminho: o levantamento fica no Discovery, o processo passa pelas 6 etapas (ou pelo ciclo rápido, com 3) e a adoção tem 4. Escolha um para continuar ou cadastre um novo.</p></div>
         <div class="actions"><a class="btn" href="#/notas" title="Bloco de notas em Markdown, salvo em .aes/notes"><svg class="icon" width="14" height="14"><use href="#i-notas"/></svg>Notas</a><button class="btn" type="button" data-proj-recuperar title="Trazer de volta um projeto excluído da lista">Recuperar projeto</button><button class="btn btn--primary" type="button" data-proj-novo><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Novo projeto</button></div>
       </div>
       <div class="emp-bloco"><h2>Indicadores gerais do projeto</h2>
         <div class="emp-ind">
-          <label><input type="number" min="0" data-emp="ind_areas" placeholder="00">Áreas mapeadas</label>
-          <label><input type="number" min="0" data-emp="ind_processos" placeholder="00">Processos identificados</label>
-          <label><input type="number" min="0" data-emp="ind_automatizados" placeholder="00">Processos automatizados</label>
-          <label><input type="number" min="0" data-emp="ind_oportunidades" placeholder="00">Oportunidades identificadas</label>
+          <div title="Áreas com pelo menos um processo desenhado"><b data-ind="areas">—</b>Áreas mapeadas</div>
+          <div title="Processos com nome nas arquiteturas das áreas"><b data-ind="processos">—</b>Processos identificados</div>
+          <div title="Projetos de processo que chegaram ao Monitoramento"><b data-ind="automatizados">—</b>Processos automatizados</div>
+          <div title="Dores anotadas e pedidos de processo"><b data-ind="oportunidades">—</b>Oportunidades identificadas</div>
         </div>
+        <p class="ent-regra emp-ind-nota">Calculados a partir do que está registrado. O projeto de exemplo não conta.</p>
+      </div>
+      <div class="pj-abas" role="group" aria-label="Filtrar projetos por tipo">
+        <button type="button" data-proj-aba="todos" aria-pressed="true">Todos<span></span></button>
+        <button type="button" data-proj-aba="ciclo" aria-pressed="false">Ciclo da área<span></span></button>
+        <button type="button" data-proj-aba="direcionado" aria-pressed="false">Direcionado<span></span></button>
+        <button type="button" data-proj-aba="adocao" aria-pressed="false">Adoção<span></span></button>
       </div>
       <div data-proj-lista></div>
     </section>
@@ -1954,6 +2094,22 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       </div>
       <div data-adoc-corpo></div>
     </section>
+    <section class="page" data-page="rapido" data-title="Ciclo rápido" hidden>
+      <div class="page__head">
+        <div><div class="page__eyebrow" data-rap-sobre>Ciclo rápido</div><h1 class="page__title" data-rap-titulo>Ciclo rápido</h1><p class="page__subtitle">Para um problema já definido: 3 etapas e 12 passos. Os dados são os mesmos do ciclo completo, então dá para trocar de caminho sem perder nada.</p></div>
+        <div class="actions" data-rap-acoes></div>
+      </div>
+      <div data-rap-corpo></div>
+    </section>
+    <section class="page" data-page="impressao" data-title="Impressão" hidden>
+      <div class="page__head">
+        <div><div class="page__eyebrow">Impressão</div><h1 class="page__title" data-imp-titulo>Impressão</h1><p class="page__subtitle">Canvas em branco para preencher à mão na conversa ou na oficina. Depois, passe o que foi anotado para o ciclo completo ou o rápido.</p></div>
+        <div class="actions"><a class="btn" href="#/projetos">Projetos</a><button type="button" class="btn btn--primary" data-imp-todos>Imprimir todos</button></div>
+      </div>
+      <p class="prox-aviso" data-imp-aviso role="alert" hidden></p>
+      <div class="imp-lista" data-imp-lista></div>
+    </section>
+
     <section class="page" data-page="empresa" data-title="Empresa" hidden>
       <div class="page__head">
         <div><div class="page__eyebrow">Visão geral da empresa</div><h1 class="page__title">Empresa</h1><p class="page__subtitle">Quem é a empresa, como se organiza e com o que trabalha. Vale para todos os projetos.</p></div>
@@ -2263,6 +2419,17 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     </section>
   </main>
 
+  <dialog class="modal" id="via-dlg" aria-labelledby="via-titulo">
+    <button type="button" class="modal__close" data-via-fechar aria-label="Fechar" title="Fechar (Esc)">✕</button>
+    <h2 class="modal__title" id="via-titulo">Qual ciclo para este projeto?</h2>
+    <p data-via-nome></p>
+    <div class="via-opcoes">
+      <button type="button" class="via-op" data-via="completo"><b>Ciclo completo</b><span>6 etapas: Ativar, Diagnóstico, Mapeamento, Redesenho, Implementação e Monitoramento.</span></button>
+      <button type="button" class="via-op" data-via="rapido"><b>Ciclo rápido</b><span>3 etapas e 12 passos: Entender, Testar e Operar. Para um problema já definido.</span></button>
+      <button type="button" class="via-op" data-via="impressao"><b>Impressão</b><span>Canvas em branco para imprimir e preencher à mão.</span></button>
+    </div>
+    <p class="exc-sub">Dá para trocar depois, no cartão do projeto.</p>
+  </dialog>
   <dialog class="modal" id="exc-dlg" aria-labelledby="exc-titulo">
     <button type="button" class="modal__close" data-exc-fechar aria-label="Fechar" title="Fechar (Esc)">✕</button>
     <h2 class="modal__title" id="exc-titulo">Excluir projeto</h2>
@@ -2595,10 +2762,10 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
 
   /* ===== Rotas: #/ , #/ativar ... #/preferencias ===== */
   function show(){
-    var r=location.hash.replace(/^#\/?/,'').replace(/^(adocao|discovery)\/.*/,'$1');
+    var r=location.hash.replace(/^#\/?/,'').replace(/^(adocao|discovery|rapido)\/.*/,'$1');
     var page=document.querySelector('[data-page="'+r+'"]')||pages[0];
     pages.forEach(function(p){p.hidden=p!==page});
-    var href=/^(adocao|discovery)$/.test(page.getAttribute('data-page'))?location.hash:'#/'+page.getAttribute('data-page');
+    var href=/^(adocao|discovery|rapido)$/.test(page.getAttribute('data-page'))?location.hash:'#/'+page.getAttribute('data-page');
     links.forEach(function(l){
       var on=l.getAttribute('href')===href;
       l.classList.toggle('is-active',on);
@@ -2833,16 +3000,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     if(typeof atualizarDiag==='function')atualizarDiag();
     if(typeof atualizarMap==='function'&&ESCW)atualizarMap();
     if(typeof atualizarCv==='function')atualizarCv();
-    var tot={c:0,p:0,f:0};
-    passos.forEach(function(p){['c','p','f'].forEach(function(k){tot[k]+=count(p,k)})});
     [].slice.call(document.querySelectorAll('[data-cnt]')).forEach(function(el){
       var p=passos[Number(el.getAttribute('data-cnt'))];
       var cells=el.querySelectorAll('.cnt i');
       ['c','p','f'].forEach(function(k,j){cells[j].textContent=count(p,k);cells[j].title=count(p,k)+' '+LABEL[k].toLowerCase()});
     });
-    document.getElementById('nc').textContent=tot.c;
-    document.getElementById('np').textContent=tot.p;
-    document.getElementById('nf').textContent=tot.f;
     if(typeof textoPainel==='function')textoPainel();
   }
 
@@ -5555,6 +5717,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var TERMO=termoNovo();
   var REPORT={edicoes:[],rascunho:''}; /* status report (definido mais abaixo); declarado aqui porque o estado salvo é aplicado antes */
   /* projeto de adoção (página Adoção): guardado em x.adocao */
+  var RAP_ETAPAS=['Entender','Testar','Operar'],RAP_ROTAS=['entender','testar','operar'];
   var ADOC=null,ADOC_ETAPAS=['Termo','Levantamento','Treinamento','Uso'],ADOC_ROTAS=['termo','levantamento','treinamento','uso'],ADOC_SIT=['A convidar','Convidado','Treinado','Usando'];
   var ADOC_CAMPOS=['quem','prazo','ferramentas','sistemas','tarefas','iaAtual','dados','assistente','regras','usos'];
   function copiaAdoc(a){
@@ -6042,6 +6205,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       if(passos[i]&&[].some.call(passos[i].querySelectorAll('[data-s]'),function(r){return r.getAttribute('data-s')!=='c'})){et=panels[i].getAttribute('data-title');break}
     }
     if(p.adocao)et=ADOC_ETAPAS[adocEtapa()]||'Concluído';
+    if(fluxoProj(p)==='rapido')et=VIA_PRONTA?RAP_ETAPAS[rapEtapa()]||'Concluído':(p.resumo&&p.resumo.etapa)||'Entender'; /* o ciclo rápido só existe no fim do script */
     var nd=DORES.length;
     if(fluxoProj(p)==='levantamento'){
       var lv=levAtual();
@@ -6182,7 +6346,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   /* só campos estáveis: a data de "atualizado" fica no navegador, para não regravar o índice a cada edição */
   function indiceEstavel(){return PROJ.lista.map(function(p){
     var o={id:p.id,nome:p.nome||'',area:p.area||'',tipo:p.tipo||'ciclo',urgente:!!p.urgente,criado:p.criado};
-    if(p.antes)o.antes=p.antes;if(p.sigla)o.sigla=p.sigla;if(p.exemplo)o.exemplo=true;if(p.dor)o.dor=p.dor;if(p.adocao!==undefined)o.adocao=!!p.adocao;if(p.resumo)o.resumo={etapa:p.resumo.etapa,dores:p.resumo.dores};return o})}
+    if(p.antes)o.antes=p.antes;if(p.sigla)o.sigla=p.sigla;if(p.exemplo)o.exemplo=true;if(p.dor)o.dor=p.dor;if(p.adocao!==undefined)o.adocao=!!p.adocao;if(p.via)o.via=p.via;if(p.quadro)o.quadro=p.quadro;if(p.resumo)o.resumo={etapa:p.resumo.etapa,dores:p.resumo.dores};return o})}
   function gravarIndice(){
     var ix=indiceEstavel(),lista=JSON.stringify(ix);
     if(!pasta||!pastaOk||lista===ULT_INDICE)return Promise.resolve();
@@ -6192,7 +6356,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function mesclarIndice(ix){
     if(!ix||!Array.isArray(ix.projetos))return;
     var exc=PROJ.excluidos||[];
-    ix.projetos.forEach(function(q){if(q&&q.id&&!achaProj(q.id)&&exc.indexOf(q.id)<0&&!PROJ.lista.some(function(x){return x.antes===q.id}))PROJ.lista.push(q)});
+    ix.projetos.forEach(function(q){var l=q&&achaProj(q.id);if(l&&q.via&&!l.via)l.via=q.via;if(l&&q.quadro&&!l.quadro)l.quadro=q.quadro;if(q&&q.id&&!achaProj(q.id)&&exc.indexOf(q.id)<0&&!PROJ.lista.some(function(x){return x.antes===q.id}))PROJ.lista.push(q)});
     salvarProj();mostrarProj();desenharProjetos();
   }
   function pastaArea(criar){
@@ -6238,7 +6402,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       })
       .then(function(d){
         if(d&&d._legado)setTimeout(function(){gravarArquivo(montarJSON(estadoAtual()))},0);
-        if(aplicarEstado(d&&d.estado)){ajustarOrg();if(ORG.itens.length)orgAtualizarStatus(false);empLigarAtivar();conferirLigados();summarize();restaurarFoco();try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}atualizarResumo(false);desenharProjetos();if(naAdoc())adocDesenhar();mostrarPasta('Dados carregados de '+ARQUIVO+'.');say('Dados carregados de '+ARQUIVO+'.')}
+        if(aplicarEstado(d&&d.estado)){ajustarOrg();if(ORG.itens.length)orgAtualizarStatus(false);empLigarAtivar();conferirLigados();summarize();restaurarFoco();try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}atualizarResumo(false);if(naRap())rapDesenhar();desenharProjetos();if(naAdoc())adocDesenhar();mostrarPasta('Dados carregados de '+ARQUIVO+'.');say('Dados carregados de '+ARQUIVO+'.')}
         else{erroPasta(ARQUIVO+' não corresponde a esta versão da página; ele será regravado ao editar.')}
       })
       .catch(function(e){
@@ -6809,7 +6973,6 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       d.firstChild.value=t;lo.appendChild(d);
     });
     objMarcarSugestoes();
-    [].forEach.call(document.querySelectorAll('.emp-ind [data-emp]'),function(el){el.value=EMP.campos[el.getAttribute('data-emp')]||''});
     empDesenharGerais();
     empDesenharObj();
     empDesenharVer();
@@ -7023,8 +7186,6 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     }
     [pg,pgObj].forEach(function(p){p.addEventListener('input',aoDigitar);p.addEventListener('click',aoClicar)});
     empDesenhar();
-    var ind=document.querySelector('.emp-ind');
-    if(ind)ind.addEventListener('input',function(ev){var k=ev.target.getAttribute('data-emp');if(k){EMP.campos[k]=ev.target.value;empAgendar()}});
     window.addEventListener('hashchange',function(){if(location.hash==='#/empresa'||location.hash==='#/objetivos')empDesenhar();[].forEach.call(document.querySelectorAll('[data-page][hidden] dialog[open]'),function(d){d.close()})});
   })();
   /* ===== Metas do setor (Ativar): árvore de OKR em .aes/diagrams/metas-setor.excalidraw =====
@@ -7816,45 +7977,104 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     });
     if(novo)salvarProj();
   }
+  /* indicadores da página Projetos, calculados do que está registrado; o exemplo fica de fora */
+  var IND_VEZ=0;
+  function desenharIndicadores(){
+    if(!ENT||!discNorm)return; /* no começo da carga, entradas e áreas ainda não foram lidas */
+    var vez=++IND_VEZ,reais=PROJ.lista.filter(function(p){return !p.exemplo});
+    var soExemplo=function(slug){var l=PROJ.lista.filter(function(p){return slugArea(p.area)===slug});return l.length>0&&l.every(function(p){return p.exemplo})};
+    var areas=discAreas().map(slugArea).filter(function(k){return !soExemplo(k)});
+    Promise.all([
+      Promise.all(areas.map(function(k){return discDadosArea(k,[]).then(null,function(){return null})})),
+      Promise.all(reais.map(function(p){return discEstado(p).then(function(st){return {p:p,st:st}},function(){return {p:p}})}))
+    ]).then(function(r){
+      if(vez!==IND_VEZ)return;
+      var mapeadas=0,processos=0,dores={};
+      r[0].forEach(function(a){
+        var n=0;((a&&a.arquitetura&&a.arquitetura.macros)||[]).forEach(function(m){(m.procs||[]).forEach(function(q){if((q.nome||'').trim())n++})});
+        if(n){mapeadas++;processos+=n}
+      });
+      function dor(area,texto){var t=discNorm(texto),k=slugArea(area);if(t&&!soExemplo(k))dores[k+'|'+t]=1}
+      ENT.forEach(function(x){if(x.destino==='dor'||x.destino==='processo')dor(x.area,x.texto)});
+      r[1].forEach(function(e){
+        if(e.p.adocao)return;
+        if(e.p.tipo==='direcionado')dor(e.p.area,e.p.dor||nomeProj(e.p));
+        else((e.st&&e.st.x&&e.st.x.dores)||[]).forEach(function(d){dor(e.p.area,d.dor)});
+      });
+      var v={areas:mapeadas,processos:processos,oportunidades:Object.keys(dores).length,
+        automatizados:reais.filter(function(p){var et=p.resumo&&p.resumo.etapa,f=fluxoProj(p);return (f==='processo'&&(et==='Monitoramento'||et==='Concluído'))||(f==='rapido'&&(et==='Operar'||et==='Concluído'))}).length};
+      Object.keys(v).forEach(function(k){var el=document.querySelector('[data-ind="'+k+'"]');if(el)el.textContent=v[k]});
+    });
+  }
+  /* abas da página Projetos: filtram os cards pelo tipo */
+  var PROJ_ABA='todos';
+  function tipoProj(p){return p.adocao?'adocao':p.tipo==='direcionado'?'direcionado':'ciclo'}
+  [].forEach.call(document.querySelectorAll('[data-proj-aba]'),function(b){b.addEventListener('click',function(){PROJ_ABA=b.getAttribute('data-proj-aba');desenharProjetos()})});
+  /* quadro: sem escolha manual, a coluna vem da etapa do projeto */
+  var PROJ_COLS=[['fazer','A fazer'],['progresso','Em progresso'],['feito','Feito']];
+  function moverProj(id,col){var p=achaProj(id);if(!p)return;p.quadro=col;salvarProj();desenharProjetos();gravarIndice().catch(function(e){erroPasta('Não foi possível gravar projetos.json: '+e.message)})}
   function desenharProjetos(){
-    darSiglas();
+    darSiglas();desenharIndicadores();
     var box=document.querySelector('[data-proj-lista]');if(!box)return;
     box.innerHTML='';
-    var areas=[];PROJ.lista.forEach(function(p){var a=p.area||'Sem área';if(areas.indexOf(a)<0)areas.push(a)});
-    areas.sort(function(a,b){return a.localeCompare(b,'pt-BR')});
-    areas.forEach(function(a){
-      var h=document.createElement('h2');h.className='pj-area';h.textContent=a;
-      var q=document.createElement('span');q.textContent=PROJ.lista.filter(function(p){return (p.area||'Sem área')===a}).length;h.appendChild(q);box.appendChild(h);
-      var g=document.createElement('div');g.className='pj-grid';box.appendChild(g);
-      PROJ.lista.filter(function(p){return (p.area||'Sem área')===a})
+    var daAba=function(aba){return PROJ.lista.filter(function(p){return aba==='todos'||tipoProj(p)===aba})},lista=daAba(PROJ_ABA);
+    [].forEach.call(document.querySelectorAll('[data-proj-aba]'),function(b){var k=b.getAttribute('data-proj-aba');b.setAttribute('aria-pressed',k===PROJ_ABA);b.querySelector('span').textContent=daAba(k).length});
+    if(!lista.length){var vz=document.createElement('p');vz.className='ent-regra';vz.textContent='Nenhum projeto deste tipo ainda.';box.appendChild(vz)}
+    var quadro=document.createElement('div');quadro.className='pj-quadro';box.appendChild(quadro);
+    var cols={};
+    PROJ_COLS.forEach(function(k){
+      var col=document.createElement('section');col.className='pj-col';col.setAttribute('aria-label',k[1]);
+      var h=document.createElement('h2');h.className='pj-area';h.textContent=k[1];h.appendChild(document.createElement('span'));col.appendChild(h);
+      col.addEventListener('dragover',function(e){if(e.dataTransfer.types.indexOf('text/x-projeto')<0)return;e.preventDefault();col.classList.add('is-alvo')});
+      col.addEventListener('dragleave',function(e){if(!col.contains(e.relatedTarget))col.classList.remove('is-alvo')});
+      col.addEventListener('drop',function(e){var id=e.dataTransfer.getData('text/x-projeto');if(!id)return;e.preventDefault();col.classList.remove('is-alvo');moverProj(id,k[0])});
+      cols[k[0]]=col;quadro.appendChild(col);
+    });
+    lista.slice()
         .sort(function(x,y){return (y.urgente?1:0)-(x.urgente?1:0)||String(y.criado).localeCompare(String(x.criado))})
         .forEach(function(p){
           var atual=p.id===PROJ.atual,c=document.createElement('article');c.className='pj'+(atual?' is-atual':'');
           var chips='<div class="pj__chips">'+(atual?'<span class="pj__chip atual">Aberto</span>':'')+
-            '<span class="pj__chip'+(p.tipo==='direcionado'?' dir':'')+'">'+(p.adocao?'Adoção':p.tipo==='direcionado'?'Direcionado':'Ciclo da área')+'</span>'+
+            '<span class="pj__chip'+(p.tipo==='direcionado'?' dir':'')+'">'+(p.adocao?'Adoção':p.tipo==='direcionado'?'Direcionado':'Ciclo da área')+'</span>'+(fluxoProj(p)==='rapido'?'<span class="pj__chip">Ciclo rápido</span>':fluxoProj(p)==='impressao'?'<span class="pj__chip">Impressão</span>':'')+
             (p.urgente?'<span class="pj__chip urg">Urgente</span>':'')+'<span class="pj__chip pj__sigla" title="Identificador do projeto">'+p.sigla+'</span></div>';
           c.innerHTML=chips+'<h3 class="pj__nome"></h3><div><div class="pj__etapa"><b></b><span></span></div><div class="pj__barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="pj__meta"></div><div class="pj__acao"><button type="button" class="btn btn--pequeno"></button><button type="button" class="btn btn--pequeno" data-pj-editar>Editar</button></div>';
           var nm=c.querySelector('.pj__nome');nm.textContent=nomeProj(p);if(!(p.nome&&p.nome.trim())){nm.classList.add('sem');nm.title='Sem nome: defina no termo de abertura (Ativar)'}
           var r=p.resumo||{},meta=[];
           var etapa=r.etapa||'Ativar',ne=1;
-          var fluxo=fluxoProj(p),nomes=fluxo==='adocao'?ADOC_ETAPAS:fluxo==='levantamento'?LEV_ETAPAS:['Ativar','Diagnóstico','Mapeamento','Redesenho','Implementação','Monitoramento'];
-          if((fluxo==='adocao'||fluxo==='levantamento')&&nomes.indexOf(etapa)<0&&etapa!=='Concluído')etapa=nomes[0];
+          var fluxo=fluxoProj(p),nomes=fluxo==='rapido'?RAP_ETAPAS:fluxo==='adocao'?ADOC_ETAPAS:fluxo==='levantamento'?LEV_ETAPAS:['Ativar','Diagnóstico','Mapeamento','Redesenho','Implementação','Monitoramento'];
+          if((fluxo==='adocao'||fluxo==='levantamento'||fluxo==='rapido')&&nomes.indexOf(etapa)<0&&etapa!=='Concluído')etapa=nomes[0];
           nomes.forEach(function(n,i){if(etapa.indexOf(n)===0)ne=i+1});
           if(etapa==='Concluído')ne=nomes.length;
           c.querySelector('.pj__etapa b').textContent=etapa;c.querySelector('.pj__etapa span').textContent='Etapa '+ne+' de '+nomes.length;
           [].forEach.call(c.querySelectorAll('.pj__barra i'),function(x,i){x.hidden=i>=nomes.length});
           [].forEach.call(c.querySelectorAll('.pj__barra i'),function(x,i){if(i<ne)x.className='on'});
+          meta.push(p.area||'Sem área');
           if(p.dor)meta.push('Dor: '+p.dor);else if(r.dores!=null)meta.push(r.dores+(r.dores===1?' dor':' dores'));
           var dt=fmtData(r.salvoEm||p.criado);if(dt)meta.push((r.salvoEm?'atualizado ':'criado ')+dt);
           c.querySelector('.pj__meta').textContent=meta.join(' · ');
           var b=c.querySelector('button');b.textContent=rotuloAbrir(p);if(atual)b.classList.add('btn--primary');
           b.addEventListener('click',function(){abrirProjeto(p.id)});
+          if(p.via&&p.tipo==='direcionado'&&!p.adocao){
+            var tr=document.createElement('button');tr.type='button';tr.className='btn btn--pequeno';tr.textContent='Trocar ciclo';
+            tr.addEventListener('click',function(){escolherVia(p)});b.after(tr);
+          }
           c.querySelector('[data-pj-editar]').addEventListener('click',function(){if(EDITAR_PROJ)EDITAR_PROJ(p.id)});
-          g.appendChild(c);
+          var col=cols[p.quadro]?p.quadro:etapa==='Concluído'?'feito':ne>1?'progresso':'fazer';
+          var sit=document.createElement('label');sit.className='pj__situacao';sit.textContent='Situação';
+          var sel=document.createElement('select');sel.className='sel-mini';PROJ_COLS.forEach(function(k){var o=document.createElement('option');o.value=k[0];o.textContent=k[1];sel.appendChild(o)});sel.value=col;
+          sel.addEventListener('change',function(){moverProj(p.id,sel.value)});sit.appendChild(sel);c.appendChild(sit);
+          c.draggable=true;
+          c.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/x-projeto',p.id);e.dataTransfer.effectAllowed='move';c.classList.add('is-arrastando')});
+          c.addEventListener('dragend',function(){c.classList.remove('is-arrastando')});
+          cols[col].appendChild(c);
         });
+    PROJ_COLS.forEach(function(k){
+      var col=cols[k[0]],n=col.querySelectorAll('.pj').length;col.querySelector('.pj-area span').textContent=n;
+      if(!n){var v=document.createElement('p');v.className='pj-col__vazio';v.textContent='Arraste um projeto para cá.';col.appendChild(v)}
     });
     var dl=document.getElementById('pj-areas');
-    if(dl)dl.innerHTML=areas.map(function(a){return '<option value="'+a.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'}).join('');
+    var todas=[];PROJ.lista.forEach(function(p){var a=p.area||'Sem área';if(todas.indexOf(a)<0)todas.push(a)});todas.sort(function(a,b){return a.localeCompare(b,'pt-BR')});
+    if(dl)dl.innerHTML=todas.map(function(a){return '<option value="'+a.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'}).join('');
   }
   /* ===== Recuperar projeto: a exclusão tira da lista, mas a pasta projetos/<código> continua no disco ===== */
   (function(){
@@ -7904,16 +8124,18 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     dlg.querySelector('[data-rec-fechar]').addEventListener('click',function(){dlg.close()});
   })();
   /* cada tipo de projeto tem seu caminho: levantamento no Discovery, processo na etapa em que está, adoção na página própria */
-  function fluxoProj(p){return p.exemplo?'exemplo':p.adocao?'adocao':p.tipo==='direcionado'?'processo':'levantamento'}
+  function fluxoProj(p){return p.exemplo?'exemplo':p.adocao?'adocao':p.tipo==='direcionado'?(p.via==='rapido'?'rapido':p.via==='impressao'?'impressao':'processo'):'levantamento'}
   function etapaDoProj(p){
     var e=(p.resumo&&p.resumo.etapa)||'Ativar';if(e==='Concluído')return panels[panels.length-1];
     return panels.filter(function(x){return x.getAttribute('data-title')===e})[0]||panels[0];
   }
-  function rotuloAbrir(p){var f=fluxoProj(p);return f==='levantamento'?'Abrir Discovery':f==='exemplo'?'Abrir':'Continuar'}
+  function rotuloAbrir(p){var f=fluxoProj(p);return f==='impressao'?'Abrir canvas':f==='levantamento'?'Abrir Discovery':f==='exemplo'?'Abrir':'Continuar'}
   function abrirProjeto(id,hash){
     var p=achaProj(id);if(!p)return;
     var f=fluxoProj(p);
-    if(!hash)hash=f==='adocao'?'#/adocao':f==='levantamento'?'#/discovery':f==='processo'?'#/'+etapaDoProj(p).getAttribute('data-page'):'#/ativar';
+    /* projeto direcionado: na primeira vez, escolhe o ciclo */
+    if(!hash&&f==='processo'&&!p.via){escolherVia(p);return}
+    if(!hash)hash=f==='impressao'?'#/impressao':f==='rapido'?'#/rapido':f==='adocao'?'#/adocao':f==='levantamento'?'#/discovery':f==='processo'?'#/'+etapaDoProj(p).getAttribute('data-page'):'#/ativar';
     if(id===PROJ.atual){
       if(hash==='#/discovery'){DISC_AREA=p.area;if(naDisc())discDesenhar()}
       location.hash=hash;return;
@@ -8219,7 +8441,6 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       ac.appendChild(entBotao(x.destino?'Reclassificar':'Classificar',x.destino?'':'btn--primary',function(){entClassificar(x)}));
       if(p)ac.appendChild(entBotao(rotuloAbrir(p),'',function(){abrirProjeto(p.id)}));
       else if(x.destino==='processo'||x.destino==='adocao'||x.destino==='area')ac.appendChild(entBotao('Criar projeto','btn--primary',function(){entCriarProjeto(x)}));
-      if(x.destino==='adocao')ac.appendChild(entBotao('Roteiro','',function(){abrirRoteiro('adocao')}));
       ac.appendChild(entBotao('Editar','',function(){entEditar(x)}));
       ac.appendChild(entBotao('Excluir','',function(){
         if(!confirm('Excluir a entrada "'+x.texto+'"?'+(p?' O projeto continua.':'')))return;
@@ -8695,12 +8916,16 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     adocNav();
     var p=projAtual(),f=fluxoProj(p);
     levNav(f);
+    /* o menu mostra só o caminho do projeto aberto; o exemplo mostra os três */
+    [].forEach.call(document.querySelectorAll('[data-nav-grupo]'),function(g){var n=g.getAttribute('data-nav-grupo');g.hidden=n==='rapido'?f!=='rapido':f!=='exemplo'&&n!==f});
+    rapNav();
     panels.forEach(function(sec,i){
       var av=sec.querySelector('[data-prox]');
       if(!av){var ref=sec.querySelector('.fluxo');if(!ref)return;av=ce('p','prox-aviso');av.setAttribute('data-prox','');ref.before(av)}
-      av.textContent='';av.hidden=f==='exemplo';if(av.hidden)return;
+      av.textContent='';av.hidden=f==='exemplo'||f==='impressao';if(av.hidden)return;
       var link=function(t,h){var a=ce('a',null,t);a.href=h;av.appendChild(a)};
       if(f==='levantamento'){av.textContent='Este projeto é um levantamento de área: o trabalho começa no Discovery.';link('Abrir Discovery','#/discovery')}
+      else if(f==='rapido'){av.textContent='Este projeto segue o ciclo rápido, na própria página.';link('Abrir o ciclo rápido','#/rapido')}
       else if(f==='adocao'){av.textContent='Este projeto é uma adoção: ele tem 4 etapas na própria página.';link('Abrir a adoção','#/adocao')}
       else{
         var alvo=etapaDoProj(p),j=panels.indexOf(alvo),t=proximoPasso(j);
@@ -8885,6 +9110,1127 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   window.addEventListener('hashchange',function(){if(naAdoc())adocDesenhar();atualizarAviso()});
   marcarAdocao();atualizarAviso();
   if(naAdoc())adocDesenhar();
+
+  /* ===== Escolha do ciclo (projeto direcionado) ===== */
+  var VIA_PROJ=null,VDL=document.getElementById('via-dlg');
+  function escolherVia(p){VIA_PROJ=p.id;VDL.querySelector('[data-via-nome]').textContent=nomeProj(p);VDL.showModal()}
+  VDL.addEventListener('click',function(e){
+    if(e.target.closest('[data-via-fechar]')){VDL.close();return}
+    var b=e.target.closest('[data-via]'),p=b&&achaProj(VIA_PROJ);if(!p)return;
+    p.via=b.getAttribute('data-via');salvarProj();VDL.close();
+    if(p.id===PROJ.atual){desenharEscopo();desenharCv();summarize();atualizarResumo(false);save()}
+    desenharProjetos();gravarIndice();abrirProjeto(p.id);
+  });
+
+  /* ===== Ciclo rápido: 3 etapas sobre os mesmos dados do ciclo completo (termo, AS-IS, TO-BE, implementação e monitoramento) ===== */
+  function naRap(){return /^#\/rapido(\/|$)/.test(location.hash)}
+  function rapVista(){var i=RAP_ROTAS.indexOf(location.hash.split('/')[2]);return i<0?Math.min(rapEtapa(),2):i}
+  function rapIni(){return iniP1()||iniciativas()[0]||null}
+  /* leitura: não grava nada só por abrir a página */
+  function rapLer(d){return {esc:ESC[d.id]||escNovo(d),tobe:TOBE[d.id]||copiaTobe({}),impl:IMPL[d._main.id]||copiaImpl({ciclos:[{nome:'1º ciclo'}]}),mon:MON[d.id]||copiaMon({})}}
+  function rapGravar(M,id,v){if(!M[id])M[id]=v;return M[id]}
+  function rapDona(){var e=document.querySelector('[data-x="dona"]');return e?e.textContent.trim():''}
+  function rapInv(d){var ids=d._dores.map(function(x){return x.id});return INV.filter(function(v){return ids.indexOf(v.dor)>=0})}
+  var RAP_PASSOS=[['Objetivo, meta e responsável','Acompanhar um caso real: os passos de hoje','Medir o baseline e definir a meta','Confirmar o acesso aos dados'],
+    ['Desenhar o novo fluxo: regra, IA ou pessoa','Definir a revisão humana e quem pode pausar','Configurar com um exemplo da empresa','Rodar em paralelo no primeiro ciclo'],
+    ['Treinar a equipe e documentar','Acompanhar os indicadores','Registrar o que as pessoas corrigem','Decidir: manter, ajustar ou parar']];
+  /* 'c', 'p' ou 'f' para cada um dos 12 passos */
+  function rapStatus(){
+    var d=rapIni();if(!d)return RAP_PASSOS.map(function(l){return l.map(function(){return 'f'})});
+    var x=rapLer(d),t=function(v){return !!String(v||'').trim()};
+    var grupo=function(vals){var n=vals.filter(Boolean).length;return n&&n===vals.length?'c':n?'p':'f'};
+    var cada=function(l,fn){var n=l.filter(fn).length;return l.length&&n===l.length?'c':l.length?'p':'f'};
+    var passos=x.esc.etapas.filter(function(e){return t(e.nome)}).length,kpis=x.tobe.kpis,c=x.impl.ciclos[0]||{};
+    var medidos=kpis.filter(function(k){return (x.mon.vals[k.t]||[]).some(t)}).length;
+    return [[grupo([t(TERMO.objetivo),t(TERMO.resp),t(rapDona())]),passos>=2?'c':passos?'p':'f',
+        cada(kpis,function(k){return t(k.t)&&t(k.base)&&t(k.meta)}),cada(rapInv(d),function(v){return t(v.dado)&&t(v.onde)&&t(v.resp)})],
+      [cada(x.tobe.etapas,function(e){return t(e.nome)&&t(e.quem)}),grupo([t(x.tobe.revPadrao),t(x.tobe.pausa)]),grupo([t(x.impl.ferramenta),t(x.impl.exemplo)]),t(c.nota)?'c':'f'],
+      [grupo([x.impl.treinados.some(function(v){return t(v.t)}),t(x.impl.procedimento)]),kpis.length&&medidos===kpis.length?'c':medidos?'p':'f',
+        x.mon.correcoes.some(function(v){return t(v.t)})?'c':'f',grupo([t(x.mon.decisao),t(x.mon.porque)])]];
+  }
+  var RAP_PORTAO=[['teste','Aprovar o início do teste'],['operar','Aprovar para operar']];
+  function rapFeita(i,st){return st[i].every(function(v){return v==='c'})&&(!RAP_PORTAO[i]||!!APROV[RAP_PORTAO[i][0]])}
+  /* 0 a 2: primeira etapa incompleta; 3: todas completas */
+  function rapEtapa(){var st=rapStatus();for(var i=0;i<3;i++)if(!rapFeita(i,st))return i;return 3}
+  function rapNav(){
+    if(!VIA_PRONTA||projAtual().via!=='rapido')return;
+    var st=rapStatus(),vista=naRap()?rapVista():-1;
+    [].forEach.call(document.querySelectorAll('[data-rap-nav]'),function(a){
+      var i=Number(a.getAttribute('data-rap-nav'));
+      ['c','p','f'].forEach(function(k){a.querySelector('.cnt .'+k).textContent=st[i].filter(function(v){return v===k}).length});
+      if(naRap()){a.classList.toggle('is-active',i===vista);if(i===vista)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+    });
+  }
+  /* atualiza os selos sem redesenhar os campos (não perde o foco) */
+  function rapSelos(){
+    var st=rapStatus(),vista=rapVista(),et=rapEtapa();
+    [].forEach.call(document.querySelectorAll('[data-rap-selo]'),function(c){var k=st[vista][Number(c.getAttribute('data-rap-selo'))];c.className='chip '+k;c.textContent=LABEL[k]});
+    [].forEach.call(document.querySelectorAll('[data-rap-etapa]'),function(a){a.classList.toggle('is-feito',rapFeita(Number(a.getAttribute('data-rap-etapa')),st))});
+    var av=document.querySelector('[data-rap-aviso]');
+    if(av){
+      var falta=et<3?RAP_PASSOS[et].filter(function(_,i){return st[et][i]!=='c'})[0]||RAP_PORTAO[et][1]:'';
+      av.textContent=et<3?'Próximo passo em '+RAP_ETAPAS[et]+': '+falta+'.':'Os 12 passos estão feitos. Continue a revisão mensal.';
+    }
+    var bt=document.querySelector('[data-rap-aprovar]');
+    if(bt){var k=RAP_PORTAO[vista][0],pode=st[vista].every(function(v){return v==='c'});
+      bt.disabled=!APROV[k]&&!pode;bt.textContent=APROV[k]?'Aprovado em '+new Date(APROV[k]).toLocaleDateString('pt-BR')+' · desfazer':RAP_PORTAO[vista][1]}
+  }
+  function rapMudou(){save();rapSelos();rapNav()}
+  function rapIn(valor,gravar,cfg){
+    cfg=cfg||{};
+    var e=ce(cfg.linhas?'textarea':cfg.opcoes?'select':'input','adoc-in');
+    if(cfg.opcoes)cfg.opcoes.forEach(function(o){var op=ce('option',null,o[1]);op.value=o[0];e.appendChild(op)});
+    else if(cfg.linhas)e.rows=cfg.linhas;
+    if(cfg.ph)e.placeholder=cfg.ph;if(cfg.rot)e.setAttribute('aria-label',cfg.rot);
+    e.value=valor||'';
+    e.addEventListener(cfg.opcoes?'change':'input',function(){gravar(e.value);rapMudou()});
+    return e;
+  }
+  function rapDesenhar(){
+    var corpo=document.querySelector('[data-rap-corpo]');if(!corpo)return;
+    var p=projAtual(),acoes=document.querySelector('[data-rap-acoes]'),tit=document.querySelector('[data-rap-titulo]');
+    corpo.textContent='';acoes.textContent='';tit.textContent=nomeProj(p);
+    if(fluxoProj(p)!=='rapido'){
+      tit.textContent='Ciclo rápido';
+      var v=ce('div','emp-bloco');v.appendChild(ce('p','ent-regra','O projeto aberto não usa o ciclo rápido. Escolha o caminho em Projetos.'));
+      v.appendChild(entBotao('Ir para Projetos','',function(){location.hash='#/projetos'}));corpo.appendChild(v);return;
+    }
+    var d=rapIni();
+    if(!d){
+      var v0=ce('div','emp-bloco');v0.appendChild(ce('p','ent-regra','Este projeto ainda não tem o problema registrado.'));
+      v0.appendChild(entBotao('Registrar: '+(p.dor||nomeProj(p)),'btn--primary',function(){
+        var n=copiaDores([{id:novoId('d'),dor:p.dor||nomeProj(p),prio:'1'}])[0];DORES.push(n);DEC_DOR=n.id;desenharDores();save();rapDesenhar();rapNav();
+      }));corpo.appendChild(v0);return;
+    }
+    var vista=rapVista();
+    if(naRap())history.replaceState(null,'','#/rapido/'+RAP_ROTAS[vista]);
+    document.querySelector('[data-rap-sobre]').textContent='Ciclo rápido · Etapa '+(vista+1)+' de 3';
+    function botao(rot,href){var a=ce('a','btn',rot);a.href=href;acoes.appendChild(a)}
+    botao(vista?'Anterior':'Projetos',vista?'#/rapido/'+RAP_ROTAS[vista-1]:'#/projetos');
+    if(vista<2)botao('Próxima etapa','#/rapido/'+RAP_ROTAS[vista+1]);
+    var nav=ce('nav','fluxo'),ol=ce('ol');nav.setAttribute('aria-label','Etapas do ciclo rápido');
+    RAP_ETAPAS.forEach(function(nome,i){var li=ce('li'),a=ce('a',null,nome);a.href='#/rapido/'+RAP_ROTAS[i];a.setAttribute('data-rap-etapa',i);if(i===vista)a.setAttribute('aria-current','step');li.appendChild(a);ol.appendChild(li)});
+    nav.appendChild(ol);corpo.appendChild(nav);
+    var av=ce('p','prox-aviso');av.setAttribute('data-rap-aviso','');corpo.appendChild(av);
+
+    var x=rapLer(d),id=d.id,ent=d._main.id;
+    var esc=function(){return rapGravar(ESC,id,x.esc)},tobe=function(){return rapGravar(TOBE,id,x.tobe)},impl=function(){return rapGravar(IMPL,ent,x.impl)},mon=function(){return rapGravar(MON,id,x.mon)};
+    function passo(i){
+      var s=ce('section','rap-passo'),h=ce('h3',null,(vista*4+i+1)+'. '+RAP_PASSOS[vista][i]),c=ce('span','chip');c.setAttribute('data-rap-selo',i);h.appendChild(c);s.appendChild(h);corpo.appendChild(s);return s;
+    }
+    function campo(s,rot,valor,gravar,cfg){s.appendChild(adocCampo(rot,'',rapIn(valor,gravar,cfg)))}
+    /* lista editável: cols = [[chave, rótulo, opções]] */
+    function lista(s,obj,chave,cols,mais,dono,novo){
+      var arr=obj[chave];
+      arr.forEach(function(item){
+        var l=ce('div','adoc-linha');
+        cols.forEach(function(c){l.appendChild(rapIn(item[c[0]],function(v){dono();item[c[0]]=v},{rot:c[1],ph:c[1],opcoes:c[2]}))});
+        l.appendChild(entBotao('×','',function(){if(cols.some(function(c){return item[c[0]]})&&!confirm('Excluir esta linha?'))return;dono();arr.splice(arr.indexOf(item),1);rapMudou();rapDesenhar()}));
+        s.appendChild(l);
+      });
+      var r=ce('div','adoc-linha');r.appendChild(entBotao(mais,'',function(){dono();arr.push(novo());rapMudou();rapDesenhar()}));s.appendChild(r);
+    }
+    var s;
+    if(vista===0){
+      s=passo(0);
+      campo(s,'Objetivo (resultado com número e prazo)',TERMO.objetivo,function(v){TERMO.objetivo=v},{linhas:2});
+      campo(s,'Responsável (quem patrocina e aprova)',TERMO.resp,function(v){TERMO.resp=v});
+      campo(s,'Dona do processo (quem responde no dia a dia)',rapDona(),function(v){var e=document.querySelector('[data-x="dona"]');if(e)e.textContent=v});
+      s=passo(1);lista(s,x.esc,'etapas',[['nome','O que é feito']],'+ Passo',esc,function(){return {nome:'',s:'',ferr:'',modo:'',ent:[],sai:[]}});
+      s=passo(2);lista(s,x.tobe,'kpis',[['t','Indicador'],['base','Hoje'],['meta','Meta']],'+ Indicador',tobe,function(){return {t:'',base:'',meta:''}});
+      s=passo(3);var inv=rapInv(d);
+      inv.forEach(function(it){
+        var l=ce('div','adoc-linha');
+        [['dado','Dado'],['onde','Onde está'],['resp','Quem libera']].forEach(function(c){l.appendChild(rapIn(it[c[0]],function(v){it[c[0]]=v},{rot:c[1],ph:c[1]}))});
+        l.appendChild(entBotao('×','',function(){if((it.dado||it.onde||it.resp)&&!confirm('Excluir esta linha?'))return;INV.splice(INV.indexOf(it),1);rapMudou();rapDesenhar()}));s.appendChild(l);
+      });
+      var ri=ce('div','adoc-linha');ri.appendChild(entBotao('+ Dado','',function(){INV.push({dor:ent,dado:'',onde:'',resp:'',sit:''});rapMudou();rapDesenhar()}));s.appendChild(ri);
+    }else if(vista===1){
+      s=passo(0);lista(s,x.tobe,'etapas',[['nome','Passo novo'],['quem','Quem faz',QUEM]],'+ Passo',tobe,function(){return {nome:'',quem:'',rev:'',s:''}});
+      var hoje=x.esc.etapas.filter(function(e){return tem(e.nome)});
+      if(!x.tobe.etapas.length&&hoje.length)s.appendChild(entBotao('Copiar os passos de hoje','',function(){tobe().etapas=hoje.map(function(e){return {nome:e.nome,quem:'',rev:'',s:''}});rapMudou();rapDesenhar()}));
+      s=passo(1);
+      campo(s,'O que a pessoa revisa',x.tobe.revPadrao,function(v){tobe().revPadrao=v},{linhas:2});
+      campo(s,'Quem pode pausar a IA',x.tobe.pausa,function(v){tobe().pausa=v});
+      s=passo(2);
+      campo(s,'Ferramenta (conta corporativa)',x.impl.ferramenta,function(v){impl().ferramenta=v});
+      campo(s,'Exemplo usado para configurar',x.impl.exemplo,function(v){impl().exemplo=v},{linhas:2});
+      s=passo(3);
+      campo(s,'Resultado do ciclo em paralelo (acertos, erros, tempo)',(x.impl.ciclos[0]||{}).nota,function(v){var m=impl();if(!m.ciclos[0])m.ciclos[0]={nome:'1º ciclo',modo:'paralelo',rev:'',nota:'',s:''};m.ciclos[0].nota=v},{linhas:2});
+    }else{
+      s=passo(0);lista(s,x.impl,'treinados',[['t','Quem foi treinado']],'+ Pessoa',impl,function(){return {t:'',s:''}});
+      campo(s,'Onde está o procedimento',x.impl.procedimento,function(v){impl().procedimento=v});
+      s=passo(1);
+      if(!x.tobe.kpis.length)s.appendChild(ce('p','ent-regra','Cadastre os indicadores no passo 3.'));
+      x.tobe.kpis.forEach(function(k){
+        var l=ce('div','adoc-linha');l.appendChild(ce('b',null,(k.t||'Indicador')+' (meta '+(k.meta||'—')+')'));
+        x.mon.meses.forEach(function(m,i){l.appendChild(rapIn((x.mon.vals[k.t]||[])[i],function(v){var o=mon();if(!o.vals[k.t])o.vals[k.t]=o.meses.map(function(){return ''});o.vals[k.t][i]=v},{rot:k.t+', '+m,ph:m}))});
+        s.appendChild(l);
+      });
+      s=passo(2);lista(s,x.mon,'correcoes',[['t','O que foi corrigido'],['por','Por quê']],'+ Correção',mon,function(){return {t:'',por:'',s:''}});
+      s=passo(3);
+      campo(s,'Decisão',x.mon.decisao,function(v){mon().decisao=v},{opcoes:[['','—']].concat(DECIDE)});
+      campo(s,'Por quê',x.mon.porque,function(v){mon().porque=v},{linhas:2});
+    }
+    if(RAP_PORTAO[vista]){
+      var r=ce('div','adoc-linha'),bt=entBotao('','btn--primary',function(){var k=RAP_PORTAO[vista][0];if(APROV[k])delete APROV[k];else APROV[k]=new Date().toISOString();rapMudou()});
+      bt.setAttribute('data-rap-aprovar','');r.appendChild(bt);corpo.appendChild(r);
+    }
+    rapSelos();
+  }
+  var VIA_PRONTA=true;
+  if(projAtual().via==='rapido')atualizarResumo(false);
+  window.addEventListener('hashchange',function(){if(naRap())rapDesenhar();rapNav()});
+  atualizarAviso();
+  if(naRap()){rapDesenhar();rapNav()}
+
+  /* ===== Impressão: canvas em branco (A4 paisagem), um por folha ===== */
+  (function(){
+    var lista=document.querySelector('[data-imp-lista]');if(!lista)return;
+    var aviso=document.querySelector('[data-imp-aviso]');
+    var esc=function(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+    /* peças da folha: linha de caixas, caixa pautada e tabela vazia */
+    var linha=function(peso,caixas){return '<div class="l" style="flex:'+peso+'">'+caixas.join('')+'</div>'};
+    var caixa=function(t,dica,peso){return '<div class="c" style="flex:'+(peso||1)+'"><b>'+esc(t)+'</b>'+(dica?'<small>'+esc(dica)+'</small>':'')+'<i></i></div>'};
+    var tab=function(t,cols,n,peso){
+      /* n: número de linhas vazias, ou os nomes das linhas (vão na primeira coluna) */
+      var linhas=typeof n==='number'?new Array(n).fill(''):n,vazias=new Array(cols.length).join('<td></td>');
+      return '<div class="c" style="flex:'+(peso||1)+'"><b>'+esc(t)+'</b><table><thead><tr>'+cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+linhas.map(function(r){return '<tr><td>'+esc(r)+'</td>'+vazias+'</tr>'}).join('')+'</tbody></table></div>';
+    };
+    var daPessoa=function(it){return caixa(it.t,it.q.join(' '))};
+    var faixa=function(fx){return PC_ITENS.filter(function(it){return it.fx===fx}).map(daPessoa)};
+    /* Jornada do usuário: canvas cinza em formato de painel, com 7 colunas (2 Antes, 3 Durante, 2 Depois) */
+    var JOR_ICO={proc:'<circle cx="12" cy="6" r="3.5"/><path d="M12 9.5v4M5 17v-3.500h14V17"/><rect x="2" y="17" width="6" height="5"/><rect x="16" y="17" width="6" height="5"/>',
+      dono:'<circle cx="12" cy="7" r="4.500"/><path d="M4 22c0-5 3.500-8 8-8s8 3 8 8z"/>'};
+    var jorIco=function(k){return '<svg viewBox="0 0 24 24">'+JOR_ICO[k]+'</svg>'};
+    /* exemplo preenchido: uma entrada por coluna; nas emoções, [rosto, altura de 0 (alto) a 100 (baixo)] */
+    var JOR_EX={nome:'Conciliação bancária com IA',dono:'Coordenação financeira',atual:'Exemplo',
+      ativ:[['Baixa o extrato do banco'],['Digita o extrato na planilha','Exporta os lançamentos do ERP'],['Casa linha por linha'],['Investiga as diferenças'],['Lança tarifas e juros'],['Envia para aprovação'],['Corrige o que voltar e arquiva']],
+      nec:[['Ter o extrato completo do período'],['Não digitar de novo','Ter os dados no mesmo formato'],['Encontrar os pares com rapidez'],['Saber a origem de cada diferença','Fechar no prazo'],['Lançar na conta certa'],['Mostrar que os saldos batem'],['Ter o histórico para auditoria']],
+      emo:[['&#128578;',30],['&#128543;',75],['&#128528;',55],['&#128555;',90],['&#128528;',55],['&#128578;',25],['&#128512;',12]],
+      opo:[['Importação automática do extrato'],['IA lê o extrato e padroniza os dados'],['IA sugere os pares; a pessoa revisa'],['IA aponta a causa provável'],['Regra classifica tarifas e juros'],['Resumo automático das pendências'],['Registro do que foi revisado e por quem']]};
+    var folhaJornada=function(f,ex){
+      var fases=[['Antes',2],['Durante',3],['Depois',2]],n=fases.reduce(function(a,x){return a+x[1]},0),ini=[0],vazias;
+      fases.forEach(function(x){ini.push(ini[ini.length-1]+x[1])});
+      vazias=function(cl,dados){var h='';for(var i=0;i<n;i++)h+='<i class="'+(i&&ini.indexOf(i)>=0?'corte':'')+'">'+(dados?dados[i].map(function(t){return '<span class="'+cl+'">'+esc(t)+'</span>'}).join(''):'')+'</i>';return h};
+      var valor=function(v){return ex?'<em>'+esc(v)+'</em>':''};
+      /* emoções: vazia traz os três rostos de referência; no exemplo, curva e um rosto por coluna */
+      var emocoes=function(){
+        if(!ex)return '<div class="niveis"><em>&#128512;</em><em>&#128528;</em><em>&#128543;</em></div>'+vazias('');
+        var pts=ex.emo.map(function(e,i){return [i*100+50,e[1]]}),d='M0 '+pts[0][1]+'L'+pts[0].join(' ');
+        pts.slice(1).forEach(function(p,i){var a=pts[i];d+='C'+(a[0]+50)+' '+a[1]+' '+(p[0]-50)+' '+p[1]+' '+p.join(' ')});
+        return vazias('')+'<div class="curva"><svg viewBox="0 0 '+n*100+' 100" preserveAspectRatio="none"><path d="'+d+'L'+n*100+' '+pts[n-1][1]+'"/></svg>'+
+          ex.emo.map(function(e,i){return '<em style="left:'+(i+0.5)*100/n+'%;top:'+e[1]+'%">'+e[0]+'</em>'}).join('')+'</div>';
+      };
+      var faixa=function(nome,dica,cl,miolo){return '<div class="jf '+cl+'"><div class="jr"><b>'+esc(nome)+'</b>'+(dica?'<small>'+esc(dica)+'</small>':'')+'</div>'+miolo+'</div>'};
+      return '<section class="pg jor"><header><h1>'+esc(f[1])+(ex?' · exemplo':'')+'</h1><p>Última atualização:<span>'+(ex?esc(ex.atual):'')+'</span></p></header>'+
+        '<div class="jt"><div>'+jorIco('proc')+'<b>Nome do processo</b>'+valor(ex&&ex.nome)+'</div><div>'+jorIco('dono')+'<b>Dono do processo</b>'+valor(ex&&ex.dono)+'</div></div>'+
+        '<div class="jg">'+
+          faixa('Fases','','fases',fases.map(function(x,i){return '<i class="fase'+(i?' corte':'')+'" style="flex:'+x[1]+'">'+x[0]+'</i>'}).join(''))+
+          faixa('Atividades','O que a pessoa faz','',vazias('at',ex&&ex.ativ))+
+          faixa('Necessidades','Do que precisa','',vazias('pi',ex&&ex.nec))+
+          faixa('Emoções',ex?'Como se sente':'Marque um ponto e ligue','emo',emocoes())+
+          faixa('Oportunidades','Onde a IA ajuda','',vazias('pi',ex&&ex.opo))+
+        '</div></section>';
+    };
+    /* Painel do processo: indicadores, análise e kanban de ações, no mesmo cinza da jornada */
+    var PP_ICO={ind:'<rect x="2" y="3" width="20" height="14" rx="1.500"/><path d="M5 13l4-4 3 2 6-5M12 17v4M8 21h8"/>',
+      ana:'<circle cx="10" cy="10" r="7.500"/><path d="M15.500 15.500L22 22M7 13v-2M10 13V7M13 13V9"/>',
+      esp:'<path d="M9 17h6M9.500 20h5M12 6a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9zM12 1v2M3 11h2M19 11h2M5 4l1.500 1.500M19 4l-1.500 1.500"/>',
+      exe:'<circle cx="12" cy="12" r="10" fill="#1a1a19"/><path d="M12 6v6l4 3" stroke="#fff" stroke-width="2"/>',
+      fim:'<path d="M3 13l6 7L21 4" stroke-width="3.500"/>'};
+    /* exemplo preenchido (dados fictícios). horas: uma por mês; árvore: '|' quebra a linha;
+       ações em execução: [ação, responsável, prazo, cor do status, quartos concluídos] */
+    var PP_EX={nome:'Conciliação bancária com IA',dono:'Coordenação financeira',atual:'12/12',
+      meses:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],horas:[24,23,25,24,22,19,16,13,11,10,9,8],meta:8,
+      efeito:'Conciliação demora|e atrasa o fechamento',
+      causas:[['Extrato digitado|à mão',['Extrato só em PDF','Sem importação no ERP','Um layout por banco']],
+        ['Casamento linha|por linha',['Sem regra de pareamento','Descrições sem padrão','Um PIX paga várias notas']],
+        ['Diferenças sem|explicação',['Tarifas lançadas no fim','Falta o comprovante','Datas não coincidem']]],
+      espera:['Integrar o extrato direto com o banco','Escrever o manual da conciliação'],
+      exec:[['Criar regra para tarifas e juros','Ana','10/12','#e60000',3],['Testar a IA na leitura do extrato em PDF','Bruno','14/12','#ffee00',3],
+        ['Revisar os pares sugeridos pela IA','Carla','23/12','#00a650',2],['Padronizar descrições no ERP','Diego','30/12','#00a650',1],['Definir quem aprova exceções','Ana','15/01','#00a650',0]],
+      feito:['Padronizar o modelo de planilha','Treinar a equipe no assistente de IA']};
+    var ppGrafico=function(ex){
+      var max=30,x=function(i){return 30+i*44},y=function(v){return 150-v*140/max},h='';
+      [0,10,20,30].forEach(function(v){h+='<path d="M28 '+y(v)+'H560" stroke="#e0e0e0"/><text x="22" y="'+(y(v)+3)+'" text-anchor="end">'+v+'</text>'});
+      ex.horas.forEach(function(v,i){h+='<rect x="'+(x(i)+8)+'" y="'+y(v)+'" width="26" height="'+(150-y(v))+'" fill="#8c8c8c"/><text x="'+(x(i)+21)+'" y="'+(y(v)-3)+'" text-anchor="middle">'+v+'</text><text x="'+(x(i)+21)+'" y="162" text-anchor="middle">'+ex.meses[i]+'</text>'});
+      h+='<path d="M28 '+y(ex.meta)+'H560" stroke="#1a1a19" stroke-width="1.500" stroke-dasharray="5 3"/>';
+      return '<svg class="graf" viewBox="0 0 560 182">'+h+'<text class="leg" x="295" y="178" text-anchor="middle">Horas de conciliação por mês (tracejado: meta de '+ex.meta+' h)</text></svg>';
+    };
+    var ppArvore=function(ex){
+      var no=function(x,y,w,alt,t,fundo,cor){var l=t.split('|');return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+alt+'" rx="4" fill="'+fundo+'" stroke="#bfbfbf"/>'+
+        l.map(function(v,i){return '<text x="'+(x+w/2)+'" y="'+(y+alt/2+3.5+(i-(l.length-1)/2)*11)+'" text-anchor="middle" style="fill:'+cor+'">'+esc(v)+'</text>'}).join('')};
+      var fio=function(d){return '<path d="'+d+'" fill="none" stroke="#8c8c8c"/>'};
+      var h=no(195,2,170,32,ex.efeito,'#262626','#fff')+fio('M280 34V46M90 56V46H470V56M280 46V56');
+      ex.causas.forEach(function(c,i){
+        var x=25+i*190;
+        h+=no(x,56,130,30,c[0],'#a6a6a6','#fff');
+        c[1].forEach(function(r,j){var y=96+j*30;h+=fio('M'+(x+10)+' '+(j?y-19:86)+'V'+(y+11)+'H'+(x+22))+no(x+22,y,142,22,r,'#fff','#262626')});
+      });
+      return '<svg class="graf" viewBox="0 0 575 182">'+h+'</svg>';
+    };
+    var folhaPainel=function(f,ex){
+      var nota=function(t){return '<span class="nota">'+esc(t)+'</span>'};
+      var notas=function(l){return '<div class="notas">'+l.map(nota).join('')+'</div>'};
+      var ico=function(k){return '<svg viewBox="0 0 24 24">'+PP_ICO[k]+'</svg>'};
+      var quadro=function(k,t,cl,miolo){return '<div class="pq '+cl+'"><div class="pt">'+ico(k)+'<b>'+t+'</b></div>'+(miolo||'')+'</div>'};
+      var bola=function(cor){return '<svg class="bola" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.500" fill="'+cor+'"/></svg>'};
+      /* fatias: caminho da parte cheia do círculo */
+      var fatia=function(d){return '<svg class="bola" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.500" fill="#fff" stroke="#8c8c8c" stroke-width=".6"/>'+(d?'<path d="'+d+'" fill="#404040"/>':'')+'</svg>'};
+      var legenda=function(rot,itens){return '<p><b>'+rot+':</b>'+itens.map(function(i){return '<span>'+i[0]+i[1]+'</span>'}).join('')+'</p>'};
+      var linhas=ex?ex.exec.map(function(r){
+          var q=['','M5 5V.5A4.500 4.500 0 0 1 9.500 5z','M5 .5a4.500 4.500 0 0 1 0 9z','M5 5V.5A4.500 4.500 0 1 1 .5 5z','M5 .5a4.500 4.500 0 1 1-.01 0z'][r[4]];
+          return '<tr><td>'+nota(r[0])+'</td><td>'+nota(r[1])+'</td><td>'+nota(r[2])+'</td><td>'+bola(r[3])+'</td><td>'+fatia(q)+'</td></tr>';
+        }).join(''):new Array(6).join('<tr><td></td><td></td><td></td><td></td><td></td></tr>');
+      var acoes='<table><thead><tr><th style="width:39%">Ação</th><th>Responsável</th><th>Prazo</th><th>Status</th><th>Progresso</th></tr></thead><tbody>'+linhas+'</tbody></table>'+
+        legenda('Status',[[bola('#00a650'),'Ação em dia'],[bola('#ffee00'),'Ação próxima do prazo'],[bola('#e60000'),'Ação em atraso']])+
+        legenda('Progresso',[[fatia(''),'Não iniciada'],[fatia('M5 5V.5A4.500 4.500 0 0 1 9.500 5z'),'25% concluída'],[fatia('M5 .5a4.500 4.500 0 0 1 0 9z'),'50% concluída'],[fatia('M5 5V.5A4.500 4.500 0 1 1 .5 5z'),'75% concluída'],[fatia('M5 .5a4.500 4.500 0 1 1-.01 0z'),'100% concluída']]);
+      var valor=function(v){return ex?nota(v):''};
+      return '<section class="pg jor pp"><header><h1>'+esc(f[1])+(ex?' · exemplo':'')+'</h1><p>Última atualização:<span>'+(ex?esc(ex.atual):'')+'</span></p></header>'+
+        '<div class="jt"><div>'+jorIco('proc')+'<b>Nome do processo</b>'+valor(ex&&ex.nome)+'</div><div>'+jorIco('dono')+'<b>Dono do processo</b>'+valor(ex&&ex.dono)+'</div></div>'+
+        '<div class="pl cima">'+quadro('ind','Indicadores','',ex&&ppGrafico(ex))+quadro('ana','Análise','',ex&&ppArvore(ex))+'</div>'+
+        '<h2>Kanban de ações</h2>'+
+        '<div class="pl baixo">'+quadro('esp','Ações em espera','',ex&&notas(ex.espera))+quadro('exe','Ações em execução','exec',acoes)+quadro('fim','Ações concluídas','',ex&&notas(ex.feito))+'</div></section>';
+    };
+    /* Diagrama de escopo: quadros com as perguntas-guia, fluxo em 5 faixas e health check */
+    var DE_ICO={nome:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M5 17l5-6 4 4 2-2 3 4"/>',dono:jorIco('dono'),
+      obj:'<circle cx="12" cy="12" r="7"/><path d="M12 1v7M12 16v7M1 12h7M16 12h7"/>',cli:'<path d="M2 8l5-3 5 2 5-2 5 3-3 7-7 4-7-4zM8 11l4-4 6 6"/>',
+      ind:'<path d="M3 21h18M6 18v-6M11 18V5M16 18V9M20 18v-4"/>',reg:'<rect x="5" y="4" width="14" height="18" rx="1"/><path d="M9 2h6v4H9zM8 11h8M8 15h8M8 19h5"/>',
+      ini:'<circle cx="12" cy="12" r="10" fill="#1a1a19"/><path d="M9.500 7l8 5-8 5z" fill="#fff" stroke="none"/>',fim:'<circle cx="12" cy="12" r="10" fill="#1a1a19"/><rect x="8" y="8" width="8" height="8" fill="#fff" stroke="none"/>',
+      ie:'<path d="M2 7h4l10 10h6M2 17h4L16 7h6M19 4l3 3-3 3M19 14l3 3-3 3"/>',ent:'<path d="M4 8V4h17v16H4v-4M2 12h13M11 8l4 4-4 4"/>',eta:'<path d="M5 22V3c5-3 8 3 14 0v11c-6 3-9-3-14 0"/>',
+      sai:'<path d="M4 8V4h17v16H4v-4M16 12H3M7 8l-4 4 4 4"/>',is:'<path d="M22 7h-4L8 17H2M22 17h-4L8 7H2M5 4L2 7l3 3M5 14l-3 3 3 3"/>',
+      exe:'<circle cx="12" cy="8" r="3.500"/><circle cx="4.500" cy="10" r="2.500"/><circle cx="19.500" cy="10" r="2.500"/><path d="M6 20c0-4 2.500-6 6-6s6 2 6 6zM1 18c0-3 1.500-4.500 4-4.500M23 18c0-3-1.500-4.500-4-4.500"/>',
+      sis:'<circle cx="12" cy="12" r="3.500"/><path d="M10 2h4l.5 3 2.500 1.500 3-1.200 2 3.500-2.500 2v2.400l2.500 2-2 3.500-3-1.200-2.500 1.500-.5 3h-4l-.5-3L7 17.500l-3 1.200-2-3.500 2.500-2v-2.400L2 8.800l2-3.500 3 1.200L9.500 5z"/>'};
+    /* exemplo preenchido (dados fictícios). Cada post-it: [texto, health check 'r', 'y' ou 'g'];
+       fluxo: uma coluna por etapa, na ordem [interface de entrada, entrada, etapa, saída, interface de saída] */
+    var DE_EX={
+      nome:[['Conciliação bancária com IA']],dono:[['Coordenação financeira','y']],
+      obj:[['Fazer o saldo do banco e o do ERP baterem, com as diferenças explicadas até o fechamento']],
+      cli:[['Contabilidade','g'],['Tesouraria','y'],['Auditoria','g']],
+      ind:[['Horas por conciliação','y'],['Itens sem par','r'],['Dias até fechar','r']],
+      reg:[['Manual de procedimentos financeiros','y'],['Política de alçadas','g'],['LGPD','g']],
+      ini:[['Período encerrado, com extrato disponível']],fim:[['Conciliação aprovada e arquivada']],
+      fluxo:[
+        [['Banco'],['Extrato bancário','r'],['Importar o extrato','r'],['Extrato padronizado','y'],null],
+        [['Contas a pagar e a receber'],['Lançamentos do ERP','y'],['Exportar os lançamentos','g'],['Lista de lançamentos','g'],null],
+        [null,['Regras de pareamento','y'],['Casar os pares que a IA sugere','y'],['Pares conciliados','g'],null],
+        [['Áreas solicitantes'],['Comprovantes','r'],['Investigar as diferenças','r'],['Lista de pendências','y'],['Áreas solicitantes']],
+        [['Banco'],['Aviso de tarifas e juros','g'],['Lançar tarifas e juros','y'],['Lançamentos no ERP','g'],['Contabilidade']],
+        [['Gestão financeira'],['Alçada de aprovação','g'],['Aprovar a conciliação','g'],['Conciliação assinada','g'],['Auditoria']]],
+      exe:[['Financeiro','y'],['TI','r'],['Contabilidade','g']],
+      sis:[['ERP','y'],['Internet banking','r'],['Planilha de conciliação','r'],['Assistente de IA','y']]};
+    var folhaEscopo=function(f,ex){
+      var cor={r:'#e60000',y:'#ffee00',g:'#8db04a'};
+      var nota=function(n,cl){return n?'<span class="nota'+(cl?' '+cl:'')+'">'+esc(n[0])+(n[1]?'<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.500" fill="'+cor[n[1]]+'" stroke="#595959" stroke-width=".5"/></svg>':'')+'</span>':''};
+      var notas=function(l){return l?'<div class="dn">'+l.map(function(n){return nota(n)}).join('')+'</div>':''};
+      var ico=function(k){var d=DE_ICO[k];return d.indexOf('<svg')===0?d:'<svg viewBox="0 0 24 24">'+d+'</svg>'};
+      var rot=function(k,t){return '<div class="dr">'+ico(k)+'<b>'+t+'</b></div>'};
+      var dicas=function(q,miolo){return '<div class="dq">'+q.map(esc).join('<br>')+(miolo||'')+'</div>'};
+      /* rótulo à esquerda e espaço de escrita à direita */
+      var par=function(k,t,q){return '<div class="dp">'+rot(k,t)+dicas(q,notas(ex&&ex[k]))+'</div>'};
+      /* rótulo em cima e espaço de escrita embaixo */
+      var col=function(k,t,q){return '<div class="dk">'+rot(k,t)+dicas(q,notas(ex&&ex[k]))+'</div>'};
+      /* no exemplo, cada faixa tem uma célula por coluna do fluxo; entradas e saídas em lilás */
+      var ordem=['ie','ent','eta','sai','is'];
+      var faixa=function(k,t,q){var i=ordem.indexOf(k);
+        return '<div class="df">'+rot(k,t)+dicas(q,ex?'<div class="dg">'+ex.fluxo.map(function(c){return '<i>'+nota(c[i],k==='ent'||k==='sai'?'lil':'')+'</i>'}).join('')+'</div>':'')+'</div>'};
+      var saude=function(cor,t){return '<span><svg class="bola" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.500" fill="'+cor+'"/></svg>'+t+'</span>'};
+      return '<section class="pg jor de"><header><h1>'+esc(f[1])+(ex?' · exemplo':'')+'</h1></header>'+
+        '<div class="dl topo">'+par('nome','Nome do processo',['Qual nome sintetiza de maneira simples e objetiva a essência do que o processo entrega?'])+
+          par('dono','Dono do processo',['Quem é o responsável pelo desempenho do processo?','Gestor funcional? Comitê multifuncional? Profissional designado? Gestor integrador?'])+'</div>'+
+        '<div class="dl quatro">'+col('obj','Objetivo',['Para que o processo existe?','Qual proposta de valor deve ser entregue para os clientes?','Quais necessidades de cada segmento de cliente a organização está atendendo?'])+
+          col('cli','Clientes',['Quais são os segmentos de clientes atendidos diretamente pelo processo?'])+
+          col('ind','Indicadores',['Quais indicadores existem hoje e são mensurados?','Quais foram apenas definidos, mas não estão sendo mensurados?','Que outros indicadores importantes podem mensurar o processo?'])+
+          col('reg','Reguladores',['Quais legislações regulam o processo?','Que normativos e manuais padronizam como o processo deve ocorrer?','Que políticas internas ou externas interferem no processo?'])+'</div>'+
+        '<div class="dl topo">'+par('ini','Evento inicial (de)',['Qual o estímulo que dispara a execução do processo?'])+par('fim','Resultado (até)',['Qual é o resultado esperado do processo?'])+'</div>'+
+        '<div class="dfluxo">'+
+          faixa('ie','Interfaces de entrada',['Quais processos antecedem este, oferecendo entradas para a sua execução?','Quais clientes ou atores externos oferecem entradas para o processo?'])+
+          faixa('ent','Entradas',['Quais informações, relatórios, documentos, status, demandas e insumos entram no início ou durante a execução?'])+
+          faixa('eta','Etapas',['Quais principais ações são realizadas pela organização nesse processo?'])+
+          faixa('sai','Saídas',['Quais informações, relatórios, documentos, status, demandas atendidas e produtos saem ao fim ou durante a execução?'])+
+          faixa('is','Interfaces de saída',['Quais processos recebem as saídas deste?','Quais clientes ou atores externos recebem as saídas do processo?'])+'</div>'+
+        '<div class="dl baixo">'+col('exe','Executores',['Quais áreas internas executam atividades no processo?','Quais órgãos, fornecedores e parceiros externos executam atividades no processo?'])+
+          col('sis','Sistemas e equipamentos',['Quais sistemas de informação ou planilhas de controle suportam a execução e a gestão do processo?'])+'</div>'+
+        '<footer><b>Health check</b>'+saude('#e60000','Problemas e oportunidades críticos, que comprometem o desempenho final')+
+          saude('#ffee00','Problemas e oportunidades incrementais, de impacto moderado')+
+          saude('#8db04a','Sem problemas ou oportunidades relevantes para o desempenho final')+'</footer></section>';
+    };
+    /* Lições aprendidas: o que foi feito, o que deu certo, o que melhorar e os direcionamentos */
+    var LI_ICO={fez:'<circle cx="12" cy="5" r="3" fill="#1a1a19"/><path d="M7 13c0-3 2-4 5-4s5 1 5 4M2 14h20M4 14v8M20 14v8M9 17h6v5H9z"/>',
+      certo:'<circle cx="14" cy="9" r="3" fill="#1a1a19"/><path d="M8 22c0-5 2.500-8 6-8s6 3 6 8zM10 12L5 6M2 7l2-5 5 2z"/>',
+      melhorar:'<path d="M11 3h2v6c1 4 4 7 9 8-3 3-7 1-9-3-1 4-1 6-1 8-2-2-2-5-1-8-2 3-5 5-8 3 5-1 8-4 8-8z"/>',
+      rumo:'<circle cx="5" cy="19" r="3"/><path d="M16 3l5 5M21 3l-5 5"/><path d="M7 16c1-6 4-8 8-9" stroke-dasharray="2.500 2.500"/>'};
+    var LI_EX={
+      fez:['Reuniões diárias de 15 minutos na semana do fechamento','Kanban físico com as pendências da conciliação','Revezamento na condução da reunião','Atualização semanal do indicador de horas','IA lendo o extrato e sugerindo os pares, com revisão de uma pessoa','Convite à TI e à contabilidade para as reuniões de rotina','Escolha de Carla Dias como dona do processo'],
+      certo:['A presença da TI e da contabilidade resolveu pendências na própria reunião','O revezamento fez pessoas mais caladas participarem','Revisar cada par sugerido deu confiança à equipe na IA'],
+      melhorar:['A regra de tarifas atrasou porque a lista de códigos do banco foi pedida tarde','Uma conta que só gera PDF exigiu conferência extra','Atualizar o indicador toda semana trouxe pouca informação nova'],
+      rumo:['Pedir ao banco os arquivos e códigos antes de começar o próximo processo','Passar a atualização do indicador de semanal para mensal','Manter o kanban físico e revisar as regras de pareamento todo mês']};
+    var folhaLicoes=function(f,ex){
+      var quadro=function(k,t){return '<div class="pq"><div class="pt"><svg viewBox="0 0 24 24">'+LI_ICO[k]+'</svg><b>'+t+'</b></div>'+(ex?'<ul>'+ex[k].map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>':'')+'</div>'};
+      return '<section class="pg jor li"><header><h1>'+esc(f[1])+(ex?' · exemplo':'')+'</h1></header>'+
+        '<div class="pl">'+quadro('fez','O que foi feito?')+
+          '<div class="pilha">'+quadro('certo','O que deu certo?')+quadro('melhorar','O que deu errado?')+'</div>'+
+          quadro('rumo','Direcionamentos')+'</div></section>';
+    };
+    /* Plano de ação: 3 ações com 5 atividades cada. Status = cor (prazo) + círculo (progresso) */
+    /* exemplo (dados fictícios): atividades como [texto, responsável, cor 'g'/'y'/'r', quartos concluídos, previsto, real] */
+    var PA_EX=[
+      {acao:'Automatizar a importação do extrato',resp:'Bruno',obs:'Uma das contas ainda só gera PDF. Usar a leitura por IA até o banco liberar o arquivo.',ativ:[
+        ['Pedir à TI o acesso ao extrato em OFX','Elisa','g',4,'20/11','19/11'],['Testar a IA na leitura do extrato em PDF','Bruno','y',3,'14/12',''],
+        ['Configurar a importação no ERP','Elisa','g',1,'30/12',''],['Rodar um mês em paralelo','Carla','g',0,'15/01',''],['EVIDÊNCIA: extrato importado sem digitação','Bruno','g',0,'22/01','']]},
+      {acao:'Reduzir os itens sem par',resp:'Carla',obs:'A regra de tarifas atrasou: falta a lista de códigos do banco. Novo prazo: 18/12.',ativ:[
+        ['Levantar as causas dos itens sem par','Carla','g',4,'27/11','26/11'],['Criar regra para tarifas e juros','Ana','r',3,'10/12',''],
+        ['Revisar os pares sugeridos pela IA','Carla','g',2,'23/12',''],['Padronizar as descrições no ERP','Diego','g',1,'30/12',''],['EVIDÊNCIA: itens sem par abaixo de 5%','Carla','g',0,'29/01','']]},
+      {acao:'Formalizar a rotina e a aprovação',resp:'Ana',obs:'A alçada de aprovação depende da próxima reunião da gestão financeira.',ativ:[
+        ['Treinar a equipe no assistente de IA','Bruno','g',4,'04/12','04/12'],['Publicar o painel do processo','Ana','y',2,'18/12',''],
+        ['Definir quem aprova exceções','Ana','g',0,'15/01',''],['Escrever o manual da conciliação','Diego','g',1,'22/01',''],['EVIDÊNCIA: 2 meses aprovados no prazo','Ana','g',0,'31/03','']]}];
+    var folhaPlano=function(f,ex){
+      var cor={g:'#92d050',y:'#ffff00',r:'#ff0000'};
+      var fatia=function(q){var d=['','M5 5V.5A4.500 4.500 0 0 1 9.500 5z','M5 .5a4.500 4.500 0 0 1 0 9z','M5 5V.5A4.500 4.500 0 1 1 .5 5z','M5 .5a4.500 4.500 0 1 1-.01 0z'][q];
+        return '<svg class="bola" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.500" fill="#fff" stroke="#595959" stroke-width=".6"/>'+(d?'<path d="'+d+'" fill="#404040"/>':'')+'</svg>'};
+      var corpo='';
+      for(var g=0;g<3;g++){
+        var a=ex&&ex[g];
+        for(var i=0;i<5;i++){
+          var t=a&&a.ativ[i],junta=function(cl,v){return i?'':'<td rowspan="5" class="'+cl+'">'+esc(v||'')+'</td>'};
+          corpo+='<tr'+(i?'':' class="ini"')+'>'+(i?'':'<td rowspan="5">'+(g+1)+'</td>')+junta('',a&&a.acao)+junta('',a&&a.resp)+
+            '<td class="esq">'+esc(t?t[0]:'')+'</td><td'+(t?' style="background:'+cor[t[2]]+'"':'')+'>'+(t?fatia(t[3]):'')+'</td>'+
+            '<td>'+esc(t?t[1]:'')+'</td><td>'+esc(t?t[4]:'')+'</td><td>'+esc(t?t[5]||'-':'')+'</td>'+junta('obs',a&&a.obs)+'</tr>';
+        }
+      }
+      var marca=function(c,t){return '<span><i style="background:'+cor[c]+'"></i>'+t+'</span>'};
+      var cols=[['#',3],['Ação',14],['Responsável',9],['Atividades',25],['Status',5],['Responsável',9],['Término previsto',7],['Término real',7],['Observações',21]];
+      return '<section class="pg jor pa"><header><div><small>Gestão da rotina</small><h1>'+esc(f[1])+(ex?' · exemplo':'')+'</h1><small>Detalhamento das ações, responsáveis e prazos das melhorias propostas.</small></div>'+
+        '<div class="leg"><p>'+['Não iniciado','25% concluído','50% concluído','75% concluído','100% concluído'].map(function(t,q){return '<span>'+fatia(q)+t+'</span>'}).join('')+'</p>'+
+        '<p>'+marca('g','Ação em dia')+marca('y','Vence em menos de uma semana')+marca('r','Ação atrasada')+'</p></div></header>'+
+        '<table><thead><tr>'+cols.map(function(c){return '<th style="width:'+c[1]+'%">'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>'+corpo+'</tbody></table></section>';
+    };
+    /* Padronização (passo a passo): 5 atividades lado a lado, cada uma com detalhamento, papéis, dicas, de/até e sistemas */
+    /* exemplo (dados fictícios) */
+    var PD_EX={nome:'Conciliação bancária com IA',passos:[
+      {t:'Importar o extrato',det:'Baixar o extrato do período no internet banking e carregar no assistente de IA, que padroniza datas, valores e descrições.',
+        pap:'O analista financeiro baixa e carrega. A TI mantém o acesso ao banco.',dic:['Conferir se o período está completo.','Comparar o saldo final do arquivo com o do banco.','Usar somente a ferramenta corporativa.'],
+        de:'Período encerrado',ate:'Extrato padronizado',sis:'Internet banking e assistente de IA',doc:'Extrato do banco'},
+      {t:'Casar os lançamentos',det:'Exportar os lançamentos do ERP e pedir à IA a sugestão de pares entre extrato e ERP.',
+        pap:'O analista revisa e confirma os pares. A IA apenas sugere.',dic:['Revisar os pares de valor alto um a um.','Separar pagamentos que quitam várias notas.','Não aceitar par com data muito distante sem conferir.'],
+        de:'Extrato padronizado',ate:'Pares confirmados e itens sem par',sis:'ERP e assistente de IA',doc:'Lista de lançamentos'},
+      {t:'Investigar as diferenças',det:'Tratar cada item sem par: achar o comprovante, identificar a causa e registrar a solução.',
+        pap:'O analista investiga. As áreas solicitantes enviam os comprovantes.',dic:['Começar pelos maiores valores.','Cobrar o comprovante com prazo definido.','Anotar a causa para melhorar as regras.'],
+        de:'Itens sem par',ate:'Diferenças explicadas',sis:'ERP e e-mail',doc:'Comprovantes e lista de pendências'},
+      {t:'Lançar tarifas e juros',det:'Lançar no ERP as tarifas, os juros e os rendimentos que só aparecem no extrato.',
+        pap:'O analista lança. A contabilidade confirma as contas.',dic:['Seguir a regra de classificação por código do banco.','Conferir se não há lançamento em duplicidade.'],
+        de:'Diferenças explicadas',ate:'Saldos iguais',sis:'ERP',doc:'Extrato e tabela de contas'},
+      {t:'Aprovar e arquivar',det:'Enviar o resumo da conciliação para aprovação e arquivar com os comprovantes.',
+        pap:'O analista envia. A coordenação financeira aprova.',dic:['Listar as pendências que ficaram abertas.','Registrar quem revisou e quando.','Cumprir o prazo do fechamento.'],
+        de:'Saldos iguais',ate:'Conciliação aprovada e arquivada',sis:'ERP e pasta da rede',doc:'Conciliação assinada'}]};
+    var folhaPadrao=function(f,ex){
+      var cols='';
+      for(var i=0;i<5;i++){
+        var x=ex&&ex.passos[i];
+        var bloco=function(t,miolo,cl){return '<div class="pdb '+cl+'"><b>'+t+'</b>'+(x?miolo:'<i class="pauta"></i>')+'</div>'};
+        var campo=function(r,v){return '<p><b>'+r+':</b> '+(x?esc(v):'<u></u>')+'</p>'};
+        cols+='<div class="pdc"><div class="seta">'+(i+1)+'. '+(x?esc(x.t):'')+'</div>'+
+          bloco('Detalhamento da atividade',x&&'<p>'+esc(x.det)+'</p>','det')+
+          bloco('Papéis e responsabilidades',x&&'<p>'+esc(x.pap)+'</p>','pap')+
+          bloco('Dicas e pontos de atenção',x&&'<ul>'+x.dic.map(function(d){return '<li>'+esc(d)+'</li>'}).join('')+'</ul>','dic')+
+          '<div class="pda">'+campo('De',x&&x.de)+campo('Até',x&&x.ate)+'</div>'+
+          '<div class="pds">'+campo('Sistemas',x&&x.sis)+campo('Documentos',x&&x.doc)+'</div></div>';
+      }
+      var ponta=function(cor,miolo){return '<svg class="ponta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="'+cor+'"/>'+miolo+'</svg>'};
+      return '<section class="pg jor pd"><header><h1>'+(ex?esc(ex.nome):'<u></u>')+' <em>| Passo a passo</em></h1></header>'+
+        '<div class="pdl">'+ponta('#00a650','<path d="M9 7l8 5-8 5z" fill="#fff"/>')+cols+ponta('#a50021','<rect x="8" y="8" width="8" height="8" fill="#fff"/>')+'</div></section>';
+    };
+    /* Treinamento: programação de 3 semanas e lista de presença de uma turma */
+    /* exemplo (dados fictícios). aulas: uma linha por horário, {dia (0 a 14): turma}; presentes: [cargo, nome, setor, veio] */
+    var TR_EX={dias:['04/jan','05/jan','06/jan','07/jan','08/jan','11/jan','12/jan','13/jan','14/jan','15/jan','18/jan','19/jan','20/jan','21/jan','22/jan'],
+      horas:['08:30 - 10:15','10:30 - 12:15','13:15 - 15:00','15:15 - 17:00','17:15 - 18:00'],
+      aulas:[{0:1,7:2},{1:3,8:1},{2:2,5:1,10:3},{3:3,11:2},{14:'Dúvidas'}],
+      nome:'Conciliação bancária com IA',instrutor:'Bruno Costa',projeto:'Conciliação bancária com IA',local:'Sala de reunião 2',horario:'08:30 - 10:15',turma:'1',
+      pessoas:[['Analista financeiro','Ana Lima','Financeiro',1],['Analista financeiro','Carla Dias','Financeiro',1],['Assistente financeiro','Diego Rocha','Financeiro',0],
+        ['Analista de sistemas','Elisa Nunes','TI',1],['Analista contábil','Fábio Alves','Contabilidade',1],['Coordenação financeira','Gabriela Melo','Financeiro',1]]};
+    var folhaTreino=function(f,ex){
+      var v=function(t){return t?esc(t):''};
+      var i,j,dias='',linhas='',pres='';
+      for(i=0;i<15;i++)dias+='<th class="dia">'+v(ex&&ex.dias[i])+'</th>';
+      for(j=0;j<5;j++){
+        linhas+='<tr><td>'+v(ex&&ex.horas[j])+'</td>';
+        for(i=0;i<15;i++){var t=ex&&ex.aulas[j][i];linhas+=t?'<td class="aula">'+(typeof t==='number'?'Turma '+t:esc(t))+'</td>':'<td></td>'}
+        linhas+='</tr>';
+      }
+      for(i=0;i<10;i++){
+        var p=ex&&ex.pessoas[i];
+        pres+='<tr><td class="esq">'+v(p&&p[0])+'</td><td class="esq">'+v(p&&p[1])+'</td><td>'+v(p&&p[2])+'</td><td>'+(p?'T'+ex.turma:'')+'</td>'+
+          '<td>'+(p?(p[3]?'<em class="sim">&#10004;</em>':'<em class="nao">&#10008;</em>'):'')+'</td></tr>';
+      }
+      var campo=function(r,x){return '<p><b>'+r+':</b> '+(ex?esc(x):'<u></u>')+'</p>'};
+      return '<section class="pg jor tr"><header><div><small>Treinamento e competências</small><h1>Programação de treinamento'+(ex?' · exemplo':'')+'</h1><small>Visão macro da escala de treinamentos prevista e controle de participação.</small></div></header>'+
+        '<div class="barra">Programação</div>'+
+        '<table class="prog"><thead><tr><th rowspan="2" class="hr">Horários</th><th colspan="5">Semana 1</th><th colspan="5">Semana 2</th><th colspan="5">Semana 3</th></tr><tr>'+dias+'</tr></thead><tbody>'+linhas+'</tbody></table>'+
+        '<div class="barra">Avaliação de presença</div>'+
+        '<div class="info"><div>'+campo('Treinamento',ex&&ex.nome)+campo('Instrutor',ex&&ex.instrutor)+campo('Projeto',ex&&ex.projeto)+'</div>'+
+          '<div>'+campo('Local',ex&&ex.local)+campo('Horário',ex&&ex.horario)+campo('Data',ex&&ex.dias[0])+'</div><strong>Turma '+v(ex&&ex.turma)+'</strong></div>'+
+        '<table class="pres"><thead><tr><th style="width:24%">Cargo</th><th style="width:34%">Colaborador</th><th style="width:22%">Setor / área</th><th style="width:9%">Turma</th><th style="width:11%">Presença</th></tr></thead><tbody>'+pres+'</tbody></table></section>';
+    };
+    /* Termo de abertura do projeto: identificação, cronograma, equipe, premissas e riscos */
+    /* exemplo (dados fictícios). crono: [etapa, marco, meses pintados]; riscos: [detalhe, ação, responsável] */
+    var TA_EX={nome:'Conciliação bancária com IA',resp:'Coordenação financeira',
+      obj:'Reduzir a conciliação de 24 h para 8 h por mês e fechar o período com todas as diferenças explicadas.',
+      just:'A conciliação é manual, ocupa cerca de três dias por mês, atrasa o fechamento e deixa itens sem explicação.',
+      crono:[['Diagnóstico do processo atual','Diagnóstico elaborado',[1]],['Mapeamento da situação atual','Jornada e escopo elaborados',[1,2]],
+        ['Redesenho com IA','Novo processo aprovado',[2,3]],['Piloto em paralelo','Piloto validado',[3,4]],['Implantação e estabilização','Indicador monitorado',[4,5]]],
+      equipe:['Gabriela Melo - Coordenação financeira','Ana Lima - Analista financeiro','Carla Dias - Analista financeiro','Elisa Nunes - TI','Fábio Alves - Contabilidade','Bruno Costa - Facilitador de IA'],
+      prem:['Entrega final até o fim do mês 5','Usar somente a ferramenta de IA corporativa','Uma pessoa revisa tudo o que a IA sugere','TI libera o extrato em arquivo até o mês 2','O ERP não será trocado'],
+      riscos:[['Banco fornece o extrato só em PDF','Testar a leitura por IA e pedir outro formato','Elisa Nunes'],['Baixa adesão da equipe','Treinar e acompanhar toda semana','Gabriela Melo'],['IA sugerir pares errados','Rodar em paralelo e revisar cada par','Ana Lima']]};
+    var folhaTermo=function(f,ex){
+      var campo=function(t,v){return '<div class="tc"><b>'+t+'</b><i>'+(ex?esc(v):'')+'</i></div>'};
+      /* linhas: células em HTML, só no exemplo; o que faltar fica em branco */
+      var tabela=function(titulo,cols,n,linhas){
+        var corpo='';
+        for(var i=0;i<n;i++){var l=linhas&&linhas[i];corpo+='<tr>'+cols.map(function(c,j){return l?l[j]:'<td></td>'}).join('')+'</tr>'}
+        return '<table>'+(cols.length>1?'<colgroup>'+cols.map(function(c){return '<col style="width:'+c[1]+'%">'}).join('')+'</colgroup>':'')+'<thead><tr><th colspan="'+cols.length+'">'+titulo+'</th></tr>'+(cols.length>1?'<tr class="sub">'+cols.map(function(c){return '<th style="width:'+c[1]+'%">'+c[0]+'</th>'}).join('')+'</tr>':'')+'</thead><tbody>'+corpo+'</tbody></table>';
+      };
+      var td=function(t){return '<td class="esq">'+esc(t)+'</td>'};
+      var crono=ex&&ex.crono.map(function(r){return [td(r[0]),'<td class="esq"><em>'+esc(r[1])+'</em></td>'].concat([1,2,3,4,5].map(function(m){return '<td'+(r[2].indexOf(m)>=0?' class="mes"':'')+'></td>'}))});
+      var lista=function(l){return ex&&l.map(function(t){return [td(t)]})};
+      var riscos=ex&&ex.riscos.map(function(r){return r.map(td)});
+      return '<section class="pg jor ta"><header><div><small>Planejamento da transformação</small><h1>Termo de abertura do projeto'+(ex?' · exemplo':'')+'</h1><small>Documento que consolida as principais informações do projeto de transformação de processos a ser iniciado.</small></div></header>'+
+        '<div class="tl id">'+campo('Nome do projeto',ex&&ex.nome)+campo('Responsável',ex&&ex.resp)+'</div>'+
+        '<div class="tl obj">'+campo('Objetivo e ganhos',ex&&ex.obj)+campo('Justificativa',ex&&ex.just)+'</div>'+
+        tabela('Cronograma',[['Etapas',20],['Marco',21],['Mês 1',11.800],['Mês 2',11.800],['Mês 3',11.800],['Mês 4',11.800],['Mês 5',11.800]],5,crono)+
+        '<div class="tl">'+tabela('Equipe envolvida',[['']],8,lista(ex&&ex.equipe))+tabela('Premissas e restrições',[['']],8,lista(ex&&ex.prem))+'</div>'+
+        tabela('Riscos',[['Detalhamento',41],['Ação',35],['Responsável',24]],5,riscos)+'</section>';
+    };
+    /* status report: o exemplo está na 6ª semana (12/12) e usa as datas e pendências do plano de ação */
+    var SR_EX={nome:'Conciliação bancária com IA',data:'12/12/2026',
+      obj:'Reduzir a conciliação de 24 h para 8 h por mês e fechar o período com todas as diferenças explicadas.',
+      papeis:[['Patrocinadores','Diretoria Financeira e Gerência de TI'],['Gestora da área','Gabriela Melo'],['Líder do projeto','Ana Lima']],
+      datas:[['Data de início','03/11/2026'],['Data de término','31/03/2027']],
+      pizza:{antes:19,avanco:7,atraso:4},
+      entregas:[[100,'Diagnóstico do processo atual','Horas gastas por etapa, causas das diferenças e itens sem par levantados com a equipe financeira.'],
+        [87,'Mapeamento da situação atual','Jornada do usuário e diagrama de escopo com atividades, sistemas, envolvidos e pontos de melhoria.'],
+        [25,'Redesenho com IA','Novo processo em que a IA lê o extrato e sugere os pares, e uma pessoa revisa tudo antes de lançar.']],
+      plan:[2,5,9,14,21,30,36,41,46,51,56,61,66,71,76,81,85,89,93,96,98,100],real:[2,4,8,13,19,26],
+      pontos:[['[Risco] Regra de tarifas e juros atrasada: falta a lista de códigos do banco','Pedir a lista ao banco e concluir a regra','Ana','18/12','Atrasado','r'],
+        ['[Risco] Uma das contas só gera extrato em PDF','Testar a leitura do PDF pela IA','Bruno','14/12','Em andamento','a'],
+        ['[Impedimento] Alçada para aprovar exceções não definida','Decidir na reunião da gestão financeira','Ana','15/01','A iniciar','n']],
+      destaques:['Levantamento das causas dos itens sem par concluído e equipe treinada no assistente de IA.',
+        'Preparação dos materiais (jornada e diagrama de escopo) para o workshop de redesenho.',
+        'Primeiro teste da IA na leitura do extrato em PDF previsto para 14/12.']};
+    var folhaStatus=function(f,ex){
+      var bloco=function(cls,t,sub,corpo){return '<div class="sq '+cls+'"><h3>'+t+' <span>| '+sub+'</span></h3>'+corpo+'</div>'};
+      var bola=function(p){
+        var a=p/100*2*Math.PI,x=(10+8*Math.sin(a)).toFixed(2),y=(10-8*Math.cos(a)).toFixed(2);
+        return '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="'+(p>=100?'#404040':'#fff')+'" stroke="#404040" stroke-width="1.500"/>'+
+          (p>0&&p<100?'<path d="M10 10V2A8 8 0 '+(p>50?1:0)+' 1 '+x+' '+y+'Z" fill="#404040"/>':'')+'</svg>';
+      };
+      var fatia=function(de,ate,cor){
+        var pt=function(p){var a=p/100*2*Math.PI;return (50+48*Math.sin(a)).toFixed(2)+' '+(50-48*Math.cos(a)).toFixed(2)};
+        return '<path d="M50 50L'+pt(de)+'A48 48 0 '+(ate-de>50?1:0)+' 1 '+pt(ate)+'Z" fill="'+cor+'"/>';
+      };
+      var geral='<div class="pauta"></div>';
+      if(ex){
+        var pz=ex.pizza,feito=pz.antes+pz.avanco;
+        var item=function(l){return '<p><b>'+l[0]+':</b> '+esc(l[1])+'</p>'};
+        geral=item(['Objetivo',ex.obj])+'<div class="vg"><div>'+ex.papeis.map(item).join('')+'<div class="datas">'+ex.datas.map(item).join('')+'</div></div>'+
+          '<figure><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#ececec"/>'+fatia(0,pz.antes,'#404040')+fatia(pz.antes,feito,'#e0a800')+fatia(feito,feito+pz.atraso,'#c62828')+
+          '<text x="70" y="30">'+feito+'%</text></svg><figcaption><span><i style="background:#404040"></i>Status anterior</span><span><i style="background:#e0a800"></i>Avanço</span><span><i style="background:#c62828"></i>Atraso</span></figcaption></figure></div>';
+      }
+      var entregas=(ex?ex.entregas:[[100],[87],[25],[0],[0]]).map(function(e){return '<div class="ent">'+bola(e[0])+(e[1]?'<p><b>'+esc(e[1])+':</b> '+esc(e[2])+'</p>':'<p class="vazio"></p>')+'</div>'}).join('');
+      var X=function(i){return ex?40+i*21:34+i*90},Y=function(p){return 140-p*1.25};
+      var linha=function(v,cls){return '<polyline class="'+cls+'" points="'+v.map(function(p,i){return X(i)+','+Y(p)}).join(' ')+'"/>'+v.map(function(p,i){return '<circle class="'+cls+'" cx="'+X(i)+'" cy="'+Y(p)+'" r="2.500"/>'}).join('')};
+      var graf='<svg class="graf" viewBox="0 0 500 160">'+
+        [0,25,50,75,100].map(function(p){return '<path class="grade" d="M34 '+Y(p)+'H484"/><text x="28" y="'+(Y(p)+3)+'" text-anchor="end">'+p+'%</text>'}).join('')+
+        (ex?ex.plan.map(function(p,i){return i+1}):['Início','Mês 1','Mês 2','Mês 3','Mês 4','Mês 5']).map(function(m,i){return '<text x="'+X(i)+'" y="155" text-anchor="middle">'+m+'</text>'}).join('')+
+        (ex?linha(ex.plan,'plan')+linha(ex.real,'real'):'')+'</svg>';
+      var progresso='<p class="leg">'+(ex?'<em>Semanas do projeto</em>':'')+'<span><i></i>Planejado</span><span><i class="real"></i>Realizado</span></p>'+graf;
+      var corpo='';
+      for(var i=0;i<(ex?ex.pontos.length:4);i++){var l=ex&&ex.pontos[i];corpo+='<tr><td>'+(i+1)+'</td>'+[0,1,2,3,4].map(function(c){return '<td'+(c<2?' class="esq"':c===4&&l?' class="st '+l[5]+'"':'')+'>'+(l?esc(l[c]):'')+'</td>'}).join('')+'</tr>'}
+      var pontos='<table><colgroup>'+[6,27,29,15,11,12].map(function(w){return '<col style="width:'+w+'%">'}).join('')+'</colgroup><thead><tr>'+['ID','Impedimento / Risco','Plano de ação','Resp.','Previsão conclusão','Status'].map(function(t){return '<th>'+t+'</th>'}).join('')+'</tr></thead><tbody>'+corpo+'</tbody></table>';
+      var destaques='<ul>'+(ex?ex.destaques:['','','']).map(function(d){return '<li>'+(d?esc(d):'<u></u>')+'</li>'}).join('')+'</ul>';
+      return '<section class="pg jor sr"><header><div><h1>Status report'+(ex?' · exemplo':'')+'</h1></div>'+(ex?'<p>'+esc(ex.data)+'</p>':'<p>Data <span></span></p>')+'</header>'+
+        bloco('nome','Nome do projeto','Status report','<i>'+(ex?'<strong>'+esc(ex.nome)+'</strong>':'')+'</i>')+
+        '<div class="sl">'+bloco('','Visão geral','Informações gerais sobre o projeto',geral)+bloco('','Entregas','Produtos gerados pelo projeto',entregas)+'</div>'+
+        '<div class="sl">'+bloco('','Progresso','Avanço planejado x realizado',progresso)+bloco('','Openpoints','Atuação corretiva e preventiva',pontos)+'</div>'+
+        bloco('dest','Highlights','Pontos de atenção da semana',destaques)+'</section>';
+    };
+    /* mapa de stakeholders: engajamento (vertical) x relevância (horizontal); a cor do ícone é o poder */
+    var ST_COR={a:'#0b3d91',m:'#f2c500',p:'#9a9a9a'};
+    var ST_EX={nome:'Conciliação bancária com IA',
+      /* quadrantes na ordem da folha: próximo, crítico, esporádicas, disseminar */
+      q:[[['p','Carla Dias','Analista financeiro'],['p','Diego Rocha','Assistente financeiro'],['m','Fábio Alves','Analista contábil']],
+        [['a','Gabriela Melo','Coordenadora'],['m','Ana Lima','Líder do projeto'],['m','Bruno Costa','Facilitador de IA']],
+        [['p','Banco','Externo'],['p','Auditoria','Externa'],['p','Áreas solicitantes','Comprovantes']],
+        [['a','Diretoria Financeira','Patrocinadora'],['a','Gerência de TI','Patrocinadora'],['m','Elisa Nunes','Analista de sistemas']]]};
+    var folhaStake=function(f,ex){
+      var pessoa=function(c){return '<svg viewBox="0 0 24 24" fill="none" stroke="'+ST_COR[c]+'" stroke-width="2.400"><circle cx="12" cy="7" r="4.500"/><path d="M3 22c0-6 4-8.500 9-8.500s9 2.500 9 8.500z"/></svg>'};
+      var quad=function(t,i){return '<div class="stq"><div>'+(ex?ex.q[i].map(function(p){return '<p>'+pessoa(p[0])+'<b>'+esc(p[1])+'</b><em>'+esc(p[2])+'</em></p>'}).join(''):'')+'</div><h3>'+t+'</h3></div>'};
+      var poder=function(c,t){return '<span>'+pessoa(c)+t+'</span>'};
+      return '<section class="pg jor st-mapa"><header><div><h1>Mapa de stakeholders'+(ex?' · exemplo':'')+'</h1></div>'+(ex?'<p>'+esc(ex.nome)+'</p>':'<p>Projeto <span></span></p>')+'</header>'+
+        '<b class="eixo">Engajamento</b><div class="stm"><div class="sty"><span>Alto</span><span>Baixo</span></div>'+
+        '<div class="stg">'+['Acompanhamento próximo','Crítico','Interações esporádicas','Disseminar interesse'].map(quad).join('')+'</div></div>'+
+        '<div class="stx"><span>Baixo</span><span>Alto</span></div><b class="eixo dir">Relevância</b>'+
+        '<footer><b>Poder</b>'+poder('a','Alto poder na<br>organização')+poder('m','Poder mediano<br>na organização')+poder('p','Poder pouco expressivo<br>na organização')+'</footer></section>';
+    };
+    /* organograma do projeto: caixas posicionadas em mm sobre um SVG com as ligações */
+    var OG_EX={nome:'Conciliação bancária com IA',
+      caixas:[[['Diretoria Financeira e Gerência de TI'],'Liberam recursos, decidem impasses e acompanham os resultados.'],
+        [['Gabriela Melo'],'Define prioridades e prazos, libera a equipe e aprova o novo processo.'],
+        [['Ana Lima'],'Planeja e conduz o projeto, cuida das pendências e do status report.'],
+        [['Bruno Costa'],'Apoia o uso da IA, conduz os testes e treina a equipe.'],
+        [['Carla Dias','Diego Rocha'],'Mapeiam o processo, testam o piloto e revisam o que a IA sugere.'],
+        [['Elisa Nunes'],'Libera o acesso ao extrato e configura a importação no ERP.'],
+        [['Fábio Alves'],'Valida as regras de tarifas e juros e as contas de lançamento.']]};
+    var folhaOrgProj=function(f,ex){
+      var caixa=function(i,papel,x,y,w,h){
+        var c=ex&&ex.caixas[i];
+        return '<div class="og" style="left:'+x+'mm;top:'+y+'mm;width:'+w+'mm;height:'+h+'mm"><b>'+papel+'</b>'+
+          (c?'<strong>'+c[0].map(esc).join('<br>')+'</strong><span>'+esc(c[1])+'</span>':'<u></u><u></u><small>Responsabilidades</small><u></u>')+'</div>';
+      };
+      return '<section class="pg jor og-proj"><header><div><h1>Organograma do projeto'+(ex?' · exemplo':'')+'</h1></div>'+(ex?'<p>'+esc(ex.nome)+'</p>':'<p>Projeto <span></span></p>')+'</header>'+
+        '<div class="oga"><svg viewBox="0 0 275 162"><path d="M137.500 30V38M137.500 66V74M137.500 108V118M47 126V118H228V126M137.500 118V126M172.500 91H200"/></svg>'+
+        caixa(0,'Patrocinador',102.5,2,70,28)+caixa(1,'Gestor da área',102.5,38,70,28)+caixa(2,'Líder do projeto',102.5,74,70,34)+caixa(3,'Facilitador de IA',200,74,70,34)+
+        caixa(4,'Equipe do processo',12,126,70,36)+caixa(5,'Tecnologia',102.5,126,70,36)+caixa(6,'Contabilidade e apoio',193,126,70,36)+'</div></section>';
+    };
+    /* persona: quatro quadrantes; sem exemplo, ficam as instruções de preenchimento */
+    var PS_EX={
+      perfil:[['Nome','Marina Souza'],['Idade','34 anos'],['Educação','Superior em Ciências Contábeis'],['Ocupação','Analista financeira, faz a conciliação bancária'],['Características','Organizada e cuidadosa; domina planilhas e desconfia do que não consegue conferir.']],
+      sonhos:['Passar a coordenar a área financeira nos próximos anos.','Ser reconhecida por análises, e não só por digitação.','Fazer uma especialização em finanças.','Sair no horário na semana do fechamento e jantar com a família.'],
+      expect:['Importar o extrato sem digitar de novo.','Receber sugestões de pares e poder conferir o motivo de cada uma.','Continuar decidindo o que é lançado.','Ser treinada antes de a ferramenta entrar na rotina.'],
+      dores:['No fechamento, digita o extrato em PDF linha por linha.','Perde horas procurando comprovantes com as outras áreas.','Um único PIX que paga várias notas não bate com o ERP.','Sob prazo, sobram diferenças sem explicação.']};
+    var folhaPersona=function(f,ex){
+      var quad=function(t,dica,itens){return '<div class="psq"><h2>'+t+'</h2>'+(ex?'<ul>'+itens.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>':'<p>'+dica+'</p>')+'</div>'};
+      var foto='<svg viewBox="0 0 100 108"><path fill="#d9d9d9" d="M50 2c14 0 21 10 20 24-.500 7-3 10-4 16-1 5-4 9-7 12v7l23 10c8 4 13 12 16 37H2c3-25 8-33 16-37l23-10v-7c-3-3-6-7-7-12-1-6-3.500-9-4-16C29 12 36 2 50 2z"/><path fill="none" stroke="#fff" stroke-width="1.500" d="M39 62l11 16 11-16M46 77l4 6 4-6"/><text x="50" y="100" text-anchor="middle">FOTO</text></svg>';
+      return '<section class="pg ps"><header><div><h1>Persona'+(ex?' · exemplo':'')+'</h1></div>'+(ex?'<p>Conciliação bancária com IA</p>':'<p>Projeto <span></span></p>')+'</header>'+
+        '<div class="psg"><div class="psq perfil">'+foto+'<div><h2>Perfil</h2>'+(ex?ex.perfil.map(function(l){return '<p class="dado"><b>'+l[0]+':</b> '+esc(l[1])+'</p>'}).join(''):'<p>Nome, idade, educação, ocupação e demais características que possam dar vida a esta pessoa</p>')+'</div></div>'+
+        quad('Sonhos e aspirações','Descrever as grandes aspirações mais fundamentais do cliente, o que ele deseja alcançar no longo prazo. Aspirações podem ser materiais (dinheiro, bens, etc.), sociais (status e reconhecimento) e morais (experiências a serem vividas, religião, família, etc.)',ex&&ex.sonhos)+
+        quad('Expectativas','Descreva o que o cliente busca de acordo com o contexto',ex&&ex.expect)+
+        quad('Principais dores','Descrever as dores específicas do cliente, detalhando as circunstâncias específicas nas quais ele se depara com elas',ex&&ex.dores)+'</div></section>';
+    };
+    /* mapa de empatia: o exemplo é a mesma persona da folha Personas */
+    var EM_EX={
+      pensa:['"Se eu não conferir, o erro vai cair em mim."','Quer fazer análise, mas passa o fechamento digitando.','Teme que a IA erre ou tire o seu trabalho.'],
+      ve:['Planilha aberta ao lado do ERP e do extrato em PDF.','Colegas refazendo o trabalho à mão.','Outras áreas já usando o assistente de IA.'],
+      escuta:['Coordenação: "o fechamento está atrasado".','Colegas: "sempre foi assim".','Notícias de que a IA vai substituir funções.'],
+      diz:['Diz que dá conta, mas fica até tarde no fechamento.','Confere tudo duas vezes.','Guarda controles próprios em planilhas paralelas.'],
+      dores:['Digitar o extrato linha por linha.','Cobrar comprovantes várias vezes.','Sobrar diferença sem explicação no prazo.'],
+      ganho:['Fechar a conciliação em 8 h por mês.','Ver o motivo de cada par sugerido e aprovar.','Ter tempo para analisar e sair no horário.']};
+    var folhaEmpatia=function(f,ex){
+      var bloco=function(cls,t,dica,itens){return '<div class="em '+cls+'"><h2>'+t+'</h2>'+(ex?itens.map(function(i){return '<p class="it">'+esc(i)+'</p>'}).join(''):'<p>'+dica+'</p>')+'</div>'};
+      return '<section class="pg emp"><header><div><h1>Mapa de empatia'+(ex?' · exemplo':'')+'</h1></div>'+(ex?'<p>Marina Souza, analista financeira</p>':'<p>Cliente <span></span></p>')+'</header>'+
+        '<div class="ema"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0L100 100M100 0L0 100"/></svg>'+
+        '<svg class="cabeca" viewBox="0 0 80 100"><path fill="#cfcfcf" d="M38 3c18 0 30 12 30 28 0 3-1 5 1 9l7 12c1 2-1 3-3 3h-3c1 3 0 4-1 5 1 2 1 3-1 4 1 3 1 7-2 9-3 2-8 1-13 0l-2 24H21c1-13 0-19-4-25C11 63 6 53 7 39 8 17 20 3 38 3z"/></svg>'+
+        bloco('cima','O que ele pensa e sente?','Aponta o que passa na cabeça do cliente, incluindo tanto a sua identidade, crença, aspirações e medos, quanto a forma como analisa a situação',ex&&ex.pensa)+
+        bloco('esqd','O que ele escuta?','Detalhamento das influências dominantes sobre o cliente incluindo: (1) o que os amigos, parentes e conhecidos dizem; (2) status perante a sociedade; (3) exposição à mídia',ex&&ex.escuta)+
+        bloco('dir','O que ele vê?','Descrição do ambiente ao redor do cliente no momento da compra e do consumo. Inclui as opções alternativas à oferta',ex&&ex.ve)+
+        bloco('baixo','O que ele diz e faz?','Descreve o comportamento do cliente, incluindo o que ele diz em público e as atitudes que toma. Não corresponde, necessariamente, ao que ele pensa e sente',ex&&ex.diz)+
+        '</div><div class="emb">'+bloco('','Quais são suas dores?','Identifica as principais frustrações do cliente na situação atual',ex&&ex.dores)+
+        bloco('','O que ele considera como ganho?','Descreve o que o cliente consideraria como sucesso na situação de consumo',ex&&ex.ganho)+'</div></section>';
+    };
+    /* matriz de dores: impacto (linhas) x tempo (colunas); a cor do número é a dificuldade (m, a, x) */
+    var MD_EX={nome:'Conciliação bancária com IA',
+      /* células na ordem da folha, linha a linha; numeradas por coluna */
+      cel:[[[1,'m','Extrato em PDF digitado à mão'],[2,'a','Casamento feito linha por linha, sem regra']],[[6,'x','Um único PIX paga várias notas']],[[11,'x','Banco sem integração direta com o ERP'],[12,'a','Um layout de extrato para cada banco']],
+        [[3,'m','Tarifas e juros lançados só no fim'],[4,'m','Alçada para aprovar exceções não definida']],[[7,'a','Diferenças sem explicação no prazo'],[8,'m','Comprovantes cobrados várias vezes'],[9,'m','Controles paralelos em planilhas']],[[13,'a','Revisões sem registro para a auditoria']],
+        [[5,'m','Falta um manual da conciliação']],[[10,'m','Resumo das pendências montado à mão']],[[14,'a','Comprovantes enviados por e-mail'],[15,'x','Cadastro de fornecedores desatualizado no ERP']]]};
+    var folhaDores=function(f,ex){
+      var celulas='';
+      for(var i=0;i<9;i++)celulas+='<div class="mdq">'+(ex?ex.cel[i].map(function(d){return '<p><i class="'+d[1]+'">'+d[0]+'</i><span>'+esc(d[2])+'</span></p>'}).join(''):'')+'</div>';
+      return '<section class="pg jor md"><header><div><h1>Painel de dores'+(ex?' · exemplo':'')+'</h1></div>'+(ex?'<p>'+esc(ex.nome)+'</p>':'<p>Projeto <span></span></p>')+'</header>'+
+        '<b class="eixo">Impacto nos ganhos</b><div class="stm"><div class="sty"><span>Muito alto</span><span>Alto</span><span>Mediano</span></div><div class="mdg">'+celulas+'</div></div>'+
+        '<div class="stx"><span>Até 3 meses</span><span>De 3 a 6 meses</span><span>De 6 a 12 meses</span></div>'+
+        '<footer><b>Dificuldade de implementação</b><div><span><i class="m"></i>Mediano</span><span><i class="a"></i>Alto</span><span><i class="x"></i>Muito alto</span></div><b class="tempo">Tempo necessário<br>para conclusão</b></footer></section>';
+    };
+    /* mapa de hipóteses críticas: três caixas encaixadas, da aderência à dor (menor) à viabilidade financeira (maior) */
+    var HP_EX={melhoria:'IA para ler o extrato e sugerir os pares na conciliação bancária',
+      fin:['A equipe financeira precisará dedicar até 4 horas por semana ao piloto, por dois meses.','A licença da ferramenta de IA corporativa cabe no orçamento atual da área.','As 16 horas ganhas por mês compensam o custo de implantação em até 12 meses.'],
+      tec:['A IA lê o extrato em PDF com pelo menos 98% dos lançamentos corretos.','A TI consegue importar o extrato padronizado no ERP sem trocar o sistema.'],
+      dor:['A IA sugerindo os pares reduzirá a conciliação de 24 h para 8 h por mês.','A regra para tarifas e juros deixará os itens sem par abaixo de 5%.','O registro de quem revisou cada par evitará cobranças repetidas da auditoria.']};
+    var folhaHipoteses=function(f,ex){
+      var itens=function(l,de){return ex?l.map(function(h,i){return '<p><b>Hipótese '+(de+i)+':</b> '+esc(h)+'</p>'}).join(''):''};
+      return '<section class="pg jor hp"><header><h1>Mapa de hipóteses críticas'+(ex?' · exemplo':'')+'</h1></header>'+
+        '<div class="hpm">Melhoria | '+(ex?esc(ex.melhoria):'<u></u>')+'</div>'+
+        '<div class="hpc fin"><h2>Viabilidade financeira</h2><div class="hpt">'+itens(ex&&ex.fin,1)+'</div>'+
+        '<div class="hpc tec"><h2>Exequibilidade técnica</h2><div class="hpt">'+itens(ex&&ex.tec,4)+'</div>'+
+        '<div class="hpc dor"><h2>Aderência à dor</h2><div class="hpt">'+itens(ex&&ex.dor,6)+'</div></div></div></div></section>';
+    };
+    /* painel de experimentação: cinco colunas; testa as hipóteses do mapa de hipóteses críticas.
+       hip: [criticidade (a alta, r relevante, m marginal), texto]; dados: 0 alta, 1 marginal, 2 baixa; res: 0 verdadeira, 1 falsa, 2 não conclusivo */
+    var XP_EX={melhorias:'IA para ler o extrato, sugerir os pares e classificar tarifas e juros na conciliação bancária',
+      exp:[{nome:'Leitura do extrato em PDF',hip:[['a','H4: a IA lê o PDF com 98% dos lançamentos corretos.']],etapas:['Separar 3 extratos já conciliados','Ler com a IA','Comparar linha a linha'],tempo:'1 semana',custo:'8 horas',dados:0,
+          quest:'A IA lê todos os lançamentos, com data e valor certos?',met:'% de lançamentos corretos',obs:'99% corretos; erros em históricos com quebra de linha.',res:0,prox:'Levar ao piloto com conferência do saldo.'},
+        {nome:'Sugestão de pares',hip:[['a','H6: os pares sugeridos levam a conciliação de 24 h para 8 h.']],etapas:['Rodar um mês em paralelo','Revisar cada par','Cronometrar o tempo'],tempo:'4 semanas',custo:'16 horas',dados:0,
+          quest:'Quanto tempo a conciliação leva com a IA?',met:'Horas por mês e % de pares aceitos',obs:'Caiu para 11 h; um PIX para várias notas ainda é manual.',res:2,prox:'Repetir mais um mês com a regra de agrupamento.'},
+        {nome:'Regra de tarifas e juros',hip:[['r','H7: a regra deixa os itens sem par abaixo de 5%.']],etapas:['Listar os códigos do banco','Escrever a regra','Aplicar em 2 meses passados'],tempo:'2 semanas',custo:'6 horas',dados:1,
+          quest:'A regra classifica todas as tarifas na conta certa?',met:'% de itens sem par',obs:'Itens sem par em 4%; faltavam 2 códigos na lista.',res:0,prox:'Incluir os códigos e revisar todo mês.'},
+        {nome:'Importação no ERP',hip:[['a','H5: o extrato padronizado entra no ERP sem trocar o sistema.']],etapas:['Gerar arquivo no formato do ERP','Importar na base de teste','Conferir os saldos'],tempo:'1 semana',custo:'12 horas da TI',dados:0,
+          quest:'O ERP aceita o arquivo sem ajuste manual?',met:'Erros por importação',obs:'Importou após ajustar o formato da data.',res:0,prox:'Automatizar o ajuste da data.'},
+        {nome:'Esforço da equipe no piloto',hip:[['m','H1: o piloto pede até 4 horas por semana da equipe.']],etapas:['Registrar as horas gastas','Somar por semana','Ouvir a equipe'],tempo:'4 semanas',custo:'2 horas',dados:2,
+          quest:'A equipe consegue manter a rotina durante o piloto?',met:'Horas por semana no piloto',obs:'Média de 6 h por semana nas duas primeiras semanas.',res:1,prox:'Replanejar o piloto com 6 h e medir de novo.'}]};
+    var folhaExperimento=function(f,ex){
+      var marca=function(on,t){return '<span class="xm"><i>'+(on?'×':'')+'</i>'+t+'</span>'};
+      var lab=function(t,l){return '<b>'+t+':</b> '+(ex?esc(l):'')};
+      var rot=function(t,perg,extra){return '<div class="xr"><h3>'+t+'</h3>'+perg.map(function(q){return '<p>'+q+'</p>'}).join('')+(extra||'')+'</div>'};
+      var cols=function(fn){var h='';for(var i=0;i<5;i++)h+='<div class="xc">'+fn(ex&&ex.exp[i])+'</div>';return h};
+      var bolas='<ul><li><i class="a"></i>Alta criticidade</li><li><i class="r"></i>Criticidade relevante</li><li><i class="m"></i>Criticidade marginal</li></ul>';
+      return '<section class="pg jor xp"><header><h1>Painel de experimentação'+(ex?' · exemplo':'')+'</h1></header><div class="xg">'+
+        '<div></div><div class="xmel"><b>Melhorias em análise:</b> '+(ex?esc(ex.melhorias):'')+'</div>'+
+        '<div></div>'+[0,1,2,3,4].map(function(i){return '<div class="xn">'+(ex?esc(ex.exp[i].nome):'Nome do experimento')+'</div>'}).join('')+
+        rot('Hipóteses e criticidade',['Quais hipóteses o experimento considera?','Qual a criticidade de cada uma?'],bolas)+
+        cols(function(e){return '<b>Hipóteses:</b>'+(e?e.hip.map(function(h){return '<p class="hip"><i class="'+h[0]+'"></i>'+esc(h[1])+'</p>'}).join(''):'')})+
+        rot('Descrição do experimento',['Quais são as etapas?','Qual o tempo necessário?','Qual o custo envolvido?','Os dados são confiáveis?'])+
+        cols(function(e){return '<b>Etapas:</b><div class="xe">'+(e?e.etapas.map(function(t,i){return '<p>'+(i+1)+'. '+esc(t)+'</p>'}).join(''):'')+'</div><div class="xd"><div><p>'+lab('Tempo',e&&e.tempo)+'</p><p>'+lab('Custo',e&&e.custo)+'</p></div><div><b>Dados:</b>'+
+          ['Alta','Marginal','Baixa'].map(function(t,i){return marca(e&&e.dados===i,t+' confiabilidade')}).join('')+'</div></div>'})+
+        rot('Métricas e avaliação',['Quais questões precisam ser respondidas?','Quais métricas avaliam o resultado?'])+
+        cols(function(e){return '<div class="xh"><b>Questões para resposta:</b><p>'+(e?esc(e.quest):'')+'</p></div><div class="xh"><b>Métricas para avaliação:</b><p>'+(e?esc(e.met):'')+'</p></div>'})+
+        rot('Aprendizado e lições aprendidas',['Quais foram as respostas?','Qual o resultado obtido?','Quais os próximos passos?'])+
+        cols(function(e){return '<div class="xh"><b>Pontos observados e conclusões:</b><p>'+(e?esc(e.obs):'')+'</p></div><b>Resultados:</b>'+
+          ['Conclusivo: hipótese verdadeira','Conclusivo: hipótese falsa','Não conclusivo'].map(function(t,i){return marca(e&&e.res===i,t)}).join('')+
+          '<div class="xh"><b>Próximos passos:</b><p>'+(e?esc(e.prox):'')+'</p></div>'})+
+        '</div></section>';
+    };
+    /* pitch do impacto: serve para qualquer processo; sem exemplo, cada quadro traz a pergunta que o preenche */
+    var PI_EX={nome:'Conciliação bancária com IA',
+      frase:'A conciliação bancária caiu de 24 h para 11 h por mês no piloto, e o caminho para chegar a 8 h está mapeado.',
+      problema:['Três dias por mês digitando e casando lançamentos à mão.','O fechamento atrasa e sobram diferenças sem explicação.'],
+      melhoria:['A IA lê o extrato e sugere os pares.','Uma regra classifica tarifas e juros.','Uma pessoa revisa tudo antes de lançar.'],
+      kpis:[['Horas por mês','24 h','11 h','8 h'],['Itens sem par','12%','4%','até 5%'],['Lançamentos digitados','todos','nenhum','nenhum']],
+      tempo:'13 h liberadas por mês, cerca de 156 h por ano.',custo:'Usa a ferramenta de IA corporativa e o ERP atual, sem troca de sistema.',
+      qualidade:'99% dos lançamentos lidos corretamente e registro de quem revisou cada par.',pessoas:'Equipe deixa de digitar e passa a analisar as diferenças.',
+      evid:['Extrato em PDF: 99% de acerto em 3 extratos.','Um mês em paralelo: 11 h.','Tarifas: itens sem par em 4%.'],
+      invest:['12 h da TI para a importação no ERP.','6 h por semana da equipe no piloto, acima das 4 h previstas.'],
+      pedido:['Aprovar mais um mês de piloto, com a regra para PIX de várias notas.','Liberar o arquivo do extrato direto com o banco.']};
+    var folhaPitch=function(f,ex){
+      var lista=function(l){return '<ul>'+l.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'};
+      var quadro=function(t,dica,corpo,cls){return '<div class="pib'+(cls?' '+cls:'')+'"><h2>'+t+'</h2>'+(ex?corpo:'<p class="dica-p">'+dica+'</p>')+'</div>'};
+      var kpis=function(){
+        var corpo='';
+        for(var i=0;i<3;i++){var k=ex&&ex.kpis[i];corpo+='<tr>'+[0,1,2,3].map(function(c){return '<td class="c'+c+'">'+(k?esc(k[c]):'')+'</td>'}).join('')+'</tr>'}
+        return '<table><colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>Indicador</th><th>Antes</th><th>Depois</th><th>Meta</th></tr></thead><tbody>'+corpo+'</tbody></table>';
+      };
+      return '<section class="pg jor pi"><header><h1>Pitch do impacto'+(ex?' · exemplo':'')+'</h1>'+(ex?'<p>'+esc(ex.nome)+'</p>':'<p>Projeto <span></span></p>')+'</header>'+
+        '<div class="pib frase"><h2>O impacto em uma frase</h2>'+(ex?'<strong>'+esc(ex.frase)+'</strong>':'<p class="dica-p">Qual número a liderança precisa lembrar? Ex.: “[processo] passou de [antes] para [depois], o que significa [ganho].”</p>')+'</div>'+
+        '<div class="pil meio">'+quadro('O problema','O que doía antes? Quem sentia e com que frequência?',ex&&lista(ex.problema))+
+          quadro('A melhoria','O que mudou no processo? O que continua com uma pessoa?',ex&&lista(ex.melhoria))+
+          '<div class="pib kpi"><h2>Antes × depois</h2>'+kpis()+'</div></div>'+
+        '<div class="pil ganhos">'+[['Tempo','Horas liberadas por mês e por ano.','tempo'],['Custo','Dinheiro economizado ou evitado.','custo'],['Qualidade','Menos erros, menos retrabalho, mais controle.','qualidade'],['Pessoas e clientes','O que melhora para quem faz e para quem recebe.','pessoas']]
+          .map(function(g){return quadro('Ganho: '+g[0],g[1],ex&&'<p>'+esc(ex[g[2]])+'</p>')}).join('')+'</div>'+
+        '<div class="pil fim">'+quadro('Evidências','Quais experimentos comprovam o ganho? Separe o medido do estimado.',ex&&lista(ex.evid))+
+          quadro('Investimento e esforço','Quanto custa implantar e manter? Quantas horas de quem?',ex&&lista(ex.invest))+
+          quadro('O que pedimos','Que decisão, recurso ou apoio a liderança precisa dar, e até quando?',ex&&lista(ex.pedido),'pede')+'</div></section>';
+    };
+    /* redesenho TO-BE: raias por executor; o losango marca onde uma pessoa revisa.
+       etapas: [nome, raia (0 pessoa, 1 IA, 2 regra ou sistema), o que faz, o que a pessoa revisa] */
+    var TB_EX={nome:'Conciliação bancária com IA',
+      etapas:[['Importar o extrato',0,'Analista baixa o arquivo do banco e carrega.',''],
+        ['Padronizar os dados',1,'Lê o extrato e padroniza datas, valores e descrições.','Saldo final igual ao do banco'],
+        ['Sugerir os pares',1,'Compara extrato e ERP e mostra o motivo de cada par.',''],
+        ['Confirmar os pares',0,'Analista aceita, corrige ou recusa cada par.','Todos os pares antes de lançar'],
+        ['Tratar diferenças',0,'Analista investiga, com a causa provável apontada pela IA.','Causa e comprovante'],
+        ['Lançar tarifas e juros',2,'Regra classifica pelo código do banco e lança no ERP.','Códigos novos ou sem regra'],
+        ['Aprovar e arquivar',0,'Coordenação aprova e o registro de revisões é arquivado.','Pendências abertas']],
+      kpis:[['Horas por mês','24 h','8 h'],['Itens sem par','12%','até 5%'],['Lançamentos lidos certo','—','98% ou mais']],
+      controles:[['Padrão de revisão','Todo par é confirmado por uma pessoa antes do lançamento.'],['Quem pode pausar a IA','Coordenação financeira ou quem estiver revisando.'],['Para onde vão as exceções','Lista de pendências, com responsável e prazo.']],
+      testes:[['PIX que paga várias notas','IA não agrupou; foi para a fila manual.','Ajustar'],['Tarifa com código conhecido','Regra lançou na conta certa.','Passou'],['Extrato em PDF com histórico quebrado','Saldo não bateu; revisão pegou.','Passou']]};
+    var folhaToBe=function(f,ex){
+      var cols=ex?ex.etapas.length:7;
+      var fluxo='<div class="tbg" style="grid-template-columns:30mm repeat('+cols+',minmax(0,1fr))"><div class="tbr">Etapa</div>';
+      for(var i=0;i<cols;i++)fluxo+='<div class="seta">'+(i+1)+(ex?'. '+esc(ex.etapas[i][0]):'')+'</div>';
+      [['Pessoa','Quem faz?'],['IA','O que ela sugere ou produz?'],['Regra ou sistema','O que é automático?']].forEach(function(r,k){
+        fluxo+='<div class="tbr">'+r[0]+'<small>'+r[1]+'</small></div>';
+        for(var i=0;i<cols;i++){var e=ex&&ex.etapas[i];fluxo+='<div class="tbc">'+(e&&e[1]===k?'<p class="n'+k+'">'+esc(e[2])+'</p>':'')+'</div>'}
+      });
+      fluxo+='<div class="tbr rev">Revisão humana<small>O que a pessoa confere antes de seguir?</small></div>';
+      for(var j=0;j<cols;j++){var v=ex&&ex.etapas[j][3];fluxo+='<div class="tbc rev">'+(!ex?'<i class="vazio"></i>':v?'<i></i><span>'+esc(v)+'</span>':'')+'</div>'}
+      fluxo+='</div>';
+      var tabela=function(t,cab,larg,linhas,n){
+        var corpo='';
+        for(var i=0;i<n;i++){var l=linhas&&linhas[i];corpo+='<tr>'+cab.map(function(c,j){return '<td>'+(l?esc(l[j]):'')+'</td>'}).join('')+'</tr>'}
+        return '<div class="tbq"><h2>'+t+'</h2><table><colgroup>'+larg.map(function(w){return '<col style="width:'+w+'%">'}).join('')+'</colgroup><thead><tr>'+cab.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+corpo+'</tbody></table></div>';
+      };
+      var controles='<div class="tbq"><h2>Controles</h2>'+['Padrão de revisão','Quem pode pausar a IA','Para onde vão as exceções'].map(function(t,i){return '<div class="ctl"><b>'+t+'</b><p>'+(ex?esc(ex.controles[i][1]):'')+'</p></div>'}).join('')+'</div>';
+      return '<section class="pg jor tb"><header><h1>Redesenho TO-BE'+(ex?' · exemplo':'')+'</h1>'+(ex?'<p>'+esc(ex.nome)+'</p>':'<p>Processo <span></span></p>')+'</header>'+fluxo+
+        '<div class="tbb">'+tabela('KPIs com meta',['Indicador','Hoje','Meta'],[50,25,25],ex&&ex.kpis,3)+controles+
+        tabela('Teste no papel: 3 casos reais',['Caso','O que aconteceu','Resultado'],[37,44,19],ex&&ex.testes,3)+'</div></section>';
+    };
+    /* memória de ganhos: a curva de captura compara, mês a mês, o tempo real com a meta */
+    var MG_EX={ganho:'Reduzir o tempo da conciliação bancária para 8 horas por mês até abril de 2027',
+      def:'Indica o número de horas que a equipe financeira leva para conciliar um mês, do download do extrato à aprovação.',
+      formula:'Σ (horas gastas por cada pessoa em cada etapa da conciliação do mês)',
+      per:'Mensal',unid:'Horas',pol:'Quanto menor, melhor',resp:'Ana Lima',
+      recortes:['Por conta bancária','Por etapa do processo','Por tipo de diferença'],
+      coleta:'Cada pessoa anota o tempo por etapa na planilha do fechamento. Ana consolida o indicador no 3º dia útil do mês seguinte.',
+      meses:['mar/26','abr/26','mai/26','jun/26','jul/26','ago/26','set/26','out/26','nov/26','dez/26','jan/27','fev/27','mar/27','abr/27','mai/27','jun/27','jul/27','ago/27'],
+      real:[24,23,25,24,24,23,25,24,24,23,17,11],meta:[24,24,24,24,24,24,24,24,24,22,18,13,10,8,8,8,8,8],
+      analise:['Utilizado para acompanhar o prazo do fechamento financeiro.','Em fev/27 o piloto gastou 11 h, abaixo da meta do mês (13 h).','Deve ser comparado com o percentual de itens sem par, para que a pressa não deixe diferenças abertas.']};
+    var folhaGanhos=function(f,ex){
+      var quadro=function(t,v,cls){return '<div class="mgq'+(cls?' '+cls:'')+'"><h2>'+t+'</h2>'+(!ex?'':Array.isArray(v)?'<ul>'+v.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>':'<p>'+esc(v)+'</p>')+'</div>'};
+      var n=ex?ex.meses.length:12,passo=450/n,X=function(i){return 30+passo*(i+.5)},Y=function(v){return 130-v*4};
+      var graf='<svg class="graf" viewBox="0 0 490 172">'+
+        [0,5,10,15,20,25,30].map(function(v){return '<path class="grade" d="M30 '+Y(v)+'H480"/>'+(ex?'<text x="24" y="'+(Y(v)+3)+'" text-anchor="end">'+v+'</text>':'')}).join('')+
+        (ex?ex.real.map(function(v,i){return '<rect x="'+(X(i)-passo*.32)+'" y="'+Y(v)+'" width="'+(passo*.64)+'" height="'+(v*4)+'"/>'}).join('')+
+          '<polyline points="'+ex.meta.map(function(v,i){return X(i)+','+Y(v)}).join(' ')+'"/>'+ex.meta.map(function(v,i){return '<rect class="pt-meta" x="'+(X(i)-2.500)+'" y="'+(Y(v)-2.500)+'" width="5" height="5"/>'}).join('')+
+          ex.meses.map(function(m,i){return '<text transform="translate('+(X(i)+3)+' 136) rotate(-90)" text-anchor="end">'+m+'</text>'}).join('')
+          :[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m,i){return '<text x="'+X(i)+'" y="145" text-anchor="middle">M'+m+'</text>'}).join(''))+'</svg>';
+      return '<section class="pg jor mg"><header><h1>Memória de ganhos'+(ex?' · exemplo':'')+'</h1>'+(ex?'<p>Conciliação bancária com IA</p>':'<p>Projeto <span></span></p>')+'</header>'+
+        '<div class="mgl g">'+quadro('Ganho',ex&&ex.ganho,'forte')+'</div>'+
+        '<div class="mgl d">'+quadro('Definição do indicador',ex&&ex.def)+quadro('Fórmula',ex&&ex.formula)+'</div>'+
+        '<div class="mgl q">'+quadro('Periodicidade',ex&&ex.per)+quadro('Unidade',ex&&ex.unid)+quadro('Polaridade',ex&&ex.pol)+quadro('Responsável pela coleta',ex&&ex.resp)+'</div>'+
+        '<div class="mgl r">'+quadro('Possíveis recortes',ex&&ex.recortes)+quadro('Procedimento de coleta',ex&&ex.coleta)+'</div>'+
+        '<div class="mgl cur"><div class="mgq"><h2>Curva de captura</h2><p class="leg"><span>Horas por mês</span><span><i class="real"></i>Real</span><span><i></i>Meta</span></p>'+graf+'</div>'+
+        '<div class="mgq"><h2>Análise</h2>'+(ex?'<ul>'+ex.analise.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>':'')+'</div></div></section>';
+    };
+    /* roadmap de implantação: seis meses, 12 soluções; início e fim em meses (0 a 6), datas do plano de ação.
+       linha: [solução, descrição, 'e' estruturante ou 'c' curto prazo, nº de ações, início, fim, até onde foi, data da entrega, produto, descrição] */
+    var RM_EX={nome:'Conciliação bancária com IA · nov/26 a abr/27',meses:['nov/26','dez/26','jan/27','fev/27','mar/27','abr/27'],hoje:1.39,
+      linhas:[['Importação do extrato','Arquivo do banco direto no ERP','e',5,0.3,2.7,1.0,'22/01/27','Extrato importado','Sem digitação'],
+        ['Leitura de PDF pela IA','Para a conta que só gera PDF','c',2,1.0,1.5,1.3,'14/12/26','Teste de leitura','% de lançamentos corretos'],
+        ['Regra de tarifas e juros','Classificação por código do banco','c',3,1.0,1.6,1.3,'18/12/26','Tabela de regras','Códigos e contas'],
+        ['Sugestão de pares','IA sugere, pessoa revisa','e',4,1.3,4.0,1.39,'28/02/27','Piloto validado','Relatório do paralelo'],
+        ['Padrão de descrições','Descrições iguais no ERP','c',2,1.4,2.0,0,'30/12/26','Guia de lançamento','Modelo de descrição'],
+        ['Alçada de exceções','Quem aprova o quê','c',1,1.8,2.5,0,'15/01/27','Alçada aprovada','Ata da gestão'],
+        ['Treinamento da equipe','Aulas e prática assistida','c',3,2.1,2.7,0,'22/01/27','Equipe treinada','Lista de presença'],
+        ['Manual da conciliação','Passo a passo padronizado','c',2,2.2,2.7,0,'22/01/27','Manual publicado','Na pasta da área'],
+        ['PIX de várias notas','Regra de agrupamento','e',3,3.0,5.0,0,'31/03/27','Regra no ar','Itens agrupados'],
+        ['Indicador e rotina','Painel e reunião do fechamento','e',4,3.5,6.0,0,'30/04/27','Painel do processo','Meta de 8 h medida']]};
+    var folhaRoadmap=function(f,ex){
+      var pc=function(m){return (m/6*100).toFixed(2)+'%'};
+      var meses=ex?ex.meses:[1,2,3,4,5,6].map(function(m){return 'Mês '+m});
+      var linhas='';
+      for(var i=0;i<12;i++){
+        var l=ex&&ex.linhas[i],num=(i<9?'0':'')+(i+1),barra='';
+        if(l){
+          barra='<div class="rmb" style="left:'+pc(l[4])+';width:'+pc(l[5]-l[4])+'">'+(l[6]>l[4]?'<i style="width:'+((l[6]-l[4])/(l[5]-l[4])*100).toFixed(1)+'%"></i>':'')+'</div>'+
+            '<span class="rmd" style="right:'+pc(6-l[5])+'">'+l[7]+' ◆</span>';
+        }
+        linhas+='<div class="rml"><div class="rms"><p><b>'+(l?esc(l[0]):'Solução '+num)+'</b><small>'+(l?esc(l[1]):'')+'</small></p><em class="'+(l?l[2]:'v')+'">'+(l?l[3]:'')+'</em></div>'+
+          '<div class="rmt">'+barra+(ex?'<u style="left:'+pc(ex.hoje)+'"></u>':'')+'</div>'+
+          '<div class="rmp"><b>'+(l?esc(l[8]):ex?'':'Produto '+num)+'</b><small>'+(l?esc(l[9]):'')+'</small></div></div>';
+      }
+      return '<section class="pg jor rm"><header><h1>Roadmap de implantação'+(ex?' · exemplo':'')+'</h1>'+(ex?'<p>'+esc(ex.nome)+'</p>':'<p>Projeto <span></span></p>')+'</header>'+
+        '<div class="rmg"><div class="rml cab"><div class="rms">Soluções</div><div class="rmt">'+meses.map(function(m){return '<b>'+m+'</b>'}).join('')+'</div><div class="rmp">Produtos</div></div>'+linhas+'</div>'+
+        '<footer><b>Legenda</b><span><em class="e">nº</em> ações da solução estruturante</span><span><em class="c">nº</em> ações da solução de curto prazo</span><span><i class="pl"></i>Planejado</span><span><i class="re"></i>Realizado</span><span>◆ Entrega</span>'+(ex?'<span><i class="hj"></i>Hoje (12/12)</span>':'')+'</footer></section>';
+    };
+    /* plano de reconhecimento: pontuação = esforço + prazo + qualidade + impacto; a cor segue o cardápio (4, 6 e 9) */
+    var PR_EX={premios:['Destaque na reunião da área e vale-presente de R$ 50','Meio dia de folga ou vale de R$ 100','Um dia de folga ou curso à escolha'],
+      /* melhoria, responsável, esforço, prazo, qualidade, impacto */
+      linhas:[['Importação automática do extrato','Elisa Nunes',3,1,1,3],['Leitura do extrato em PDF pela IA','Bruno Costa',2,1,2,3],['Regra para tarifas e juros','Ana Lima',1,-1,1,2],
+        ['Sugestão de pares com revisão humana','Carla Dias',3,1,2,3],['Padrão de descrições no ERP','Diego Rocha',2,1,1,2],['Alçada para aprovar exceções','Ana Lima',1,1,1,1],
+        ['Treinamento da equipe','Bruno Costa',2,1,2,2],['Manual da conciliação','Diego Rocha',1,-1,1,1],['Regra para PIX de várias notas','Carla Dias',3,-2,1,2],['Indicador e rotina de gestão','Ana Lima',2,1,1,1]]};
+    var folhaReconhecimento=function(f,ex){
+      var faixa=function(n){return n>=9?'n9':n>=6?'n6':n>=4?'n4':'n0'};
+      var premios='<table class="card"><colgroup><col style="width:11%"><col></colgroup><thead><tr><th colspan="2">Cardápio de prêmios</th></tr></thead><tbody>'+
+        [4,6,9].map(function(n,i){return '<tr><td class="n'+n+'">'+n+'</td><td class="esq">'+(ex?esc(ex.premios[i]):'')+'</td></tr>'}).join('')+'</tbody></table>';
+      var leg=[['Baixo',1,'Ação em dia',1,'Insatisfatória',-1,'Baixo',1],['Médio',2,'Até 15 dias de atraso',-1,'Satisfatória',1,'Médio',2],['Alto',3,'Mais de 15 dias de atraso',-2,'Acima do esperado',2,'Alto',3]];
+      var legenda='<table class="leg"><colgroup>'+[18,6,20,6,18,6,20,6].map(function(w){return '<col style="width:'+w+'%">'}).join('')+'</colgroup><thead><tr><th colspan="8">Legenda</th></tr><tr class="sub">'+['Esforço','Prazo','Qualidade','Impacto no ganho'].map(function(t){return '<th colspan="2">'+t+'</th>'}).join('')+'</tr></thead><tbody>'+
+        leg.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+v+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>';
+      var corpo='';
+      for(var i=0;i<12;i++){
+        var l=ex&&ex.linhas[i],total=l&&l[2]+l[3]+l[4]+l[5];
+        corpo+='<tr><td>'+(i+1)+'</td><td class="esq">'+(l?esc(l[0]):'')+'</td><td><em>'+(l?esc(l[1]):'')+'</em></td>'+[2,3,4,5].map(function(c){return '<td>'+(l?l[c]:'')+'</td>'}).join('')+'<td class="pts '+(l?faixa(total):'')+'">'+(l?total:'')+'</td></tr>';
+      }
+      return '<section class="pg pr"><header><div><small>Engajamento de pessoas</small><h1>Plano de reconhecimento'+(ex?' · exemplo':'')+'</h1><small>Análise para pontuação e reconhecimento do time envolvido na implementação de melhorias</small></div>'+(ex?'<p>Conciliação bancária com IA</p>':'<p>Projeto <span></span></p>')+'</header>'+
+        '<div class="prt">'+premios+legenda+'</div>'+
+        '<table class="lista"><colgroup>'+[4,30,15,9,11,11,11,9].map(function(w){return '<col style="width:'+w+'%">'}).join('')+'</colgroup><thead><tr>'+['#','Melhorias propostas para implantação','Responsável','Esforço','Cumprimento do prazo','Qualidade da entrega','Impacto no ganho','Pontuação'].map(function(t){return '<th>'+t+'</th>'}).join('')+'</tr></thead><tbody>'+corpo+'</tbody></table></section>';
+    };
+    /* ficha do indicador: os quadros da memória de ganhos, sem a curva de captura */
+    var FI_EX={nome:'T_CONCILIACAO: tempo da conciliação bancária',
+      def:'Indica o número de horas que a equipe financeira leva para conciliar um mês, desde o download do extrato até a aprovação.',
+      formula:'T_CONCILIACAO = Σ (horas gastas por cada pessoa em cada etapa da conciliação do mês)',
+      per:'Mensal',unid:'Horas',pol:'Quanto menor, melhor',resp:'Ana Lima',
+      recortes:['Por etapa do processo de conciliação','Por conta bancária','Por tipo de diferença'],
+      coleta:'Cada pessoa anota o tempo por etapa na planilha do fechamento. Consolidar no 3º dia útil do mês seguinte.'};
+    var folhaIndicador=function(f,ex){
+      var quadro=function(t,v,cls){return '<div class="mgq'+(cls?' '+cls:'')+'"><h2>'+t+'</h2>'+(!ex?'':Array.isArray(v)?'<ul>'+v.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>':'<p>'+esc(v)+'</p>')+'</div>'};
+      return '<section class="pg jor mg fi"><header><h1>Ficha do indicador'+(ex?' · exemplo':'')+'</h1></header>'+
+        '<div class="mgl n">'+quadro('Nome',ex&&ex.nome,'forte')+'</div>'+
+        '<div class="mgl d">'+quadro('Definição do indicador',ex&&ex.def)+quadro('Fórmula',ex&&ex.formula)+'</div>'+
+        '<div class="mgl q">'+quadro('Periodicidade',ex&&ex.per)+quadro('Unidade',ex&&ex.unid)+quadro('Polaridade',ex&&ex.pol)+quadro('Responsável pela coleta',ex&&ex.resp)+'</div>'+
+        '<div class="mgl r">'+quadro('Possíveis recortes',ex&&ex.recortes)+quadro('Procedimento de coleta',ex&&ex.coleta)+'</div></section>';
+    };
+    var FOLHAS=[
+      ['termo','Termo de Abertura do Projeto','Formalizar o início de um projeto de transformação para a organização, com as principais estimativas de prazo, de uso dos recursos e principais entregas que o compõem.',null,folhaTermo,TA_EX],
+      ['pessoa1','Canvas da pessoa: 1º encontro','Quem é, o que faz, como é medido e o que quer automatizar.',function(){return [
+        linha(1,faixa('q')),linha(2,faixa('f')),linha(1.5,faixa('m')),linha(1,faixa('a'))]}],
+      ['escopo','Diagrama de escopo','Com o Diagrama, é possível indicar quais são os elementos que podem ser alvos de melhorias no futuro.',null,folhaEscopo,DE_EX],
+      ['jornada','Jornada do usuário','Antes, durante e depois: atividades, necessidades, emoções e oportunidades.',null,folhaJornada,JOR_EX],
+      ['tobe','Redesenho TO-BE','O processo novo: quem faz cada etapa e onde a pessoa revisa.',null,folhaToBe,TB_EX],
+      ['piloto','Implementação: piloto','Ferramenta, ciclos do piloto e correções.',function(){return [
+        linha(1,[caixa('Ferramenta'),caixa('Conta e acesso'),caixa('Duração (dias)'),caixa('Início')]),
+        linha(2,[tab('Ciclos do piloto',['Ciclo','Modo','Revisão','Resultado'],4)]),
+        linha(2,[tab('Log de correções',['O que foi corrigido','Por quê'],5),caixa('Treinamento','Pessoas treinadas e onde está o procedimento.')])]}],
+      ['monitor','Monitoramento','Painel de KPIs, rotina de revisão e decisão.',function(){return [
+        linha(2,[tab('Painel de KPIs',['KPI','Hoje','Meta','Mês 1','Mês 2','Mês 3'],4)]),
+        linha(1,[caixa('Rotina de revisão','Frequência, duração e participantes.'),caixa('Quando algo mudar','O que pode mudar e quem atualiza.')]),
+        linha(1,[caixa('Decisão: manter, ajustar ou parar','E por quê.'),caixa('Próximo processo','Qual e quando começar.')])]}],
+      ['painel','Painel do processo','O Painel do Processo é a ferramenta base para a condução do Sprint do Processo. Ele será utilizado durante todo o ciclo e servirá como ponto central para a condução das reuniões durante os ritos estabelecidos.',null,folhaPainel,PP_EX],
+      ['licoes','Lições Aprendidas','Aprender e consolidar novos conhecimentos cruciais adquiridos no momento de inaugurar a gestão da rotina.',null,folhaLicoes,LI_EX],
+      ['plano','Plano de ação','Planejar e acompanhar ações relativas ao processo com o intuito de obter ganhos incrementais ou tratar não conformidades.',null,folhaPlano,PA_EX],
+      ['padrao','Padronização','Expor, em maior nível de detalhe, informações sobre uma atividade em um processo, padronizando a forma de executá-lo.',null,folhaPadrao,PD_EX],
+      ['treino','Treinamento','Treinar os atores envolvidos e impactados pelas melhorias no processo implementadas, reduzindo o tempo da curva de aprendizagem.',null,folhaTreino,TR_EX],
+      ['status','Status Report','Consolidar os principais avanços e possíveis impedimentos que ocorram durante a execução de um projeto de transformação para que ações efetivas sejam realizadas.',null,folhaStatus,SR_EX],
+      ['stake','Mapa de Stakeholders','Organizar os principais atores internos e externos à organização envolvidos no projeto de transformação de processo e traçar estratégias para reduzir riscos de resistência e potencializar atores favoráveis à mudança.',null,folhaStake,ST_EX],
+      ['orgproj','Organograma do Projeto','Definir os papéis, as responsabilidades e a linha de decisão das pessoas envolvidas no projeto de transformação.',null,folhaOrgProj,OG_EX],
+      ['persona','Personas','Sintetizar os conhecimentos sobre um determinado público com características particulares com intuito de compreender sua visão para o processo em análise.',null,folhaPersona,PS_EX],
+      ['empatia','Mapa de Empatia','Sintetizar, de forma organizada e estruturada, as informações sobre a experiência de um determinado cliente na entrega de um serviço ou consumo de produto.',null,folhaEmpatia,EM_EX],
+      ['matrizdores','Matriz de Dores','Catalogar, de forma estruturada e detalhada, todas as dores, lacunas ou gaps identificados durante a análise do processo.',null,folhaDores,MD_EX],
+      ['hipoteses','Mapa de Hipóteses Críticas','Levantar hipóteses que serão testadas considerando as melhorias propostas em processos de forma estruturada e visual.',null,folhaHipoteses,HP_EX],
+      ['experimento','Painel de Experimentação','Organizar, planejar e acompanhar o desenvolvimento dos experimentos realizados no processo a partir de melhorias em análise.',null,folhaExperimento,XP_EX],
+      ['pitch','Pitch do Impacto','Evidenciar o primeiro impacto proposto a partir da implantação das melhorias propostas após experimentação. Ele deve ser o instrumento “vendedor” do ganho trazido pelo projeto de transformação.',null,folhaPitch,PI_EX],
+      ['ganhos','Memória de Ganhos','Consolidar os principais elementos que compõem os ganhos. O ganho de desempenho é o direcionador de um projeto de transformação, sendo a Memória de Ganhos o meio para tangibilizar o legado que queremos deixar.',null,folhaGanhos,MG_EX],
+      ['roadmap','Roadmap de Implantação','Planejar a implementação de soluções, identificando duração e entregas ao longo do tempo.',null,folhaRoadmap,RM_EX],
+      ['reconhecimento','Plano de Reconhecimento','Planejar estratégias que promovam o reconhecimento dos atores envolvidos durante o processo de implantação das melhorias priorizadas.',null,folhaReconhecimento,PR_EX],
+      ['indicador','Ficha do Indicador','Documentar cada indicador do processo: o que mede, como é calculado, quem coleta e como é coletado.',null,folhaIndicador,FI_EX]
+    ];
+    var CSS='@page{size:A4 landscape;margin:8mm}'+
+      '*{box-sizing:border-box}body{margin:0;font:12px Inter,system-ui,sans-serif;color:#1a1a19;background:#fff}'+
+      /* 281 x 194 mm é a área útil; a folga de 2 mm evita uma página em branco */
+      '.pg{width:281mm;height:192mm;display:flex;flex-direction:column;gap:2mm;overflow:hidden;break-after:page}.pg:last-of-type{break-after:auto}'+
+      'header{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:2px solid #1a1a19;padding-bottom:2mm}'+
+      'h1{margin:0;font-size:17px}header p{margin:0;flex:1;display:flex;gap:4mm;justify-content:flex-end}header span{border-bottom:1px solid #888;min-width:48mm}'+
+      '.l{display:flex;gap:2mm;min-height:0}.c{display:flex;flex-direction:column;border:1px solid #888;border-radius:2mm;padding:2mm;min-width:0;min-height:0;overflow:hidden}'+
+      '.c small{color:#666;font-size:10px}.c i{flex:1;margin-top:1mm;background:repeating-linear-gradient(transparent 0 6.7mm,#ccc 6.7mm 7mm);-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      'table{flex:1;width:100%;border-collapse:collapse;margin-top:1mm;table-layout:fixed}th,td{border:1px solid #bbb;padding:1mm;text-align:left;vertical-align:top;font-size:10px}thead th{height:6mm}'+
+      /* jornada do usuário, em cinza */
+      '.jor{background:#f2f2f2;padding:3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.jor header{border:0;padding:0 1mm}.jor h1{font-size:22px;color:#7f7f7f;text-transform:uppercase}'+
+      '.jor header p{flex:none;align-items:flex-end;gap:2mm;font-weight:700;font-size:10px;text-transform:uppercase;color:#404040}.jor header span{min-width:60mm}'+
+      '.jt{display:flex;gap:3mm}.jt div{flex:1;display:flex;align-items:center;gap:3mm;height:14mm;padding:0 3mm;background:#fff;border:1px solid #bfbfbf}'+
+      '.jt b,.jr b{font-size:11px;text-transform:uppercase;color:#404040}.jt svg{width:7mm;height:7mm;fill:none;stroke:#1a1a19;stroke-width:1.500}'+
+      '.jg{flex:1;display:flex;flex-direction:column;gap:2mm;min-height:0}.jf{flex:1;display:flex;background:#fff;border:1px solid #bfbfbf;min-height:0}'+
+      '.jf.fases{flex:none;height:10mm}.jf.emo{flex:1.300}.jr{width:34mm;flex:none;display:flex;flex-direction:column;justify-content:center;gap:1mm;padding:0 3mm;border-right:1px solid #bfbfbf}'+
+      '.jr small{font-size:9px;color:#7f7f7f}.jf>i{flex:1;font-style:normal;border-left:1px dashed #d9d9d9}.jr+i,.jf .niveis+i{border-left:0}.jf>i.corte{border-left:1px solid #bfbfbf}'+
+      '.jf>i.fase{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;text-transform:uppercase;color:#595959}'+
+      '.jf.emo{position:relative}.niveis{position:absolute;left:35mm;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center}.niveis em{font-style:normal;font-size:13px;filter:grayscale(1)}'+
+      '.jt em{font-style:normal;font-size:13px}.jf>i{display:flex;flex-direction:column;justify-content:center;gap:1.500mm;padding:1.500mm;min-width:0}'+
+      '.jf span.at,.jf span.pi{display:block;padding:1.500mm;text-align:center;font-size:10px;line-height:1.25;color:#262626}'+
+      '.jf span.at{background:#fff;border:1px solid #8c8c8c}.jf span.pi{background:#e6e6e6;box-shadow:0 1px 2px #0003;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.curva{position:absolute;left:34mm;right:0;top:4mm;bottom:4mm}.curva svg{position:absolute;width:100%;height:100%;overflow:visible}.curva path{fill:none;stroke:#404040;stroke-width:1.500;vector-effect:non-scaling-stroke}'+
+      '.curva em{position:absolute;transform:translate(-50%,-50%);font-style:normal;font-size:19px;line-height:1;filter:grayscale(1)}'+
+      /* painel do processo */
+      '.pl{display:flex;gap:3mm;min-height:0}.pl.cima{flex:2}.pl.baixo{flex:3.300}'+
+      '.pq{flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid #bfbfbf;padding:3mm;min-width:0;min-height:0}.pq.exec{flex:2.650}'+
+      '.pt{display:flex;align-items:center;gap:3mm}.pt b{font-size:11px;text-transform:uppercase;color:#404040}.pt svg{width:6mm;height:6mm;flex:none;fill:none;stroke:#1a1a19;stroke-width:1.500}'+
+      '.pp h2{display:flex;align-items:center;gap:6mm;margin:0;font-size:13px;text-transform:uppercase}.pp h2:before,.pp h2:after{content:"";flex:1;border-top:1px solid #bfbfbf}'+
+      '.pp th,.pp td{border:0;border-bottom:1px solid #bfbfbf;border-left:1px solid #bfbfbf}.pp th:first-child,.pp td:first-child{border-left:0}'+
+      '.pp th{text-align:center;vertical-align:middle;font-size:9px;text-transform:uppercase;color:#7f7f7f}'+
+      '.pp .pq p{display:flex;align-items:center;gap:3mm;white-space:nowrap;margin:1.500mm 0 0;font-size:8px;text-transform:uppercase;color:#595959}.pp .pq p b{width:17mm}.pp .pq p span{display:flex;align-items:center;gap:1mm}'+
+      '.bola{width:3.500mm;height:3.500mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.graf{flex:1;width:100%;min-height:0;margin-top:1mm}.graf text{font-size:9.500px;fill:#404040}.graf .leg{font-size:11px;font-weight:700}'+
+      '.pp .nota{display:inline-block;background:#fdf08a;box-shadow:1px 1.500px 2px #0004;padding:1mm 2mm;font-size:9px;line-height:1.2;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.notas{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}.notas .nota{width:32mm;padding:3mm 2mm;font-size:10px}'+
+      '.pp td{text-align:center;vertical-align:middle}'+
+      /* diagrama de escopo */
+      '.jor.de{gap:1.800mm}.dl{display:flex;gap:2mm;min-height:0}.dl.topo{height:15mm;flex:none}.dl.quatro{height:39mm;flex:none}.dl.baixo{height:28mm;flex:none}'+
+      '.dp,.dk,.df{background:#fff;border:1px solid #8c8c8c;display:flex;min-width:0;min-height:0}.dp,.dk{flex:1}.dk{flex-direction:column}'+
+      '.dr{display:flex;align-items:center;gap:2.500mm;padding:0 3mm}.dr b{font-size:11px;text-transform:uppercase;color:#404040}'+
+      '.dr svg{width:5.500mm;height:5.500mm;flex:none;fill:none;stroke:#1a1a19;stroke-width:1.600}.dp .dr{width:48%;flex:none;border-right:1px solid #8c8c8c}'+
+      '.dk .dr{height:9mm;flex:none;border-bottom:1px solid #8c8c8c}.dq{flex:1;padding:1mm 1.500mm;font-size:7.500px;line-height:1.35;color:#7f7f7f;min-width:0}'+
+      '.dfluxo{flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid #8c8c8c;min-height:0}.df{flex:1;border:0;border-top:1px dotted #8c8c8c}.df:first-child{border-top:0}'+
+      '.df .dr{width:44mm;flex:none;border-right:1px solid #8c8c8c}.df .dr b{font-size:10px}'+
+      '.de footer{display:flex;align-items:center;justify-content:space-between;gap:3mm;font-size:8px;font-style:italic;color:#595959;white-space:nowrap}'+
+      '.de footer b{font-style:normal;font-size:11px;text-transform:uppercase;color:#404040}.de footer span{display:flex;align-items:center;gap:1.500mm}'+
+      '.dq{display:flex;flex-direction:column;min-height:0}.dn{flex:1;display:flex;flex-wrap:wrap;gap:2mm;align-items:center;justify-content:center;align-content:center}'+
+      '.dg{flex:1;display:flex;gap:2mm;min-height:0}.dg i{flex:1;display:flex;align-items:center;justify-content:center;font-style:normal;min-width:0}'+
+      '.de .nota{position:relative;display:inline-block;max-width:44mm;background:#fdf08a;box-shadow:1px 1.500px 2px #0004;padding:1mm 3.500mm;font-size:8.500px;line-height:1.2;text-align:center;color:#1a1a19;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.de .nota.lil{background:#d5b8f5}.de .nota svg{position:absolute;top:-1mm;right:-1mm;width:3mm;height:3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      /* lições aprendidas */
+      '.li ul{margin:4mm 0 0;padding-left:4mm;font-size:11px;line-height:1.4}.li li{margin-bottom:2.500mm}'+
+      '.li .pl{flex:1}.pilha{flex:1;display:flex;flex-direction:column;gap:3mm;min-width:0}'+
+      /* plano de ação */
+      '.pa header small{display:block;font-size:9px;color:#7f7f7f}.pa .leg p{flex:none;justify-content:flex-start;margin:1mm 0 0;gap:5mm;font-weight:400;text-transform:none}'+
+      '.pa .leg span{display:flex;align-items:center;gap:1.500mm;border:0;min-width:0;font-size:9px}.pa .leg i{width:7mm;height:3.500mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.pa table{background:#fff;margin:0}.pa th,.pa td{border:1px solid #bfbfbf;text-align:center;vertical-align:middle;font-size:9px;line-height:1.25;padding:.8mm 1.500mm}'+
+      '.pa th{height:9mm;text-transform:uppercase;color:#404040;background:#e6e6e6;font-size:8.500px}.pa td.esq{text-align:left}.pa tr.ini td{border-top:2px solid #7f7f7f}'+
+      '.pa th,.pa td{-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      /* padronização: passo a passo */
+      '.pd h1{font-weight:400}.pd h1 em{font-style:normal;color:#404040;font-weight:700;text-transform:uppercase;font-size:18px}.pd h1 u{display:inline-block;width:110mm;text-decoration:none;border-bottom:1px solid #888}'+
+      '.pdl{flex:1;display:flex;gap:1.500mm;min-height:0}.ponta{width:6mm;height:6mm;flex:none;margin-top:3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.pdc{flex:1;display:flex;flex-direction:column;gap:1.500mm;min-width:0;min-height:0}'+
+      '.seta{height:12mm;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4mm;font-size:10px;font-weight:700;line-height:1.2;background:#d9d9d9;color:#262626;clip-path:polygon(0 0,calc(100% - 3mm) 0,100% 50%,calc(100% - 3mm) 100%,0 100%,3mm 50%);-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.pdb,.pda,.pds{background:#fff;border:1px solid #bfbfbf;padding:1.500mm 2mm;display:flex;flex-direction:column;min-height:0}.pdb.det{flex:3}.pdb.pap{flex:2.400}.pdb.dic{flex:4}'+
+      '.pdb>b{font-size:8px;text-transform:uppercase;color:#404040;border-bottom:1px solid #d9d9d9;padding-bottom:.8mm}'+
+      '.pd p,.pd li{margin:1mm 0 0;font-size:8.500px;line-height:1.35}.pd ul{margin:0;padding-left:3mm}'+
+      '.pauta{flex:1;margin-top:1mm;background:repeating-linear-gradient(transparent 0 5.700mm,#d9d9d9 5.700mm 6mm);-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.pda{flex:none;height:18mm}.pds{flex:none;height:19mm}.pda p b,.pds p b{text-transform:uppercase;font-size:8px}.pd p u{display:block;height:3.500mm;border-bottom:1px solid #d9d9d9}'+
+      /* treinamento */
+      '.jor.tr{gap:0}.tr header small{display:block;font-size:9px;color:#7f7f7f}.tr header{margin-bottom:2mm}'+
+      '.tr .barra{flex:none;background:#000;color:#fff;text-align:center;font-weight:700;font-size:10px;text-transform:uppercase;padding:1.200mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.tr table{background:#fff;margin:0;flex:none}.tr th,.tr td{border:1px solid #bfbfbf;text-align:center;vertical-align:middle;font-size:9px;padding:0 1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.tr th{background:#e6e6e6;color:#262626;text-transform:uppercase;font-size:8.500px}.tr .prog th.hr{width:12%}.tr .prog th{height:6mm}.tr .prog td{height:8mm}.tr td.aula{background:#ffc000;font-weight:700;text-transform:uppercase;font-size:8px}'+
+      '.tr .prog{margin-bottom:4mm}.tr .info{display:flex;gap:4mm;background:#d9d9d9;padding:1mm 3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.tr .info div{flex:1}.tr .info p{display:flex;align-items:flex-end;gap:1.500mm;margin:.8mm 0;font-size:10px;height:4.500mm}.tr .info u{flex:1;border-bottom:1px solid #7f7f7f;text-decoration:none}'+
+      '.tr .info strong{align-self:stretch;display:flex;align-items:center;justify-content:center;width:30mm;background:#ffc000;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.tr .pres th{height:6mm}.tr .pres td{height:7.500mm}.tr .pres td.esq{text-align:left}.tr em{font-style:normal;font-size:12px}.tr em.sim{color:#2e7d32}.tr em.nao{color:#c62828}'+
+      /* termo de abertura */
+      '.ta header small{display:block;font-size:9px;color:#7f7f7f}.ta h1{color:#1a1a19}'+
+      '.tl{display:flex;gap:3mm;align-items:stretch}.tl.id{height:10mm;flex:none}.tl.obj{height:21mm;flex:none}'+
+      '.tc{flex:1;display:flex;background:#fff;border:1px solid #bfbfbf}.tc b{width:33mm;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;text-transform:uppercase;color:#404040;background:#d9d9d9;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tc i{flex:1}'+
+      '.ta table{flex:none;background:#fff;margin:0}.tl table{flex:1}.ta th,.ta td{border:1px solid #bfbfbf;height:5.500mm;padding:0 1mm;font-size:9px;text-align:center;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.ta th{background:#d9d9d9;text-transform:uppercase;color:#404040}.ta tr.sub th{background:#f2f2f2}'+
+      '.tc i{display:flex;align-items:center;padding:0 2mm;font-style:normal;font-size:10px;line-height:1.3}.ta td.esq{text-align:left}.ta td.mes{background:#ffc000}'+
+      /* status report */
+      '.sr h1{color:#7f7f7f}.sr header p{font-weight:700;font-size:10px}'+
+      '.sl{flex:1;display:flex;gap:3mm;min-height:0}.sq{flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid #bfbfbf;padding:2mm 3mm;min-width:0;min-height:0}'+
+      '.sq h3{margin:0;font-size:11px;text-transform:uppercase;color:#404040}.sq h3 span{font-weight:400;color:#a6a6a6}'+
+      '.sq.nome{flex:none;height:14mm}.sq.nome i{flex:1;display:flex;align-items:center;gap:1.500mm;font-style:normal;font-size:12px}.sq.dest{flex:none;height:24mm}'+
+      '.sr dl{margin:1mm 0 0}.sr dt{margin-top:2.500mm;font-size:9px;font-weight:700;text-transform:uppercase;color:#7f7f7f}.sr dd{margin:.5mm 0 0;font-size:10.500px;line-height:1.35}'+
+      '.ent{flex:1;display:flex;align-items:center;gap:3mm;min-height:0}.ent svg{width:6mm;height:6mm;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ent p{flex:1;margin:0;font-size:9.500px;line-height:1.3}.ent p b{display:block}.ent p.vazio{height:5mm;border-bottom:1px solid #d9d9d9}'+
+      '.sr .leg{display:flex;justify-content:flex-end;gap:4mm;margin:1mm 0 0;font-size:9px}.sr .leg span{display:flex;align-items:center;gap:1.500mm}.sr .leg i{width:7mm;border-top:2px dashed #8c8c8c}.sr .leg i.real{border-top:2px solid #e0a800}'+
+      '.sq>p{margin:1.500mm 0 0;font-size:10px;line-height:1.35}.vg{flex:1;display:flex;gap:3mm;min-height:0}.vg>div{flex:1}.vg p{margin:1.200mm 0 0;font-size:10px;line-height:1.3}.vg .datas{margin-top:3.500mm}'+
+      '.vg figure{margin:0;width:58mm;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2mm}.vg figure svg{width:36mm;height:36mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.vg figure text{font-size:10px;font-weight:700;text-anchor:middle;fill:#fff}'+
+      '.vg figcaption{display:flex;gap:2.500mm;font-size:8px;white-space:nowrap}.vg figcaption span{display:flex;align-items:center;gap:1mm}.vg figcaption i{width:2mm;height:2mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.sr .leg em{margin-right:auto;font-style:normal;color:#7f7f7f}.sr td.st{font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sr td.st.r{background:#c62828;color:#fff}.sr td.st.a{background:#ffc000}.sr td.st.n{background:#e6e6e6}'+
+      '.sr .graf .grade{stroke:#e0e0e0;fill:none}.sr .graf polyline{fill:none;stroke-width:2}.sr .graf polyline.plan{stroke:#8c8c8c;stroke-dasharray:5 4}.sr .graf polyline.real{stroke:#e0a800}.sr .graf circle.plan{fill:#8c8c8c}.sr .graf circle.real{fill:#e0a800}'+
+      '.sr th,.sr td{border:1px solid #e0e0e0;text-align:center;vertical-align:middle;font-size:9px;line-height:1.25;padding:.8mm 1mm}.sr th{border:0;border-bottom:1px solid #595959;font-size:8px;color:#404040}.sr td.esq{text-align:left}'+
+      '.sr ul{flex:1;display:flex;flex-direction:column;justify-content:space-around;margin:1mm 0 0;padding-left:4mm;font-size:10px;list-style:square}.sr li u{display:block;height:3.500mm;border-bottom:1px solid #d9d9d9}'+
+      /* mapa de stakeholders */
+      '.st-mapa h1{color:#7f7f7f}.st-mapa header p{font-weight:700;font-size:10px}.eixo{font-size:10px;text-transform:uppercase;color:#404040}.eixo.dir{text-align:right}'+
+      '.stm{flex:1;display:flex;min-height:0}.sty{width:10mm;flex:none;display:flex;flex-direction:column;border-right:3px solid #a6a6a6}.sty span{flex:1;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;text-transform:uppercase;color:#a6a6a6}'+
+      '.stg{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3mm;padding:0 0 3mm 4mm;border-bottom:3px solid #a6a6a6;min-height:0}'+
+      '.stq{display:flex;flex-direction:column;background:#fff;min-width:0;min-height:0}.stq>div{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:5mm 3mm;padding:1mm 3mm;min-height:0}'+
+      '.stq h3{margin:0;flex:none;background:#969696;color:#fff;text-align:center;font-size:10px;text-transform:uppercase;padding:1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.stq p{width:30mm;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0;font-size:10px;line-height:1.3;text-transform:uppercase;color:#595959}.stq p svg{width:11mm;height:11mm;flex:none;margin-bottom:1mm}.stq p b{font-size:9.500px}.stq em{font-style:normal;text-transform:none;color:#8c8c8c;font-size:8.500px}'+
+      '.stx{display:flex;margin-left:14mm}.stx span{flex:1;text-align:center;font-size:10px;text-transform:uppercase;color:#a6a6a6}'+
+      '.st-mapa footer{display:flex;justify-content:center;align-items:center;gap:14mm;font-size:8.500px;text-transform:uppercase;color:#7f7f7f}.st-mapa footer b{color:#404040;font-size:10px}.st-mapa footer span{display:flex;align-items:center;gap:2mm}.st-mapa footer svg{width:7mm;height:7mm}'+
+      /* organograma do projeto */
+      '.og-proj h1{color:#7f7f7f}.og-proj header p{font-weight:700;font-size:10px}.oga{position:relative;width:275mm;height:162mm;flex:none;margin-top:4mm}'+
+      '.oga>svg{position:absolute;left:0;top:0;width:275mm;height:162mm}.oga>svg path{fill:none;stroke:#8c8c8c;stroke-width:.5}'+
+      '.og{position:absolute;display:flex;flex-direction:column;align-items:center;background:#fff;border:1px solid #bfbfbf;text-align:center;overflow:hidden}'+
+      '.og>b{align-self:stretch;background:#d9d9d9;font-size:9px;text-transform:uppercase;color:#404040;padding:1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.og strong{margin-top:1.500mm;font-size:11px;line-height:1.3}.og span{margin:auto 0;padding:0 2mm;font-size:8.500px;line-height:1.3;color:#595959}'+
+      '.og u{align-self:stretch;height:5.500mm;flex:none;margin:0 4mm;border-bottom:1px solid #bfbfbf}.og small{margin-top:1mm;font-size:7.500px;text-transform:uppercase;color:#a6a6a6}'+
+      /* persona */
+      '.ps h1{color:#7f7f7f;font-size:22px;text-transform:uppercase}.ps header p{flex:none;align-items:flex-end;gap:2mm;font-weight:700;font-size:10px;text-transform:uppercase}.ps header span{min-width:60mm}'+
+      '.psg{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;min-height:0}.psq{padding:4mm 6mm;min-width:0;min-height:0;overflow:hidden}'+
+      '.psq:nth-child(odd){border-right:1px solid #d9d9d9}.psq:nth-child(-n+2){border-bottom:1px solid #d9d9d9}'+
+      '.psq h2{margin:0;font:italic 18px Georgia,serif;text-transform:uppercase}.psq p{margin:2mm 0 0;font-size:11px;line-height:1.5;color:#8c8c8c}.psq p.dado{margin-top:1.500mm;color:#1a1a19}'+
+      '.psq ul{margin:3mm 0 0;padding-left:4mm;font-size:12px;line-height:1.4}.psq li{margin-bottom:2.500mm}'+
+      '.psq.perfil{display:flex;gap:6mm;align-items:flex-start}.psq.perfil>div{flex:1}.psq.perfil svg{width:42mm;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.psq.perfil text{font:11px Georgia,serif;fill:#fff}'+
+      /* mapa de empatia */
+      '.emp h1{color:#7f7f7f;font-size:22px;text-transform:uppercase}.emp header p{flex:none;align-items:flex-end;gap:2mm;font-weight:700;font-size:10px;text-transform:uppercase}.emp header span{min-width:60mm}'+
+      '.ema{position:relative;flex:1;min-height:0;border:1px solid #bfbfbf}.ema>svg{position:absolute}.ema .x{left:0;top:0;width:100%;height:100%}.ema .x path{fill:none;stroke:#cfcfcf;stroke-width:1;vector-effect:non-scaling-stroke}'+
+      '.ema .cabeca{left:50%;top:50%;width:28mm;height:35mm;transform:translate(-50%,-50%);-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.em{text-align:center}.em h2{margin:0 0 1.500mm;font-size:13px;text-transform:uppercase;color:#7f7f7f}.em p{margin:0;font-size:10px;line-height:1.4;color:#8c8c8c}.em p.it{margin-top:1.200mm;color:#1a1a19}'+
+      '.ema .em{position:absolute}.em.cima{left:50%;top:3mm;width:108mm;transform:translateX(-50%)}.em.baixo{left:50%;bottom:3mm;width:108mm;transform:translateX(-50%)}'+
+      '.em.esqd,.em.dir{top:50%;width:62mm;transform:translateY(-50%)}.em.esqd{left:4mm}.em.dir{right:4mm}'+
+      '.emb{flex:none;height:36mm;display:flex;gap:3mm}.emb .em{flex:1;border:1px solid #bfbfbf;border-radius:2mm;padding:3mm}'+
+      /* matriz de dores (usa os eixos do mapa de stakeholders) */
+      '.md h1{color:#7f7f7f}.md header p{font-weight:700;font-size:10px}'+
+      '.mdg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3mm;padding:0 0 3mm 3mm;border-bottom:3px solid #a6a6a6;min-height:0}'+
+      '.mdq{display:flex;flex-direction:column;justify-content:center;gap:3mm;background:#fff;padding:2mm 4mm;min-width:0;min-height:0;overflow:hidden}'+
+      '.mdq p{display:flex;align-items:center;gap:3mm;margin:0;font-size:11px;line-height:1.3;color:#595959}'+
+      '.md i{flex:none;width:6mm;height:6mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:9px;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.md i.m{background:#92d050;color:#1a1a19}.md i.a{background:#f79646;color:#1a1a19}.md i.x{background:#c00000;color:#fff}.md .stx span{font-weight:700;color:#7f7f7f}'+
+      '.md footer{display:flex;align-items:center;justify-content:space-between;font-size:9px;text-transform:uppercase;color:#404040;padding-top:1mm}'+
+      '.md footer div{display:flex;gap:8mm;border:1px dotted #a6a6a6;padding:1mm 4mm}.md footer span{display:flex;align-items:center;gap:2mm}.md footer i{width:4.500mm;height:4.500mm}.md footer .tempo{text-align:right}'+
+      /* mapa de hipóteses críticas */
+      '.hp h1{color:#7f7f7f}.hpm{display:flex;align-items:flex-end;gap:2mm;padding:0 3mm;font-size:11px;font-style:italic;color:#7f7f7f}.hpm u{width:150mm;border-bottom:1px solid #a6a6a6;text-decoration:none}'+
+      '.hpc{display:flex;flex-direction:column;background:#fff;border:1px solid #bfbfbf;border-radius:2mm;min-height:0}.hpc h2{margin:0;padding:2.500mm 3mm 0;font-size:10px;font-weight:600;text-transform:uppercase;color:#7f7f7f}'+
+      '.hpc.fin{flex:1}.hpt{padding:0 5mm;min-height:0;overflow:hidden}.hpt p{margin:2.500mm 0 0;font-size:11px;line-height:1.35}'+
+      '.hpc.fin>.hpt{height:36mm;flex:none}.hpc.tec{flex:1;width:79%;margin:0 0 -1px -1px}.hpc.tec>.hpt{height:30mm;flex:none}.hpc.dor{flex:1;width:72%;margin:0 0 -1px -1px}'+
+      /* painel de experimentação */
+      '.xp{gap:1.500mm}.xp h1{color:#595959}'+
+      '.xg{flex:1;display:grid;grid-template-columns:34mm repeat(5,minmax(0,1fr));grid-template-rows:9mm 8mm 31mm 45mm 34mm 1fr;column-gap:1.800mm;min-height:0}'+
+      '.xmel{grid-column:2/-1;background:#fff;padding:1.500mm 2mm;margin-bottom:1mm;font-size:10px}.xmel b{text-transform:uppercase;color:#7f7f7f}'+
+      '.xn{display:flex;align-items:center;justify-content:center;text-align:center;background:#d9d9d9;color:#404040;font-size:8.500px;font-weight:700;font-style:italic;text-transform:uppercase;padding:0 1mm;margin-bottom:1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.xr,.xc{border-top:1px dashed #bfbfbf;padding:1.500mm;min-width:0;min-height:0;overflow:hidden}.xc{background:#fff;font-size:7.500px;line-height:1.3}.xc b{font-size:7.500px;text-transform:uppercase;color:#595959}.xc p{margin:.6mm 0 0}'+
+      '.xr{text-align:center}.xr h3{margin:0;font-size:9px;text-transform:uppercase}.xr p{margin:1mm 0 0;font-size:6.800px;text-transform:uppercase;color:#7f7f7f;line-height:1.25}'+
+      '.xr ul{list-style:none;margin:1.500mm 0 0;padding:0;text-align:left;font-size:6.500px;text-transform:uppercase;color:#7f7f7f}.xr li{display:flex;align-items:center;gap:1.500mm;margin-top:.6mm}'+
+      '.xp li i,.hip i{flex:none;width:2.800mm;height:2.800mm;border-radius:50%;-webkit-print-color-adjust:exact;print-color-adjust:exact}.xp i.a{background:#c0504d}.xp i.r{background:#f79646}.xp i.m{background:#0070c0}.xc .hip{display:flex;gap:1.200mm;margin-top:1.500mm}'+
+      '.xe{height:15mm}.xd{display:flex;gap:1.500mm}.xd>div{flex:1;min-width:0}.xd p{margin-bottom:2mm}'+
+      '.xm{display:flex;align-items:center;gap:1mm;margin-top:.8mm;font-size:6.800px;line-height:1.15}.xp .xm i{flex:none;width:2.600mm;height:2.600mm;border:1px solid #7f7f7f;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:9px;line-height:1}'+
+      '.xh{height:14mm;overflow:hidden}.xm+.xh{margin-top:2.500mm}'+
+      /* pitch do impacto */
+      '.pi h1{color:#595959}.pi header p{font-weight:700;font-size:10px}.pil{display:flex;gap:2.500mm;min-height:0}.pil.meio{flex:1}.pil.ganhos{flex:none;height:30mm}.pil.fim{flex:none;height:45mm}'+
+      '.pib{flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid #bfbfbf;padding:2.500mm 3.500mm;min-width:0;min-height:0;overflow:hidden}'+
+      '.pib h2{margin:0;font-size:10px;text-transform:uppercase;color:#404040}.pib p{margin:2mm 0 0;font-size:11px;line-height:1.4}.pib p.dica-p{font-size:9.500px;color:#8c8c8c}'+
+      '.pib ul{margin:2mm 0 0;padding-left:4mm;font-size:10.500px;line-height:1.35}.pib li{margin-bottom:1.500mm}'+
+      '.pib.frase{flex:none;height:20mm;border-left:2mm solid #e0a800}.frase strong{margin-top:2mm;font-size:16px;line-height:1.3}'+
+      '.pib.kpi{flex:1.500}.pib.pede{border:2px solid #e0a800}.kpi table{margin-top:2mm}.kpi th,.kpi td{border:0;border-bottom:1px solid #d9d9d9;text-align:center;vertical-align:middle}.kpi th{font-size:9px;text-transform:uppercase;color:#7f7f7f}.kpi td{font-size:13px}.kpi td.c0{text-align:left;font-size:10.500px}.kpi td.c2{font-weight:700;background:#fdf0c2;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.pib.frase{-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      /* redesenho TO-BE */
+      '.tb h1{color:#595959}.tb header p{font-weight:700;font-size:10px}'+
+      '.tbg{flex:1;display:grid;grid-template-rows:12mm repeat(3,1fr) 23mm;gap:1mm 1.500mm;min-height:0}'+
+      '.tbg .seta{height:auto;font-size:9px}'+
+      '.tbr{display:flex;flex-direction:column;justify-content:center;background:#d9d9d9;padding:0 2.500mm;font-size:10px;font-weight:700;text-transform:uppercase;color:#404040;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tbr small{margin-top:1mm;font-size:7.500px;font-weight:400;text-transform:none;color:#595959}.tbr.rev{background:#fdf0c2}'+
+      '.tbc{display:flex;align-items:center;background:#fff;border:1px solid #d0d0d0;padding:1.200mm;min-width:0;min-height:0;overflow:hidden}'+
+      '.tbc p{flex:1;margin:0;padding:2mm 1.500mm;text-align:center;font-size:9px;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tbc p.n0{background:#e6e6e6;border:1px solid #8c8c8c}.tbc p.n1{background:#e4d4fa;border:1px solid #8c6fc0}.tbc p.n2{background:#dbe8f7;border:1px solid #6f93c0}'+
+      '.tbc.rev{flex-direction:column;justify-content:center;gap:2mm;text-align:center;font-size:8.500px;line-height:1.25}.tbc.rev i{width:5mm;height:5mm;flex:none;background:#e0a800;transform:rotate(45deg);-webkit-print-color-adjust:exact;print-color-adjust:exact}.tbc.rev i.vazio{width:6mm;height:6mm;background:#fff;border:1px solid #bf9000}'+
+      '.tbb{flex:none;height:46mm;display:flex;gap:2.500mm}.tbq{flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid #bfbfbf;padding:2mm 2.500mm;min-width:0;min-height:0;overflow:hidden}.tbq:last-child{flex:1.350}'+
+      '.tbq h2{margin:0;font-size:10px;text-transform:uppercase;color:#404040}.tbq table{margin-top:1.500mm}.tbq th,.tbq td{border:0;border-bottom:1px solid #d9d9d9;vertical-align:middle;font-size:9px;line-height:1.25}.tbq th{height:5mm;font-size:8px;text-transform:uppercase;color:#7f7f7f}'+
+      '.ctl{flex:1;border-bottom:1px solid #d9d9d9;padding-top:1.200mm}.ctl b{font-size:8px;text-transform:uppercase;color:#7f7f7f}.ctl p{margin:.5mm 0 0;font-size:9px;line-height:1.25}'+
+      /* memória de ganhos */
+      '.mg h1{color:#7f7f7f}.mg header p{font-weight:700;font-size:10px}.mgl{display:flex;gap:2.500mm;min-height:0;flex:none}.mgl.g{height:17mm}.mgl.d{height:25mm}.mgl.q{height:18mm}.mgl.r{height:26mm}.mgl.cur{flex:1}'+
+      '.mgq{flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid #bfbfbf;padding:2mm 3mm;min-width:0;min-height:0;overflow:hidden}'+
+      '.mgq h2{margin:0;font-size:10px;font-weight:600;text-transform:uppercase;color:#404040}.mgq p{margin:1.500mm 0 0;font-size:10.500px;line-height:1.35}.mgq.forte p{font-size:14px;font-weight:700}'+
+      '.mgq ul{margin:2mm 0 0;padding-left:4mm;font-size:10.500px;line-height:1.35}.mgq li{margin-bottom:2mm}'+
+      '.mg .leg{display:flex;justify-content:flex-end;gap:4mm;font-size:9px}.mg .leg span{display:flex;align-items:center;gap:1.500mm}.mg .leg span:first-child{margin-right:auto;color:#7f7f7f}.mg .leg i{width:7mm;border-top:2px solid #1a1a19}.mg .leg i.real{width:3mm;height:3mm;border:0;background:#f4812c;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.mg .graf{-webkit-print-color-adjust:exact;print-color-adjust:exact}.mg .graf text{font-size:8.500px}.mg .graf .grade{stroke:#d9d9d9;fill:none}.mg .graf rect{fill:#f4812c}.mg .graf rect.pt-meta{fill:#1a1a19}.mg .graf polyline{fill:none;stroke:#1a1a19;stroke-width:1.800}'+
+      /* roadmap de implantação */
+      '.rm,.rm *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rm h1{color:#595959}.rm header p{font-weight:700;font-size:10px}'+
+      '.rmg{flex:1;display:flex;flex-direction:column;min-height:0}.rml{flex:1;display:flex;gap:0;min-height:0}.rml.cab{flex:none;height:6.500mm}'+
+      '.rms{width:56mm;flex:none;display:flex;align-items:center;gap:2mm;padding:0 2.500mm;background:#333a42;color:#fff;border-bottom:1px solid #6b737c}.rms p{flex:1;margin:0;border-left:2px solid #bfbfbf;padding-left:2mm;min-width:0}.rms b{display:block;font-size:9px;text-transform:uppercase;line-height:1.2}.rms small{display:block;font-size:7.500px;color:#d0d4d8;line-height:1.2}'+
+      '.rm em{flex:none;display:inline-block;min-width:7mm;padding:.4mm 1mm;border-radius:3mm;text-align:center;font-style:normal;font-size:8px;font-weight:700}.rm em.e{background:#4a6ea9;color:#fff}.rm em.c{background:#ffc000;color:#1a1a19}.rm em.v{background:#fff;height:4mm}'+
+      '.rmt{flex:1;position:relative;min-width:0;border-bottom:1px solid #bfbfbf;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/6 - 1px),#c4c4c4 calc(100%/6 - 1px) calc(100%/6))}'+
+      '.rm .cab .rmt{display:flex;background:none;border:0;gap:1px}.cab .rmt b{flex:1;display:flex;align-items:center;justify-content:center;background:#a6a6a6;color:#fff;font-size:9px;text-transform:uppercase}.rm .cab .rms,.rm .cab .rmp{font-size:9px;font-weight:700;text-transform:uppercase}'+
+      '.rmb{position:absolute;bottom:1.500mm;height:2.200mm;background:#bfbfbf}.rmb i{display:block;height:100%;background:#333a42}.rmd{position:absolute;bottom:4.200mm;font-size:8px;font-weight:700;white-space:nowrap;background:#fff;padding:0 1mm}.rmt u{position:absolute;top:0;bottom:0;border-left:1.500px dashed #c62828}'+
+      '.rmp{width:46mm;flex:none;display:flex;flex-direction:column;justify-content:center;background:#fff;border-left:1.500mm solid #bfbfbf;border-bottom:1px solid #8c8c8c;padding:0 2mm;min-width:0}.rmp b{font-size:8.500px;text-transform:uppercase}.rmp small{font-size:7.500px;color:#595959}.rm .cab .rmp{background:#333a42;color:#fff}'+
+      '.rm footer{display:flex;align-items:center;gap:6mm;font-size:8.500px;color:#595959}.rm footer b{text-transform:uppercase;color:#404040}.rm footer span{display:flex;align-items:center;gap:1.500mm}.rm footer i{width:7mm;height:2.200mm}.rm footer i.pl{background:#bfbfbf}.rm footer i.re{background:#333a42}.rm footer i.hj{width:0;height:4mm;border-left:1.500px dashed #c62828}'+
+      /* plano de reconhecimento */
+      '.pr,.pr *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pr header{border:0;padding:0}.pr header small{display:block;font-size:9px;color:#8c8c8c}.pr header h1{text-transform:uppercase;font-size:19px}.pr header div{flex:1}.pr header p{flex:none;align-items:flex-end;gap:2mm;font-size:10px;font-weight:700;text-transform:uppercase}.pr header p span{min-width:60mm}'+
+      '.prt{display:flex;gap:6mm;flex:none}.prt table{flex:none;margin:0}.prt .card{width:47%}.prt .leg{width:calc(53% - 6mm)}'+
+      '.pr th,.pr td{border:1px solid #bfbfbf;text-align:center;vertical-align:middle;font-size:9px;line-height:1.2;padding:.5mm 1.500mm;height:5.500mm}.pr td.esq{text-align:left}'+
+      '.prt th{background:#bfbfbf;text-transform:uppercase}.prt tr.sub th{background:#f2f2f2;font-size:8px;height:4.500mm}.prt .card td{height:7mm}'+
+      '.pr .lista{margin:1mm 0 0}.lista th{height:10mm;background:#f2f2f2;text-transform:uppercase;color:#404040;font-size:8.500px}.lista th:last-child{background:#000;color:#fff}.lista td{font-size:10px}.lista em{color:#404040}'+
+      '.pr td.n4{background:#a9d08e;color:#fff;font-weight:700}.pr td.n6{background:#4472c4;color:#fff;font-weight:700}.pr td.n9{background:#ffc000;color:#fff;font-weight:700}.pr td.n0,.lista td.pts{font-weight:700;font-size:12px}.pr td.pts.n0{background:#a6a6a6;color:#fff}.pr .lista td.pts:not(.n0):not(.n4):not(.n6):not(.n9){background:#e6e6e6}'+
+      /* ficha do indicador */
+      '.fi .mgl.n{height:28mm}.fi .mgl.d{height:52mm}.fi .mgl.q{height:40mm}.fi .mgl.r{flex:1}.fi .mgq{padding:3mm 4mm}.fi .mgq h2{font-size:12px}.fi .mgq p,.fi .mgq ul{font-size:12px}.fi .mgq.forte p{font-size:15px}'+
+      '.dica{margin:12px 0;padding:10px 14px;border-radius:8px;background:#fbf1d9;color:#92600a}@media print{.dica{display:none}}';
+    function folha(f,ex){
+      if(f[4])return f[4](f,ex);
+      var p=projAtual();
+      return '<section class="pg"><header><h1>'+esc(f[1])+'</h1><p><span>Projeto: '+esc(nomeProj(p))+'</span><span>Área: '+esc(p.area||'')+'</span><span>Preenchido por:</span><span>Data:</span></p></header>'+f[3]().join('')+'</section>';
+    }
+    function imprimir(folhas,titulo,ex){
+      var w=window.open('','_blank');
+      aviso.hidden=!!w;
+      if(!w){aviso.textContent='O navegador bloqueou a janela de impressão. Libere pop-ups para esta página e tente de novo.';return}
+      w.document.open();
+      w.document.write('<!DOCTYPE html><html lang="pt-BR"><he'+'ad><meta charset="utf-8"><title>'+esc(titulo)+'</title><style>'+CSS+'</style></he'+'ad><bo'+'dy>'+
+        '<div class="dica">'+(ex?'Exemplo preenchido. Para imprimir, use <b>Ctrl+P</b>.':'Na janela de impressão, escolha a impressora ou <b>Salvar como PDF</b>.')+'</div>'+folhas.map(function(f){return folha(f,ex)}).join('')+
+        (ex?'':'<script>(function(){function ir(){setTimeout(function(){window.print()},250)}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ir);else window.onload=ir})()<\/script>')+
+        '</bo'+'dy></ht'+'ml>'); /* tags partidas: ver gerarPdfEscopo */
+      w.document.close();
+    }
+    /* as folhas agrupadas pelas seis fases da transformação, na ordem de uso; folha sem fase vai para "Outros" */
+    var FASES=[['Desafio','Enquadre o desafio e o escopo de atuação.',['termo','orgproj','stake','escopo','indicador','ganhos']],
+      ['Imersão','Mergulhe nos processos e quantifique o desafio.',['pessoa1','persona','empatia','jornada','matrizdores']],
+      ['Solução','Proponha melhorias para alcançar os ganhos.',['tobe','roadmap']],
+      ['Experimentação','Teste, aprenda, gere resultados e mobilize pessoas.',['hipoteses','experimento','piloto','pitch']],
+      ['Implantação','Faça acontecer e torne as soluções escaláveis na prática.',['plano','treino','status','reconhecimento']],
+      ['Estabilização','Encerre o projeto e institua os ritos de gestão da rotina.',['painel','padrao','monitor','licoes']]];
+    var porId={};FOLHAS.forEach(function(f){porId[f[0]]=f});
+    var grupos=FASES.map(function(g,i){return {nome:(i+1)+'. '+g[0],sub:g[1],folhas:g[2].map(function(id){var f=porId[id];delete porId[id];return f}).filter(Boolean)}});
+    var outros=FOLHAS.filter(function(f){return porId[f[0]]});
+    if(outros.length)grupos.push({nome:'Outros',sub:'',folhas:outros});
+    FOLHAS=grupos.reduce(function(a,g){return a.concat(g.folhas)},[]);
+    var cartao=function(f){
+      var c=ce('div','imp-card');c.appendChild(ce('h3',null,f[1]));c.appendChild(ce('p',null,f[2]));
+      var bts=ce('div');bts.style.cssText='display:flex;gap:8px';
+      bts.appendChild(entBotao('Imprimir','',function(){imprimir([f],f[1])}));
+      if(f[5])bts.appendChild(entBotao('Exemplo','',function(){imprimir([f],f[1]+' · exemplo',f[5])}));
+      c.appendChild(bts);lista.appendChild(c);
+    };
+    grupos.forEach(function(g){
+      var h=ce('div','imp-fase'),t=ce('div');t.appendChild(ce('h2',null,g.nome));t.appendChild(ce('p',null,g.sub));h.appendChild(t);
+      h.appendChild(entBotao('Imprimir a fase','',function(){imprimir(g.folhas,g.nome)}));
+      lista.appendChild(h);g.folhas.forEach(cartao);
+    });
+    document.querySelector('[data-imp-todos]').addEventListener('click',function(){imprimir(FOLHAS,'Canvas - '+nomeProj(projAtual()))});
+    var titulo=function(){var p=projAtual();document.querySelector('[data-imp-titulo]').textContent=fluxoProj(p)==='impressao'?nomeProj(p):'Canvas para imprimir'};
+    window.addEventListener('hashchange',titulo);titulo();
+  })();
 
   /* ===== Notas: bloco de notas em Markdown (.aes/notes/*.md), igual ao do AES Factory ===== */
   var renderMarkdown;
