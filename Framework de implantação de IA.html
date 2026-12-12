@@ -384,6 +384,27 @@ button.case-box:hover{background:var(--color-hover)}
 .ent-nova label input{width:auto}
 @media (max-width:1000px){.ent-nova{grid-template-columns:1fr}}
 .ent-tab td.ent-marca{width:64px;text-align:center}
+.disc-area{font:inherit;font-size:var(--text-sm);padding:6px 10px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text)}
+.disc-in{font:inherit;font-size:var(--text-sm);padding:6px 8px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text);min-width:0;flex:1}
+.disc-linha{display:flex;gap:8px;align-items:center;margin-top:6px}
+.disc-pessoas{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 24px}
+.disc-macro{margin-top:var(--space-2)}
+.disc-linha .dor-del,.disc-dor .dor-del{opacity:1;visibility:visible;flex:none;display:inline-grid;place-items:center;width:28px;height:28px;cursor:pointer;background:none;border:0;color:var(--color-text-muted)}
+.disc-linha .dor-del:hover,.disc-dor .dor-del:hover{color:var(--bad)}
+.disc-mcab{margin-top:0}
+.disc-mcab .disc-in{font-weight:700;text-transform:uppercase;font-size:13px}
+.disc-semproc{font-size:13px;margin:0}
+.disc-procb{margin:8px 0 0 12px;padding-left:12px;border-left:2px solid var(--color-border)}
+.disc-dor{display:grid;grid-template-columns:minmax(220px,2fr) minmax(0,3fr) auto;gap:8px 16px;align-items:center;margin:8px 0 0 12px;padding:8px 10px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);font-size:var(--text-sm)}
+.disc-dor-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.disc-dor-txt small{color:var(--color-text-muted)}
+.disc-notas{display:flex;flex-wrap:wrap;gap:6px 14px}
+.disc-notas label{display:flex;flex-direction:column;font-size:11px;color:var(--color-text-muted)}
+.disc-notas select{max-width:170px}
+@media (max-width:1100px){.disc-dor{grid-template-columns:1fr}}
+.disc-nova{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--space-2)}
+.disc-nova input{min-width:220px}
+.disc-nova[hidden]{display:none}
 .ent-regra{margin:0 0 var(--space-2);font-size:var(--text-sm);color:var(--color-text-muted)}
 .ent-matriz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .ent-quad{border:1px solid var(--cor);border-radius:var(--radius-md);background:var(--fundo);padding:10px 12px;min-height:88px;font-size:var(--text-sm)}
@@ -1417,6 +1438,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       <ul>
         <li><a class="nav__item" href="#/empresa" data-link><svg class="icon" width="18" height="18"><use href="#i-cv-empresa"/></svg><span class="lbl">Empresa</span></a></li>
         <li><a class="nav__item" href="#/entradas" data-link><svg class="icon" width="18" height="18"><use href="#i-notas"/></svg><span class="lbl">Entradas</span></a></li>
+        <li><a class="nav__item" href="#/discovery" data-link><svg class="icon" width="18" height="18"><use href="#i-lampada"/></svg><span class="lbl">Discovery</span></a></li>
         <li><a class="nav__item" href="#/projetos" data-link><svg class="icon" width="18" height="18"><use href="#i-org"/></svg><span class="lbl">Projetos</span></a></li>
       </ul>
       <div class="nav__label">Etapas</div>
@@ -1892,6 +1914,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
           <div class="pj-botoes"><button type="button" class="btn" data-ent-fechar>Cancelar</button><button type="submit" class="btn btn--primary">Salvar</button></div>
         </form>
       </dialog>
+    </section>
+    <section class="page" data-page="discovery" data-title="Discovery" hidden>
+      <div class="page__head">
+        <div><div class="page__eyebrow">Carteira</div><h1 class="page__title">Discovery</h1><p class="page__subtitle">O que a área faz, onde dói e o que vale virar projeto. Uma visão por área.</p></div>
+        <div class="actions"><select class="disc-area" data-disc-area aria-label="Área"></select></div>
+      </div>
+      <div data-disc-corpo></div>
     </section>
     <section class="page" data-page="empresa" data-title="Empresa" hidden>
       <div class="page__head">
@@ -7979,7 +8008,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var ENT_DEST={processo:'Projeto de processo',adocao:'Projeto de adoção',area:'Levantamento de área',dor:'Dor',existente:'Já está em um projeto'};
   function entNormalizar(a){
     return (Array.isArray(a)?a:[]).filter(function(x){return x&&x.id&&typeof x.texto==='string'}).map(function(x){
-      return {id:String(x.id),texto:x.texto,area:String(x.area||''),quem:String(x.quem||''),urgente:!!x.urgente,prio:!!x.prio,risco:/^(Baixo|Médio|Alto)$/.test(x.risco)?x.risco:'',imp:/^[1-4]$/.test(x.imp)?x.imp:'',esf:/^[1-4]$/.test(x.esf)?x.esf:'',destino:ENT_DEST[x.destino]?x.destino:'',proj:String(x.proj||''),criado:String(x.criado||'')};
+      return {id:String(x.id),texto:x.texto,area:String(x.area||''),quem:String(x.quem||''),urgente:!!x.urgente,prio:!!x.prio,risco:/^(Baixo|Médio|Alto)$/.test(x.risco)?x.risco:'',imp:/^[1-4]$/.test(x.imp)?x.imp:'',esf:/^[1-4]$/.test(x.esf)?x.esf:'',destino:ENT_DEST[x.destino]?x.destino:'',proj:String(x.proj||''),proc:String(x.proc||''),criado:String(x.criado||'')};
     });
   }
   try{ENT=entNormalizar(JSON.parse(localStorage.getItem(ENT_KEY)||'[]'))}catch(e){}
@@ -7991,11 +8020,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     if(!pasta||!pastaOk)return Promise.resolve();
     return escrever(pasta.getDirectoryHandle('.aes',{create:true}).then(function(d){return d.getFileHandle(ENT_JSON,{create:true})}),entTexto());
   }
-  function entMudou(){entDesenhar();entGravar().catch(function(e){erroPasta('Não foi possível gravar '+ENT_JSON+': '+e.message)})}
+  function entMudou(){entDesenhar();if(location.hash==='#/discovery')discDesenhar();entGravar().catch(function(e){erroPasta('Não foi possível gravar '+ENT_JSON+': '+e.message)})}
   /* Ao conectar a pasta: o arquivo manda; sem arquivo, grava o que já foi anotado neste navegador */
   function entLerArquivo(){
     return lerJSON(pasta.getDirectoryHandle('.aes').then(function(d){return d.getFileHandle(ENT_JSON)})).then(function(o){
-      ENT=entNormalizar(o&&o.entradas);ENT_ROT=copiaRot1(o&&o.roteiroAdocao,ROT_PADRAO.adocao);try{localStorage.setItem(ENT_KEY,JSON.stringify(ENT));localStorage.setItem(ENT_KEY+':roteiro',JSON.stringify(ENT_ROT))}catch(e){}entDesenhar();
+      ENT=entNormalizar(o&&o.entradas);ENT_ROT=copiaRot1(o&&o.roteiroAdocao,ROT_PADRAO.adocao);try{localStorage.setItem(ENT_KEY,JSON.stringify(ENT));localStorage.setItem(ENT_KEY+':roteiro',JSON.stringify(ENT_ROT))}catch(e){}entDesenhar();if(location.hash==='#/discovery')discDesenhar();
     },function(e){if(e.name==='NotFoundError'){if(ENT.length)return entGravar()}else erroPasta('Não foi possível ler '+ENT_JSON+': '+e.message)});
   }
   /* o projeto ligado à entrada, se ainda existir */
@@ -8021,17 +8050,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var ENT_IMP=['pouco','algum','grande','muito grande'],ENT_ESF=['dias','semanas','1–2 meses','meses'];
   function entPodePriorizar(x){return x.destino!=='existente'}
   function entPrioriza(x){return x.prio&&entPodePriorizar(x)}
-  function entOrdem(){
-    return ENT.filter(entPrioriza).sort(function(a,b){
-      var qa=quadrante(a),qb=quadrante(b);
-      return (b.urgente?1:0)-(a.urgente?1:0)
-        ||(qa?qa.ord:9)-(qb?qb.ord:9)
-        ||((+b.imp||0)-(+b.esf||0))-((+a.imp||0)-(+a.esf||0))
-        ||(+b.imp||0)-(+a.imp||0)
-        ||(a.risco in RORD?RORD[a.risco]:3)-(b.risco in RORD?RORD[b.risco]:3)
-        ||a.criado.localeCompare(b.criado);
-    });
-  }
+  function entOrdem(){return ENT.filter(entPrioriza).sort(entCompara)}
   function entNota(x,campo,rotulos,nome,valores){
     var s=ce('select','sel-mini');s.setAttribute('aria-label',nome+' de '+x.texto);s.setAttribute('data-ent-nota',x.id+':'+campo);
     ['—'].concat(rotulos.map(function(r,i){return (i+1)+' · '+r})).forEach(function(t,i){var o=ce('option',null,t);o.value=i?(valores?valores[i-1]:String(i)):'';if(valores&&i)o.textContent=valores[i-1];s.appendChild(o)});
@@ -8042,17 +8061,30 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     });
     return s;
   }
-  function entPrioridade(){
-    var mz=document.querySelector('[data-ent-matriz]'),box=document.querySelector('[data-ent-ordem]');
-    var lista=entOrdem(),pos=function(x){return lista.indexOf(x)+1};
-    mz.textContent='';box.textContent='';
+  function desenharQuadrantes(mz,lista){
+    mz.textContent='';
     QUAD.forEach(function(q){
       var c=ce('div','ent-quad');c.style.setProperty('--cor',q.cor);c.style.setProperty('--fundo',q.fundo);
       c.appendChild(ce('h3',null,q.nome));c.appendChild(ce('small',null,q.rot.toLowerCase()));
       var ul=ce('ul');
-      lista.forEach(function(x){var k=quadrante(x);if(k&&k.id===q.id)ul.appendChild(ce('li',null,pos(x)+'º '+x.texto+(x.urgente?' (urgente)':'')))});
+      lista.forEach(function(x,i){var k=quadrante(x);if(k&&k.id===q.id)ul.appendChild(ce('li',null,(i+1)+'º '+x.texto+(x.urgente?' (urgente)':'')))});
       c.appendChild(ul);mz.appendChild(c);
     });
+  }
+  function entCompara(a,b){
+    var qa=quadrante(a),qb=quadrante(b);
+    return (b.urgente?1:0)-(a.urgente?1:0)
+      ||(qa?qa.ord:9)-(qb?qb.ord:9)
+      ||((+b.imp||0)-(+b.esf||0))-((+a.imp||0)-(+a.esf||0))
+      ||(+b.imp||0)-(+a.imp||0)
+      ||(a.risco in RORD?RORD[a.risco]:3)-(b.risco in RORD?RORD[b.risco]:3)
+      ||String(a.criado||'').localeCompare(String(b.criado||''));
+  }
+  function entPrioridade(){
+    var mz=document.querySelector('[data-ent-matriz]'),box=document.querySelector('[data-ent-ordem]');
+    var lista=entOrdem(),pos=function(x){return lista.indexOf(x)+1};
+    box.textContent='';
+    desenharQuadrantes(mz,lista);
     if(!lista.length){box.appendChild(ce('p','cv-vazio','Nada para priorizar. Marque na Triagem, na coluna Priorizar, o que deve entrar.'));return}
     var t=ce('table'),h=ce('tr'),th=ce('thead'),tb=ce('tbody');
     ['Ordem','Entrada','Impacto','Esforço','Risco','Quadrante'].forEach(function(c){h.appendChild(ce('th',null,c))});
@@ -8099,7 +8131,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       tr.appendChild(c);tr.appendChild(ce('td',null,x.area||'—'));tr.appendChild(ce('td',null,x.quem||'—'));
       var d=ce('td',null,x.destino?ENT_DEST[x.destino]:'A classificar');
       if(p)d.appendChild(ce('small',null,'Projeto: '+nomeProj(p)));
-      else if(x.destino==='dor')d.appendChild(ce('small',null,'Aguarda o Discovery'));
+      else if(x.destino==='dor')d.appendChild(ce('small',null,'No Discovery'+(x.area?' de '+x.area:'')));
       else if(x.destino==='adocao')d.appendChild(ce('small',null,'O tipo Adoção ainda não existe: cria como Direcionado'));
       tr.appendChild(d);
       var ac=ce('div','ent-acoes');
@@ -8192,6 +8224,247 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   entEx.addEventListener('click',function(ev){if(ev.target===entEx||ev.target.closest('[data-ent-ex-fechar]'))entEx.close()});
   entDesenhar();
   window.addEventListener('hashchange',function(){if(location.hash==='#/entradas')entDesenhar()});
+
+  /* ===== Página Discovery: uma visão por área, reunindo o que já existe.
+     Só lê os projetos (as dores deles continuam neles). Dor anotada aqui é uma entrada (destino "dor"). ===== */
+  var DISC_AREA='',DISC_VEZ=0;
+  var discNorm=function(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim()};
+  function discAreas(){
+    var vistos={},a=[];
+    entAreas().forEach(function(n){var k=slugArea(n);if(n!=='Toda a empresa'&&!vistos[k]){vistos[k]=1;a.push(n)}});
+    return a;
+  }
+  /* estado salvo de um projeto: o do navegador ou, com a pasta conectada, o arquivo */
+  function discEstado(p){
+    if(p.id===PROJ.atual)return Promise.resolve({x:{dores:DORES,setor:SETOR,arquitetura:ARQ,escopo:ESC,tobe:TOBE,impl:IMPL,mon:MON}});
+    var st=null;try{st=JSON.parse(localStorage.getItem(chaveProj(p.id))||'null')}catch(e){}
+    if(st&&st.x||!pasta||!pastaOk)return Promise.resolve(st);
+    return lerJSON(pastaProjeto(false,p.id).then(function(d){return d.getFileHandle('dados.json')})).then(function(d){return d&&d.estado},function(){return null});
+  }
+  /* pessoas e arquitetura da área: a do projeto aberto, a do navegador, o arquivo ou a cópia de um projeto */
+  function discDadosArea(slug,estados){
+    if(slug===AREA_SLUG&&(SETOR.length||arqTem()||lerArea()))return Promise.resolve({setor:SETOR,arquitetura:ARQ});
+    var a=null;try{a=JSON.parse(localStorage.getItem('fw-area:'+slug)||'null')}catch(e){}
+    var copia=function(){
+      var x=estados.map(function(e){return e.st&&e.st.x}).filter(function(x){return x&&((x.setor||[]).length||(x.arquitetura&&x.arquitetura.macros||[]).length)})[0];
+      return x||{setor:[],arquitetura:{macros:[]}};
+    };
+    if(a&&Array.isArray(a.setor))return Promise.resolve(a);
+    if(!pasta||!pastaOk)return Promise.resolve(copia());
+    return lerJSON(pasta.getDirectoryHandle('areas').then(function(d){return d.getDirectoryHandle(slug)}).then(function(d){return d.getFileHandle('setor.json')})).then(null,copia);
+  }
+  function discDesenhar(){
+    var sel=document.querySelector('[data-disc-area]'),corpo=document.querySelector('[data-disc-corpo]');if(!sel||!corpo)return;
+    var areas=discAreas();
+    if(areas.indexOf(DISC_AREA)<0){
+      var lev=ENT.filter(function(x){return x.destino==='area'&&areas.indexOf(x.area)>=0})[0];
+      DISC_AREA=lev?lev.area:areas.indexOf(projAtual().area)>=0?projAtual().area:areas[0]||'';
+    }
+    sel.textContent='';areas.forEach(function(n){var o=ce('option',null,n);o.value=n;sel.appendChild(o)});sel.value=DISC_AREA;
+    if(!DISC_AREA){corpo.textContent='';corpo.appendChild(ce('p','cv-vazio','Nenhuma área ainda. Cadastre as áreas na página Empresa ou anote uma entrada.'));return}
+    var slug=slugArea(DISC_AREA),vez=++DISC_VEZ;
+    var projs=PROJ.lista.filter(function(p){return slugArea(p.area)===slug});
+    Promise.all(projs.map(function(p){return discEstado(p).then(function(st){return {p:p,st:st}})})).then(function(estados){
+      return discDadosArea(slug,estados).then(function(area){if(vez===DISC_VEZ)discPintar(corpo,slug,estados,area)});
+    }).catch(function(e){erroPasta('Não foi possível montar o Discovery: '+e.message)});
+  }
+  /* ----- edição direta no Discovery: pessoas, processos e dores ----- */
+  var DISC_FOCO='',discTimer;
+  /* o projeto aberto é a área: mexe nos dados vivos e salva como o Ativar. Outra área: grava o arquivo dela */
+  function discGravar(slug,area){
+    if(slug===AREA_SLUG){save();return}
+    var o={area:DISC_AREA,setor:area.setor||[],arquitetura:area.arquitetura,roteiros:area.roteiros};
+    try{localStorage.setItem('fw-area:'+slug,JSON.stringify(o))}catch(e){}
+    if(!pasta||!pastaOk)return;
+    clearTimeout(discTimer);
+    discTimer=setTimeout(function(){
+      escrever(pasta.getDirectoryHandle('areas',{create:true}).then(function(d){return d.getDirectoryHandle(slug,{create:true})}).then(function(d){return d.getFileHandle('setor.json',{create:true})}),JSON.stringify(o,null,2)+'\n')
+        .catch(function(e){erroPasta('Não foi possível gravar a área: '+e.message)});
+    },400);
+  }
+  /* dados atuais da área (no projeto aberto, os vivos: podem ter sido relidos da pasta depois do desenho) */
+  function discVivo(slug,area){
+    if(slug===AREA_SLUG)return {setor:SETOR,arquitetura:ARQ};
+    if(!area.arquitetura)area.arquitetura={macros:[],validada:'',alterada:''};
+    if(!area.setor)area.setor=[];
+    return area;
+  }
+  /* redesenha as telas do Ativar e do Diagnóstico depois de uma mudança no projeto aberto */
+  function discRefletir(slug){if(slug===AREA_SLUG){desenharSetor();desenharSelSetor();desenharArq();desenharDores();summarize()}}
+  function discCampo(valor,rotulo,dica,aoDigitar,aoSair){
+    var i=ce('input','disc-in');i.type='text';i.value=valor||'';i.setAttribute('aria-label',rotulo);i.placeholder=dica||'';
+    i.addEventListener('input',function(){aoDigitar(i.value)});
+    if(aoSair)i.addEventListener('change',function(){aoSair(i)});
+    return i;
+  }
+  function discX(rotulo,fn){var b=ce('button','dor-del');b.type='button';b.setAttribute('aria-label',rotulo);b.title=rotulo;b.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-x"/></svg>';b.addEventListener('click',fn);return b}
+  /* projetos com trabalho preso a um processo: excluir o processo apagaria esse trabalho */
+  function discPresos(ids,estados){
+    return estados.filter(function(e){var x=e.st&&e.st.x||{};return ['escopo','tobe','impl','mon'].some(function(k){return ids.some(function(id){return x[k]&&x[k][id]})})}).map(function(e){return nomeProj(e.p)});
+  }
+  function discPintar(corpo,slug,estados,area){
+    var foco=document.activeElement&&document.activeElement.getAttribute('data-ent-nota');
+    corpo.textContent='';
+    var vivo=discVivo(slug,area),macros=vivo.arquitetura.macros||[],gente=vivo.setor||[];
+    var procs={};macros.forEach(function(m){(m.procs||[]).forEach(function(q){procs[q.id]=q.nome})});
+    var lev=estados.filter(function(e){return e.p.tipo!=='direcionado'}).sort(function(a,b){return String(b.p.criado).localeCompare(String(a.p.criado))})[0];
+    function titulo(t,dica){corpo.appendChild(ce('h2','ent-tit',t));if(dica)corpo.appendChild(ce('p','ent-regra',dica))}
+    /* mudança na estrutura: grava, redesenha e põe o foco no que acabou de entrar */
+    function mudou(focar){DISC_FOCO=focar||'';discGravar(slug,area);discRefletir(slug);discDesenhar()}
+    function arqAlterada(){var a=discVivo(slug,area).arquitetura;a.alterada=new Date().toISOString()}
+    function achaM(id){return (discVivo(slug,area).arquitetura.macros||[]).filter(function(m){return m.id===id})[0]}
+    function acaoLev(){
+      return lev?entBotao('Abrir o projeto de levantamento','',function(){abrirProjeto(lev.p.id)})
+        :entBotao('Criar levantamento da área','',function(){ABRIR_NOVO({tipo:'ciclo',area:DISC_AREA,nome:'',dor:''},function(id){
+          var x=ENT.filter(function(x){return x.destino==='area'&&!entProj(x)&&slugArea(x.area)===slug})[0];
+          if(x)x.proj=id;return entGravar()})});
+    }
+
+    /* 1. Pessoas */
+    titulo('1. Pessoas','Quem faz o trabalho da área. Edite direto nos campos.');
+    var b1=ce('div','emp-bloco'),lp=ce('div','disc-pessoas');
+    gente.forEach(function(v){
+      var l=ce('div','disc-linha'),achar=function(){return (discVivo(slug,area).setor||[]).filter(function(x){return x.id===v.id})[0]};
+      var campo=function(k,rot){var i=discCampo(v[k],rot,rot,function(t){var x=achar();if(x){x[k]=t;discGravar(slug,area)}},function(){discRefletir(slug)});return i};
+      var n=campo('nome','Nome');n.setAttribute('data-foco',v.id);
+      l.appendChild(n);l.appendChild(campo('funcao','Função'));
+      l.appendChild(discX('Excluir '+(v.nome||'a pessoa'),function(){
+        if((v.nome||v.funcao)&&!confirm('Excluir "'+(v.nome||'sem nome')+'" da área? O Canvas dessa pessoa também sai.'))return;
+        var s=discVivo(slug,area).setor,x=achar();if(x)s.splice(s.indexOf(x),1);
+        if(slug===AREA_SLUG){PESSOAS.forEach(function(p){if(p.sid===v.id)delete p.sid});desenharPessoas()}
+        mudou();
+      }));
+      lp.appendChild(l);
+    });
+    b1.appendChild(lp);
+    var r1=ce('div','disc-nova');
+    r1.appendChild(entBotao('+ Pessoa','',function(){var id=novoId('s');discVivo(slug,area).setor.push({id:id,nome:'',funcao:''});mudou(id)}));
+    r1.appendChild(acaoLev());b1.appendChild(r1);corpo.appendChild(b1);
+
+    /* dores: as anotadas na área (entradas) e as dos projetos */
+    var linhas=[],vistas={};
+    ENT.filter(function(x){return (x.destino==='dor'||x.destino==='processo')&&slugArea(x.area)===slug}).forEach(function(x){
+      vistas[discNorm(x.texto)]=1;
+      linhas.push({texto:x.texto,imp:x.imp,esf:x.esf,risco:x.risco,urgente:x.urgente,criado:x.criado,proc:x.proc,ent:x,proj:entProj(x),origem:x.quem||'Entrada'});
+    });
+    estados.forEach(function(e){
+      var dores=((e.st&&e.st.x&&e.st.x.dores)||[]).filter(function(d){return (d.dor||'').trim()});
+      if(e.p.tipo==='direcionado'){
+        var t=e.p.dor||nomeProj(e.p);
+        if(vistas[discNorm(t)]||linhas.some(function(l){return l.proj===e.p}))return;
+        var d0=dores[0]||{};vistas[discNorm(t)]=1;
+        linhas.push({texto:t,imp:d0.imp,esf:d0.esf,risco:d0.risco,proc:d0.proc,urgente:!!e.p.urgente,proj:e.p,origem:'Projeto'});
+        return;
+      }
+      dores.forEach(function(d){
+        if(vistas[discNorm(d.dor)])return;vistas[discNorm(d.dor)]=1;
+        var ja=PROJ.lista.filter(function(p){return slugArea(p.area)===slug&&p.dor&&discNorm(p.dor)===discNorm(d.dor)})[0];
+        linhas.push({texto:d.dor,imp:d.imp,esf:d.esf,risco:d.risco,proc:d.proc,proj:ja,doProjeto:e.p,origem:nomeProj(e.p)});
+      });
+    });
+    linhas.sort(entCompara);
+
+    function novaDor(texto,proc){
+      var id=novoId('e');
+      ENT.push({id:id,texto:texto,area:DISC_AREA,quem:'Discovery',urgente:false,prio:false,risco:'',imp:'',esf:'',destino:'dor',proj:'',proc:proc,criado:new Date().toISOString()});
+      entMudou();
+    }
+    function formDor(proc,dica){
+      var f=ce('form','disc-nova'),i=ce('input','disc-in');i.type='text';i.setAttribute('aria-label',dica);i.placeholder=dica;
+      var ok=ce('button','btn btn--pequeno','Adicionar dor');ok.type='submit';f.appendChild(i);f.appendChild(ok);
+      f.addEventListener('submit',function(ev){ev.preventDefault();var t=i.value.trim();if(!t){i.focus();return}novaDor(t,proc)});
+      return f;
+    }
+    function linhaDor(l){
+      var x=l.ent,d=ce('div','disc-dor'),t=ce('div','disc-dor-txt');
+      if(x)t.appendChild(discCampo(x.texto,'Dor','',function(v){if(v.trim()){x.texto=v.trim();entGravar()}},function(i){if(!i.value.trim())i.value=x.texto;entMudou()}));
+      else t.appendChild(ce('b',null,l.texto));
+      t.appendChild(ce('small',null,(l.urgente?'Urgente · ':'')+l.origem+(l.proj?' · Projeto: '+nomeProj(l.proj):'')));
+      d.appendChild(t);
+      var notas=ce('div','disc-notas');
+      [['imp',ENT_IMP,'Impacto'],['esf',ENT_ESF,'Esforço'],['risco',DOPC.risco,'Risco']].forEach(function(k){
+        var w=ce('label');w.appendChild(ce('span',null,k[2]));
+        w.appendChild(x?entNota(x,k[0],k[1],k[2],k[0]==='risco'?DOPC.risco:null):ce('b',null,l[k[0]]||'—'));notas.appendChild(w);
+      });
+      if(x&&Object.keys(procs).length){
+        var w=ce('label');w.appendChild(ce('span',null,'Processo'));
+        var sp=ce('select','sel-mini disc-proc');sp.setAttribute('aria-label','Processo de '+x.texto);
+        var o0=ce('option',null,'—');o0.value='';sp.appendChild(o0);
+        Object.keys(procs).forEach(function(id){var o=ce('option',null,procs[id]||'(sem nome)');o.value=id;sp.appendChild(o)});
+        sp.value=procs[x.proc]!==undefined?x.proc:'';sp.addEventListener('change',function(){x.proc=sp.value;entMudou()});w.appendChild(sp);notas.appendChild(w);
+      }
+      d.appendChild(notas);
+      var ac=ce('div','ent-acoes');
+      if(l.proj)ac.appendChild(entBotao('Abrir projeto','',function(){abrirProjeto(l.proj.id)}));
+      else ac.appendChild(entBotao('Criar projeto','btn--primary',function(){
+        ABRIR_NOVO({tipo:'direcionado',area:DISC_AREA,nome:l.texto,dor:l.texto,urgente:l.urgente},function(id){
+          if(!x)return Promise.resolve();x.destino='processo';x.proj=id;return entGravar()});
+      }));
+      if(l.doProjeto&&!l.proj)ac.appendChild(entBotao('Editar no projeto','',function(){abrirProjeto(l.doProjeto.id)}));
+      if(x)ac.appendChild(discX('Excluir a dor '+x.texto,function(){
+        if(!confirm('Excluir a dor "'+x.texto+'"?'+(l.proj?' O projeto continua.':'')))return;
+        ENT.splice(ENT.indexOf(x),1);entMudou();
+      }));
+      d.appendChild(ac);return d;
+    }
+
+    /* 2. Processos e dores */
+    titulo('2. Processos e dores','Na entrevista, ajuste o que a área faz (processo) e anote embaixo o que dá errado ou toma tempo (dor).');
+    macros.forEach(function(m){
+      var b=ce('div','emp-bloco disc-macro'),cab=ce('div','disc-linha disc-mcab');
+      var nm=discCampo(m.nome,'Nome do macroprocesso','Nome do macroprocesso',function(t){var x=achaM(m.id);if(x){x.nome=t;arqAlterada();discGravar(slug,area)}},function(){discRefletir(slug)});
+      nm.setAttribute('data-foco',m.id);cab.appendChild(nm);
+      cab.appendChild(discX('Excluir o macroprocesso '+(m.nome||'sem nome'),function(){
+        var x=achaM(m.id);if(!x)return;
+        var presos=discPresos(x.procs.map(function(p){return p.id}),estados);
+        if(presos.length){alert('Este macroprocesso tem mapeamento no projeto "'+presos[0]+'". Exclua pelo projeto para não perder o trabalho.');return}
+        if(slug===AREA_SLUG){excluirMacro(x);discDesenhar();return}
+        if(x.procs.length&&!confirm('Excluir o macroprocesso "'+(x.nome||'sem nome')+'" e os processos dele?'))return;
+        var l=discVivo(slug,area).arquitetura.macros;l.splice(l.indexOf(x),1);arqAlterada();mudou();
+      }));
+      b.appendChild(cab);
+      (m.procs||[]).forEach(function(q){
+        var bloco=ce('div','disc-procb'),l=ce('div','disc-linha');
+        var achaP=function(){var x=achaM(m.id);return x&&x.procs.filter(function(p){return p.id===q.id})[0]};
+        var n=discCampo(q.nome,'Nome do processo','Nome do processo (comece por um verbo)',function(t){var p=achaP();if(p){p.nome=t;arqAlterada();discGravar(slug,area)}},function(){discRefletir(slug);discDesenhar()});
+        n.setAttribute('data-foco',q.id);l.appendChild(n);
+        var f=formDor(q.id,'O que dá errado ou toma tempo aqui?');f.hidden=true;
+        l.appendChild(entBotao('+ Dor','',function(){f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus()}));
+        l.appendChild(discX('Excluir o processo '+(q.nome||'sem nome'),function(){
+          var x=achaM(m.id),p=achaP();if(!p)return;
+          var presos=discPresos([p.id],estados);
+          if(presos.length){alert('Este processo tem mapeamento no projeto "'+presos[0]+'". Exclua pelo projeto para não perder o trabalho.');return}
+          if(slug===AREA_SLUG){excluirProc(x,p);discDesenhar();return}
+          if(p.nome&&!confirm('Excluir o processo "'+p.nome+'"? As dores dele ficam sem processo.'))return;
+          x.procs.splice(x.procs.indexOf(p),1);arqAlterada();mudou();
+        }));
+        bloco.appendChild(l);
+        linhas.filter(function(d){return d.proc===q.id}).forEach(function(d){bloco.appendChild(linhaDor(d))});
+        bloco.appendChild(f);b.appendChild(bloco);
+      });
+      var r=ce('div','disc-nova');
+      r.appendChild(entBotao('+ Processo','',function(){var x=achaM(m.id);if(!x)return;var id=novoId('p');x.procs.push({id:id,nome:''});arqAlterada();mudou(id)}));
+      b.appendChild(r);corpo.appendChild(b);
+    });
+    var r2=ce('div','disc-nova');
+    r2.appendChild(entBotao('+ Macroprocesso','',function(){var id=novoId('m');discVivo(slug,area).arquitetura.macros.push({id:id,nome:'',tipo:'ciclo',procs:[]});arqAlterada();mudou(id)}));
+    corpo.appendChild(r2);
+
+    var soltas=ce('div','emp-bloco disc-macro');
+    soltas.appendChild(ce('h3','disc-semproc','Dores sem processo'));
+    var sem=linhas.filter(function(d){return procs[d.proc]===undefined});
+    sem.forEach(function(d){soltas.appendChild(linhaDor(d))});
+    soltas.appendChild(formDor('','Nova dor que ainda não sei de qual processo é'));
+    corpo.appendChild(soltas);
+
+    titulo('3. Matriz','Entram as dores com impacto e esforço.');
+    var mz=ce('div','ent-matriz');desenharQuadrantes(mz,linhas);corpo.appendChild(mz);
+    var alvo=DISC_FOCO?corpo.querySelector('[data-foco="'+DISC_FOCO+'"]'):foco?corpo.querySelector('[data-ent-nota="'+foco+'"]'):null;
+    DISC_FOCO='';if(alvo)alvo.focus();
+  }
+  document.querySelector('[data-disc-area]').addEventListener('change',function(){DISC_AREA=this.value;discDesenhar()});
+  window.addEventListener('hashchange',function(){if(location.hash==='#/discovery')discDesenhar()});
+  if(location.hash==='#/discovery')discDesenhar();
 
   /* ===== Notas: bloco de notas em Markdown (.aes/notes/*.md), igual ao do AES Factory ===== */
   var renderMarkdown;

@@ -117,9 +117,9 @@ O app registra e acompanha o projeto. A automação em si (a skill de conciliaç
 
 - [x] Criar a página Entradas (dados em `.aes/entradas.json`).
 - [x] Priorizar, pela matriz Impacto × Esforço, as entradas marcadas na Triagem (urgente vem primeiro).
-- [ ] Criar a página Discovery, reaproveitando as telas de arquitetura, dores e matriz.
-- [ ] Guardar as dores na área e converter os projetos de ciclo existentes, com cópia de segurança antes.
-- [ ] Simplificar Projetos, com o botão "Criar projeto" a partir da dor.
+- [x] Criar a página Discovery: uma visão por área, com pessoas, arquitetura, dores e matriz. Pessoas, processos e dores são editados na própria página, com cada dor dentro do seu processo.
+- [x] Dores novas ficam ligadas à área (registradas como entradas). As dores dos projetos de ciclo continuam neles e o Discovery apenas as lê: não houve conversão, porque as etapas seguintes dependem delas.
+- [ ] Simplificar Projetos (o botão "Criar projeto" a partir da dor já está no Discovery).
 - [ ] Acrescentar o tipo Adoção. Até lá, a entrada de adoção cria um projeto Direcionado.
 - [ ] Calcular os indicadores e refazer o exemplo, corrigindo Impacto e Esforço.
 
