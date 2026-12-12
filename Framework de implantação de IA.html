@@ -182,21 +182,194 @@ button.case-box:hover{background:var(--color-hover)}
 .sr-hl-dica{font-size:11px;color:var(--color-text-muted);margin:6px 0 0}
 @media (max-width:900px){.sr-rel{grid-template-columns:1fr}.sr-visao{grid-template-columns:1fr}}
 .proj-box{text-decoration:none;color:inherit;width:auto}
-.pj-area{margin:var(--space-5) 0 var(--space-3);font-size:var(--text-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-muted)}
-.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--space-3)}
-.pj{display:flex;flex-direction:column;gap:8px;padding:14px 16px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-lg)}
-.pj.is-atual{border-color:var(--color-text);box-shadow:0 0 0 1px var(--color-text)}
+.pj-area{display:flex;align-items:center;gap:10px;margin:var(--space-6) 0 var(--space-3);font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted)}
+.pj-area span{min-width:20px;padding:0 6px;border-radius:999px;background:var(--color-active);text-align:center;letter-spacing:0;line-height:20px}
+.pj-area::after{content:"";flex:1;height:1px;background:var(--color-border)}
+.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--space-4)}
+.pj{display:flex;flex-direction:column;gap:var(--space-3);padding:20px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .15s,transform .15s,border-color .15s}
+.pj:hover{border-color:var(--color-text-muted);box-shadow:0 10px 24px rgba(0,0,0,.09);transform:translateY(-2px)}
+.pj.is-atual{border-color:var(--color-text);box-shadow:0 0 0 1px var(--color-text),0 10px 24px rgba(0,0,0,.08)}
 .pj__chips{display:flex;flex-wrap:wrap;gap:6px}
-.pj__chip{font-size:10px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--color-hover);color:var(--color-text-muted)}
+.pj__chip{font-size:11px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--color-active);color:var(--color-text-muted)}
 .pj__chip.urg{background:var(--bad);color:#fff}
 .pj__chip.dir{background:#fff3bf;color:#5c4400}
 .pj__chip.atual{background:var(--color-text);color:var(--color-bg)}
-.pj__nome{margin:0;font-size:16px;font-weight:600;line-height:1.3}
+.pj__nome{margin:0;font-size:18px;font-weight:600;line-height:1.3}
 .pj__nome.sem{color:var(--color-text-muted);font-weight:500}
+.pj__etapa{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:12px;color:var(--color-text-muted)}
+.pj__etapa b{color:var(--color-text);font-weight:600}
+.pj__barra{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.pj__barra i{height:5px;border-radius:99px;background:var(--color-active)}
+.pj__barra i.on{background:var(--ok)}
 .pj__meta{font-size:12px;color:var(--color-text-muted);line-height:1.5}
-.pj__acao{margin-top:auto;padding-top:4px}
+.pj__acao{margin-top:auto;padding-top:var(--space-3);border-top:1px solid var(--color-border)}
+@media (prefers-reduced-motion:reduce){.pj{transition:none}.pj:hover{transform:none}}
 .pj-vazio{color:var(--color-text-muted);font-size:var(--text-sm)}
 .pj-dlg{width:min(560px,94vw)}
+/* ===== Organograma (modal de cadastro) ===== */
+.matriz-dlg.org-dlg{width:min(1240px,96vw);max-height:94vh;overflow:hidden}
+.matriz-dlg.org-dlg[open]{display:flex;flex-direction:column}
+.org-corpo{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:16px 20px;overflow:auto;flex:1}
+.org-tab-wrap{max-width:none}
+.org-corpo .emp-guia{margin:0;max-width:1100px}
+.org-tab td:first-child{width:56px;text-align:center}
+.org-tab td:nth-child(2){width:24%}
+.org-tab input[type=number]{width:96px}
+.org-corpo .org-prev{max-height:42vh}
+.org-prev{overflow:auto;border:1px solid var(--color-border);border-radius:var(--radius-md);background:#fff;padding:16px;text-align:center}
+.org-prev svg{display:inline-block;max-width:100%;height:auto}
+.org-prev svg text{font-family:inherit}
+.org-corpo h3{margin:0 0 8px;font-size:var(--text-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-muted)}
+.org-tab{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+.org-tab th{text-align:left;font-weight:600;font-size:12px;color:var(--color-text-muted);padding:4px 4px 6px;border-bottom:1px solid var(--color-border)}
+.org-tab td{padding:4px;vertical-align:middle}
+.org-tab input,.org-tab select{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text)}
+.org-tab td:last-child{width:32px}
+.org-add{margin-top:10px}
+.org-vazio{color:var(--color-text-muted);font-size:var(--text-sm);margin:8px 0}
+.org-arvore,.org-arvore ul{list-style:none;margin:0;padding:0}
+.org-arvore ul{margin-left:14px;padding-left:12px;border-left:1px solid var(--color-border)}
+.org-arvore li{margin:6px 0}
+.org-no{display:inline-flex;flex-direction:column;padding:6px 10px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);font-size:var(--text-sm)}
+.org-no b{font-weight:600}
+.org-no span{color:var(--color-text-muted);font-size:12px}
+.org-no em{font-style:normal;font-size:11px;color:var(--color-text-muted)}
+.org-no.org-esc{background:#b2f2bb;border-color:#2f9e44;color:#1e1e1e}
+.org-no.org-esc span,.org-no.org-esc em{color:#2b5d34}
+.org-tab small{font-weight:400}
+.org-pe{display:flex;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--color-border);font-size:var(--text-sm);color:var(--color-text-muted)}
+.org-pe .esp{flex:1}
+.pa-bloco{display:flex;flex-direction:column;gap:14px;font-size:var(--text-sm)}
+.pa-passo{border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);padding:12px 14px}
+.pa-passo > b{display:block;font-size:14px;margin-bottom:4px}
+.pa-passo > p{margin:0 0 8px;color:var(--color-text-muted)}
+.pa-perg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pa-perg li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 8px;counter-increment:pa}
+.pa-perg{counter-reset:pa}
+.pa-perg li::before{content:counter(pa);grid-row:span 2;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--color-active);font-size:11px;font-weight:700}
+.pa-perg li span{color:var(--color-text-muted);font-size:12px}
+.pa-grupo{margin:10px 0 6px;font-size:var(--text-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-muted)}
+.pa-atual{color:var(--color-text-muted)}
+.matriz-dlg.prim-dlg{width:min(760px,94vw);max-height:92vh;overflow:hidden}
+.matriz-dlg.prim-dlg[open]{display:flex;flex-direction:column}
+.prim-corpo{padding:16px 20px;overflow:auto;flex:1}
+.prim-pe{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--color-border)}
+.emp-bloco{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);margin-top:var(--space-4)}
+.emp-bloco h2{font-size:16px;margin:0 0 var(--space-2)}
+.emp-topo{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);margin-bottom:var(--space-2)}
+.emp-topo h2{margin:0}
+.emp-acoes{display:flex;align-items:center;gap:var(--space-2)}
+.emp-ex{display:flex;flex-direction:column;gap:var(--space-4);margin:0}
+.emp-ex dt{font-size:var(--text-sm);font-weight:600}
+.emp-ex dd{margin:2px 0 0}
+.emp-ex-org{text-align:center;padding:12px;background:#fff;color:#1e1e1e;border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.emp-ex-topo{display:flex;flex-direction:column;gap:4px;max-width:400px;margin:0 auto;padding:12px;border-radius:var(--radius-md);background:#1c54b8;color:#fff}
+.emp-ex-topo span{font-size:var(--text-xs)}
+.emp-ex-seta{padding:6px 0;color:#555}
+.emp-ex-org ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.emp-ex-org li{display:flex;flex-direction:column;padding:8px;border:1px solid #e2e2e0;border-radius:var(--radius-md)}
+.emp-ex-org li b{padding:8px;border-radius:var(--radius-md);background:#147ebc;color:#fff;font-size:var(--text-sm)}
+.emp-ex-org li span{padding:8px 0;border-bottom:1px solid #e2e2e0;font-size:var(--text-xs);font-weight:600}
+.emp-ex-org li small{padding-top:8px;font-size:var(--text-xs);color:#555}
+@media (max-width:700px){.emp-ex-org ul{grid-template-columns:1fr}}
+.emp-ex-tab{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+.emp-ex-tab td{border-top:1px solid var(--color-border)}
+.emp-dlg-corpo h3{font-size:var(--text-sm);margin:var(--space-4) 0 var(--space-2)}
+.emp-ex-lista{margin:0;padding-left:20px;font-size:var(--text-sm)}
+.emp-ex-dica{font-size:var(--text-xs);color:var(--color-text-muted)}
+.emp-ex .emp-ex-valor{margin-top:4px;padding:6px 10px;font-size:var(--text-sm);white-space:pre-line;border:1px dashed var(--color-border);border-radius:var(--radius-md);background:var(--color-bg)}
+.emp-ver{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin:0}
+.emp-ver dt{font-size:12px;font-weight:600;color:var(--color-text-muted)}
+.emp-ver dd{margin:2px 0 0;font-size:var(--text-sm);white-space:pre-wrap;overflow-wrap:anywhere}
+.emp-ver dd.na{color:var(--color-text-muted)}
+.emp-ver .emp-larga{grid-column:1/-1}
+.matriz-dlg.emp-dlg{width:min(760px,94vw);max-height:92vh;overflow:hidden}
+.matriz-dlg.emp-dlg[open]{display:flex;flex-direction:column}
+.emp-dlg-corpo{padding:16px 20px;overflow:auto;flex:1}
+.matriz-dlg.emp-dlg--larga{width:min(1040px,96vw)}
+.emp-dlg th{text-align:left;font-size:12px;color:var(--color-text-muted);padding:4px}
+.emp-dlg td{padding:4px}
+.emp-dlg .emp-x{width:32px}
+.emp-bloco h3{font-size:var(--text-sm);margin:var(--space-4) 0 var(--space-2)}
+.emp-bloco .org-prev:empty{display:none}
+.emp-guia{margin:0 0 var(--space-4);padding:10px 14px;border-left:3px solid var(--color-focus);background:var(--color-bg);border-radius:var(--radius-md);font-size:var(--text-sm)}
+.emp-guia p{margin:0 0 6px}
+.emp-guia summary{cursor:pointer;font-weight:600}
+.emp-guia details[open] summary{margin-bottom:6px}
+.emp-guia ol,.emp-guia ul{margin:0 0 6px;padding-left:20px}
+.emp-dica{margin:0 0 var(--space-2);font-size:var(--text-xs);color:var(--color-text-muted)}
+.emp-campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2) var(--space-4)}
+.emp-campos label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--color-text-muted)}
+.emp-campos .emp-larga{grid-column:1/-1}
+.emp-bloco input:not([type=checkbox]),.emp-bloco textarea,.emp-dlg input,.emp-dlg textarea{width:100%;font:inherit;font-size:var(--text-sm);font-weight:400;padding:6px 8px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text)}
+.emp-bloco textarea,.emp-dlg textarea{resize:vertical;min-height:62px}
+.emp-bloco th{text-align:left;font-size:12px;color:var(--color-text-muted);padding:4px}
+.emp-bloco td{padding:4px}
+.emp-bloco .emp-x{width:32px}
+[data-emp-obj-ver] .vit-card{background:var(--color-bg)}
+[data-obj-gerais-cards]{align-items:start}
+.obj-aviso{grid-column:1/-1}
+.obj-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-2)}
+.obj-ajuda{flex:none;width:24px;height:24px;border:1px solid var(--color-border);border-radius:50%;font-weight:600;font-size:var(--text-sm)}
+.obj-ajuda[aria-expanded="true"]{background:var(--color-text);color:var(--color-bg)}
+.obj-mais{border-top:1px solid var(--color-border);padding-top:var(--space-2)}
+.obj-mais[hidden]{display:none}
+.obj-mais p+p{margin-top:var(--space-2)}
+.matriz-dlg.emp-dlg.vit{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+.vit-sub{margin:2px 0 0;font-size:var(--text-sm);color:var(--color-text-muted)}
+.vit-corpo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.vit-loja{overflow:auto;padding:16px 24px}
+.vit-loja h3,.vit-plano h3{font-size:var(--text-sm);margin:0 0 var(--space-2)}
+.vit-dores,.vit-areas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--space-4)}
+.vit-chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface);color:var(--color-text);font:inherit;font-size:var(--text-sm);cursor:pointer}
+.vit-chip:hover{border-color:var(--color-focus)}
+.vit-chip[aria-pressed="true"]{background:var(--color-focus);border-color:var(--color-focus);color:#fff}
+.vit-chip b{font-weight:600}
+.vit-chip small{opacity:.7}
+.vit-areas .vit-chip{border-radius:var(--radius-md)}
+.vit-ico{font-size:18px}
+.emp-guia.vit-skill p{margin:0}
+.vit-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:var(--space-2)}
+.vit-barra h3{margin:0}
+.vit-barra span{font-size:var(--text-xs);color:var(--color-text-muted)}
+.emp-dlg .vit-barra input{width:min(300px,100%);margin-left:auto}
+.vit-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.vit-card{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface)}
+.vit-card[hidden]{display:none}
+.vit-card.is-on{border-color:var(--color-focus);box-shadow:0 0 0 1px var(--color-focus)}
+.vit-card__topo{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--color-text-muted)}
+.vit-tipo{padding:1px 8px;border:1px solid var(--color-border);border-radius:999px;white-space:nowrap}
+.vit-card h4{margin:0;font-size:15px;line-height:1.3}
+.vit-card p{margin:0;font-size:var(--text-sm);color:var(--color-text-muted)}
+.vit-card .vit-ganho{font-weight:600;color:var(--color-text)}
+.vit-ver{margin-top:auto;align-self:stretch;justify-content:center}
+.vit-ver+.vit-add{margin-top:0}
+.det-frase{margin:0;font-size:16px}
+.det-ganhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.det-ganhos li{padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);font-size:var(--text-sm)}
+.det-ganhos b{display:block;margin-bottom:2px}
+.det-ganhos.det-cuidados{grid-template-columns:repeat(2,minmax(0,1fr))}
+.emp-campos.det-campos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.det-valor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 6px;text-align:center}
+.det-valor div{padding:12px;border:1px solid #2f9e44;border-radius:var(--radius-md);background:#ebfbee;color:#1e1e1e}
+.det-valor span{display:block;font-size:var(--text-xs)}
+.det-valor b{font-size:24px}
+@media (max-width:700px){.det-ganhos,.det-ganhos.det-cuidados,.emp-campos.det-campos,.det-valor{grid-template-columns:1fr}}
+.vit-add{margin-top:auto;align-self:stretch;justify-content:center}
+.vit-add[aria-pressed="true"]{background:var(--color-focus);border-color:var(--color-focus);color:#fff}
+.vit-fonte{margin:var(--space-4) 0 0;font-size:var(--text-xs);color:var(--color-text-muted)}
+.vit-plano{overflow:auto;padding:16px;border-left:1px solid var(--color-border);background:var(--color-surface)}
+.vit-plano h3 em{margin-left:6px;font-style:normal;color:var(--color-focus)}
+.vit-plano textarea{min-height:52px}
+@media (max-width:800px){.vit-corpo{display:block;overflow:auto}.vit-loja,.vit-plano{overflow:visible}.vit-plano{border-left:0;border-top:1px solid var(--color-border)}}
+.emp-obj-linha{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+[data-page="projetos"] .emp-bloco{margin-bottom:var(--space-6)}
+.emp-ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2)}
+.emp-ind label{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px;color:var(--color-text-muted)}
+.emp-bloco .emp-ind input{font-size:28px;font-weight:600;text-align:center}
+@media (max-width:700px){.emp-campos,.emp-ver{grid-template-columns:1fr}.emp-ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.passos-botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--space-2)}
+.passos-botoes .passos-btn{margin-top:0}
 .pj-form{display:flex;flex-direction:column;gap:14px;padding:16px 20px 20px}
 .pj-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
 .pj-form label small{font-weight:400;color:var(--color-text-muted)}
@@ -379,8 +552,14 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .ta-prog{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--color-hover);color:var(--color-text-muted)}
 .ta-prog.ok{background:var(--ok);color:#fff}
 /* Arquitetura de processos (Ativar) */
+.arq-modelos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
 .arq-card .ini-tit .btn{text-transform:none;letter-spacing:0;font-weight:500;color:var(--color-text)}
 .arq-dica{display:block;margin:-4px 0 10px}
+.arq-acoes{display:flex;flex-wrap:wrap;gap:8px}
+.arq-corpo{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column}
+.arq-corpo > .arq-card{flex:none;width:100%;max-width:1800px;margin:auto}
+.arq-corpo .ini-tit{justify-content:flex-end!important}
+.arq-corpo .ini-tit > span:first-child,.arq-corpo [data-arq-cheia]{display:none}
 .arq-mapa{display:flex;flex-direction:column;gap:6px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:10px}
 .arq-ciclo{display:flex;gap:3px;overflow-x:auto}
 .arq-macro,.arq-faixa{display:flex;flex-direction:column;gap:6px;background:var(--color-hover);min-width:0}
@@ -1158,8 +1337,9 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
 
     <nav class="nav">
       <ul>
+        <li><a class="nav__item" href="#/empresa" data-link><svg class="icon" width="18" height="18"><use href="#i-cv-empresa"/></svg><span class="lbl">Empresa</span></a></li>
+        <li><a class="nav__item" href="#/objetivos" data-link><svg class="icon" width="18" height="18"><use href="#i-cv-objetivo"/></svg><span class="lbl">Objetivos</span></a></li>
         <li><a class="nav__item" href="#/projetos" data-link><svg class="icon" width="18" height="18"><use href="#i-org"/></svg><span class="lbl">Projetos</span></a></li>
-        <li><a class="nav__item" href="#/" data-link><svg class="icon" width="18" height="18"><use href="#i-home"/></svg><span class="lbl">Visão geral</span></a></li>
         <li><a class="nav__item" href="#/report" data-link><svg class="icon" width="18" height="18"><use href="#i-matriz"/></svg><span class="lbl">Status report</span></a></li>
       </ul>
       <div class="nav__label">Etapas</div>
@@ -1170,6 +1350,9 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <li><a class="nav__item" href="#/redesenho" data-link data-cnt="3"><span class="step-num">4</span><span class="lbl">Redesenho</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
         <li><a class="nav__item" href="#/implementacao" data-link data-cnt="4"><span class="step-num">5</span><span class="lbl">Implementação</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
         <li><a class="nav__item" href="#/monitoramento" data-link data-cnt="5"><span class="step-num">6</span><span class="lbl">Monitoramento</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+      </ul>
+      <ul style="margin-top:var(--space-4)">
+        <li><a class="nav__item" href="#/" data-link><svg class="icon" width="18" height="18"><use href="#i-home"/></svg><span class="lbl">Metodologia</span></a></li>
       </ul>
     </nav>
 
@@ -1186,14 +1369,14 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   <main class="content" id="view">
     <div class="topbar">
       <button class="icon-btn" id="btn-menu" type="button" aria-label="Abrir menu"><svg class="icon" width="16" height="16"><use href="#i-panel"/></svg></button>
-      <span id="topbar-title">Visão geral</span>
+      <span id="topbar-title">Metodologia</span>
     </div>
 
-    <section class="page" data-page="" data-title="Visão geral">
+    <section class="page" data-page="" data-title="Metodologia">
       <div class="page__head">
         <div>
           <div class="page__eyebrow">Verificação com o exemplo</div>
-          <h1 class="page__title">Framework de implantação de IA</h1>
+          <h1 class="page__title">Metodologia</h1>
           <p class="page__subtitle">Distribuidora Alfa, empresa fictícia de 12 pessoas. Clique em qualquer texto para editar e no selo para mudar o status.</p>
         </div>
         <div class="actions">
@@ -1257,27 +1440,21 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     <section class="page stage" data-page="ativar" data-title="Ativar" hidden>
       <div class="page__head">
         <div><div class="page__eyebrow">Etapa 1 de 6</div><h1 class="page__title">Ativar</h1><p class="page__subtitle goal">Definir onde começar, quem lidera e como o trabalho será acompanhado.</p></div>
-        <div class="actions"><a class="btn" href="#/"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Visão geral</a><a class="btn" href="#/diagnostico">Próxima etapa<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
+        <div class="actions"><a class="btn" href="#/"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Metodologia</a><a class="btn" href="#/diagnostico">Próxima etapa<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
       <div class="card info-larga"><h3>Informações</h3>
         <dl class="cv-tres">
           <div class="cv"><dt class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-empresa"/></svg><span>Empresa</span></dt>
-            <dd class="cv__valor">Distribuidora Alfa, 12 pessoas</dd></div>
+            <dd class="cv__valor" data-empresa>Distribuidora Alfa, 12 pessoas</dd></div>
           <div class="cv"><dt class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-org"/></svg><span>Organograma</span></dt>
-            <dd class="cv__valor dd-acao"><span class="ed na" data-organograma-status>Não informado</span><button type="button" class="btn btn--pequeno" data-organograma title="Abrir o organograma no Excalidraw"><svg class="icon" width="14" height="14"><use href="#i-org"/></svg>Desenhar organograma</button></dd></div>
+            <dd class="cv__valor dd-acao"><span class="ed na" data-organograma-status>Não informado</span><button type="button" class="btn btn--pequeno" data-organograma title="Registrar a hierarquia da empresa"><svg class="icon" width="14" height="14"><use href="#i-org"/></svg>Registrar organograma</button></dd></div>
           <div class="cv"><dt class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-objetivo"/></svg><span>Área escolhida</span></dt>
             <dd class="cv__valor na" data-liga="area">Não informada</dd></div>
         </dl>
-        <div class="cv-dois cv-setor">
-          <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-objetivo"/></svg><span>Metas do setor</span></div>
-            <div class="cv__corpo"><span class="cv__dica">Desdobre o objetivo da empresa em metas do setor e de cada pessoa (OKR: objetivo + resultados-chave). O diagrama é da área e vale para todos os projetos dela.</span>
-              <div><button type="button" class="btn btn--pequeno dor-add" data-metas title="Abrir as metas do setor no Excalidraw"><svg class="icon" width="14" height="14"><use href="#i-org"/></svg>Abrir metas no Excalidraw</button></div>
-            </div></div>
-          <div class="cv"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-decisao"/></svg><span>Termo de abertura do projeto</span></div>
+        <div class="cv cv--larga cv-setor"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-decisao"/></svg><span>Termo de abertura do projeto</span></div>
             <div class="cv__corpo"><span class="cv__dica">Consolida nome, responsável, objetivo, justificativa, cronograma, equipe, premissas e riscos do projeto antes de começar.</span>
               <div class="ta-acao"><button type="button" class="btn btn--pequeno dor-add" data-termo title="Abrir o termo de abertura para preencher"><svg class="icon" width="14" height="14"><use href="#i-cv-decisao"/></svg>Preencher termo</button><span class="ta-prog" data-termo-prog></span></div>
             </div></div>
-        </div>
       </div>
       <div class="card info-larga pessoas-card"><h3>Pessoas do setor</h3>
         <div class="cv cv--larga cv-setor"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-pessoas"/></svg><span>Quem faz o quê</span></div>
@@ -1285,6 +1462,12 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
             <table class="pessoas"><thead><tr><th>Nome</th><th>Função</th><th class="pc-col">Canvas</th><th class="dor-acao"><span class="sr">Ações</span></th></tr></thead><tbody data-setor></tbody></table>
             <button type="button" class="btn btn--pequeno dor-add" data-setor-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar pessoa do setor</button>
           </div></div>
+      </div>
+      <div class="card info-larga pessoas-card"><h3>Metas do setor</h3>
+          <div class="cv cv--larga cv-setor"><div class="cv__rot"><svg class="icon" width="22" height="22"><use href="#i-cv-objetivo"/></svg><span>Objetivos e resultados-chave</span></div>
+            <div class="cv__corpo"><span class="cv__dica">Desdobre o objetivo da empresa em metas do setor e de cada pessoa (OKR: objetivo + resultados-chave). O diagrama é da área e vale para todos os projetos dela.</span>
+              <div><button type="button" class="btn btn--pequeno dor-add" data-metas title="Abrir as metas do setor no Excalidraw"><svg class="icon" width="14" height="14"><use href="#i-org"/></svg>Abrir metas no Excalidraw</button></div>
+            </div></div>
       </div>
       <div class="cols">
         <div class="col">
@@ -1520,7 +1703,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     <section class="page stage" data-page="monitoramento" data-title="Monitoramento" hidden>
       <div class="page__head">
         <div><div class="page__eyebrow">Etapa 6 de 6</div><h1 class="page__title">Monitoramento</h1><p class="page__subtitle goal">Acompanhar os KPIs, aprender com as correções e decidir o que fazer a seguir.</p></div>
-        <div class="actions"><a class="btn" href="#/implementacao"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/">Visão geral<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
+        <div class="actions"><a class="btn" href="#/implementacao"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Anterior</a><a class="btn" href="#/">Metodologia<svg class="icon" width="14" height="14"><use href="#i-chev-r"/></svg></a></div>
       </div>
       <div class="card info-larga esc-card" data-cv-card="mon" data-ini-alvo="mon"><h3>Canvas do monitoramento</h3>
         <div class="esc-topo"><span class="dec__rot">Processo</span><select class="dec__sel" data-esc-dor aria-label="Processo em monitoramento"></select><span class="cv__dica">Painel de KPIs mês a mês, rotina de revisão, correções, manutenção e a decisão. Os KPIs vêm do TO-BE. Clique nos textos para editar.</span><span class="cv__dica" data-esc-dica hidden></span></div>
@@ -1567,7 +1750,251 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <div><div class="page__eyebrow">Carteira</div><h1 class="page__title">Projetos</h1><p class="page__subtitle">Cada projeto passa pelas 6 etapas e tem suas iniciativas (as dores levantadas). Escolha um para trabalhar ou cadastre um novo.</p></div>
         <div class="actions"><a class="btn" href="#/notas" title="Bloco de notas em Markdown, salvo em .aes/notes"><svg class="icon" width="14" height="14"><use href="#i-notas"/></svg>Notas</a><button class="btn btn--primary" type="button" data-proj-novo><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Novo projeto</button></div>
       </div>
+      <div class="emp-bloco"><h2>Indicadores gerais do projeto</h2>
+        <div class="emp-ind">
+          <label><input type="number" min="0" data-emp="ind_areas" placeholder="00">Áreas mapeadas</label>
+          <label><input type="number" min="0" data-emp="ind_processos" placeholder="00">Processos identificados</label>
+          <label><input type="number" min="0" data-emp="ind_automatizados" placeholder="00">Processos automatizados</label>
+          <label><input type="number" min="0" data-emp="ind_oportunidades" placeholder="00">Oportunidades identificadas</label>
+        </div>
+      </div>
       <div data-proj-lista></div>
+    </section>
+    <section class="page" data-page="empresa" data-title="Empresa" hidden>
+      <div class="page__head">
+        <div><div class="page__eyebrow">Visão geral da empresa</div><h1 class="page__title">Empresa</h1><p class="page__subtitle">Quem é a empresa, como se organiza e com o que trabalha. Vale para todos os projetos.</p></div>
+      </div>
+      <div class="emp-bloco"><div class="emp-topo"><h2>1. Identificação da empresa</h2><span class="emp-acoes"><button type="button" class="btn btn--pequeno" data-emp-editar="emp-dlg" aria-controls="emp-dlg">Editar</button><button type="button" class="icon-btn esc-ajuda" data-emp-editar="emp-ex-dlg" aria-controls="emp-ex-dlg" aria-label="Ver exemplo de preenchimento" title="Ver exemplo de preenchimento"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></button></span></div>
+        <dl class="emp-ver" data-emp-ver></dl>
+      </div>
+      <dialog class="matriz-dlg emp-dlg" id="emp-ex-dlg" aria-labelledby="emp-ex-titulo">
+        <div class="matriz-topo">
+          <h2 id="emp-ex-titulo">Exemplo de preenchimento</h2>
+          <button type="button" class="icon-btn" data-emp-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="emp-dlg-corpo">
+          <div class="emp-guia"><p>Empresa <b>fictícia</b>, só para mostrar o que escrever em cada campo. Nada daqui é salvo nos seus dados.</p></div>
+          <dl class="emp-ex">
+            <div><dt>Nome da empresa</dt><dd class="emp-ex-dica">Como a empresa é conhecida no dia a dia.</dd><dd class="emp-ex-valor">Distribuidora Alfa</dd></div>
+            <div><dt>Segmento de atuação</dt><dd class="emp-ex-dica">O ramo e para quem vende. Evite só “comércio”.</dd><dd class="emp-ex-valor">Distribuição de produtos de limpeza para mercados, escolas e condomínios</dd></div>
+            <div><dt>Produtos e serviços</dt><dd class="emp-ex-dica">O que a empresa vende ou entrega, em poucas linhas.</dd><dd class="emp-ex-valor">Venda no atacado de detergentes, desinfetantes, papéis e descartáveis. Entrega própria na região.</dd></div>
+            <div><dt>Número de colaboradores</dt><dd class="emp-ex-dica">Só o número, contando os sócios que trabalham nela.</dd><dd class="emp-ex-valor">12</dd></div>
+            <div><dt>Unidades / filiais</dt><dd class="emp-ex-dica">Quantos endereços existem e o que funciona em cada um.</dd><dd class="emp-ex-valor">1 sede (escritório e depósito) em Campinas, sem filiais</dd></div>
+            <div><dt>Missão</dt><dd class="emp-ex-dica">Por que a empresa existe. Se não houver uma escrita, resuma em uma frase com o diretor.</dd><dd class="emp-ex-valor">Abastecer pequenos negócios da região com produtos de limpeza, com entrega no prazo e preço justo.</dd></div>
+            <div><dt>Objetivos estratégicos</dt><dd class="emp-ex-dica">Onde o negócio quer chegar, de preferência com número e prazo. O que a automação vai melhorar fica no item 5.</dd><dd class="emp-ex-valor">1. Aumentar o faturamento em 20% até dezembro de 2027.
+2. Entregar 95% dos pedidos em até 2 dias.
+3. Abrir atendimento em uma cidade vizinha.</dd></div>
+          </dl>
+        </div>
+        <div class="org-pe"><span>Não sabe um campo? Deixe em branco e confirme depois.</span><span class="esp"></span><button type="button" class="btn btn--primary" data-emp-fechar>Entendi</button></div>
+      </dialog>
+      <dialog class="matriz-dlg emp-dlg" id="emp-ex2-dlg" aria-labelledby="emp-ex2-titulo">
+        <div class="matriz-topo">
+          <h2 id="emp-ex2-titulo">Exemplo: organograma</h2>
+          <button type="button" class="icon-btn" data-emp-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="emp-dlg-corpo">
+          <div class="emp-guia"><p>Empresa <b>fictícia</b> (Distribuidora Alfa, 12 pessoas). Primeiro veja a estrutura, depois o que cadastrar em <b>Editar organograma</b>. Nada daqui é salvo nos seus dados.</p></div>
+          <h3>Organograma: diretorias independentes</h3>
+          <div class="emp-ex-org"><div class="emp-ex-topo"><b>PRESIDÊNCIA</b><span>Presidente · Carlos Souza</span></div><div class="emp-ex-seta" aria-hidden="true">↓</div><ul><li><b>Diretoria de RH</b><span>Diretor de RH</span><small>Recrutamento · Departamento Pessoal · Treinamento</small></li><li><b>Diretoria Comercial</b><span>Diretor Comercial</span><small>Vendas · Marketing · Atendimento</small></li><li><b>Diretoria Financeira</b><span>Diretor Financeiro</span><small>Contas a pagar · Contas a receber · Contabilidade</small></li><li><b>Diretoria Operacional</b><span>Diretor Operacional</span><small>Produção · Logística · Qualidade</small></li></ul></div>
+          <h3>O que cadastrar</h3>
+          <table class="emp-ex-tab"><thead><tr><th>Unidade organizacional</th><th>Cargo</th><th>Responsável</th><th>Responde a</th><th>Colaboradores</th></tr></thead><tbody><tr><td>Presidência</td><td>Presidente</td><td>Carlos Souza</td><td>—</td><td>1</td></tr><tr><td>Diretoria de RH</td><td>Diretor de RH</td><td>—</td><td>Presidência</td><td>2</td></tr><tr><td>Diretoria Comercial</td><td>Diretor Comercial</td><td>—</td><td>Presidência</td><td>4</td></tr><tr><td>Diretoria Financeira</td><td>Diretor Financeiro</td><td>—</td><td>Presidência</td><td>2</td></tr><tr><td>Diretoria Operacional</td><td>Diretor Operacional</td><td>—</td><td>Presidência</td><td>3</td></tr></tbody></table>
+          <p class="emp-ex-dica">No cadastro do app, “Unidade organizacional” é a coluna <b>Diretoria / gerência</b> e “Responsável” é a coluna <b>Gestor</b>, que é opcional. As atividades de cada diretoria vão no item 3.</p>
+          <h3>Não confunda três informações</h3>
+          <ul class="emp-ex-lista"><li><b>Departamento:</b> o setor e o que ele faz, como Financeiro, Comercial, RH e Operações.</li><li><b>Cargo:</b> a função na hierarquia, como Presidente, Diretor, Gerente e Analista.</li><li><b>Responsável:</b> o nome da pessoa, como Carlos Souza.</li></ul>
+        </div>
+        <div class="org-pe"><span>Os demais funcionários entram depois, na etapa do RH.</span><span class="esp"></span><button type="button" class="btn btn--primary" data-emp-fechar>Entendi</button></div>
+      </dialog>
+      <dialog class="matriz-dlg emp-dlg" id="emp-ex3-dlg" aria-labelledby="emp-ex3-titulo">
+        <div class="matriz-topo">
+          <h2 id="emp-ex3-titulo">Exemplo: áreas e departamentos</h2>
+          <button type="button" class="icon-btn" data-emp-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="emp-dlg-corpo">
+          <div class="emp-guia"><p>Empresa <b>fictícia</b> (Distribuidora Alfa, 12 pessoas). Uma linha por setor, com o que ele faz, sem hierarquia. Nada daqui é salvo nos seus dados.</p></div>
+          <dl class="emp-ex">
+            <div><dt>Financeiro</dt><dd class="emp-ex-dica">Verbo + o que é tratado. Evite só “finanças”.</dd><dd class="emp-ex-valor">Pagar fornecedores, cobrar clientes, conciliar o extrato bancário e fechar o mês</dd></div>
+            <div><dt>Comercial</dt><dd class="emp-ex-dica">Atividades que se repetem na rotina.</dd><dd class="emp-ex-valor">Visitar clientes, fazer orçamentos, registrar pedidos e acompanhar o pós-venda</dd></div>
+            <div><dt>Operações</dt><dd class="emp-ex-dica">Onde o produto ou serviço é executado.</dd><dd class="emp-ex-valor">Receber mercadorias, conferir a qualidade e separar pedidos</dd></div>
+            <div><dt>Logística</dt><dd class="emp-ex-dica">Do estoque até o cliente.</dd><dd class="emp-ex-valor">Controlar o estoque, montar as rotas, entregar os pedidos e confirmar o recebimento</dd></div>
+            <div><dt>Compras</dt><dd class="emp-ex-dica">Da necessidade até a chegada do que foi comprado.</dd><dd class="emp-ex-valor">Cotar com fornecedores, emitir pedidos de compra e acompanhar os prazos de entrega</dd></div>
+            <div><dt>RH</dt><dd class="emp-ex-dica">Vale listar mesmo que seja uma pessoa só ou um serviço de fora.</dd><dd class="emp-ex-valor">Admitir, controlar ponto e férias e enviar a folha ao contador</dd></div>
+            <div><dt>TI</dt><dd class="emp-ex-dica">Se for terceirizado, escreva isso.</dd><dd class="emp-ex-valor">Manter computadores, internet e sistema de gestão (empresa terceirizada)</dd></div>
+          </dl>
+        </div>
+        <div class="org-pe"><span>Liste primeiro os setores que entram no mapeamento.</span><span class="esp"></span><button type="button" class="btn btn--primary" data-emp-fechar>Entendi</button></div>
+      </dialog>
+      <dialog class="matriz-dlg emp-dlg" id="emp-ex4-dlg" aria-labelledby="emp-ex4-titulo">
+        <div class="matriz-topo">
+          <h2 id="emp-ex4-titulo">Exemplo: sistemas e tecnologias</h2>
+          <button type="button" class="icon-btn" data-emp-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="emp-dlg-corpo">
+          <div class="emp-guia"><p>Empresa <b>fictícia</b> (Distribuidora Alfa, 12 pessoas). Escreva o nome da ferramenta e para que ela é usada. Nada daqui é salvo nos seus dados.</p></div>
+          <dl class="emp-ex">
+            <div><dt>ERP principal</dt><dd class="emp-ex-dica">Sistema de gestão que concentra vendas, estoque ou financeiro.</dd><dd class="emp-ex-valor">Bling: pedidos, estoque e notas fiscais</dd></div>
+            <div><dt>CRM</dt><dd class="emp-ex-dica">Onde ficam os clientes e as negociações. Se não houver, escreva “Não usa”.</dd><dd class="emp-ex-valor">Não usa. Os contatos ficam numa planilha e no celular dos vendedores</dd></div>
+            <div><dt>Sistemas financeiros</dt><dd class="emp-ex-dica">Bancos, cobrança e contabilidade.</dd><dd class="emp-ex-valor">Internet banking do Itaú, boletos pelo ERP e sistema do contador</dd></div>
+            <div><dt>Planilhas e controles manuais</dt><dd class="emp-ex-dica">Os controles paralelos. Costumam mostrar onde há retrabalho.</dd><dd class="emp-ex-valor">Planilha de conciliação bancária, caderno de entregas e planilha de comissões</dd></div>
+            <div><dt>Bancos de dados</dt><dd class="emp-ex-dica">Onde os dados ficam guardados. Se não souber, pergunte à TI.</dd><dd class="emp-ex-valor">Banco do próprio ERP (na nuvem) e arquivos no Google Drive</dd></div>
+            <div><dt>Ferramentas de comunicação</dt><dd class="emp-ex-dica">Por onde a equipe e os clientes conversam.</dd><dd class="emp-ex-valor">WhatsApp Business, e-mail e telefone</dd></div>
+            <div><dt>APIs e integrações existentes</dt><dd class="emp-ex-dica">O que já troca dados sozinho e o que é copiado à mão.</dd><dd class="emp-ex-valor">O ERP emite boletos direto no banco. O extrato é baixado e digitado na planilha à mão.</dd></div>
+          </dl>
+        </div>
+        <div class="org-pe"><span>Não sabe um campo? Deixe em branco e confirme depois.</span><span class="esp"></span><button type="button" class="btn btn--primary" data-emp-fechar>Entendi</button></div>
+      </dialog>
+      <dialog class="matriz-dlg emp-dlg" id="emp-dlg" aria-labelledby="emp-dlg-titulo">
+        <div class="matriz-topo">
+          <h2 id="emp-dlg-titulo">Identificação da empresa</h2>
+          <button type="button" class="icon-btn" data-emp-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="emp-dlg-corpo">
+        <div class="emp-campos">
+          <label>Nome da empresa<input data-emp="nome" placeholder=""></label>
+          <label>Segmento de atuação<input data-emp="segmento" placeholder=""></label>
+          <label class="emp-larga">Produtos e serviços<textarea data-emp="produtos" placeholder=""></textarea></label>
+          <label>Número de colaboradores<input data-emp="colaboradores" placeholder=""></label>
+          <label>Unidades / filiais<input data-emp="unidades" placeholder=""></label>
+          <label class="emp-larga">Missão<textarea data-emp="missao" placeholder=""></textarea></label>
+          <label class="emp-larga">Objetivos estratégicos<textarea data-emp="estrategicos" placeholder=""></textarea></label>
+        </div>
+        </div>
+        <div class="org-pe"><span>Salvo automaticamente.</span><span class="esp"></span><button type="button" class="btn btn--primary" data-emp-fechar>Concluir</button></div>
+      </dialog>
+      <div class="emp-bloco"><div class="emp-topo"><h2>2. Estrutura organizacional (organograma)</h2><button type="button" class="icon-btn esc-ajuda" data-emp-editar="emp-ex2-dlg" aria-controls="emp-ex2-dlg" aria-label="Ver exemplo de preenchimento" title="Ver exemplo de preenchimento"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></button></div>
+        <div class="emp-guia">
+          <p>Mostra a <b>hierarquia</b>: os níveis de gestão, os cargos, os gestores e quem responde a quem. O que cada setor faz fica no item 3.</p>
+          <details><summary>Como preencher, com exemplo</summary>
+            <ol><li>Clique em <b>Editar organograma</b> e cadastre o topo (ex.: Diretoria).</li>
+              <li>Adicione as gerências e, em <b>Responde a</b>, escolha a Diretoria.</li>
+              <li>Informe o cargo e o gestor de cada uma.</li></ol>
+            <ul class="emp-arv"><li>Diretoria<ul><li>Gerência Financeira</li><li>Gerência Comercial</li><li>Gerência Operacional</li></ul></li></ul>
+          </details>
+        </div>
+        <h3>Organograma da empresa</h3>
+        <button type="button" class="btn btn--pequeno" data-emp-org><svg class="icon" width="14" height="14"><use href="#i-org"/></svg>Editar organograma</button>
+        <div class="org-prev" data-emp-arvore></div>
+        </div>
+      <div class="emp-bloco"><div class="emp-topo"><h2>3. Áreas e departamentos</h2><span class="emp-acoes"><button type="button" class="btn btn--pequeno" data-emp-editar="emp-areas-dlg" aria-controls="emp-areas-dlg">Editar</button><button type="button" class="icon-btn esc-ajuda" data-emp-editar="emp-ex3-dlg" aria-controls="emp-ex3-dlg" aria-label="Ver exemplo de preenchimento" title="Ver exemplo de preenchimento"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></button></span></div>
+        <div class="emp-guia">
+          <p>Mostra <b>quais setores existem e o que cada um faz</b>, sem hierarquia. Liste os que serão envolvidos no mapeamento BPMN.</p>
+          <details><summary>Como preencher, com exemplo</summary>
+            <p>Uma linha por setor, com as principais atividades dele:</p>
+            <ul><li><b>Financeiro:</b> pagamentos e recebimentos</li><li><b>Comercial:</b> vendas e clientes</li><li><b>RH:</b> gestão de pessoas</li><li><b>Compras:</b> aquisições</li><li><b>Operações:</b> execução dos serviços</li><li><b>TI:</b> sistemas e infraestrutura</li></ul>
+          </details>
+        </div>
+        <div class="org-prev" data-emp-mapa></div>
+      </div>
+      <dialog class="matriz-dlg emp-dlg emp-dlg--larga" id="emp-areas-dlg" aria-labelledby="emp-areas-titulo">
+        <div class="matriz-topo">
+          <h2 id="emp-areas-titulo">Áreas e departamentos</h2>
+          <button type="button" class="icon-btn" data-emp-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="emp-dlg-corpo">
+        <div class="emp-guia">
+          <p>Mostra <b>quais setores existem e o que cada um faz</b>, sem hierarquia. Liste os que serão envolvidos no mapeamento BPMN.</p>
+          <details><summary>Como preencher, com exemplo</summary>
+            <p>Uma linha por setor, com as principais atividades dele:</p>
+            <ul><li><b>Financeiro:</b> pagamentos e recebimentos</li><li><b>Comercial:</b> vendas e clientes</li><li><b>RH:</b> gestão de pessoas</li><li><b>Compras:</b> aquisições</li><li><b>Operações:</b> execução dos serviços</li><li><b>TI:</b> sistemas e infraestrutura</li></ul>
+          </details>
+        </div>
+        <table><thead><tr><th>Área</th><th>Principais atividades</th><th class="emp-x"><span class="sr">Ações</span></th></tr></thead><tbody data-emp-areas></tbody></table>
+        <button type="button" class="btn btn--pequeno" data-emp-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar área</button>
+        </div>
+        <div class="org-pe"><span>Salvo automaticamente.</span><span class="esp"></span><button type="button" class="btn btn--primary" data-emp-fechar>Concluir</button></div>
+      </dialog>
+      <div class="emp-bloco"><div class="emp-topo"><h2>4. Sistemas e tecnologias utilizados</h2><button type="button" class="icon-btn esc-ajuda" data-emp-editar="emp-ex4-dlg" aria-controls="emp-ex4-dlg" aria-label="Ver exemplo de preenchimento" title="Ver exemplo de preenchimento"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></button></div>
+        <div class="emp-campos">
+          <label>ERP principal<input data-emp="erp" placeholder=""></label>
+          <label>CRM<input data-emp="crm" placeholder=""></label>
+          <label>Sistemas financeiros<input data-emp="financeiros" placeholder=""></label>
+          <label>Planilhas e controles manuais<input data-emp="planilhas" placeholder=""></label>
+          <label>Bancos de dados<input data-emp="bancos" placeholder=""></label>
+          <label>Ferramentas de comunicação<input data-emp="comunicacao" placeholder=""></label>
+          <label class="emp-larga">APIs e integrações existentes<textarea data-emp="apis" placeholder=""></textarea></label>
+        </div>
+      </div>
+    </section>
+    <section class="page" data-page="objetivos" data-title="Objetivos" hidden>
+      <div class="page__head">
+        <div><div class="page__eyebrow">Visão geral da empresa</div><h1 class="page__title">Objetivos</h1><p class="page__subtitle">O que a empresa busca com os projetos de Inteligência Artificial. Vale para todos os projetos.</p></div>
+      </div>
+      <div class="emp-bloco" data-obj-gerais><div class="emp-topo"><h2>Objetivos gerais de um projeto de IA</h2></div>
+        <p class="emp-dica">Os seis resultados que um projeto de IA pode buscar. Escolha 2 ou 3 para começar, anote como é hoje e compare depois.</p>
+        <div class="vit-cards" data-obj-gerais-cards></div>
+      </div>
+      <div class="emp-bloco"><div class="emp-topo"><h2>Objetivos da empresa para Projetos de Inteligência Artificial</h2><span class="emp-acoes"><button type="button" class="btn btn--pequeno" data-emp-editar="emp-obj-dlg" aria-controls="emp-obj-dlg">Editar</button><button type="button" class="icon-btn esc-ajuda" data-emp-editar="emp-ex5-dlg" aria-controls="emp-ex5-dlg" aria-label="Ver exemplo de preenchimento" title="Ver exemplo de preenchimento"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></button></span></div>
+        <div data-emp-obj-ver></div>
+      </div>
+      <dialog class="matriz-dlg emp-dlg" id="emp-ex5-dlg" aria-labelledby="emp-ex5-titulo">
+        <div class="matriz-topo">
+          <h2 id="emp-ex5-titulo">Exemplo: objetivos da empresa</h2>
+          <button type="button" class="icon-btn" data-emp-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="emp-dlg-corpo">
+          <div class="emp-guia"><p>Empresa <b>fictícia</b> (Distribuidora Alfa, 12 pessoas). Um objetivo da empresa para cada tema. Você <b>não precisa escolher todos</b>: comece por 2 ou 3, os que mais incomodam hoje. Nada daqui é salvo nos seus dados.</p></div>
+          <dl class="emp-ex">
+            <div><dt>Automação de processos</dt><dd class="emp-ex-dica">Reduzir atividades manuais e repetitivas por meio de IA e automações.</dd><dd class="emp-ex-valor">Lançar automaticamente no sistema os pedidos que chegam pelo WhatsApp, até junho de 2027.</dd></div>
+            <div><dt>Gestão de dados</dt><dd class="emp-ex-dica">Organizar, integrar e utilizar dados para gerar informações estratégicas.</dd><dd class="emp-ex-valor">Reunir em uma única base os cadastros de clientes e produtos hoje espalhados em planilhas.</dd></div>
+            <div><dt>Produtividade</dt><dd class="emp-ex-dica">Reduzir tempo de execução e aumentar a capacidade de entrega.</dd><dd class="emp-ex-valor">Reduzir o fechamento do mês de 6 dias para 2.</dd></div>
+            <div><dt>Inteligência artificial</dt><dd class="emp-ex-dica">Desenvolver agentes, assistentes e soluções com IA generativa.</dd><dd class="emp-ex-valor">Criar um assistente que responda as dúvidas frequentes dos clientes sobre preço, prazo e entrega.</dd></div>
+            <div><dt>Tomada de decisão</dt><dd class="emp-ex-dica">Criar indicadores e análises para apoiar decisões gerenciais.</dd><dd class="emp-ex-valor">Ter um painel semanal de vendas, estoque e fluxo de caixa para a direção.</dd></div>
+            <div><dt>Governança de IA</dt><dd class="emp-ex-dica">Garantir segurança, qualidade, padronização e uso responsável da IA.</dd><dd class="emp-ex-valor">Definir regras de uso de IA e de proteção de dados, com revisão humana nas respostas enviadas a clientes.</dd></div>
+          </dl>
+          <h3>Como escrever</h3>
+          <ul class="emp-ex-lista"><li>Comece com um verbo (reduzir, integrar, criar) e diga onde.</li><li>Se souber, inclua número e prazo.</li><li><b>Evite</b> “usar IA na empresa”: é o meio, não o resultado.</li></ul>
+        </div>
+        <div class="org-pe"><span>Os números podem ser confirmados no Diagnóstico.</span><span class="esp"></span><button type="button" class="btn btn--primary" data-emp-fechar>Entendi</button></div>
+      </dialog>
+      <dialog class="matriz-dlg emp-dlg emp-dlg--larga" id="emp-det-dlg" aria-labelledby="emp-det-titulo">
+        <div class="matriz-topo">
+          <h2 id="emp-det-titulo" data-det-titulo></h2>
+          <button type="button" class="icon-btn" data-emp-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="emp-dlg-corpo">
+          <p class="det-frase" data-det-frase></p>
+          <h3>Como funciona</h3>
+          <div class="org-prev" data-det-desenho></div>
+          <h3>O que a empresa ganha</h3>
+          <ul class="det-ganhos" data-det-ganhos></ul>
+          <h3>Quanto vale: preencha com o cliente</h3>
+          <div class="emp-campos det-campos" data-det-campos></div>
+          <div class="det-valor" aria-live="polite"><div><span data-det-rotulo="qtd"></span><b data-det-out="qtd"></b></div><div><span data-det-rotulo="mes"></span><b data-det-out="mes"></b></div><div><span data-det-rotulo="ano"></span><b data-det-out="ano"></b></div></div>
+          <p class="emp-ex-dica" data-det-dica></p>
+          <div data-det-extra>
+            <h3>O que precisamos do cliente para começar</h3>
+            <ul class="det-ganhos" data-det-precisa></ul>
+            <h3>Cuidados</h3>
+            <ul class="det-ganhos det-cuidados" data-det-cuidados></ul>
+          </div>
+        </div>
+        <div class="org-pe"><span>A conta não é salva.</span><span class="esp"></span><button type="button" class="btn btn--primary" data-emp-fechar>Voltar</button></div>
+      </dialog>
+      <dialog class="matriz-dlg emp-dlg vit" id="emp-obj-dlg" aria-labelledby="emp-obj-titulo">
+        <div class="matriz-topo">
+          <div><h2 id="emp-obj-titulo">Objetivos da empresa para Projetos de Inteligência Artificial</h2><p class="vit-sub">Escolha o que mais incomoda hoje e veja o que dá para automatizar.</p></div>
+          <button type="button" class="icon-btn" data-emp-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="vit-corpo">
+          <div class="vit-loja">
+            <h3>1. Qual é a sua dor?</h3>
+            <div class="vit-dores" data-vit-dores></div>
+            <h3>2. Em qual área?</h3>
+            <div class="vit-areas" data-vit-areas></div>
+            <div class="emp-guia vit-skill"><p><b>Novidade: IA com Skills.</b> Uma skill é um “manual de trabalho” que o assistente de IA segue: o passo a passo, os modelos e as regras da sua empresa. Você ensina uma vez e a tarefa sai sempre do mesmo jeito, com uma pessoa revisando.</p></div>
+            <div class="vit-barra"><h3>3. Projetos possíveis</h3><span data-vit-total aria-live="polite"></span><input type="search" data-vit-busca placeholder="Buscar: boleto, contrato, estoque..." aria-label="Buscar projeto"></div>
+            <div class="vit-cards" data-vit-cards></div>
+            <p class="vit-fonte">Catálogo inspirado no e-book “50 processos automatizados com RPA”, da iProcess. Os itens de IA para Finanças foram extraídos de títulos de vídeos do canal de Nicolas Boucher. Os de IA com Skills, IA generativa e “Toda a empresa” foram acrescentados.</p>
+          </div>
+          <aside class="vit-plano" aria-label="Plano escolhido">
+            <h3>Seu plano <em data-vit-qtd></em></h3>
+            <p class="emp-dica">Ajuste o texto com a área, o número e o prazo. Comece por 2 ou 3.</p>
+            <div data-emp-obj-linhas></div>
+            <button type="button" class="btn btn--pequeno" data-emp-obj-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Escrever um objetivo</button>
+          </aside>
+        </div>
+        <div class="org-pe"><span>Salvo automaticamente.</span><span class="esp"></span><button type="button" class="btn btn--primary" data-emp-fechar>Concluir</button></div>
+      </dialog>
     </section>
     <section class="page" data-page="notas" data-title="Notas" hidden>
       <div class="page__head">
@@ -1641,6 +2068,42 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       <p class="pj-msg" data-pj-msg role="alert"></p>
       <div class="pj-botoes"><button type="button" class="btn pj-excluir" data-pj-excluir hidden>Excluir projeto</button><button type="button" class="btn" data-pj-cancelar>Cancelar</button><button type="submit" class="btn btn--primary" data-pj-ok>Criar e abrir</button></div>
     </form>
+  </dialog>
+  <dialog class="matriz-dlg prim-dlg" id="prim-dlg" aria-labelledby="prim-titulo">
+    <div class="matriz-topo">
+      <div><h2 id="prim-titulo">Primeiro contato: conversa com o diretor</h2><p class="matriz-sub">Uma conversa só, antes de criar o projeto. Embaixo de cada pergunta está onde registrar a resposta.</p></div>
+      <button type="button" class="icon-btn" data-prim-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="prim-corpo" data-prim-corpo></div>
+    <div class="prim-pe"><button type="button" class="btn" data-prim-copiar title="Copia as perguntas para levar à conversa">Copiar perguntas</button><button type="button" class="btn" data-prim-fechar>Fechar</button><button type="button" class="btn btn--primary" data-prim-novo><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Novo projeto</button></div>
+  </dialog>
+  <dialog class="matriz-dlg org-dlg" id="org-dlg" aria-labelledby="org-titulo">
+    <div class="matriz-topo">
+      <div><h2 id="org-titulo">Organograma da empresa</h2><p class="matriz-sub">Registre a hierarquia da empresa, começando pela direção. A caixa com o nome da área do projeto aparece em verde. Vale para todos os projetos.</p></div>
+      <button type="button" class="icon-btn" data-org-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="org-corpo">
+      <div class="emp-guia">
+        <p>Mostra a <b>hierarquia</b>: os níveis de gestão, os cargos, os gestores e quem responde a quem. O que cada setor faz fica no item 3 da página Empresa.</p>
+        <details><summary>Como preencher, com exemplo</summary>
+          <ol><li>Cadastre o topo (ex.: Diretoria, cargo Diretor).</li>
+            <li>Adicione as gerências e, em <b>Responde a</b>, escolha a Diretoria. O nível é calculado sozinho.</li>
+            <li>Informe o cargo e o gestor de cada uma.</li></ol>
+          <ul><li>Diretoria<ul><li>Gerência Financeira</li><li>Gerência Comercial</li><li>Gerência Operacional</li></ul></li></ul>
+        </details>
+      </div>
+      <div>
+        <h3>Prévia</h3>
+        <div class="org-prev" data-org-arvore></div>
+      </div>
+      <div class="org-tab-wrap">
+        <h3>Hierarquia</h3>
+        <table class="org-tab"><thead><tr><th>Nível</th><th>Diretoria / gerência</th><th>Cargo</th><th>Gestor <small>(opcional)</small></th><th>Colaboradores</th><th>Responde a</th><th></th></tr></thead><tbody data-org-linhas></tbody></table>
+        <p class="org-vazio" data-org-vazio>Nada cadastrado ainda. Comece pelo topo (ex.: Diretoria) e depois cadastre quem responde a ele.</p>
+        <button type="button" class="btn org-add" data-org-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar cargo</button>
+      </div>
+    </div>
+    <div class="org-pe"><span data-org-resumo></span><span class="esp"></span><span data-org-salvo>Salvo automaticamente.</span><button type="button" class="btn" data-org-excal title="Gera o desenho a partir do cadastro">Ver no Excalidraw</button><button type="button" class="btn btn--primary" data-org-ok>Concluir</button></div>
   </dialog>
   <dialog class="matriz-dlg dor-dlg" id="dor-dlg" aria-labelledby="dor-titulo">
     <div class="matriz-topo">
@@ -1820,12 +2283,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     </div>
     <div class="painel-uso__corpo" id="painel-corpo"></div>
     <div class="painel-uso__rodape">
-      <span class="painel-uso__texto">Clique no selo para mudar o status.</span>
+      <span class="painel-uso__texto" data-painel-rodape>Clique no selo para mudar o status.</span>
       <button type="button" class="btn btn--primary" data-fechar-passos>Fechar</button>
     </div>
   </aside>
 </div>
 
+<script src="catalogo.js"></script>
 <script>
 (function(){
   var app=document.getElementById('app');
@@ -1895,7 +2359,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     document.getElementById('topbar-title').textContent=page.getAttribute('data-title');
     view.scrollTop=0;
     app.classList.remove('is-open');
-    atual=panels.indexOf(page);
+    atual=panels.indexOf(page);naProj=page===PAG_PROJ;naEmp=page===PAG_EMP;naSr=page===PAG_SR;
     desenharPainel();
   }
 
@@ -1919,26 +2383,166 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     return b;
   });
 
+  /* Tela Projetos: o painel mostra "Antes do Ativar" (conversa com o diretor e criação do projeto) */
+  var PAG_PROJ=document.querySelector('[data-page="projetos"]'),naProj=false,blocoProj=document.createElement('div');
+  blocoProj.className='pa-bloco';
+  /* Perguntas do primeiro contato (conversa com o diretor): [grupo, [[pergunta, onde registrar], ...]] */
+  var PRIMEIRO_CONTATO=[
+    ['Para criar o projeto',[
+      ['Em que área vamos começar?','Novo projeto › Área'],
+      ['Já existe um problema urgente definido, ou vamos levantar as dores da área?','Novo projeto › Tipo: Direcionado (urgente) ou Ciclo da área'],
+      ['Que resultado você espera, com número e prazo?','Ex.: entregar o material final em 3 dias · Termo de abertura › Objetivo'],
+      ['Por que essa área, e por que agora?','Termo de abertura › Justificativa'],
+      ['Quem patrocina o projeto e aprova as decisões?','Termo de abertura › Responsável (patrocinador)'],
+      ['Quem responde pela área no dia a dia?','A dona da área: reunião no passo 2 do Ativar e validação da arquitetura'],
+      ['Quem do RH pode me passar informações do organograma da empresa ou setor?','Ativar › passo 3 (RH)']]]
+  ];
+  function htmlPrimeiroContato(){
+    var esc=function(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+    return PRIMEIRO_CONTATO.map(function(g){
+      return '<div class="pa-grupo">'+esc(g[0])+'</div><ol class="pa-perg">'+g[1].map(function(q){return '<li><b>'+esc(q[0])+'</b><span>'+esc(q[1])+'</span></li>'}).join('')+'</ol>';
+    }).join('');
+  }
+  function textoPrimeiroContato(){
+    var n=0;
+    return 'Primeiro contato: conversa com o diretor\n'+PRIMEIRO_CONTATO.map(function(g){
+      return '\n'+g[0]+'\n'+g[1].map(function(q){n++;return n+'. '+q[0]+'\n   (registrar em: '+q[1]+')'}).join('\n');
+    }).join('\n')+'\n';
+  }
+  blocoProj.innerHTML=
+    '<div class="pa-passo"><b>1. Conversa com o diretor</b><p>Uma conversa só, antes de criar o projeto. As perguntas estão no botão <b>Primeiro contato</b>.</p></div>'+
+    '<div class="pa-passo"><b>2. Criar o projeto</b><p>Clique em <b>Novo projeto</b> e informe o tipo, a área e, se já tiver, o nome.</p><p class="pa-atual" data-pa-atual></p></div>'+
+    '<div class="pa-passo"><b>3. Preencher o Termo de abertura</b><p>Com as respostas do diretor: objetivo (resultado com número e prazo), justificativa e responsável (patrocinador). Fica em Ativar › Informações › Termo de abertura.</p><p class="pa-atual" data-pa-termo></p></div>'+
+    '<div class="pa-passo"><b>4. Abrir o Ativar</b><p>No cartão do projeto, clique em <b>Continuar</b>. O Ativar começa pelas Informações: empresa, organograma e área escolhida.</p></div>';
+  function atualizarBlocoProj(){
+    if(typeof projAtual!=='function'||!blocoProj)return;
+    var p=projAtual(),el=blocoProj.querySelector('[data-pa-atual]');
+    if(el)el.textContent=p?'Projeto aberto: '+nomeProj(p)+(p.area?' ('+p.area+')':'')+'.':'';
+    var et=blocoProj.querySelector('[data-pa-termo]');
+    if(et&&typeof TERMO==='object'&&TERMO){
+      var falta=[['objetivo',TERMO.objetivo],['justificativa',TERMO.justificativa],['responsável (patrocinador)',TERMO.resp]].filter(function(x){return !(x[1]&&String(x[1]).trim())}).map(function(x){return x[0]});
+      et.textContent=falta.length?'Falta no termo deste projeto: '+falta.join(', ')+'.':'Termo deste projeto com objetivo, justificativa e patrocinador.';
+    }
+  }
+  var projBtn=document.createElement('button');
+  projBtn.type='button';projBtn.className='btn btn--pequeno passos-btn';projBtn.setAttribute('aria-controls','painel-uso');
+  projBtn.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-steps"/></svg>Passos do framework';
+  projBtn.addEventListener('click',function(){uso.aberto=!uso.aberto;salvarUso();desenharPainel()});
+  var primBtn=document.createElement('button');
+  primBtn.type='button';primBtn.className='btn btn--pequeno passos-btn';primBtn.setAttribute('aria-controls','prim-dlg');
+  primBtn.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-cv-pergunta"/></svg>Primeiro contato';
+  /* Página Empresa: o painel mostra o que preencher em cada uma das cinco seções */
+  var PAG_EMP=document.querySelector('[data-page="empresa"]'),naEmp=false,blocoEmp=document.createElement('div');
+  blocoEmp.className='pa-bloco';
+  blocoEmp.innerHTML=[
+    ['Identificar a empresa','Clique em <b>Editar</b> no item 1 e informe nome, segmento, produtos, colaboradores, unidades, missão e objetivos estratégicos.'],
+    ['Montar o organograma','Clique em <b>Editar organograma</b> e registre a hierarquia, começando pela direção: cargos, gestores e quem responde a quem.'],
+    ['Listar áreas e departamentos','No item 3, clique em <b>Editar</b> e informe os setores que entram no mapeamento e as principais atividades de cada um.'],
+    ['Registrar sistemas e tecnologias','Preencha o item 4: ERP, CRM, sistemas financeiros, planilhas, bancos de dados, comunicação e integrações.'],
+    ['Definir os objetivos da empresa','Na página <a href="#/objetivos">Objetivos</a>, clique em <b>Editar</b>, escolha os projetos pela dor ou pela área, ou escreva um objetivo.']
+  ].map(function(x,i){return '<div class="pa-passo"><b>'+(i+1)+'. '+x[0]+'</b><p>'+x[1]+'</p><p class="pa-atual" data-pa-emp="'+i+'"></p></div>'}).join('');
+  function atualizarBlocoEmp(){
+    if(!blocoEmp||typeof EMP!=='object'||!EMP)return;
+    function preenchidos(sel){
+      var els=[].slice.call(PAG_EMP.querySelectorAll(sel));
+      return {total:els.length,n:els.filter(function(el){return String(EMP.campos[el.getAttribute('data-emp')]||'').trim()}).length};
+    }
+    function qtd(n,um,varios,nada){return n?n+' '+(n===1?um:varios)+'.':nada}
+    var id=preenchidos('#emp-dlg [data-emp]'),sis=preenchidos('.emp-campos [data-emp]:not(#emp-dlg [data-emp])');
+    [id.n+' de '+id.total+' campos preenchidos.',
+     orgResumo()?'Organograma registrado: '+orgResumo()+'.':'Nenhum cargo registrado ainda.',
+     qtd(EMP.areas.filter(function(a){return (a.area||'').trim()}).length,'área listada','áreas listadas','Nenhuma área listada.'),
+     sis.n+' de '+sis.total+' campos preenchidos.',
+     qtd(EMP.objetivos.filter(function(t){return t.trim()}).length,'objetivo','objetivos','Nenhum objetivo informado.')
+    ].forEach(function(t,i){blocoEmp.querySelector('[data-pa-emp="'+i+'"]').textContent=t});
+  }
+  var empBtn=document.createElement('button');
+  empBtn.type='button';empBtn.className='btn btn--pequeno passos-btn';empBtn.setAttribute('aria-controls','painel-uso');
+  empBtn.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-steps"/></svg>Passos do framework';
+  empBtn.addEventListener('click',function(){uso.aberto=!uso.aberto;salvarUso();desenharPainel()});
+  if(PAG_EMP)PAG_EMP.querySelector('.page__head > div').appendChild(empBtn);
+  /* Status report: o painel lembra de enviar o relatório à direção toda semana */
+  var PAG_SR=document.querySelector('[data-page="report"]'),naSr=false,blocoSr=document.createElement('div');
+  blocoSr.className='pa-bloco';
+  blocoSr.innerHTML=[
+    ['Conferir os dados','O relatório é montado com o termo de abertura, as etapas e as iniciativas do projeto aberto. Corrija ali o que estiver desatualizado.'],
+    ['Escrever os destaques da semana','Um por linha: o que foi feito, as decisões e o que vem na próxima semana.'],
+    ['Registrar a edição','Clique em <b>Registrar edição da semana</b> para guardar o retrato desta semana.'],
+    ['Gerar o PDF','Clique em <b>Gerar PDF</b> para ter o arquivo de envio.'],
+    ['Enviar à direção semanalmente','Envie estas informações à direção (patrocinador do projeto) toda semana.']
+  ].map(function(x,i){return '<div class="pa-passo"><b>'+(i+1)+'. '+x[0]+'</b><p>'+x[1]+'</p></div>'}).join('');
+  var srBtn=document.createElement('button');
+  srBtn.type='button';srBtn.className='btn btn--pequeno passos-btn';srBtn.setAttribute('aria-controls','painel-uso');
+  srBtn.innerHTML='<svg class="icon" width="14" height="14"><use href="#i-steps"/></svg>Passos do framework';
+  srBtn.addEventListener('click',function(){uso.aberto=!uso.aberto;salvarUso();desenharPainel()});
+  if(PAG_SR)PAG_SR.querySelector('.page__head > div').appendChild(srBtn);
+  if(PAG_PROJ){
+    var barraP=document.createElement('div');barraP.className='passos-botoes';
+    barraP.appendChild(projBtn);barraP.appendChild(primBtn);
+    PAG_PROJ.querySelector('.page__head > div').appendChild(barraP);
+  }
+  (function(){
+    var dlg=document.getElementById('prim-dlg');if(!dlg)return;
+    dlg.querySelector('[data-prim-corpo]').innerHTML=htmlPrimeiroContato();
+    primBtn.addEventListener('click',function(){dlg.showModal()});
+    [].forEach.call(dlg.querySelectorAll('[data-prim-fechar]'),function(b){b.addEventListener('click',function(){dlg.close();primBtn.focus()})});
+    dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close()});
+    dlg.querySelector('[data-prim-copiar]').addEventListener('click',function(){
+      var b=this,txt=textoPrimeiroContato();
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent='Copiado'},function(){b.textContent='Não foi possível copiar'})
+        .then(function(){setTimeout(function(){b.textContent='Copiar perguntas'},1800)});
+    });
+    dlg.querySelector('[data-prim-novo]').addEventListener('click',function(){dlg.close();var n=document.querySelector('[data-proj-novo]');if(n)n.click()});
+  })();
+
   function devolver(i){var cols=panels[i].querySelector('.cols');if(passos[i].parentNode!==cols){cols.appendChild(passos[i])}cols.classList.remove('is-sem-passos')}
   function desenharPainel(){
-    var aberto=atual>=0&&uso.aberto;
+    var aberto=(atual>=0||naProj||naEmp||naSr)&&uso.aberto;
     panels.forEach(function(p,i){if(!(aberto&&i===atual))devolver(i)});
+    if(!(aberto&&naProj)&&blocoProj.parentNode)blocoProj.remove();
+    if(!(aberto&&naEmp)&&blocoEmp.parentNode)blocoEmp.remove();
+    empBtn.setAttribute('aria-expanded',aberto&&naEmp);
+    if(!(aberto&&naSr)&&blocoSr.parentNode)blocoSr.remove();
+    srBtn.setAttribute('aria-expanded',aberto&&naSr);
     abrirBtns.forEach(function(b,i){b.setAttribute('aria-expanded',aberto&&i===atual)});
+    projBtn.setAttribute('aria-expanded',aberto&&naProj);
     app.classList.toggle('is-passos',aberto);
     if(!aberto)return;
+    if(naProj){corpo.appendChild(blocoProj);atualizarBlocoProj();textoPainel();aplicarLargura();return}
+    if(naEmp){corpo.appendChild(blocoEmp);atualizarBlocoEmp();textoPainel();aplicarLargura();return}
+    if(naSr){corpo.appendChild(blocoSr);textoPainel();aplicarLargura();return}
     corpo.appendChild(passos[atual]);
     panels[atual].querySelector('.cols').classList.add('is-sem-passos');
     textoPainel();
     aplicarLargura();
   }
   function textoPainel(){
+    var rod=document.querySelector('[data-painel-rodape]');
+    if(naSr){
+      if(rod)rod.textContent='Envie à direção toda semana.';
+      document.getElementById('painel-titulo').textContent='Envio semanal';
+      document.getElementById('painel-texto').textContent='Enviar estas informações à direção semanalmente';
+      return;
+    }
+    if(naEmp){
+      if(rod)rod.textContent='Vale para todos os projetos.';
+      document.getElementById('painel-titulo').textContent='Conhecer a empresa';
+      document.getElementById('painel-texto').textContent='O que preencher nesta página';
+      return;
+    }
+    if(rod)rod.textContent=naProj?'Siga os passos antes de abrir o Ativar.':'Clique no selo para mudar o status.';
+    if(naProj){
+      document.getElementById('painel-titulo').textContent='Antes do Ativar';
+      document.getElementById('painel-texto').textContent='Conversa com o diretor e criação do projeto';
+      return;
+    }
     if(atual<0)return;
     var c=count(passos[atual],'c'),p=count(passos[atual],'p'),f=count(passos[atual],'f');
     document.getElementById('painel-titulo').textContent=panels[atual].getAttribute('data-title');
     document.getElementById('painel-texto').textContent='Etapa '+(atual+1)+' de 6 · '+c+' coberto'+(c===1?'':'s')+', '+p+' parcia'+(p===1?'l':'is')+', '+f+' faltando';
   }
   [].slice.call(document.querySelectorAll('[data-fechar-passos]')).forEach(function(b){
-    b.addEventListener('click',function(){uso.aberto=false;salvarUso();desenharPainel();if(abrirBtns[atual])abrirBtns[atual].focus()});
+    b.addEventListener('click',function(){uso.aberto=false;salvarUso();desenharPainel();if(naProj)projBtn.focus();else if(naEmp)empBtn.focus();else if(naSr)srBtn.focus();else if(abrirBtns[atual])abrirBtns[atual].focus()});
   });
 
   /* largura: arrastar a alça, setas do teclado, botões, dois cliques = padrão */
@@ -2759,6 +3363,48 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     });
     w.appendChild(s);return w;
   }
+  /* Modelos prontos para começar a arquitetura: [nome, [colunas do ciclo], [faixas de apoio]]; cada item é [macroprocesso, processos] */
+  var MODELOS_ARQ=[
+    ['Qualquer área',
+      [['Receber demandas',['Registrar solicitação','Priorizar a fila']],['Executar o trabalho',['Produzir a entrega','Revisar a entrega']],['Entregar e acompanhar',['Enviar ao solicitante','Tratar retorno e ajustes']]],
+      [['Gestão da área',['Acompanhar indicadores','Planejar a semana']]]],
+    ['Financeiro',
+      [['Gerir contas a pagar',['Lançar notas e boletos','Aprovar pagamentos','Efetuar pagamentos']],['Gerir contas a receber',['Emitir cobranças','Baixar recebimentos','Cobrar inadimplentes']],['Fechar o mês',['Conciliar extrato bancário','Apurar resultado']]],
+      [['Cadastros',['Manter clientes e fornecedores']],['Relatórios',['Gerar fluxo de caixa']]]],
+    ['RH',
+      [['Contratar pessoas',['Abrir a vaga','Selecionar candidatos','Admitir o colaborador']],['Administrar pessoal',['Controlar ponto e férias','Processar a folha','Conceder benefícios']],['Desenvolver pessoas',['Integrar novos colaboradores','Treinar a equipe','Avaliar desempenho']],['Desligar pessoas',['Fazer a rescisão','Recolher acessos e equipamentos']]],
+      [['Cadastros e documentos',['Manter dados dos colaboradores']]]],
+    ['Comercial',
+      [['Captar clientes',['Registrar contatos','Qualificar oportunidades']],['Vender',['Elaborar proposta','Negociar condições','Fechar o pedido']],['Manter o relacionamento',['Acompanhar o cliente','Renovar ou vender de novo']]],
+      [['Gestão comercial',['Acompanhar metas','Atualizar tabela de preços']]]],
+    ['Compras',
+      [['Solicitar',['Receber requisição','Aprovar a compra']],['Comprar',['Cotar com fornecedores','Emitir pedido de compra']],['Receber',['Conferir a entrega','Enviar a nota para pagamento']]],
+      [['Fornecedores',['Cadastrar fornecedores','Avaliar fornecedores']]]],
+    ['TI',
+      [['Atender chamados',['Registrar o chamado','Resolver o problema','Encerrar e confirmar']],['Gerir acessos',['Criar usuários','Revogar acessos']],['Manter sistemas',['Atualizar sistemas','Fazer e testar backups']]],
+      [['Ativos de TI',['Controlar equipamentos e licenças']]]],
+    ['Marketing',
+      [['Planejar',['Definir público e metas','Montar o calendário']],['Produzir e divulgar',['Criar conteúdo','Aprovar peças','Publicar campanhas']],['Medir',['Acompanhar resultados','Passar contatos para o Comercial']]],
+      [['Marca',['Manter site e redes sociais']]]],
+    ['Atendimento ao cliente',
+      [['Receber contatos',['Registrar o atendimento','Classificar o assunto']],['Resolver',['Responder dúvidas','Tratar reclamações','Encaminhar para outra área']],['Encerrar',['Confirmar a solução','Pesquisar satisfação']]],
+      [['Base de respostas',['Atualizar perguntas frequentes']]]]
+  ];
+  /* troca a arquitetura pelo modelo. Processo com o mesmo nome é reaproveitado, para não perder as dores e atividades ligadas */
+  function aplicarModeloArq(mod){
+    var antigos={};arqProcs().forEach(function(x){var k=normNome(x.p.nome);if(k&&!antigos[k])antigos[k]=x.p});
+    var mantidos={},macros=[];
+    [['ciclo',mod[1]],['apoio',mod[2]]].forEach(function(g){
+      g[1].forEach(function(item){
+        macros.push({id:novoId('m'),nome:item[0],tipo:g[0],procs:item[1].map(function(n){
+          var p=antigos[normNome(n)]||{id:novoId('p'),nome:n};mantidos[p.id]=1;return p;
+        })});
+      });
+    });
+    arqProcs().forEach(function(x){if(!mantidos[x.p.id])devolverProc(x.p.id)});
+    ARQ.macros=macros;ARQ_ALVO='';arqMudou();
+    desenharArq();desenharDores();summarize();save();
+  }
   /* --- Cartão no Ativar, logo depois de "Informações" --- */
   var ARQCARD=null,ARQMAPA=null,ARQSUG=null,ARQVAL=null,ARQ_ALVO='';
   (function(){
@@ -2767,8 +3413,23 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var h=ce('h3','ini-tit');h.appendChild(ce('span',null,'Arquitetura de processos'));
     var br=ce('button','btn btn--pequeno');br.type='button';br.title='Editar o roteiro do formulário que a responsável da área responde';
     br.innerHTML=icone('i-cv-pergunta')+'Roteiro do formulário de atividades';br.addEventListener('click',function(){abrirRoteiro('ativ')});
-    h.appendChild(br);ARQCARD.appendChild(h);
+    var bc=ce('button','btn btn--pequeno');bc.innerHTML='<svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tela cheia';bc.type='button';bc.title='Editar a arquitetura de processos em tela cheia';
+    bc.setAttribute('data-arq-cheia','');bc.addEventListener('click',abrirArqCheia);
+    var acoes=ce('span','arq-acoes');acoes.appendChild(bc);acoes.appendChild(br);
+    h.appendChild(acoes);ARQCARD.appendChild(h);
     ARQCARD.appendChild(ce('p','cv__dica arq-dica','Agrupe as atividades levantadas com a responsável da área em processos (verbo + objeto, ex.: "Conciliar extrato bancário") e os processos em macroprocessos. Colunas são o ciclo principal da área; faixas são os processos de apoio. Clique nos nomes para editar. No Diagnóstico, cada dor é ligada a um processo daqui.'));
+    var mods=ce('div','arq-modelos');mods.appendChild(ce('span','arq-sug-rot','Começar de um modelo'));
+    MODELOS_ARQ.forEach(function(mod){
+      var c=ce('button','arq-chip','+ '+mod[0]);c.type='button';
+      c.title=mod[1].concat(mod[2]).map(function(i){return i[0]+': '+i[1].join(', ')}).join('\n');
+      c.addEventListener('click',function(){
+        if(arqTem()&&!confirm('Trocar a arquitetura atual pelo modelo "'+mod[0]+'"? Os macroprocessos e processos de agora serão apagados.'))return;
+        aplicarModeloArq(mod);
+      });
+      mods.appendChild(c);
+    });
+    mods.appendChild(ce('span','cv__dica','Cada modelo substitui a arquitetura atual; depois ajuste os nomes ao jeito da área.'));
+    ARQCARD.appendChild(mods);
     ARQMAPA=ce('div','arq-mapa');ARQCARD.appendChild(ARQMAPA);
     var barra=ce('div','arq-barra');
     var b1=ce('button','btn btn--pequeno');b1.type='button';b1.innerHTML=icone('i-plus')+'Macroprocesso (coluna)';
@@ -2780,6 +3441,29 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     ARQSUG=ce('div','arq-sug');ARQCARD.appendChild(ARQSUG);
     info.parentNode.insertBefore(ARQCARD,info.nextSibling);
   })();
+  /* Tela cheia: o próprio cartão vai para o diálogo (mantém os eventos) e volta ao lugar quando ele fecha */
+  var ARQDLG=null;
+  function abrirArqCheia(){
+    if(!ARQDLG){
+      ARQDLG=ce('dialog','matriz-dlg fluxo-dlg');ARQDLG.setAttribute('aria-label','Arquitetura de processos em tela cheia');
+      var topo=ce('div','matriz-topo'),tit=ce('div');
+      tit.appendChild(ce('h2',null,'Arquitetura de processos'));
+      tit.appendChild(ce('p','matriz-sub','Clique nos nomes para editar. As alterações valem também para a página.'));
+      var x=ce('button','icon-btn');x.type='button';x.title='Fechar (Esc)';x.setAttribute('aria-label','Fechar tela cheia');
+      x.innerHTML=icone('i-x',18);x.addEventListener('click',function(){ARQDLG.close()});
+      topo.appendChild(tit);topo.appendChild(x);ARQDLG.appendChild(topo);ARQDLG.appendChild(ce('div','arq-corpo'));
+      var lugar=ce('div');
+      ARQDLG.abrir=function(){
+        lugar.style.height=ARQCARD.offsetHeight+'px';ARQCARD.parentNode.replaceChild(lugar,ARQCARD);
+        ARQDLG.lastChild.appendChild(ARQCARD);ARQDLG.showModal();
+      };
+      ARQDLG.addEventListener('close',function(){
+        lugar.parentNode.replaceChild(ARQCARD,lugar);ARQCARD.querySelector('[data-arq-cheia]').focus({preventScroll:true});
+      });
+      document.body.appendChild(ARQDLG);
+    }
+    ARQDLG.abrir();
+  }
   function novoMacro(tipo){
     var m={id:novoId('m'),nome:'',tipo:tipo,procs:[]};ARQ.macros.push(m);ARQ_ALVO=m.id;arqMudou();
     desenharArq();summarize();save();
@@ -2918,18 +3602,34 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     grupo('Dores sem processo',dores,function(d){return d.dor.trim()},function(){return 'Dor do Diagnóstico. Clique para incluir como processo e ligar a dor a ele.'},function(d,p){var a=iniId(d);d.proc=p.id;religarDor(d,a)});
   }
 
-  /* --- Passos do Ativar calculados a partir das atividades e da arquitetura (entram depois de "Escolher a área") --- */
-  var PASSOS_ARQ=[['arq','Desenhar a arquitetura de processos com a responsável da área (reunião e formulário de atividades)'],['arqval','Validar a arquitetura com a dona do setor'],['ativ','Ligar as atividades de cada pessoa aos processos (Canvas da pessoa)']];
+  /* --- Passos do Ativar, na ordem do procedimento (1 a 6; conversa com o diretor, criar o projeto e Termo de abertura vêm antes, na tela Projetos). "org" e "area" são linhas fixas do HTML (textos salvos por posição);
+     as demais são criadas aqui, depois da lista de textos (EDIT/CHIPS), e o status delas é calculado em ligarAtivar(). --- */
+  var PASSOS_ARQ=[['arq','4. Arquitetura de processos: atividades › processos › macroprocessos'],['arqval','5. Dona valida a arquitetura (portão do Ativar)'],['ativ','6. Canvas de cada pessoa: atividades ligadas aos processos']];
+  var PASSOS_ANTES=[['empresa','1.1 Informações: empresa (nome e número de pessoas)']];
+  var PASSOS_DEPOIS=[['dona','2. Reunião com a dona da área: metas do setor e formulário de atividades'],['rh','3. RH: pessoas da área (nome e função)']].concat(PASSOS_ARQ);
+  var TIT_FIXOS={org:'1.2 Informações: organograma (topo e áreas)',area:'1.3 Informações: área escolhida'};
   (function(){
-    var ra=document.querySelector('[data-passo="area"]');if(!ra)return;
-    var ant=ra;
-    PASSOS_ARQ.forEach(function(x){
+    var ro=document.querySelector('[data-passo="org"]'),ra=document.querySelector('[data-passo="area"]');if(!ro||!ra)return;
+    function linha(x){
       var li=ce('li','row');li.setAttribute('data-s','f');li.setAttribute('data-passo',x[0]);
       li.appendChild(ce('span','chip f','Falta'));
-      var d=ce('div');d.appendChild(ce('b',null,x[1]));d.appendChild(ce('span','n',''));li.appendChild(d);
-      ant.parentNode.insertBefore(li,ant.nextSibling);ant=li;
-    });
+      var d=ce('div');d.appendChild(ce('b',null,x[1]));d.appendChild(ce('span','n',''));li.appendChild(d);return li;
+    }
+    PASSOS_ANTES.forEach(function(x){ro.parentNode.insertBefore(linha(x),ro)});
+    var ant=ra;
+    PASSOS_DEPOIS.forEach(function(x){var li=linha(x);ant.parentNode.insertBefore(li,ant.nextSibling);ant=li});
   })();
+  /* status dos passos novos do Ativar e títulos numerados das linhas fixas */
+  function ligarAtivar(){
+    if(typeof TERMO!=='object'||!TERMO||typeof ARQ!=='object'||!ARQ)return;
+    Object.keys(TIT_FIXOS).forEach(function(k){var r=document.querySelector('[data-passo="'+k+'"] b');if(r&&r.textContent!==TIT_FIXOS[k])r.textContent=TIT_FIXOS[k]});
+    var emp=document.querySelector('[data-empresa]'),et=emp?emp.textContent.replace(/\s+/g,' ').trim():'';
+    passoArq('empresa',vazio(et)?'f':'c',vazio(et)?'Informe o nome da empresa e o número de pessoas.':'Informado: '+et);
+    var ps=SETOR.filter(function(x){return (x.nome||'').trim()}),semF=ps.filter(function(x){return !(x.funcao||'').trim()}).length;
+    passoArq('rh',!ps.length?'f':(semF?'p':'c'),!ps.length?'Cadastre as pessoas da área em Pessoas do setor.':ps.length+(ps.length===1?' pessoa':' pessoas')+' na área'+(semF?'; '+semF+' sem função.':'.'));
+    var nm=ARQ.macros.length,na=atividadesSetor().length;
+    passoArq('dona',nm||na?'c':'f',nm||na?'Atividades levantadas'+(nm?' e agrupadas na arquitetura.':'.'):'Um encontro com a dona da área: metas do setor (Metas do setor) e o que o setor faz (roteiro do formulário de atividades).');
+  }
   function passoArq(k,st,nota){
     var r=document.querySelector('[data-passo="'+k+'"]');if(!r)return;
     setStatus(r,st);var c=r.querySelector('.chip');c.removeAttribute('role');c.removeAttribute('tabindex');c.title='Calculado a partir das atividades e da arquitetura de processos';
@@ -2947,7 +3647,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       nm?nm+(nm===1?' macroprocesso e ':' macroprocessos e ')+np+(np===1?' processo':' processos')+(semProc?'; '+semProc+' sem processo.':np<3?'; poucos processos ainda.':'.'):'Nenhum macroprocesso desenhado.');
     passoArq('arqval',arqValida()?'c':(ARQ.validada?'p':'f'),
       arqValida()?'Validada pela dona em '+dataBR(ARQ.validada)+'.':(ARQ.validada?'Alterada depois da validação de '+dataBR(ARQ.validada)+'; valide de novo.':(nm?'Falta a validação da dona.':'Desenhe a arquitetura primeiro.')));
-    desenharSug();contarDoresArq();desenharValArq();
+    desenharSug();contarDoresArq();desenharValArq();ligarAtivar();
   }
 
   /* --- Coluna "Processo" na tabela de dores --- */
@@ -4609,6 +5309,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var n=termoProg(),txt=n+' de 8 partes';
     var a=document.querySelector('[data-termo-prog]');if(a){a.textContent=txt;a.classList.toggle('ok',n===8)}
     var b=document.querySelector('[data-ta-prog]');if(b)b.textContent=txt+' preenchidas';
+    /* o passo 3 de "Antes do Ativar" (tela Projetos) mostra o termo */
+    if(typeof atualizarBlocoProj==='function')atualizarBlocoProj();
   }
   (function(){
     var dlg=document.getElementById('ta-dlg'),btn=document.querySelector('[data-termo]');
@@ -5206,6 +5908,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   /* Ao conectar: se o arquivo existe, carrega dele; se não, cria com o que está na tela */
   function sincronizar(){
     return lerJSON(pasta.getFileHandle('projetos.json')).then(mesclarIndice,function(){})
+      .then(orgLerArquivo)
+      .then(empLerArquivo)
       .then(function(){return lerJSON(pastaArea(false).then(function(d){return d.getFileHandle('setor.json')})).then(function(a){
         if(a&&Array.isArray(a.setor)){try{localStorage.setItem(AREA_KEY,JSON.stringify(a))}catch(e){}ULT_AREA=JSON.stringify(a,null,2)+'\n'}
       },function(){})})
@@ -5218,7 +5922,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       })
       .then(function(d){
         if(d&&d._legado)setTimeout(function(){gravarArquivo(montarJSON(estadoAtual()))},0);
-        if(aplicarEstado(d&&d.estado)){ajustarOrg();conferirLigados();summarize();restaurarFoco();try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}atualizarResumo(false);desenharProjetos();mostrarPasta('Dados carregados de '+ARQUIVO+'.');say('Dados carregados de '+ARQUIVO+'.')}
+        if(aplicarEstado(d&&d.estado)){ajustarOrg();if(ORG.itens.length)orgAtualizarStatus(false);empLigarAtivar();conferirLigados();summarize();restaurarFoco();try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}atualizarResumo(false);desenharProjetos();mostrarPasta('Dados carregados de '+ARQUIVO+'.');say('Dados carregados de '+ARQUIVO+'.')}
         else{erroPasta(ARQUIVO+' não corresponde a esta versão da página; ele será regravado ao editar.')}
       })
       .catch(function(e){
@@ -5263,19 +5967,93 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
 
   /* ===== Organograma no Excalidraw (mesmo sistema de diagramas do AES Factory) ===== */
   var ORG_DIR='.aes/diagrams',ORG_ARQ='organograma.excalidraw';
-  /* papéis citados no exemplo; os nomes são editados no próprio Excalidraw */
-  function nomesCitados(){return ['Dono','Financeira','Vendedor']}
-  /* Esqueleto: a primeira pessoa no topo, as demais abaixo, ligadas por setas */
+  /* ===== Organograma da empresa: cadastro (modal) em .aes/organograma.json =====
+     ORG.itens: [{id, area, nome, pai}]: cada item é uma posição da hierarquia (area = diretoria/gerência; cargo; nome = gestor, opcional; pai = a quem responde). O desenho no Excalidraw é gerado daqui. */
+  var ORG_KEY='fw-organograma',ORG_JSON='organograma.json',ULT_ORG='';
+  var ORG=(function(){try{var o=JSON.parse(localStorage.getItem(ORG_KEY)||'null');if(o&&Array.isArray(o.itens))return o}catch(e){}return {itens:[]}})();
+  function orgId(){return 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+  function orgAcha(id){for(var i=0;i<ORG.itens.length;i++)if(ORG.itens[i].id===id)return ORG.itens[i];return null}
+  function orgFilhos(id){return ORG.itens.filter(function(o){return (o.pai&&orgAcha(o.pai)?o.pai:'')===id})}
+  function orgDesc(id){var r={};(function v(x){orgFilhos(x).forEach(function(f){if(!r[f.id]){r[f.id]=1;v(f.id)}})})(id);return r}
+  function orgRotulo(o){return (o.area||o.cargo||'Sem nome')+(o.nome?' · '+o.nome:'')}
+  function orgGestor(o){return [o.cargo,o.nome,o.qtd?o.qtd+(+o.qtd===1?' colaborador':' colaboradores'):''].filter(Boolean).join(' · ')}
+  function orgEscolhida(o){var a=projAtual().area;return !!(a&&o.area&&slugArea(o.area)===slugArea(a))}
+  function orgResumo(){
+    var n=ORG.itens.length;
+    return n?n+(n===1?' cargo':' cargos'):'';
+  }
+  function orgGravar(){
+    var txt=JSON.stringify({app:'framework-implantacao-ia',itens:ORG.itens},null,2)+'\n';
+    try{localStorage.setItem(ORG_KEY,JSON.stringify(ORG))}catch(e){}
+    if(!pasta||!pastaOk||txt===ULT_ORG)return Promise.resolve();
+    ULT_ORG=txt;
+    return escrever(pasta.getDirectoryHandle('.aes',{create:true}).then(function(d){return d.getFileHandle(ORG_JSON,{create:true})}),txt);
+  }
+  function orgLerArquivo(){
+    return lerJSON(pasta.getDirectoryHandle('.aes').then(function(d){return d.getFileHandle(ORG_JSON)})).then(function(o){
+      if(o&&Array.isArray(o.itens)){ORG={itens:o.itens};ULT_ORG=JSON.stringify({app:'framework-implantacao-ia',itens:o.itens},null,2)+'\n';try{localStorage.setItem(ORG_KEY,JSON.stringify(ORG))}catch(e){}}
+      else if(ORG.itens.length)return orgGravar();
+    },function(){if(ORG.itens.length)return orgGravar()});
+  }
+  /* Posição de cada caixa: topo em cima e subordinadas lado a lado. Uma equipe sem ninguém abaixo
+     (fora do topo) é empilhada, para organogramas grandes continuarem legíveis. Usado na prévia e no Excalidraw */
+  function orgLayout(W,H,GX,GY){
+    var larg={},nos=[],ligs=[],IND=32,VG=14;
+    function empilha(o){var f=orgFilhos(o.id);return !!(o.pai&&orgAcha(o.pai))&&f.length>1&&f.every(function(c){return !orgFilhos(c.id).length})}
+    function L(o){var f=orgFilhos(o.id),s=0;f.forEach(function(c,i){s+=L(c)+(i?GX:0)});return larg[o.id]=empilha(o)?W+IND:Math.max(W,s)}
+    function meio(o){return empilha(o)?W/2:larg[o.id]/2}
+    function pos(o,x,y){
+      var w=larg[o.id],f=orgFilhos(o.id),bx=x+meio(o)-W/2;nos.push({o:o,x:bx,y:y});
+      if(empilha(o)){
+        var sx=bx+IND/2,cy=y+H+VG;
+        f.forEach(function(c){nos.push({o:c,x:bx+IND,y:cy});ligs.push({de:o,para:c,pts:[[sx,y+H],[sx,cy+H/2],[bx+IND,cy+H/2]]});cy+=H+VG});
+        return;
+      }
+      var tot=0;f.forEach(function(c,i){tot+=larg[c.id]+(i?GX:0)});
+      var cx=x+(w-tot)/2;
+      f.forEach(function(c){
+        var x1=bx+W/2,x2=cx+meio(c),my=y+H+GY/2;
+        ligs.push({de:o,para:c,pts:x1===x2?[[x1,y+H],[x2,y+H+GY]]:[[x1,y+H],[x1,my],[x2,my],[x2,y+H+GY]]});
+        pos(c,cx,y+H+GY);cx+=larg[c.id]+GX;
+      });
+    }
+    var x=0,alt=0;orgFilhos('').forEach(function(r){L(r);pos(r,x,0);x+=larg[r.id]+GX*2});
+    nos.forEach(function(n){alt=Math.max(alt,n.y+H)});
+    return {nos:nos,ligs:ligs,larg:Math.max(0,x-GX*2),alt:alt};
+  }
+  function orgSvg(){
+    var W=200,H=64,GX=20,GY=56,P=12,lay=orgLayout(W,H,GX,GY);
+    if(!lay.nos.length)return '<p class="org-vazio">A prévia aparece quando houver cargos.</p>';
+    var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var h='<svg xmlns="http://www.w3.org/2000/svg" width="'+(lay.larg+P*2)+'" height="'+(lay.alt+P*2)+'" viewBox="'+(-P)+' '+(-P)+' '+(lay.larg+P*2)+' '+(lay.alt+P*2)+'" role="img" aria-label="Organograma">'+
+      '<defs><marker id="org-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1e1e1e" stroke-width="1.6"/></marker></defs>';
+    lay.ligs.forEach(function(l){h+='<path d="M'+l.pts.map(function(q){return q.join(' ')}).join('L')+'" fill="none" stroke="#1e1e1e" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#org-seta)"/>'});
+    lay.nos.forEach(function(n){
+      var o=n.o,fill=orgEscolhida(o)?'#b2f2bb':o.pai?'#ffffff':'#e8e8e6',cx=n.x+W/2;
+      h+='<rect x="'+n.x+'" y="'+n.y+'" width="'+W+'" height="'+H+'" rx="8" fill="'+fill+'" stroke="#1e1e1e" stroke-width="1.5"/>';
+      /* nome em até duas linhas; cargo e gestor embaixo */
+      var g=orgGestor(o),linhas=[''];
+      String(o.area||o.cargo||'Sem nome').split(/\s+/).forEach(function(p){
+        var u=linhas.length-1;
+        if(!linhas[u])linhas[u]=p;else if((linhas[u]+' '+p).length<=26||u===1)linhas[u]+=' '+p;else linhas.push(p);
+      });
+      var total=linhas.length*16+(g?15:0),ty=n.y+(H-total)/2+12;
+      linhas.forEach(function(t){h+='<text x="'+cx+'" y="'+ty+'" text-anchor="middle" font-size="13" fill="#1e1e1e">'+esc(t)+'</text>';ty+=16});
+      if(g)h+='<text x="'+cx+'" y="'+ty+'" text-anchor="middle" font-size="11" fill="#555">'+esc(g)+'</text>';
+    });
+    return h+'</svg>';
+  }
+  /* Esqueleto do Excalidraw a partir do cadastro: cada área uma caixa, ligada por seta a quem responde */
   function esqueletoOrganograma(){
-    var nomes=nomesCitados(),W=180,H=64,G=40,el=[];
-    if(!nomes.length)nomes=['Dono'];
-    var filhos=nomes.slice(1),larg=Math.max(W,filhos.length*W+(filhos.length-1)*G);
-    var topoX=(larg-W)/2;
-    el.push({type:'rectangle',id:'p0',x:topoX,y:0,width:W,height:H,backgroundColor:'#e8e8e6',fillStyle:'solid',roundness:{type:3},label:{text:nomes[0]}});
-    filhos.forEach(function(n,i){
-      var x=i*(W+G),id='p'+(i+1);
-      el.push({type:'rectangle',id:id,x:x,y:H+110,width:W,height:H,roundness:{type:3},label:{text:n}});
-      el.push({type:'arrow',x:topoX+W/2,y:H,points:[[0,0],[x+W/2-(topoX+W/2),110]],start:{id:'p0'},end:{id:id}});
+    var W=220,H=70,GX=40,GY=80,el=[],lay=orgLayout(W,H,GX,GY);
+    if(!lay.nos.length)return [{type:'rectangle',id:'o0',x:0,y:0,width:W,height:H,roundness:{type:3},label:{text:'Cadastre os cargos'}}];
+    lay.nos.forEach(function(n){
+      var o=n.o;
+      el.push({type:'rectangle',id:o.id,x:n.x,y:n.y,width:W,height:H,backgroundColor:orgEscolhida(o)?'#b2f2bb':o.pai?'#ffffff':'#e8e8e6',fillStyle:'solid',roundness:{type:3},label:{text:(o.area||o.cargo||'Sem nome')+(orgGestor(o)?'\n'+orgGestor(o):''),fontSize:16}});
+    });
+    lay.ligs.forEach(function(l){
+      var a=l.pts[0];
+      el.push({type:'arrow',x:a[0],y:a[1],points:l.pts.map(function(q){return [q[0]-a[0],q[1]-a[1]]}),start:{id:l.de.id},end:{id:l.para.id}});
     });
     return el;
   }
@@ -5363,12 +6141,496 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       dlg.showModal();
     });
   }
-  function abrirOrganograma(){
-    abrirExcalidraw({arq:ORG_ARQ,titulo:'Organograma',novo:'Novo, com os nomes citados',esqueleto:esqueletoOrganograma,aoSalvar:function(){
-      var s=$p('[data-organograma-status]');
-      if(s.textContent.trim()){s.textContent='';fixNa(s);ajustarOrg()}marcarPasso('org',true,'Organograma desenhado no Excalidraw.');save();
-    }});
+  var ABRIR_ORG=function(){};
+  function abrirOrganogramaExcal(){
+    /* gera sempre a partir do cadastro: o cadastro é a fonte; o desenho salvo é só uma vista */
+    abrirExcalidraw({arq:ORG_ARQ,titulo:'Organograma',novo:'Gerado do cadastro',esqueleto:esqueletoOrganograma});
   }
+  /* status no quadro Informações + passo "org" */
+  function orgAtualizarStatus(salvar){
+    var s=$p('[data-organograma-status]'),r=orgResumo();
+    if(r){if(s.textContent.trim()!==r){s.textContent=r;fixNa(s)}marcarPasso('org',true,'Organograma registrado: '+r+'.')}
+    else if(!vazio(s.textContent)&&/^\d+ (cargos?|áreas?)\b/.test(s.textContent.trim())){s.textContent='Não informado';fixNa(s);marcarPasso('org',false)}
+    ajustarOrg();
+    atualizarBlocoProj();
+    empDesenharOrg();
+    if(salvar)save();
+  }
+  (function(){
+    var dlg=document.getElementById('org-dlg');if(!dlg)return;
+    var tb=dlg.querySelector('[data-org-linhas]'),arv=dlg.querySelector('[data-org-arvore]'),
+        vz=dlg.querySelector('[data-org-vazio]'),res=dlg.querySelector('[data-org-resumo]'),salvo=dlg.querySelector('[data-org-salvo]'),timer;
+    function persistir(){
+      clearTimeout(timer);salvo.textContent='Salvando...';
+      timer=setTimeout(function(){orgGravar().then(function(){salvo.textContent=pasta&&pastaOk?'Salvo em .aes/'+ORG_JSON+'.':'Salvo neste navegador (conecte a pasta para gravar o arquivo).'},function(e){salvo.textContent='Erro ao salvar: '+e.message})},400);
+    }
+    function opcoesPai(o){
+      var proib=orgDesc(o.id);proib[o.id]=1;
+      var h='<option value="">— topo —</option>';
+      ORG.itens.forEach(function(p){if(!proib[p.id])h+='<option value="'+p.id+'"'+(o.pai===p.id?' selected':'')+'></option>'});
+      return h;
+    }
+    function linhas(){
+      tb.innerHTML='';
+      ORG.itens.forEach(function(o){
+        var tr=document.createElement('tr');tr.setAttribute('data-id',o.id);
+        var nivel=1,x=o,vistos={};while(x.pai&&!vistos[x.id]&&orgAcha(x.pai)){vistos[x.id]=1;x=orgAcha(x.pai);nivel++}
+        tr.innerHTML='<td>'+nivel+'</td><td><input data-c="area" aria-label="Diretoria ou gerência" placeholder="Ex.: Gerência Financeira"></td>'+
+          '<td><input data-c="cargo" aria-label="Cargo" placeholder="Ex.: Gerente financeiro"></td>'+
+          '<td><input data-c="nome" aria-label="Gestor" placeholder="Nome do gestor"></td>'+
+          '<td><input type="number" min="0" data-c="qtd" aria-label="Colaboradores"></td><td><select data-c="pai">'+opcoesPai(o)+'</select></td>'+
+          '<td><button type="button" class="icon-btn" data-org-del aria-label="Remover cargo" title="Remover"><svg class="icon" width="16" height="16"><use href="#i-x"/></svg></button></td>';
+        ['area','cargo','nome','qtd'].forEach(function(c){tr.querySelector('[data-c="'+c+'"]').value=o[c]||''});
+        [].forEach.call(tr.querySelectorAll('select option[value]:not([value=""])'),function(op){op.textContent=orgRotulo(orgAcha(op.value))});
+        tb.appendChild(tr);
+      });
+      vz.hidden=ORG.itens.length>0;
+    }
+    function arvore(){
+      arv.innerHTML=orgSvg();
+      res.textContent=orgResumo()||'Nada registrado.';
+    }
+    function tudo(){linhas();arvore()}
+    tb.addEventListener('input',function(e){
+      var c=e.target.getAttribute('data-c'),tr=e.target.closest('tr');if(!c||!tr||c==='pai')return;
+      var o=orgAcha(tr.getAttribute('data-id'));if(!o)return;o[c]=e.target.value;
+      arvore();persistir();
+      /* rótulos do "Responde a" das outras linhas */
+      [].forEach.call(tb.querySelectorAll('option[value="'+o.id+'"]'),function(op){op.textContent=orgRotulo(o)});
+    });
+    tb.addEventListener('change',function(e){
+      if(e.target.getAttribute('data-c')!=='pai')return;
+      var o=orgAcha(e.target.closest('tr').getAttribute('data-id'));if(!o)return;
+      o.pai=e.target.value;tudo();persistir();
+    });
+    tb.addEventListener('click',function(e){
+      var b=e.target.closest('[data-org-del]');if(!b)return;
+      var id=b.closest('tr').getAttribute('data-id'),o=orgAcha(id);if(!o)return;
+      /* quem respondia à área removida passa a responder à superior dela */
+      ORG.itens.forEach(function(x){if(x.pai===id)x.pai=o.pai||''});
+      ORG.itens=ORG.itens.filter(function(x){return x.id!==id});
+      tudo();persistir();
+    });
+    dlg.querySelector('[data-org-add]').addEventListener('click',function(){
+      /* a nova área responde ao topo (a primeira área sem superior) */
+      var topo=orgFilhos('')[0];
+      var n={id:orgId(),area:'',nome:'',pai:topo?topo.id:''};
+      ORG.itens.push(n);tudo();persistir();
+      var tr=tb.querySelector('tr[data-id="'+n.id+'"]');if(tr)tr.querySelector('[data-c="area"]').focus();
+    });
+    function fechar(){clearTimeout(timer);orgGravar();dlg.close();orgAtualizarStatus(true)}
+    dlg.querySelector('[data-org-fechar]').addEventListener('click',fechar);
+    dlg.querySelector('[data-org-ok]').addEventListener('click',fechar);
+    dlg.addEventListener('cancel',function(e){e.preventDefault();fechar()});
+    dlg.querySelector('[data-org-excal]').addEventListener('click',function(){orgGravar();abrirOrganogramaExcal()});
+    ABRIR_ORG=function(){
+      tudo();salvo.textContent=pasta&&pastaOk?'Salvo em .aes/'+ORG_JSON+'.':'Salvo neste navegador.';
+      dlg.showModal();
+      if(!ORG.itens.length)dlg.querySelector('[data-org-add]').focus();
+    };
+  })();
+  function abrirOrganograma(){ABRIR_ORG()}
+  /* ===== Página Empresa: dados da empresa (valem para todos os projetos) em .aes/empresa.json ===== */
+  var EMP_KEY='fw-empresa',EMP_JSON='empresa.json',ULT_EMP='',empTimer;
+  var EMP=empNormalizar((function(){try{return JSON.parse(localStorage.getItem(EMP_KEY)||'null')}catch(e){return null}})());
+  function empNormalizar(o){
+    var PADRAO_OBJ={manuais:'Reduzir atividades manuais.',erros:'Diminuir erros operacionais.',retrabalho:'Eliminar retrabalho.',integrar:'Integrar sistemas.',tempo:'Reduzir tempo de execução.',controle:'Melhorar controle e rastreabilidade.',padronizar:'Padronizar processos.'};
+    var todos=Object.keys(PADRAO_OBJ).map(function(k){return PADRAO_OBJ[k]});
+    if(o&&o.campos&&Array.isArray(o.areas)){
+      /* versão anterior guardava {chave:marcado}: viram os textos marcados */
+      var obj=Array.isArray(o.objetivos)?o.objetivos:o.objetivos?Object.keys(PADRAO_OBJ).filter(function(k){return o.objetivos[k]}).map(function(k){return PADRAO_OBJ[k]}):todos;
+      return {campos:o.campos,areas:o.areas,objetivos:obj};
+    }
+    return {campos:{},objetivos:todos,
+      areas:[['Financeiro','Contas a pagar, receber e conciliação'],['RH','Recrutamento, folha e gestão de pessoas'],['Comercial','Vendas e relacionamento'],['Compras','Aquisições e fornecedores'],['Operações','Execução dos serviços'],['TI','Sistemas, infraestrutura e suporte'],['Logística','Estoque e distribuição']].map(function(a){return {area:a[0],resp:a[1]}})};
+  }
+  function empTexto(){return JSON.stringify({app:'framework-implantacao-ia',campos:EMP.campos,areas:EMP.areas,objetivos:EMP.objetivos},null,2)+'\n'}
+  function empGravar(){
+    var txt=empTexto();
+    try{localStorage.setItem(EMP_KEY,txt);localStorage.setItem(EMP_KEY+':editado','1')}catch(e){}
+    if(!pasta||!pastaOk||txt===ULT_EMP)return Promise.resolve();
+    ULT_EMP=txt;
+    return escrever(pasta.getDirectoryHandle('.aes',{create:true}).then(function(d){return d.getFileHandle(EMP_JSON,{create:true})}),txt);
+  }
+  function empAgendar(){atualizarBlocoEmp();clearTimeout(empTimer);empTimer=setTimeout(function(){empGravar().catch(function(e){erroPasta('Não foi possível gravar '+EMP_JSON+': '+e.message)})},400)}
+  /* Ao conectar a pasta: o arquivo manda; sem arquivo, grava o que já foi editado neste navegador */
+  function empLerArquivo(){
+    function semArquivo(){var ed;try{ed=localStorage.getItem(EMP_KEY+':editado')}catch(e){}if(ed)return empGravar()}
+    return lerJSON(pasta.getDirectoryHandle('.aes').then(function(d){return d.getFileHandle(EMP_JSON)})).then(function(o){
+      EMP=empNormalizar(o);ULT_EMP=empTexto();try{localStorage.setItem(EMP_KEY,ULT_EMP)}catch(e){}empDesenhar();empLigarAtivar();
+    },function(e){if(e.name==='NotFoundError')return semArquivo()});
+  }
+  /* o catálogo fica em catalogo.js (fora do Git); sem ele o sistema abre sem as sugestões */
+  var OBJ_SUG=window.OBJ_SUG||[],VIT_DORES=window.VIT_DORES||[],VIT=window.VIT||[],DET_PAINEL=window.DET_PAINEL||'',DET=window.DET||{};
+  function detEsc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function detTx(x,y,t,tam,extra){return '<text x="'+x+'" y="'+y+'" font-size="'+tam+'"'+(extra?' '+extra:'')+'>'+detEsc(t)+'</text>'}
+  function detCx(x,y,w,h,fundo,borda,rx){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||8)+'" fill="'+fundo+'" stroke="'+borda+'" stroke-width="1.5"/>'}
+  function detQuebrar(t,max){
+    var l=[''];String(t).split(' ').forEach(function(p){var u=l[l.length-1];if(u&&(u+' '+p).length>max)l.push(p);else l[l.length-1]=u?u+' '+p:p});
+    return l;
+  }
+  /* uma linha do diagrama: passos em pares "título|detalhe" */
+  function detFluxo(passos,y,fundo,borda){
+    var v=passos.split('|'),n=v.length/2,vao=n>4?28:44,w=(740-vao*(n-1))/n,s='';
+    for(var i=0;i<n;i++){
+      var x=i*(w+vao),m=x+w/2;
+      s+=detCx(x,y,w,66,fundo,borda,10)+'<text x="'+m+'" y="'+(y+28)+'" text-anchor="middle" font-size="14" font-weight="600">'+detEsc(v[2*i])+'</text><text x="'+m+'" y="'+(y+48)+'" text-anchor="middle" font-size="11.5">'+detEsc(v[2*i+1])+'</text>';
+      if(i<n-1)s+='<path d="M'+(x+w+4)+' '+(y+33)+'H'+(x+w+vao-4)+'" stroke="#555" stroke-width="1.8" marker-end="url(#det-seta)"/>';
+    }
+    return s;
+  }
+  /* miniatura do resultado: L lista, P painel, C conversa, D documento. Começa em y=268 */
+  function detMini(m){
+    var tipo=m[0],titulo=m[1],r=m.slice(2),s='',y=314,fim;
+    if(tipo==='L'){
+      var cab=r[0].split('|'),linhas=r.slice(1),nota=linhas[linhas.length-1].indexOf('|')<0?linhas.pop():'',X=[28,318,570];
+      var h=34+linhas.length*30;
+      s+=detCx(14,y,712,h,'#ffffff','#dee2e6');
+      cab.forEach(function(c,i){s+=detTx(X[i],y+22,c,11,'font-weight="700" fill="#555"')});
+      linhas.forEach(function(l,n){
+        var yy=y+34+n*30;s+='<path d="M14 '+yy+'H726" stroke="#dee2e6" stroke-width="1"/>';
+        l.split('|').forEach(function(c,i){
+          var cor={'+':'#2b8a3e','!':'#c92a2a','?':'#a85d00'}[c.charAt(0)];
+          if(i===2&&cor)s+=detTx(X[i],yy+20,'● '+c.slice(1),12,'font-weight="600" fill="'+cor+'"');
+          else s+=detTx(X[i],yy+20,c.charAt(0)==='+'&&cor?c.slice(1):c,12,i?'':'font-weight="600"');
+        });
+      });
+      y+=h;
+      if(nota){s+=detTx(20,y+22,nota,11.5,'fill="#555"');y+=28}
+      fim=y+14;
+    }else if(tipo==='P'){
+      var q=r[0].split(';'),lw=(712-12*(q.length-1))/q.length;
+      q.forEach(function(k,i){
+        var v=k.split('|'),x=14+i*(lw+12);
+        s+=detCx(x,314,lw,62,'#ffffff','#dee2e6')+detTx(x+12,332,v[0],11,'fill="#555"')+detTx(x+12,354,v[1],18,'font-weight="700"')+detTx(x+12,369,v[2],10,'fill="#555"');
+      });
+      var b=r[2].split(';').map(function(k){return k.split(':')}),max=Math.max.apply(null,b.map(function(k){return +k[1]})),passo=528/b.length;
+      s+=detCx(14,388,554,156,'#ffffff','#dee2e6')+detTx(26,407,r[1],12,'font-weight="600"');
+      b.forEach(function(k,i){
+        var meio=26+passo*i+passo/2,a=Math.max(4,Math.round(86*k[1]/max));
+        s+='<rect x="'+(meio-20)+'" y="'+(522-a)+'" width="40" height="'+a+'" rx="3" fill="#1c7ed6"/>'+detTx(meio,517-a,k[1],11,'text-anchor="middle" font-weight="600"')+detTx(meio,537,k[0],10,'text-anchor="middle" fill="#555"');
+      });
+      s+=detCx(580,388,146,156,'#fff9db','#f08c00')+detTx(592,408,'🤖 Destaque',12,'font-weight="700"');
+      detQuebrar(r[3],18).forEach(function(l,i){s+=detTx(592,432+i*18,l,12)});
+      fim=558;
+    }else if(tipo==='C'){
+      y=312;
+      r.forEach(function(msg){
+        var de=msg.charAt(0),l=detQuebrar(msg.slice(2),70),w=Math.min(540,Math.max(150,Math.max.apply(null,l.map(function(t){return t.length}))*6.9+28)),h=26+l.length*18;
+        var x=de==='c'?14:726-w,c=de==='c'?['#ffffff','#dee2e6','Pergunta']:de==='i'?['#e7f5ff','#74c0fc','🤖 Assistente']:['#fff9db','#f08c00','👤 Pessoa da equipe'];
+        s+=detCx(x,y,w,h,c[0],c[1],12)+detTx(x+12,y+15,c[2],9.5,'font-weight="700" fill="#555"');
+        l.forEach(function(t,i){s+=detTx(x+12,y+33+i*18,t,12.5)});
+        y+=h+10;
+      });
+      fim=y+2;
+    }else{
+      var selo='',corpo='',yy=y+30;
+      r.forEach(function(t){
+        if(t.charAt(0)==='>'){selo=t.slice(1);return}
+        var alerta=t.charAt(0)==='!';if(alerta)t=t.slice(1);
+        detQuebrar(t,84).forEach(function(l,i){
+          if(alerta)corpo+='<rect x="62" y="'+(yy-17)+'" width="616" height="25" rx="4" fill="#fff3bf"/>';
+          corpo+=detTx(72,yy,(alerta&&!i?'⚠ ':'')+l,13,alerta?'font-weight="600"':'');yy+=27;
+        });
+      });
+      s+=detCx(50,y,640,yy-y+40,'#ffffff','#dee2e6',4)+corpo+detCx(72,yy-6,596,30,'#fff4e6','#f08c00',6)+detTx(370,yy+14,selo,12,'text-anchor="middle" font-weight="700" fill="#a85d00"');
+      fim=yy+60;
+    }
+    return {alt:fim,svg:'<rect x="0" y="268" width="740" height="'+(fim-268)+'" rx="12" fill="#f8f9fa" stroke="#343a40" stroke-width="1.5"/><path d="M0 302H740" stroke="#343a40" stroke-width="1.5"/><circle cx="18" cy="285" r="5" fill="#fa5252"/><circle cx="34" cy="285" r="5" fill="#fab005"/><circle cx="50" cy="285" r="5" fill="#40c057"/>'+detTx(72,290,titulo,13,'font-weight="600"')+detTx(724,290,'números fictícios',11,'text-anchor="end" fill="#666"')+s};
+  }
+  function detSvg(d){
+    var m=d[3][0]==='X'?{alt:546,svg:DET_PAINEL}:detMini(d[3]),antes=d[1].split('|'),depois=d[2].split('|');
+    var rotulo=d[3][0]==='X'?d[3][1]:'Hoje, à mão: '+antes.join(' ')+'. Com IA: '+depois.join(' ')+'. Abaixo, o que o cliente vai ver: '+m.svg.match(/>[^<>]+(?=<\/text>)/g).map(function(t){return t.slice(1)}).join(', ')+'.';
+    return '<svg viewBox="-2 0 744 '+(m.alt+4)+'" role="img" aria-label="'+rotulo.replace(/"/g,'&quot;')+'" fill="#1e1e1e"><defs><marker id="det-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#555" stroke-width="1.8"/></marker></defs>'+
+      detTx(0,18,'HOJE, À MÃO',13,'font-weight="700" fill="#c92a2a"')+detFluxo(d[1],30,'#fff5f5','#e03131')+
+      detTx(0,148,'COM IA',13,'font-weight="700" fill="#2b8a3e"')+detFluxo(d[2],160,'#ebfbee','#2f9e44')+
+      '<path d="M468 226V262" stroke="#2f9e44" stroke-width="2" marker-end="url(#det-seta)"/>'+detTx(0,256,'O QUE O CLIENTE VAI VER',13,'font-weight="700" fill="#1c54b8"')+m.svg+'</svg>';
+  }
+  function detCaixas(itens){return itens.map(function(i){return '<li><b>'+detEsc(i[0])+'</b>'+detEsc(i[1])+'</li>'}).join('')}
+  /* conta: tipo|campo A|campo B|[campo C]|exemplo A|exemplo B|exemplo C. h horas, e erros, m multas e paradas, v vendas e receita */
+  function detConta(txt){
+    var v=txt.split('|'),h=v[0]==='h';
+    if(h)v.splice(3,0,'Custo de uma hora de trabalho (R$)');
+    return {tipo:v[0],rotulos:v.slice(1,4),exemplos:v.slice(4),periodos:/por ano/.test(v[1])?1:/por semestre/.test(v[1])?2:12};
+  }
+  var DET_ATUAL='',DET_VAL={};
+  function detAbrir(titulo,icone){
+    var d=DET[titulo],dlg=document.getElementById('emp-det-dlg'),c=detConta(d[5]),completo=!!d[6];
+    function q(s){return dlg.querySelector('[data-det-'+s+']')}
+    DET_ATUAL=titulo;
+    var vals=DET_VAL[titulo]||(DET_VAL[titulo]=c.exemplos.slice());
+    q('titulo').textContent=icone+' '+titulo;
+    q('frase').innerHTML=detEsc(d[0]).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+    q('desenho').innerHTML=detSvg(d);
+    var g=d[4].split('|');q('ganhos').innerHTML=detCaixas([[g[0],g[1]],[g[2],g[3]],[g[4],g[5]]]);
+    q('campos').innerHTML=c.rotulos.map(function(r,i){return '<label>'+detEsc(r)+'<input type="number" min="0" data-det-in="'+i+'" value="'+detEsc(vals[i])+'"></label>'}).join('');
+    var por=c.periodos===1?'ano':c.periodos===2?'semestre':'mês';
+    q('rotulo="qtd"').textContent={h:'Horas liberadas por ',e:'Erros evitados por ',m:'Problemas evitados por ',v:'Recuperados por '}[c.tipo]+por;
+    var ganho=c.tipo==='v'?'Valor recuperado':'Economia';
+    q('rotulo="mes"').textContent=ganho+' por mês'+(c.periodos<12?' (média)':'');
+    q('rotulo="ano"').textContent=ganho+' por ano';
+    var conta={h:'(horas hoje − horas com o projeto) × custo da hora',e:'(erros hoje − erros com o projeto) × custo de cada erro',m:'(problemas hoje − problemas com o projeto) × custo de cada um',v:'(perdas hoje − perdas com o projeto) × valor de cada uma'}[c.tipo];
+    q('dica').textContent=completo?'Conta: '+conta+' = valor por '+por+(c.periodos>1?'; × '+c.periodos+' = valor por ano.':'.')+' Os valores iniciais são só um exemplo e não descontam o custo do projeto e das ferramentas.'+(c.tipo==='v'?' É dinheiro que entra, não lucro.':'')
+      :'Os valores iniciais são só um exemplo. A conta considera o tempo de trabalho e não desconta o custo do projeto e das ferramentas.';
+    q('extra').hidden=!completo;
+    if(completo){
+      var p=d[6].split('|'),r=d[7].split('|');
+      q('precisa').innerHTML=detCaixas([['Dados',p[0]],['Acessos',p[1]],['Pessoa responsável',p[2]]]);
+      q('cuidados').innerHTML=detCaixas([['Principal risco',r[0]],['Revisão humana obrigatória',r[1]]]);
+    }
+    detCalcular();dlg.showModal();dlg.querySelector('.emp-dlg-corpo').scrollTop=0;
+  }
+  function detCalcular(){
+    var d=document.getElementById('emp-det-dlg'),c=detConta(DET[DET_ATUAL][5]);
+    var v=[].map.call(d.querySelectorAll('[data-det-in]'),function(i){DET_VAL[DET_ATUAL][+i.getAttribute('data-det-in')]=i.value;return Math.max(0,parseFloat(i.value)||0)});
+    var qtd=Math.max(0,v[0]-v[1]),ano=qtd*v[2]*c.periodos;
+    function rs(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})}
+    d.querySelector('[data-det-out="qtd"]').textContent=qtd.toLocaleString('pt-BR')+(c.tipo==='h'?' h':'');
+    d.querySelector('[data-det-out="mes"]').textContent=rs(ano/12);
+    d.querySelector('[data-det-out="ano"]').textContent=rs(ano);
+  }
+  var VIT_F={dor:'',area:''};
+  function vitTodas(){
+    /* "Toda a empresa" vem dos seis temas de objetivos */
+    var dores=['te','en','tec','ct','n','r'],itens=[];
+    OBJ_SUG.forEach(function(g,i){g[4].forEach(function(t){itens.push([t.replace(/\.$/,''),g[2],'Como medir: '+g[3],g[0],dores[i]])})});
+    return itens.length?VIT.concat([['Toda a empresa','🏢',itens]]):VIT;
+  }
+  function vitSem(t){return t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+  function vitMontar(){
+    var dlg=document.getElementById('emp-obj-dlg'),cards=dlg.querySelector('[data-vit-cards]');
+    function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+    function chip(alvo,tipo,valor,icone,nome,qtd){
+      var b=el('button','vit-chip');b.type='button';b.setAttribute('data-vit-'+tipo,valor);b.setAttribute('aria-pressed','false');
+      b.appendChild(el('span','vit-ico',icone));b.appendChild(el('b','',nome));if(qtd)b.appendChild(el('small','',qtd+' projetos'));
+      alvo.appendChild(b);
+    }
+    if(!OBJ_SUG.length)cards.appendChild(avisoCatalogo());
+    VIT_DORES.forEach(function(d){chip(dlg.querySelector('[data-vit-dores]'),'dor',d[0],d[1],d[2])});
+    vitTodas().forEach(function(a){
+      chip(dlg.querySelector('[data-vit-areas]'),'area',a[0],a[1],a[0],a[2].length);
+      a[2].forEach(function(p){
+        var c=el('article','vit-card'),topo=el('div','vit-card__topo'),pe=el('button','btn btn--pequeno vit-add');
+        c.setAttribute('data-area',a[0]);c.setAttribute('data-dores',p[4]);c.setAttribute('data-texto',vitSem(a[0]+' '+p[0]+' '+p[1]+' '+p[3]));
+        topo.appendChild(el('span','',a[1]+' '+a[0]));topo.appendChild(el('span','vit-tipo',p[3]));
+        pe.type='button';pe.setAttribute('data-vit-pick',p[0]+'.');
+        c.appendChild(topo);c.appendChild(el('h4','',p[0]));c.appendChild(el('p','',p[1]));c.appendChild(el('p','vit-ganho',p[2]));
+        if(DET[p[0]]){
+          var vd=el('button','btn btn--pequeno vit-ver','🔍 Ver diagrama e valor');vd.type='button';vd.addEventListener('click',function(){detAbrir(p[0],a[1])});c.appendChild(vd);
+        }
+        c.appendChild(pe);
+        cards.appendChild(c);
+      });
+    });
+    dlg.querySelector('[data-vit-busca]').addEventListener('input',vitFiltrar);
+    dlg.addEventListener('click',function(ev){
+      var b=ev.target.closest('[data-vit-dor],[data-vit-area]');
+      if(b){
+        var k=b.hasAttribute('data-vit-dor')?'dor':'area',v=b.getAttribute('data-vit-'+k);
+        VIT_F[k]=VIT_F[k]===v?'':v;vitFiltrar();return;
+      }
+      if((b=ev.target.closest('[data-vit-pick]'))){
+        var t=b.getAttribute('data-vit-pick'),tem=EMP.objetivos.map(function(x){return x.trim()});
+        if(tem.indexOf(t)>=0)EMP.objetivos=EMP.objetivos.filter(function(x){return x.trim()!==t});
+        else if(tem.indexOf('')>=0)EMP.objetivos[tem.indexOf('')]=t;
+        else EMP.objetivos.push(t);
+        empDesenhar();empAgendar();
+      }
+    });
+    vitFiltrar();
+  }
+  function vitFiltrar(){
+    var dlg=document.getElementById('emp-obj-dlg'),q=vitSem(dlg.querySelector('[data-vit-busca]').value.trim()),n=0;
+    [].forEach.call(dlg.querySelectorAll('.vit-card'),function(c){
+      var ok=(!VIT_F.dor||c.getAttribute('data-dores').indexOf(VIT_F.dor)>=0)&&(!VIT_F.area||c.getAttribute('data-area')===VIT_F.area)&&(!q||c.getAttribute('data-texto').indexOf(q)>=0);
+      c.hidden=!ok;if(ok)n++;
+    });
+    ['dor','area'].forEach(function(k){[].forEach.call(dlg.querySelectorAll('[data-vit-'+k+']'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-vit-'+k)===VIT_F[k]))})});
+    dlg.querySelector('.vit-skill').hidden=!!VIT_F.area&&VIT_F.area!=='IA com Skills';
+    dlg.querySelector('[data-vit-total]').textContent=n?n+(n===1?' projeto':' projetos'):'Nada encontrado. Limpe um filtro ou escreva o objetivo no plano.';
+  }
+  /* marca nos cartões o que já está no plano */
+  function objMarcarSugestoes(){
+    var tem=EMP.objetivos.map(function(t){return t.trim()});
+    [].forEach.call(document.querySelectorAll('[data-vit-pick]'),function(b){
+      var on=tem.indexOf(b.getAttribute('data-vit-pick'))>=0;
+      b.textContent=on?'✓ No plano':'+ Quero este';b.setAttribute('aria-pressed',String(on));b.closest('.vit-card').classList.toggle('is-on',on);
+    });
+    var n=tem.filter(Boolean).length,q=document.querySelector('[data-vit-qtd]');
+    if(q)q.textContent=n?n+(n===1?' objetivo':' objetivos'):'';
+  }
+  function empDesenhar(){
+    var pg=document.querySelector('[data-page="empresa"]');
+    [].forEach.call(pg.querySelectorAll('[data-emp]'),function(el){el.value=EMP.campos[el.getAttribute('data-emp')]||''});
+    var tb=pg.querySelector('[data-emp-areas]');tb.innerHTML='';
+    EMP.areas.forEach(function(a,i){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td><input data-emp-c="area" aria-label="Área"></td><td><input data-emp-c="resp" aria-label="Principais atividades"></td>'+
+        '<td class="emp-x"><button type="button" class="icon-btn" data-emp-del="'+i+'" aria-label="Remover área" title="Remover"><svg class="icon" width="16" height="16"><use href="#i-x"/></svg></button></td>';
+      tr.setAttribute('data-i',i);
+      tr.querySelector('[data-emp-c="area"]').value=a.area||'';tr.querySelector('[data-emp-c="resp"]').value=a.resp||'';
+      tb.appendChild(tr);
+    });
+    var lo=document.querySelector('[data-emp-obj-linhas]');lo.innerHTML='';
+    EMP.objetivos.forEach(function(t,i){
+      var d=document.createElement('div');d.className='emp-obj-linha';
+      d.innerHTML='<textarea rows="2" data-emp-o="'+i+'" aria-label="Objetivo" placeholder="Ex.: Reduzir atividades manuais no contas a pagar."></textarea>'+
+        '<button type="button" class="icon-btn" data-emp-obj-del="'+i+'" aria-label="Remover objetivo" title="Remover"><svg class="icon" width="16" height="16"><use href="#i-x"/></svg></button>';
+      d.firstChild.value=t;lo.appendChild(d);
+    });
+    objMarcarSugestoes();
+    [].forEach.call(document.querySelectorAll('.emp-ind [data-emp]'),function(el){el.value=EMP.campos[el.getAttribute('data-emp')]||''});
+    empDesenharGerais();
+    empDesenharObj();
+    empDesenharVer();
+    empDesenharMapa();
+    empDesenharOrg();
+  }
+  /* aviso para quem abre o sistema sem o catalogo.js */
+  function avisoCatalogo(){
+    var p=document.createElement('p');p.className='emp-guia obj-aviso';
+    p.innerHTML='O catálogo de objetivos e projetos não acompanha este arquivo. Para recebê-lo, entre em contato com Leonardo: <a href="mailto:leonardorsolar@gmail.com">leonardorsolar@gmail.com</a> ou WhatsApp <a href="https://wa.me/5531987683264" target="_blank" rel="noopener">(31) 98768-3264</a>.';
+    return p;
+  }
+  /* Página Objetivos: resumo fixo dos temas, lido do catálogo (sem o catálogo aparece o aviso) */
+  function empDesenharGerais(){
+    var bloco=document.querySelector('[data-obj-gerais]'),lista=bloco.querySelector('[data-obj-gerais-cards]');
+    lista.innerHTML='';
+    bloco.querySelector('.emp-dica').hidden=!OBJ_SUG.length;
+    if(!OBJ_SUG.length)lista.appendChild(avisoCatalogo());
+    function el(tag,txt,rotulo){var e=document.createElement(tag);if(rotulo){var b=document.createElement('b');b.textContent=rotulo+': ';e.appendChild(b)}e.appendChild(document.createTextNode(txt));return e}
+    OBJ_SUG.forEach(function(g,i){
+      var card=el('article',''),topo=el('div',''),ajuda=el('button','?'),mais=el('div','');
+      card.className='vit-card';topo.className='obj-topo';topo.appendChild(el('h4',g[0]));topo.appendChild(ajuda);
+      mais.className='obj-mais';mais.id='obj-mais-'+i;mais.hidden=true;
+      mais.appendChild(el('p',g[2],'A IA pode'));mais.appendChild(el('p',g[3],'Como medir'));mais.appendChild(el('p',g[5],'Atenção'));
+      ajuda.type='button';ajuda.className='icon-btn obj-ajuda';ajuda.title='Saber mais';
+      ajuda.setAttribute('aria-label','Saber mais sobre '+g[0]);ajuda.setAttribute('aria-controls',mais.id);ajuda.setAttribute('aria-expanded','false');
+      ajuda.addEventListener('click',function(){mais.hidden=!mais.hidden;ajuda.setAttribute('aria-expanded',String(!mais.hidden))});
+      card.appendChild(topo);card.appendChild(el('p',g[1]));card.appendChild(mais);
+      lista.appendChild(card);
+    });
+  }
+  /* Página Objetivos: um cartão por objetivo do plano, agrupado pela área do catálogo; o que não vem do catálogo fica em "Outros" */
+  function empDesenharObj(){
+    var alvo=document.querySelector('[data-emp-obj-ver]');alvo.innerHTML='';
+    function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+    var cat={},grupos={},ordem=vitTodas().map(function(a){a[2].forEach(function(p){var k=p[0]+'.';if(!cat[k])cat[k]={area:a[0],icone:a[1],p:p}});return a[0]});
+    ordem.push('Outros objetivos');
+    EMP.objetivos.forEach(function(t,i){
+      if(!t.trim())return;
+      var c=cat[t.trim()],g=c?c.area:'Outros objetivos',card=el('article','vit-card');
+      if(c){
+        var topo=el('div','vit-card__topo');topo.appendChild(el('span','',c.icone+' '+c.area));topo.appendChild(el('span','vit-tipo',c.p[3]));
+        card.appendChild(topo);card.appendChild(el('h4','',c.p[0]));card.appendChild(el('p','',c.p[1]));card.appendChild(el('p','vit-ganho',c.p[2]));
+        if(DET[c.p[0]]){
+          var ver=el('button','btn btn--pequeno vit-ver','🔍 Ver diagrama e valor');ver.type='button';ver.addEventListener('click',function(){detAbrir(c.p[0],c.icone)});card.appendChild(ver);
+        }
+      }else card.appendChild(el('h4','',t));
+      var des=el('button','btn btn--pequeno vit-add','↩ Desfazer');des.type='button';des.setAttribute('data-emp-obj-del',i);des.setAttribute('aria-label','Desfazer: '+t);
+      card.appendChild(des);
+      (grupos[g]=grupos[g]||[]).push(card);
+    });
+    ordem.forEach(function(g){
+      if(!grupos[g])return;
+      var lista=el('div','vit-cards');grupos[g].forEach(function(c){lista.appendChild(c)});
+      alvo.appendChild(el('h3','',g));alvo.appendChild(lista);
+    });
+    if(!alvo.firstChild)alvo.appendChild(el('p','emp-dica','Nenhum objetivo informado. Clique em Editar para escolher.'));
+  }
+  /* Ativar › Informações › Empresa: com o nome preenchido na página Empresa, o campo vem de lá (e deixa de ser editado no Ativar) */
+  function empLigarAtivar(){
+    var el=document.querySelector('[data-empresa]');if(!el)return false;
+    var nome=String(EMP.campos.nome||'').trim(),n=String(EMP.campos.colaboradores||'').trim();
+    if(!nome){if(el.title){el.removeAttribute('title');el.setAttribute('contenteditable','true')}return false}
+    var t=nome+(n?', '+n+(/^\d[\d.]*$/.test(n)?(n==='1'?' pessoa':' pessoas'):''):'');
+    el.setAttribute('contenteditable','false');el.title='Vem da página Empresa (item 1)';
+    if(el.textContent===t)return false;
+    el.textContent=t;fixNa(el);return true;
+  }
+  /* Identificação: a tela mostra o que foi preenchido na modal */
+  function empDesenharVer(){
+    var pg=document.querySelector('[data-page="empresa"]'),dl=pg.querySelector('[data-emp-ver]');dl.innerHTML='';
+    [].forEach.call(pg.querySelectorAll('#emp-dlg label'),function(l){
+      var v=String(EMP.campos[l.querySelector('[data-emp]').getAttribute('data-emp')]||'').trim();
+      var d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
+      d.className=l.className;dt.textContent=l.textContent.trim();dd.textContent=v||'Não informado';if(!v)dd.className='na';
+      d.appendChild(dt);d.appendChild(dd);dl.appendChild(d);
+    });
+  }
+  /* Áreas em diagrama: a empresa no centro e os setores dos dois lados, sem hierarquia. A área do projeto fica em verde */
+  function empDesenharMapa(){
+    var alvo=document.querySelector('[data-emp-mapa]');
+    var lista=EMP.areas.filter(function(a){return (a.area||'').trim()||(a.resp||'').trim()});
+    if(!lista.length){alvo.innerHTML='';return}
+    var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    function quebrar(t,max){
+      var l=[''];
+      String(t||'').trim().split(/\s+/).forEach(function(p){var u=l.length-1;if(!l[u])l[u]=p;else if((l[u]+' '+p).length<=max)l[u]+=' '+p;else l.push(p)});
+      return l[0]?l:[];
+    }
+    function texto(x,y,t,extra){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" '+extra+'>'+esc(t)+'</text>'}
+    var W=300,CW=190,GX=80,VG=14,P=12,meio=Math.ceil(lista.length/2),proj=slugArea(projAtual().area);
+    var lados=[lista.slice(0,meio),lista.slice(meio)].map(function(col){
+      var y=0,c=col.map(function(a){
+        var t=quebrar(a.area||'Área sem nome',34),r=quebrar(a.resp,44),h=18+t.length*17+r.length*15;
+        var o={a:a,t:t,r:r,y:y,h:h};y+=h+VG;return o;
+      });
+      return {caixas:c,alt:Math.max(0,y-VG)};
+    });
+    var nome=quebrar((EMP.campos.nome||'').trim()||'Empresa',22),ch=nome.length*18+24;
+    var alt=Math.max(lados[0].alt,lados[1].alt,ch),larg=W*2+CW+GX*2,cx=larg/2,cy=alt/2,h='';
+    lados.forEach(function(lado,i){
+      var x=i?larg-W:0,de=i?cx+CW/2:cx-CW/2,ate=i?x:W,dy=(alt-lado.alt)/2;
+      lado.caixas.forEach(function(c){
+        var y=c.y+dy,m=y+c.h/2,q=(de+ate)/2,ty=y+22;
+        h+='<path d="M'+de+' '+cy+'C'+q+' '+cy+' '+q+' '+m+' '+ate+' '+m+'" fill="none" stroke="#1e1e1e" stroke-width="1.3"/>'+
+          '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+c.h+'" rx="8" fill="'+(c.a.area&&slugArea(c.a.area)===proj?'#b2f2bb':'#ffffff')+'" stroke="#1e1e1e" stroke-width="1.5"/>';
+        c.t.forEach(function(t){h+=texto(x+W/2,ty,t,'font-size="14" font-weight="600" fill="#1e1e1e"');ty+=17});
+        c.r.forEach(function(t){h+=texto(x+W/2,ty,t,'font-size="12" fill="#555"');ty+=15});
+      });
+    });
+    h+='<rect x="'+(cx-CW/2)+'" y="'+(cy-ch/2)+'" width="'+CW+'" height="'+ch+'" rx="10" fill="#e8e8e6" stroke="#1e1e1e" stroke-width="1.5"/>';
+    nome.forEach(function(t,i){h+=texto(cx,cy-ch/2+27+i*18,t,'font-size="14" font-weight="600" fill="#1e1e1e"')});
+    alvo.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="'+(larg+P*2)+'" height="'+(alt+P*2)+'" viewBox="'+(-P)+' '+(-P)+' '+(larg+P*2)+' '+(alt+P*2)+'" role="img" aria-label="Áreas e departamentos da empresa">'+h+'</svg>';
+  }
+  function empDesenharOrg(){
+    document.querySelector('[data-emp-arvore]').innerHTML=ORG.itens.length?orgSvg():'';
+    atualizarBlocoEmp();
+  }
+  (function(){
+    var pg=document.querySelector('[data-page="empresa"]'),pgObj=document.querySelector('[data-page="objetivos"]');if(!pg||!pgObj)return;
+    function aoDigitar(ev){
+      var el=ev.target,tr=el.closest('tr'),k;
+      if((k=el.getAttribute('data-emp')))EMP.campos[k]=el.value;
+      else if((k=el.getAttribute('data-emp-o'))){EMP.objetivos[k]=el.value;empDesenharObj();objMarcarSugestoes()}
+      else if((k=el.getAttribute('data-emp-c')))EMP.areas[tr.getAttribute('data-i')][k]=el.value;
+      else return;
+      empDesenharVer();empDesenharMapa();empAgendar();
+      if(empLigarAtivar()){summarize();save()}
+    }
+    vitMontar();
+    document.getElementById('emp-det-dlg').addEventListener('input',detCalcular);
+    function aoClicar(ev){
+      var b;
+      if((b=ev.target.closest('[data-emp-editar]')))document.getElementById(b.getAttribute('data-emp-editar')).showModal();
+      else if(ev.target.closest('[data-emp-fechar]')||ev.target.tagName==='DIALOG')ev.target.closest('dialog').close();
+      else if(ev.target.closest('[data-emp-org]'))abrirOrganograma();
+      else if(ev.target.closest('[data-emp-obj-add]')){
+        EMP.objetivos.push('');empDesenhar();empAgendar();
+        pgObj.querySelector('[data-emp-obj-linhas] > :last-child textarea').focus();
+      }else if((b=ev.target.closest('[data-emp-obj-del]'))){EMP.objetivos.splice(+b.getAttribute('data-emp-obj-del'),1);empDesenhar();empAgendar()}
+      else if(ev.target.closest('[data-emp-add]')){
+        EMP.areas.push({area:'',resp:''});empDesenhar();empAgendar();
+        pg.querySelector('[data-emp-areas] tr:last-child input').focus();
+      }else if((b=ev.target.closest('[data-emp-del]'))){EMP.areas.splice(+b.getAttribute('data-emp-del'),1);empDesenhar();empAgendar()}
+    }
+    [pg,pgObj].forEach(function(p){p.addEventListener('input',aoDigitar);p.addEventListener('click',aoClicar)});
+    empDesenhar();
+    var ind=document.querySelector('.emp-ind');
+    if(ind)ind.addEventListener('input',function(ev){var k=ev.target.getAttribute('data-emp');if(k){EMP.campos[k]=ev.target.value;empAgendar()}});
+    window.addEventListener('hashchange',function(){if(location.hash==='#/empresa'||location.hash==='#/objetivos')empDesenhar();[].forEach.call(document.querySelectorAll('[data-page][hidden] dialog[open]'),function(d){d.close()})});
+  })();
   /* ===== Metas do setor (Ativar): árvore de OKR em .aes/diagrams/metas-setor.excalidraw =====
      Objetivo da empresa → dois objetivos do setor → três pessoas em cada um (usa as Pessoas do setor). */
   function esqueletoMetas(){
@@ -5579,7 +6841,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function ajustarOrg(){
     var s=$p('[data-organograma-status]');
     if(/^\s*desenhado no excalidraw/i.test(s.textContent)){s.textContent='';fixNa(s)}
-    $p('[data-organograma]').lastChild.textContent=s.textContent.trim()?'Desenhar organograma':'Abrir organograma';
+    $p('[data-organograma]').lastChild.textContent=ORG.itens.length?'Editar organograma':'Registrar organograma';
   }
   $p('[data-organograma]').addEventListener('click',abrirOrganograma);
 
@@ -5759,12 +7021,22 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   [].slice.call(document.querySelectorAll('[data-passo]')).forEach(function(r){PASSO_PADRAO[r.getAttribute('data-passo')]={s:r.getAttribute('data-s'),n:r.querySelector('.n').innerHTML}});
   [].slice.call(document.querySelectorAll('[data-liga]')).forEach(function(c){var k=c.getAttribute('data-liga');if(PASSO_PADRAO[k])PASSO_PADRAO[k].campo=c.textContent.trim()});
   try{aplicarEstado(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
-  ajustarOrg();
+  ajustarOrg();if(ORG.itens.length)orgAtualizarStatus(false);
   conferirLigados();
   EDIT.forEach(function(e){
     if(e.closest('[data-auto]'))return; /* saídas e ajuste calculados: não editáveis */
     e.setAttribute('contenteditable','true');e.spellcheck=false;
-    e.addEventListener('input',function(){fixNa(e);if(e.hasAttribute('data-liga'))ligarPasso(e);save()});
+    e.addEventListener('input',function(){fixNa(e);if(e.hasAttribute('data-liga'))ligarPasso(e);if(e.hasAttribute('data-empresa'))summarize();save()});
+    /* "Área escolhida" é a área do projeto: ao sair do campo, atualiza o cadastro (lista de projetos).
+       Se a área virar outra (outra pasta areas/<slug>), recarrega para usar as pessoas e metas dela, como em "Editar projeto". */
+    if(e.getAttribute('data-liga')==='area')e.addEventListener('blur',function(){
+      var a=e.textContent.replace(/\s+/g,' ').trim(),p=projAtual();
+      if(vazio(a)||!p||a===p.area)return;
+      var outra=slugArea(a)!==slugArea(p.area);
+      p.area=a;salvarProj();mostrarProj();desenharProjetos();
+      if(outra){save();clearTimeout(timerArq);say('Área do projeto trocada para '+a+'. Recarregando...');(pasta&&pastaOk?gravarArquivo(montarJSON(estadoAtual())):Promise.resolve()).then(function(){location.reload()})}
+      else{gravarIndice();say('Área do projeto atualizada: '+a+'.')}
+    });
     e.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault()}});
     e.addEventListener('paste',function(ev){
       ev.preventDefault();
@@ -5772,6 +7044,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       document.execCommand('insertText',false,t);
     });
   });
+  if(empLigarAtivar())summarize();
   CHIPS.forEach(function(c){
     var r=c.closest('.row');
     setStatus(r,r.getAttribute('data-s')||r.getAttribute('data-k'));
@@ -6076,7 +7349,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var areas=[];PROJ.lista.forEach(function(p){var a=p.area||'Sem área';if(areas.indexOf(a)<0)areas.push(a)});
     areas.sort(function(a,b){return a.localeCompare(b,'pt-BR')});
     areas.forEach(function(a){
-      var h=document.createElement('h2');h.className='pj-area';h.textContent=a;box.appendChild(h);
+      var h=document.createElement('h2');h.className='pj-area';h.textContent=a;
+      var q=document.createElement('span');q.textContent=PROJ.lista.filter(function(p){return (p.area||'Sem área')===a}).length;h.appendChild(q);box.appendChild(h);
       var g=document.createElement('div');g.className='pj-grid';box.appendChild(g);
       PROJ.lista.filter(function(p){return (p.area||'Sem área')===a})
         .sort(function(x,y){return (y.urgente?1:0)-(x.urgente?1:0)||String(y.criado).localeCompare(String(x.criado))})
@@ -6085,14 +7359,17 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
           var chips='<div class="pj__chips">'+(atual?'<span class="pj__chip atual">Aberto</span>':'')+
             '<span class="pj__chip'+(p.tipo==='direcionado'?' dir':'')+'">'+(p.tipo==='direcionado'?'Direcionado':'Ciclo da área')+'</span>'+
             (p.urgente?'<span class="pj__chip urg">Urgente</span>':'')+'</div>';
-          c.innerHTML=chips+'<h3 class="pj__nome"></h3><div class="pj__meta"></div><div class="pj__acao"><button type="button" class="btn btn--pequeno"></button><button type="button" class="btn btn--pequeno" data-pj-editar>Editar</button></div>';
+          c.innerHTML=chips+'<h3 class="pj__nome"></h3><div><div class="pj__etapa"><b></b><span></span></div><div class="pj__barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="pj__meta"></div><div class="pj__acao"><button type="button" class="btn btn--pequeno"></button><button type="button" class="btn btn--pequeno" data-pj-editar>Editar</button></div>';
           var nm=c.querySelector('.pj__nome');nm.textContent=nomeProj(p);if(!(p.nome&&p.nome.trim())){nm.classList.add('sem');nm.title='Sem nome: defina no termo de abertura (Ativar)'}
           var r=p.resumo||{},meta=[];
-          meta.push('Etapa: '+(r.etapa||'Ativar'));
+          var etapa=r.etapa||'Ativar',ne=1;
+          ['Ativar','Diagnóstico','Mapeamento','Redesenho','Implementação','Monitoramento'].forEach(function(n,i){if(etapa.indexOf(n)===0)ne=i+1});
+          c.querySelector('.pj__etapa b').textContent=etapa;c.querySelector('.pj__etapa span').textContent='Etapa '+ne+' de 6';
+          [].forEach.call(c.querySelectorAll('.pj__barra i'),function(x,i){if(i<ne)x.className='on'});
           if(p.dor)meta.push('Dor: '+p.dor);else if(r.dores!=null)meta.push(r.dores+(r.dores===1?' dor':' dores'));
           var dt=fmtData(r.salvoEm||p.criado);if(dt)meta.push((r.salvoEm?'atualizado ':'criado ')+dt);
           c.querySelector('.pj__meta').textContent=meta.join(' · ');
-          var b=c.querySelector('button');b.textContent=atual?'Continuar':'Abrir';
+          var b=c.querySelector('button');b.textContent=atual?'Continuar':'Abrir';if(atual)b.classList.add('btn--primary');
           b.addEventListener('click',function(){abrirProjeto(p.id)});
           c.querySelector('[data-pj-editar]').addEventListener('click',function(){if(EDITAR_PROJ)EDITAR_PROJ(p.id)});
           g.appendChild(c);
@@ -6102,12 +7379,12 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     if(dl)dl.innerHTML=areas.map(function(a){return '<option value="'+a.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'}).join('');
   }
   function abrirProjeto(id){
-    if(id===PROJ.atual){location.hash='#/';return}
+    if(id===PROJ.atual){location.hash='#/ativar';return}
     var velho=PROJ.atual,st=estadoAtual();
     clearTimeout(timerArq);
     try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
     PROJ.atual=id;salvarProj();
-    var fim=function(){location.hash='#/';location.reload()};
+    var fim=function(){location.hash='#/ativar';location.reload()};
     (pasta&&pastaOk?gravarArquivo(montarJSON(st),velho):Promise.resolve()).then(fim,fim);
   }
   /* estado inicial de um projeto novo: a estrutura do exemplo, sem os dados do exemplo */

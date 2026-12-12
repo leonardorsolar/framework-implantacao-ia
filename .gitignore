@@ -1,3 +1,6 @@
 .vscode/
 *.crswap
 RPA/
+
+# catálogo de objetivos e projetos (conteúdo próprio, não publicar)
+catalogo.js
