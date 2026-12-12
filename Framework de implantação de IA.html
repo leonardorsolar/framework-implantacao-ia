@@ -204,6 +204,7 @@ button.case-box:hover{background:var(--color-hover)}
 .pj__meta{font-size:12px;color:var(--color-text-muted);line-height:1.5}
 .pj__acao{margin-top:auto;padding-top:var(--space-3);border-top:1px solid var(--color-border)}
 @media (prefers-reduced-motion:reduce){.pj{transition:none}.pj:hover{transform:none}}
+.pj__sigla{margin-left:auto;font-family:monospace}
 .pj-vazio{color:var(--color-text-muted);font-size:var(--text-sm)}
 .pj-dlg{width:min(560px,94vw)}
 /* ===== Organograma (modal de cadastro) ===== */
@@ -309,6 +310,12 @@ button.case-box:hover{background:var(--color-hover)}
 [data-emp-obj-ver] .vit-card{background:var(--color-bg)}
 [data-obj-gerais-cards]{align-items:start}
 .obj-aviso{grid-column:1/-1}
+.obj-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:var(--space-2);border-top:1px solid var(--color-border)}
+.obj-meta label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--color-text-muted)}
+.obj-meta .obj-meta__larga{grid-column:1/-1}
+.obj-meta input,.obj-meta select{width:100%;min-width:0;padding:5px 8px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:var(--text-sm)}
+.obj-meta+.vit-ver{margin-top:0}
+.obj-meta~.vit-add{margin-top:0}
 .obj-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-2)}
 .obj-ajuda{flex:none;width:24px;height:24px;border:1px solid var(--color-border);border-radius:50%;font-weight:600;font-size:var(--text-sm)}
 .obj-ajuda[aria-expanded="true"]{background:var(--color-text);color:var(--color-bg)}
@@ -329,6 +336,7 @@ button.case-box:hover{background:var(--color-hover)}
 .vit-areas .vit-chip{border-radius:var(--radius-md)}
 .vit-ico{font-size:18px}
 .emp-guia.vit-skill p{margin:0}
+.vit-skill .vit-chip{margin-top:8px}
 .vit-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:var(--space-2)}
 .vit-barra h3{margin:0}
 .vit-barra span{font-size:var(--text-xs);color:var(--color-text-muted)}
@@ -363,6 +371,7 @@ button.case-box:hover{background:var(--color-hover)}
 .vit-plano textarea{min-height:52px}
 @media (max-width:800px){.vit-corpo{display:block;overflow:auto}.vit-loja,.vit-plano{overflow:visible}.vit-plano{border-left:0;border-top:1px solid var(--color-border)}}
 .emp-obj-linha{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.emp-obj-linha input{flex:1;min-width:0}
 [data-page="projetos"] .emp-bloco{margin-bottom:var(--space-6)}
 .emp-ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2)}
 .emp-ind label{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px;color:var(--color-text-muted)}
@@ -370,6 +379,56 @@ button.case-box:hover{background:var(--color-hover)}
 @media (max-width:700px){.emp-campos,.emp-ver{grid-template-columns:1fr}.emp-ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .passos-botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--space-2)}
 .passos-botoes .passos-btn{margin-top:0}
+.ent-nova{display:grid;grid-template-columns:minmax(220px,3fr) minmax(140px,1fr) minmax(140px,1fr) auto auto auto;gap:8px;align-items:center}
+.ent-nova label{display:flex;gap:6px;align-items:center;font-size:var(--text-sm);white-space:nowrap}
+.ent-nova label input{width:auto}
+@media (max-width:1000px){.ent-nova{grid-template-columns:1fr}}
+.ent-tab td.ent-marca{width:64px;text-align:center}
+.ent-regra{margin:0 0 var(--space-2);font-size:var(--text-sm);color:var(--color-text-muted)}
+.ent-matriz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ent-quad{border:1px solid var(--cor);border-radius:var(--radius-md);background:var(--fundo);padding:10px 12px;min-height:88px;font-size:var(--text-sm)}
+.ent-quad h3{font-size:13px;margin:0;color:var(--cor)}
+.ent-quad small{color:var(--color-text-muted)}
+.ent-quad ul{list-style:none;margin:6px 0 0;padding:0}
+.ent-matriz+.emp-bloco{margin-top:var(--space-2)}
+.ent-tit{font-size:18px;margin:var(--space-6) 0 var(--space-2)}
+.ent-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--space-2)}
+.ent-filtros .btn[aria-pressed=true]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.ent-tab{overflow-x:auto}
+.ent-tab table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+.ent-tab td{border-top:1px solid var(--color-border);padding:8px 4px;vertical-align:middle}
+.ent-tab td small{display:block;color:var(--color-text-muted)}
+.ent-acoes{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+@media (min-width:1200px){.ent-acoes{flex-wrap:nowrap}}
+.ent-graf{margin-top:var(--space-4)}
+.ent-graf h3{font-size:16px;margin:0}
+.ent-legenda{display:flex;flex-wrap:wrap;gap:4px 16px;margin:var(--space-2) 0;font-size:12px;color:var(--color-text-muted)}
+.ent-legenda span+span::before{content:"→ "}
+.ent-graf ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ent-graf li{display:flex;flex-direction:column;align-items:stretch;text-align:center;font-size:12px}
+.ent-graf li>*{display:flex;align-items:center;justify-content:center;padding:8px}
+.ent-graf i{font-style:normal;color:var(--color-text-muted);padding:2px}
+.ent-de{min-height:64px;border:1px dashed var(--color-border);border-radius:var(--radius-md);background:var(--color-bg)}
+.ent-graf b{min-height:44px;border:2px solid var(--cor);border-top-width:6px;border-radius:var(--radius-md);background:var(--color-bg);font-size:13px}
+.ent-faz{min-height:48px;color:var(--color-text-muted)}
+@media (max-width:1000px){.ent-graf ol{grid-template-columns:1fr}.ent-de,.ent-graf b,.ent-faz{min-height:0}}
+.ent-cab{display:flex;align-items:center;gap:6px;margin-bottom:var(--space-2)}
+.emp-bloco .ent-cab h2{margin:0}
+.ent-mod{overflow:auto;padding:0 20px 20px}
+.ent-mod table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+.ent-mod th,.ent-mod td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--color-border)}
+.ent-ex{min-height:0;overflow:auto;padding:0 20px 20px}
+.ent-ex table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+.ent-ex th,.ent-ex td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--color-border)}
+.ent-ex tbody th{width:22%}
+.ent-ex td:nth-child(1){width:18%}
+.ent-ex td:nth-child(3){width:30%}
+.ent-ex th small{display:block;font-weight:400;color:var(--color-text-muted);margin-top:4px}
+.ent-ex ul{margin:0;padding-left:16px}
+.ent-perg{border:0;padding:0;margin:0;display:flex;gap:16px;flex-wrap:wrap}
+.ent-perg legend{font-size:13px;font-weight:600;padding:0;margin-bottom:4px}
+.pj-form .ent-perg label{flex-direction:row;align-items:center;font-weight:400}
+.pj-form select{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text)}
 .pj-form{display:flex;flex-direction:column;gap:14px;padding:16px 20px 20px}
 .pj-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
 .pj-form label small{font-weight:400;color:var(--color-text-muted)}
@@ -810,7 +869,7 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .dd-base__lista{list-style:none;margin:0;padding:0;font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.02em;color:var(--color-text-muted);line-height:1.8}
 .dd-base__lista--2{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);column-gap:20px;justify-content:start}
 @media (max-width:700px){.dd-base{grid-template-columns:1fr;gap:12px}.dd-perg{grid-template-columns:1fr;gap:8px}.dd-perg__o{text-align:left}.dd-rot text{font-size:16px}}
-.cv__corpo .legenda-escala{margin:8px 0 0;font-size:11px;line-height:1.6;color:var(--color-text-muted)}
+.cv__corpo .legenda-escala,.ent-escala{margin:8px 0 0;font-size:11px;line-height:1.6;color:var(--color-text-muted)}
 .legenda-escala b{color:var(--color-text);font-weight:600;margin-right:2px}
 .legenda-escala .sep{margin:0 8px;opacity:.4}
 .legenda-escala i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 3px 0 2px;vertical-align:1px}
@@ -841,6 +900,12 @@ tr.win td:last-child{border-radius:0 6px 6px 0}
 .matriz-nota{font-size:var(--text-xs);color:var(--color-text-muted);margin:0 0 10px}
 .matriz-leg{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:var(--text-xs);color:var(--color-text-muted)}
 .matriz-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+#matriz-dlg[open]{display:flex;flex-direction:column}
+#matriz-dlg .matriz-corpo{flex:1;min-height:0;max-height:none}
+.matriz-rodape{flex:none;border-top:1px solid var(--color-border);padding:12px 20px;font-size:var(--text-xs);color:var(--color-text-muted)}
+.matriz-rodape ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin:0;padding-left:16px}
+.matriz-rodape b{color:var(--color-text)}
+@media (max-width:820px){.matriz-rodape ul{grid-template-columns:1fr}}
 .sel-mini{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:4px;padding:2px 2px;max-width:100%;cursor:pointer}
 .sel-mini:hover{border-color:var(--color-border)}
 .sel-mini:focus{outline:2px solid var(--color-focus);outline-offset:1px}
@@ -1230,6 +1295,18 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
 .modal__input{padding:9px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);color:inherit;font:inherit}
 .modal__input:focus{outline:2px solid var(--color-focus);outline-offset:-1px}
 .modal__row{display:flex;justify-content:flex-end;margin-top:var(--space-3)}
+#exc-dlg p,.exc-lista{margin-bottom:var(--space-2);font-size:var(--text-sm)}
+.exc-lista{padding-left:20px}
+#exc-dlg .exc-sub,#exc-dlg .exc-aviso{font-weight:600}
+#exc-dlg .exc-aviso,.pj-excluir-ok{color:var(--bad)}
+#rec-dlg p{margin-bottom:var(--space-3);font-size:var(--text-sm)}
+#reset-dlg p{margin-bottom:var(--space-2);font-size:var(--text-sm)}
+.reset-nota{color:var(--color-text-muted)}
+#reset-dlg .reset-erro{font-weight:600}
+.reset-acoes{gap:var(--space-2)}
+.reset-sub{font-size:var(--text-sm);font-weight:600;margin:var(--space-6) 0 var(--space-2)}
+.reset-lista{list-style:none;margin:0;padding:0}
+.reset-lista li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);padding:var(--space-2) 0;border-top:1px solid var(--color-border);font-size:var(--text-sm)}
 .md { font-size: var(--text-sm); line-height: 1.6; max-height: 520px; overflow-y: auto; }
 .md h1, .md h2, .md h3, .md h4 { margin: var(--space-4) 0 var(--space-2); font-weight: 600; line-height: 1.3; }
 .md h1 { font-size: 20px; } .md h2 { font-size: 16px; } .md h3 { font-size: var(--text-md); } .md h4 { font-size: var(--text-sm); }
@@ -1314,6 +1391,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-matriz" viewBox="0 0 24 24"><path d="M4 3v17h17"/><rect x="7" y="5" width="6" height="6" rx="1"/><rect x="14" y="5" width="6" height="6" rx="1"/><rect x="7" y="12" width="6" height="5" rx="1"/><rect x="14" y="12" width="6" height="5" rx="1"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-lampada" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0012 3z"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-notas" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
     <symbol id="i-steps" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
@@ -1338,9 +1416,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     <nav class="nav">
       <ul>
         <li><a class="nav__item" href="#/empresa" data-link><svg class="icon" width="18" height="18"><use href="#i-cv-empresa"/></svg><span class="lbl">Empresa</span></a></li>
-        <li><a class="nav__item" href="#/objetivos" data-link><svg class="icon" width="18" height="18"><use href="#i-cv-objetivo"/></svg><span class="lbl">Objetivos</span></a></li>
+        <li><a class="nav__item" href="#/entradas" data-link><svg class="icon" width="18" height="18"><use href="#i-notas"/></svg><span class="lbl">Entradas</span></a></li>
         <li><a class="nav__item" href="#/projetos" data-link><svg class="icon" width="18" height="18"><use href="#i-org"/></svg><span class="lbl">Projetos</span></a></li>
-        <li><a class="nav__item" href="#/report" data-link><svg class="icon" width="18" height="18"><use href="#i-matriz"/></svg><span class="lbl">Status report</span></a></li>
       </ul>
       <div class="nav__label">Etapas</div>
       <ul>
@@ -1353,6 +1430,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       </ul>
       <ul style="margin-top:var(--space-4)">
         <li><a class="nav__item" href="#/" data-link><svg class="icon" width="18" height="18"><use href="#i-home"/></svg><span class="lbl">Metodologia</span></a></li>
+        <li><a class="nav__item" href="#/objetivos" data-link><svg class="icon" width="18" height="18"><use href="#i-cv-objetivo"/></svg><span class="lbl">Objetivos</span></a></li>
+        <li><a class="nav__item" href="#/report" data-link><svg class="icon" width="18" height="18"><use href="#i-matriz"/></svg><span class="lbl">Status report</span></a></li>
       </ul>
     </nav>
 
@@ -1377,12 +1456,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <div>
           <div class="page__eyebrow">Verificação com o exemplo</div>
           <h1 class="page__title">Metodologia</h1>
-          <p class="page__subtitle">Distribuidora Alfa, empresa fictícia de 12 pessoas. Clique em qualquer texto para editar e no selo para mudar o status.</p>
-        </div>
-        <div class="actions">
-          <span id="msg" role="status"></span>
-          <button class="btn" id="reset" type="button"><svg class="icon" width="14" height="14"><use href="#i-reset"/></svg>Restaurar exemplo</button>
-          <button class="btn btn--primary" id="copy" type="button"><svg class="icon" width="14" height="14"><use href="#i-copy"/></svg>Copiar análise</button>
+          <p class="page__subtitle">Ajudamos empresas a implementar IA para reduzir custos e aumentar receita, com soluções prontas, mentorias e implementação.</p>
         </div>
       </div>
 
@@ -1748,7 +1822,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     <section class="page" data-page="projetos" data-title="Projetos" hidden>
       <div class="page__head">
         <div><div class="page__eyebrow">Carteira</div><h1 class="page__title">Projetos</h1><p class="page__subtitle">Cada projeto passa pelas 6 etapas e tem suas iniciativas (as dores levantadas). Escolha um para trabalhar ou cadastre um novo.</p></div>
-        <div class="actions"><a class="btn" href="#/notas" title="Bloco de notas em Markdown, salvo em .aes/notes"><svg class="icon" width="14" height="14"><use href="#i-notas"/></svg>Notas</a><button class="btn btn--primary" type="button" data-proj-novo><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Novo projeto</button></div>
+        <div class="actions"><a class="btn" href="#/notas" title="Bloco de notas em Markdown, salvo em .aes/notes"><svg class="icon" width="14" height="14"><use href="#i-notas"/></svg>Notas</a><button class="btn" type="button" data-proj-recuperar title="Trazer de volta um projeto excluído da lista">Recuperar projeto</button><button class="btn btn--primary" type="button" data-proj-novo><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Novo projeto</button></div>
       </div>
       <div class="emp-bloco"><h2>Indicadores gerais do projeto</h2>
         <div class="emp-ind">
@@ -1759,6 +1833,65 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         </div>
       </div>
       <div data-proj-lista></div>
+    </section>
+    <section class="page" data-page="entradas" data-title="Entradas" hidden>
+      <div class="page__head">
+        <div><div class="page__eyebrow">Carteira</div><h1 class="page__title">Entradas</h1><p class="page__subtitle">Anote aqui todo pedido ou observação. Depois classifique para decidir se vira projeto, dor ou parte de um projeto que já existe.</p></div>
+        <div class="actions"><button type="button" class="btn" data-ent-ajuda aria-haspopup="dialog" title="Exemplos de classificação e o que fazer"><svg class="icon" width="14" height="14"><use href="#i-lampada"/></svg>Exemplos</button></div>
+      </div>
+      <dialog class="matriz-dlg emp-dlg emp-dlg--larga" id="ent-ex-dlg" aria-labelledby="ent-ex-titulo">
+        <div class="matriz-topo">
+          <div><h2 id="ent-ex-titulo">Como classificar e o que fazer</h2><p class="matriz-sub">Ao classificar, as perguntas vêm nesta ordem: já está em um projeto? É uma área toda? É só dar uma ferramenta? Precisa resolver já?</p></div>
+          <button type="button" class="icon-btn" data-ent-ex-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="ent-ex"><table><thead><tr><th>Entrada</th><th>Classificação</th><th>Exemplos</th><th>O que fazer</th></tr></thead><tbody><tr><td>Desejo do colaborador, entrevista ou mapeamento</td><th scope="row">Dor<small>A dor é conhecida, mas pode esperar.</small></th><td><ul><li>Comprovantes do Comercial chegam atrasados</li><li>Cobrança de atrasados feita à mão</li><li>Relatório para a direção demora</li></ul></td><td>Só classifique. Ela fica na lista até ser comparada com as outras. Se virar urgente, reclassifique como projeto de processo.</td></tr><tr><td>Solicitação da direção</td><th scope="row">Projeto de adoção<small>Dá uma ferramenta às pessoas sem mudar um processo. Não precisa de mapeamento.</small></th><td><ul><li>Assistente pessoal para cada colaborador</li><li>Liberar um assistente de IA para o time de vendas</li></ul></td><td>Clique em <b>Criar projeto</b>. Defina quem recebe, as regras de uso e o treinamento; depois acompanhe o uso. Por enquanto ele é criado como Direcionado.</td></tr><tr><td>Pedido urgente da área ou da direção</td><th scope="row">Projeto de processo<small>A dor é conhecida, muda um processo e alguém quer resolver já.</small></th><td><ul><li>Conciliação bancária com IA (urgente)</li><li>Automatizar a emissão de notas, que está atrasando o faturamento</li></ul></td><td>Clique em <b>Criar projeto</b>. Preencha o termo, mapeie só o processo afetado, redesenhe, implante e monitore.</td></tr><tr><td>Observação do mapeamento ou pedido repetido</td><th scope="row">Já está em um projeto<small>O pedido repete ou detalha algo que um projeto já trata.</small></th><td><ul><li>Analisar a conciliação da planilha com o ERP</li><li>Extrato digitado à mão</li><li>Tarifas lançadas uma a uma</li></ul></td><td>Classifique, escolha o projeto e salve. Trate o assunto dentro dele, em <b>Abrir projeto</b>.</td></tr><tr><td>Solicitação da direção ou proposta do consultor</td><th scope="row">Levantamento de área<small>Ninguém sabe ainda quais são as dores: é preciso entrevistar.</small></th><td><ul><li>Trabalhar a área do Financeiro</li><li>Ver onde o Comercial perde tempo</li></ul></td><td>Clique em <b>Criar projeto</b> (ciclo da área). Depois entreviste as pessoas, desenhe os processos e liste as dores.</td></tr></tbody></table>
+        <div class="ent-graf"><h3>Da entrada à classificação</h3>
+        <div class="ent-legenda" aria-hidden="true"><span>Entrada (de onde vem)</span><span>Classificação</span><span>O que acontece</span></div>
+        <ol><li style="--cor:#b0861c"><span class="ent-de">Desejo do colaborador, entrevista ou mapeamento</span><i aria-hidden="true">↓</i><b>Dor</b><i aria-hidden="true">↓</i><span class="ent-faz">Fica na lista até ser priorizada</span></li><li style="--cor:#7a57b5"><span class="ent-de">Solicitação da direção</span><i aria-hidden="true">↓</i><b>Projeto de adoção</b><i aria-hidden="true">↓</i><span class="ent-faz">Treinar e acompanhar o uso</span></li><li style="--cor:#2f8f46"><span class="ent-de">Pedido urgente da área ou da direção</span><i aria-hidden="true">↓</i><b>Projeto de processo</b><i aria-hidden="true">↓</i><span class="ent-faz">Mapear o processo e implantar</span></li><li style="--cor:#6b7280"><span class="ent-de">Observação do mapeamento ou pedido repetido</span><i aria-hidden="true">↓</i><b>Já está em um projeto</b><i aria-hidden="true">↓</i><span class="ent-faz">Tratar dentro do projeto</span></li><li style="--cor:#3c6fb0"><span class="ent-de">Solicitação da direção ou proposta do consultor</span><i aria-hidden="true">↓</i><b>Levantamento de área</b><i aria-hidden="true">↓</i><span class="ent-faz">Entrevistar e listar as dores</span></li></ol>
+      </div></div>
+      </dialog>
+      <dialog class="matriz-dlg emp-dlg emp-dlg--larga" id="ent-mod-dlg" aria-labelledby="ent-mod-titulo">
+        <div class="matriz-topo">
+          <div><h2 id="ent-mod-titulo">Exemplos de entrada</h2><p class="matriz-sub">Escreva o pedido com as palavras de quem trouxe. Clique em <b>Usar</b> para preencher o formulário e ajuste o que quiser.</p></div>
+          <button type="button" class="icon-btn" data-ent-mod-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="ent-mod"><table><thead><tr><th>Pedido ou observação</th><th>Área</th><th>Quem trouxe</th><th>Urgente</th><th>Classificação esperada</th><th><span class="sr">Ações</span></th></tr></thead><tbody><tr><td>Comprovantes do Comercial chegam atrasados</td><td>Financeiro</td><td>João (analista)</td><td>Não</td><td>Dor</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Comprovantes do Comercial chegam atrasados">Usar</button></td></tr><tr><td>Assistente pessoal para cada colaborador</td><td>Toda a empresa</td><td>Diretor</td><td>Não</td><td>Projeto de adoção</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Assistente pessoal para cada colaborador">Usar</button></td></tr><tr><td>Conciliação bancária com IA</td><td>Financeiro</td><td>Marina (diretora financeira)</td><td>Sim</td><td>Projeto de processo</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Conciliação bancária com IA">Usar</button></td></tr><tr><td>Analisar a conciliação da planilha com o ERP</td><td>Financeiro</td><td>João (analista)</td><td>Não</td><td>Já está em um projeto</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Analisar a conciliação da planilha com o ERP">Usar</button></td></tr><tr><td>Trabalhar a área do Financeiro</td><td>Financeiro</td><td>Diretor</td><td>Não</td><td>Levantamento de área</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Trabalhar a área do Financeiro">Usar</button></td></tr></tbody></table></div>
+      </dialog>
+      <div class="emp-bloco"><div class="ent-cab"><h2 data-ent-form-titulo>Nova entrada</h2><button type="button" class="icon-btn" data-ent-modelos aria-haspopup="dialog" aria-label="Exemplos de entrada" title="Exemplos de entrada"><svg class="icon" width="16" height="16"><use href="#i-lampada"/></svg></button></div>
+        <form class="ent-nova" data-ent-form>
+          <input type="text" name="texto" autocomplete="off" aria-label="Pedido ou observação" placeholder="Ex.: Conciliar a planilha com o ERP">
+          <input type="text" name="area" autocomplete="off" list="ent-areas" aria-label="Área" placeholder="Área">
+          <input type="text" name="quem" autocomplete="off" aria-label="Quem trouxe" placeholder="Quem trouxe">
+          <label><input type="checkbox" name="urgente">Urgente</label>
+          <button type="submit" class="btn btn--primary" data-ent-ok>Anotar</button>
+          <button type="button" class="btn" data-ent-cancelar hidden>Cancelar</button>
+        </form>
+        <datalist id="ent-areas"></datalist>
+      </div>
+      <h2 class="ent-tit">Triagem</h2>
+      <div class="ent-filtros" data-ent-filtros></div>
+      <div class="emp-bloco ent-tab" data-ent-lista></div>
+      <h2 class="ent-tit">Prioridade</h2>
+      <p class="ent-regra">Marque na Triagem o que entra aqui e dê a nota de impacto, esforço e risco. A ordem sugerida põe primeiro o que é urgente; depois segue a matriz: ganho rápido, projeto maior, se sobrar tempo e evitar.</p>
+      <div class="ent-matriz" data-ent-matriz></div>
+      <div class="emp-bloco ent-tab" data-ent-ordem></div>
+      <p class="legenda-escala ent-escala"><b>Impacto</b> 1 pouco · 2 algum · 3 grande · 4 muito grande<span class="sep">|</span><b>Esforço</b> 1 dias · 2 semanas · 3 1–2 meses · 4 meses<span class="sep">|</span><b>Risco</b> (se a IA errar) <i class="r-b"></i>Baixo: fácil corrigir · <i class="r-m"></i>Médio: retrabalho/dinheiro · <i class="r-a"></i>Alto: cliente, fiscal ou caixa<button type="button" class="icon-btn esc-ajuda leg-ajuda" data-ent-leg aria-label="Como preencher Impacto, Esforço e Risco" title="Como preencher Impacto, Esforço e Risco">?</button></p>
+      <dialog class="matriz-dlg pj-dlg" id="ent-dlg" aria-labelledby="ent-titulo">
+        <div class="matriz-topo">
+          <div><div class="page__eyebrow">Classificar entrada</div><h2 id="ent-titulo" data-ent-texto></h2><p class="matriz-sub" data-ent-meta></p></div>
+          <button type="button" class="icon-btn" data-ent-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
+        </div>
+        <form class="pj-form" data-ent-class novalidate>
+          <fieldset class="ent-perg" data-ent-p="1" hidden><legend>Já está em um projeto?</legend><label><input type="radio" name="p1" value="s">Sim</label><label><input type="radio" name="p1" value="n">Não</label></fieldset>
+          <fieldset class="ent-perg" data-ent-p="2" hidden><legend>Pede para olhar uma área toda?</legend><label><input type="radio" name="p2" value="s">Sim</label><label><input type="radio" name="p2" value="n">Não</label></fieldset>
+          <fieldset class="ent-perg" data-ent-p="3" hidden><legend>É dar uma ferramenta às pessoas, sem mudar um processo?</legend><label><input type="radio" name="p3" value="s">Sim</label><label><input type="radio" name="p3" value="n">Não</label></fieldset>
+          <fieldset class="ent-perg" data-ent-p="4" hidden><legend>Alguém pediu para resolver já?</legend><label><input type="radio" name="p4" value="s">Sim</label><label><input type="radio" name="p4" value="n">Não</label></fieldset>
+          <label>Destino<select name="destino"><option value="">A classificar</option><option value="processo">Projeto de processo</option><option value="adocao">Projeto de adoção</option><option value="area">Levantamento de área (Discovery)</option><option value="dor">Dor (Discovery)</option><option value="existente">Já está em um projeto</option></select></label>
+          <label data-ent-proj hidden>Qual projeto?<select name="proj"></select></label>
+          <p class="pj-msg" data-ent-msg role="alert"></p>
+          <div class="pj-botoes"><button type="button" class="btn" data-ent-fechar>Cancelar</button><button type="submit" class="btn btn--primary">Salvar</button></div>
+        </form>
+      </dialog>
     </section>
     <section class="page" data-page="empresa" data-title="Empresa" hidden>
       <div class="page__head">
@@ -1856,7 +1989,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
           <label>Número de colaboradores<input data-emp="colaboradores" placeholder=""></label>
           <label>Unidades / filiais<input data-emp="unidades" placeholder=""></label>
           <label class="emp-larga">Missão<textarea data-emp="missao" placeholder=""></textarea></label>
-          <label class="emp-larga">Objetivos estratégicos<textarea data-emp="estrategicos" placeholder=""></textarea></label>
+          <label class="emp-larga">Objetivos estratégicos<textarea data-emp="estrategicos" hidden></textarea></label>
+          <div class="emp-larga"><div data-emp-estr></div><button type="button" class="btn btn--pequeno" data-emp-estr-add><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Adicionar objetivo</button></div>
         </div>
         </div>
         <div class="org-pe"><span>Salvo automaticamente.</span><span class="esp"></span><button type="button" class="btn btn--primary" data-emp-fechar>Concluir</button></div>
@@ -1920,10 +2054,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <div><div class="page__eyebrow">Visão geral da empresa</div><h1 class="page__title">Objetivos</h1><p class="page__subtitle">O que a empresa busca com os projetos de Inteligência Artificial. Vale para todos os projetos.</p></div>
       </div>
       <div class="emp-bloco" data-obj-gerais><div class="emp-topo"><h2>Objetivos gerais de um projeto de IA</h2></div>
-        <p class="emp-dica">Os seis resultados que um projeto de IA pode buscar. Escolha 2 ou 3 para começar, anote como é hoje e compare depois.</p>
+        <p class="emp-dica">Os resultados que um projeto de IA pode buscar. Escolha 2 ou 3 para começar, anote como é hoje e compare depois.</p>
         <div class="vit-cards" data-obj-gerais-cards></div>
       </div>
       <div class="emp-bloco"><div class="emp-topo"><h2>Objetivos da empresa para Projetos de Inteligência Artificial</h2><span class="emp-acoes"><button type="button" class="btn btn--pequeno" data-emp-editar="emp-obj-dlg" aria-controls="emp-obj-dlg">Editar</button><button type="button" class="icon-btn esc-ajuda" data-emp-editar="emp-ex5-dlg" aria-controls="emp-ex5-dlg" aria-label="Ver exemplo de preenchimento" title="Ver exemplo de preenchimento"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></button></span></div>
+        <p class="emp-dica">Em cada objetivo escolhido, anote o indicador, quanto é hoje, a meta e o prazo.</p>
         <div data-emp-obj-ver></div>
       </div>
       <dialog class="matriz-dlg emp-dlg" id="emp-ex5-dlg" aria-labelledby="emp-ex5-titulo">
@@ -1981,8 +2116,10 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
             <div class="vit-dores" data-vit-dores></div>
             <h3>2. Em qual área?</h3>
             <div class="vit-areas" data-vit-areas></div>
+            <h3>3. Que resultado você quer?</h3>
+            <div class="vit-dores" data-vit-resultados></div>
             <div class="emp-guia vit-skill"><p><b>Novidade: IA com Skills.</b> Uma skill é um “manual de trabalho” que o assistente de IA segue: o passo a passo, os modelos e as regras da sua empresa. Você ensina uma vez e a tarefa sai sempre do mesmo jeito, com uma pessoa revisando.</p></div>
-            <div class="vit-barra"><h3>3. Projetos possíveis</h3><span data-vit-total aria-live="polite"></span><input type="search" data-vit-busca placeholder="Buscar: boleto, contrato, estoque..." aria-label="Buscar projeto"></div>
+            <div class="vit-barra"><h3>4. Projetos possíveis</h3><span data-vit-total aria-live="polite"></span><input type="search" data-vit-busca placeholder="Buscar: boleto, contrato, estoque..." aria-label="Buscar projeto"></div>
             <div class="vit-cards" data-vit-cards></div>
             <p class="vit-fonte">Catálogo inspirado no e-book “50 processos automatizados com RPA”, da iProcess. Os itens de IA para Finanças foram extraídos de títulos de vídeos do canal de Nicolas Boucher. Os de IA com Skills, IA generativa e “Toda a empresa” foram acrescentados.</p>
           </div>
@@ -2038,6 +2175,21 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       </div>
       <p class="pasta-erro" data-pasta-erro role="alert" hidden></p>
 
+      <h2 class="section-title">Dados do projeto</h2>
+      <div class="setting">
+        <div><div class="setting__name">Backup</div><div class="setting__desc">Guarda uma cópia do projeto atual. Para voltar a ela, use "Restaurar exemplo".</div></div>
+        <button class="btn btn--primary" id="backup" type="button">Fazer backup</button>
+      </div>
+      <div class="setting">
+        <div><div class="setting__name">Restaurar exemplo</div><div class="setting__desc">Troca os dados pelo exemplo, com backup antes. Aqui também ficam os backups guardados.</div></div>
+        <button class="btn" id="reset" type="button"><svg class="icon" width="14" height="14"><use href="#i-reset"/></svg>Restaurar exemplo</button>
+      </div>
+      <div class="setting">
+        <div><div class="setting__name">Copiar análise</div><div class="setting__desc">Copia o resumo da situação de cada etapa.</div></div>
+        <button class="btn" id="copy" type="button"><svg class="icon" width="14" height="14"><use href="#i-copy"/></svg>Copiar análise</button>
+      </div>
+      <p id="msg" role="status"></p>
+
       <h2 class="section-title">Aparência</h2>
       <div class="setting">
         <div><div class="setting__name">Tema</div><div class="setting__desc">Esquema de cores da interface</div></div>
@@ -2050,6 +2202,32 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     </section>
   </main>
 
+  <dialog class="modal" id="exc-dlg" aria-labelledby="exc-titulo">
+    <button type="button" class="modal__close" data-exc-fechar aria-label="Fechar" title="Fechar (Esc)">✕</button>
+    <h2 class="modal__title" id="exc-titulo">Excluir projeto</h2>
+    <p>Você vai excluir <b data-exc-nome></b>.</p>
+    <p class="exc-sub">O que acontece</p>
+    <ul class="exc-lista"><li>O projeto sai da lista de Projetos.</li><li>Os dados dele salvos neste navegador são apagados.</li></ul>
+    <p class="exc-sub">O que continua guardado</p>
+    <ul class="exc-lista" data-exc-fica></ul>
+    <p class="exc-aviso" data-exc-aviso role="alert" hidden></p>
+    <div class="modal__row reset-acoes"><button type="button" class="btn" data-exc-fechar>Cancelar</button><button type="button" class="btn pj-excluir-ok" data-exc-ok>Excluir projeto</button></div>
+  </dialog>
+  <dialog class="modal" id="rec-dlg" aria-labelledby="rec-titulo">
+    <button type="button" class="modal__close" data-rec-fechar aria-label="Fechar" title="Fechar (Esc)">✕</button>
+    <h2 class="modal__title" id="rec-titulo">Recuperar projeto</h2>
+    <p data-rec-msg></p>
+    <ul class="reset-lista" data-rec-lista></ul>
+  </dialog>
+  <dialog class="modal" id="reset-dlg" aria-labelledby="reset-titulo">
+    <button type="button" class="modal__close" data-reset-fechar aria-label="Fechar" title="Fechar (Esc)">✕</button>
+    <h2 class="modal__title" id="reset-titulo">Restaurar exemplo</h2>
+    <p>O que está preenchido neste projeto será trocado pelo exemplo da Distribuidora Alfa (fictícia).</p>
+    <p class="reset-nota">Antes disso, um backup dos seus dados é guardado. Para voltar a eles, abra esta janela e clique em "Voltar a estes dados".</p>
+    <p class="reset-erro" data-reset-erro role="alert" hidden></p>
+    <div class="modal__row reset-acoes"><button type="button" class="btn" data-reset-fechar>Cancelar</button><button type="button" class="btn btn--primary" data-reset-ok>Fazer backup e restaurar</button></div>
+    <div data-reset-backups hidden><h3 class="reset-sub">Backups deste projeto</h3><ul class="reset-lista" data-reset-lista></ul></div>
+  </dialog>
   <dialog class="matriz-dlg pj-dlg" id="pj-dlg" aria-labelledby="pj-titulo">
     <div class="matriz-topo">
       <div><h2 id="pj-titulo">Novo projeto</h2><p class="matriz-sub" data-pj-sub>O projeto começa no Ativar. As pessoas do setor e as metas são da área: um projeto novo numa área existente já as encontra.</p></div>
@@ -2266,6 +2444,14 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <div class="matriz-leg"><span><i style="background:var(--ok)"></i>Risco baixo</span><span><i style="background:var(--warn)"></i>Médio</span><span><i style="background:var(--bad)"></i>Alto</span><span><i style="background:var(--color-text-muted)"></i>Sem risco</span></div>
       </div>
     </div>
+    <footer class="matriz-rodape">
+      <ul>
+        <li><b>Quick Wins:</b> alto impacto e baixo esforço.</li>
+        <li><b>Estratégicos:</b> alto impacto e maior esforço.</li>
+        <li><b>Experimentais:</b> projetos para validar uma hipótese.</li>
+        <li><b>Baixa prioridade:</b> pouco impacto ou baixa viabilidade.</li>
+      </ul>
+    </footer>
   </dialog>
   <aside class="painel-uso" id="painel-uso" aria-label="Passos do framework">
     <div class="painel-uso__alca" id="painel-alca" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largura dos passos" title="Arraste para ajustar a largura. Dois cliques voltam ao padrão."></div>
@@ -2625,7 +2811,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var PROJ_KEY='fw-projetos';
   var PROJ=(function(){
     var p=null;try{p=JSON.parse(localStorage.getItem(PROJ_KEY)||'null')}catch(e){}
-    if(!p||!Array.isArray(p.lista)||!p.lista.length)p={atual:'p1',lista:[{id:'p1',nome:'',area:'Financeiro',tipo:'ciclo',urgente:false,criado:new Date().toISOString()}]};
+    if(!p||!Array.isArray(p.lista)||!p.lista.length)p={atual:'financeiro-ciclo-1',lista:[{id:'financeiro-ciclo-1',antes:'p1',nome:'',area:'Financeiro',tipo:'ciclo',urgente:false,criado:new Date().toISOString()}]};
+    renomearCodigos(p);
     if(!p.lista.some(function(x){return x.id===p.atual}))p.atual=p.lista[0].id;
     return p;
   })();
@@ -2634,6 +2821,33 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function achaProj(id){for(var i=0;i<PROJ.lista.length;i++)if(PROJ.lista[i].id===id)return PROJ.lista[i];return null}
   var projAtual=function(){return achaProj(PROJ.atual)||PROJ.lista[0]};
   function chaveProj(id){return id==='p1'?'fw-ia-v1':'fw-ia-v1:'+id}
+  /* código do projeto (nome da pasta): área + número do ciclo; no direcionado, área + nome. Não muda depois de criado. */
+  function codigoProj(p,usados){
+    var base=slugArea(p.area);
+    if(p.tipo==='direcionado'){
+      var nome=base+'-'+slugArea(p.nome||p.dor||'direcionado').slice(0,40).replace(/-$/,''),id=nome,i=2;
+      while(usados.indexOf(id)>=0)id=nome+'-'+(i++);
+      return id;
+    }
+    var n=1;while(usados.indexOf(base+'-ciclo-'+n)>=0)n++;
+    return base+'-ciclo-'+n;
+  }
+  /* troca os códigos antigos (p1, pmxjiet8y) pelos legíveis, levando junto o que está salvo no navegador.
+     "antes" guarda o código antigo, para achar arquivos que ainda estejam na pasta antiga. */
+  function renomearCodigos(p){
+    var velhos=p.lista.filter(function(x){return /^p(1|[a-z0-9]{8})$/.test(x.id)}).sort(function(a,b){
+      return a.id==='p1'?-1:b.id==='p1'?1:String(a.criado).localeCompare(String(b.criado))});
+    if(!velhos.length)return;
+    velhos.forEach(function(x){
+      var de=x.id,para=codigoProj(x,p.lista.map(function(y){return y.id}).concat(p.excluidos||[]));
+      try{['',':backups',':antes-processo'].forEach(function(fim){
+        var v=localStorage.getItem(chaveProj(de)+fim);
+        if(v!==null){localStorage.setItem(chaveProj(para)+fim,v);localStorage.removeItem(chaveProj(de)+fim)}
+      })}catch(e){return} /* sem espaço: fica com o código antigo */
+      x.antes=de;x.id=para;if(p.atual===de)p.atual=para;
+    });
+    try{localStorage.setItem(PROJ_KEY,JSON.stringify(p))}catch(e){}
+  }
   function nomeProj(p){
     if(p.nome&&p.nome.trim())return p.nome.trim();
     var ciclos=PROJ.lista.filter(function(x){return x.area===p.area&&x.tipo==='ciclo'});
@@ -3687,9 +3901,21 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       {p:'Se algo der errado nessas atividades, o que é afetado?',tipo:'caixas',opc:'Cliente\nFiscal / tributário\nCaixa / pagamentos\nOutras áreas\nNada relevante'},
       {p:'Quais indicadores você acompanha ou pelos quais é cobrado(a)? Qual o valor hoje?',tipo:'paragrafo',ajuda:'Ex.: Tempo de fechamento do mês: 5 dias'},
       {p:'Quais sistemas e planilhas você usa nessas atividades?',tipo:'paragrafo'},
-      {p:'Se pudesse tirar uma atividade da sua mão, qual seria? Por quê?',tipo:'paragrafo'}]}
+      {p:'Se pudesse tirar uma atividade da sua mão, qual seria? Por quê?',tipo:'paragrafo'}]},
+    adocao:{titulo:'Levantamento da adoção',desc:'Vamos liberar um assistente de IA. Queremos saber com que ferramentas você trabalha e o que faz no dia a dia, para ensinar primeiro o que mais ajuda.',itens:[
+      {p:'Seu nome, função e área',tipo:'curta',obrig:true},
+      {p:'Quais ferramentas você usa para e-mail, documentos, planilhas e agenda?',tipo:'multipla',opc:'Google (Gmail, Docs, Sheets, Agenda)\nMicrosoft (Outlook, Word, Excel, Teams)\nAs duas\nOutras',obrig:true},
+      {p:'Quais outros sistemas você usa no trabalho?',tipo:'paragrafo',ajuda:'Ex.: ERP, CRM, sistema bancário, WhatsApp Business'},
+      {p:'Quais tarefas você faz toda semana?',tipo:'paragrafo',ajuda:'Uma por linha, começando com um verbo. Ex.: Responder e-mails de clientes',obrig:true},
+      {p:'O que mais toma o seu tempo?',tipo:'paragrafo'},
+      {p:'Você já usa alguma ferramenta de IA? Qual e para quê?',tipo:'paragrafo'},
+      {p:'Se usa, com que conta?',tipo:'multipla',opc:'Conta da empresa\nConta pessoal\nNão uso'},
+      {p:'Com quais dados sensíveis você trabalha?',tipo:'caixas',opc:'Dados pessoais de clientes ou colegas\nDados financeiros\nContratos ou documentos sigilosos\nNenhum'},
+      {p:'Em que você gostaria que um assistente ajudasse primeiro?',tipo:'paragrafo'}]}
   };
-  var ROT_NOME={ativ:'Roteiro do formulário de atividades',colab:'Roteiro do formulário dos colaboradores'};
+  var ROT_NOME={ativ:'Roteiro do formulário de atividades',colab:'Roteiro do formulário dos colaboradores',adocao:'Roteiro do levantamento da adoção'};
+  /* o roteiro da adoção vale para a empresa (fica com as Entradas); os outros são da área */
+  var rotAtual=function(){return ROT_K==='adocao'?ENT_ROT:ROT[ROT_K]},rotSalvar=function(){if(ROT_K==='adocao')entGravar().catch(function(e){erroPasta('Não foi possível gravar '+ENT_JSON+': '+e.message)});else save()};
   var copiaRot1=function(r,pd){
     if(!r||typeof r!=='object'||!Array.isArray(r.itens))r=pd;
     var tipos=RTIPOS.map(function(t){return t[0]});
@@ -3746,7 +3972,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       RDLG.innerHTML='<div class="matriz-topo"><div><h2 id="rot-titulo"></h2><p class="matriz-sub">Edite as perguntas e vá melhorando a cada uso. Para criar no Google Forms, copie o script e rode em script.google.com (ou copie o texto e monte à mão).</p></div>'+
         '<button type="button" class="icon-btn" data-rot-fechar aria-label="Fechar" title="Fechar (Esc)">'+icone('i-x',18)+'</button></div>'+
         '<div class="ta-corpo" data-rot-corpo></div>'+
-        '<div class="pc-rodape rot-rodape"><span>Salvo automaticamente, no arquivo da área.</span><span class="rot-acoes">'+
+        '<div class="pc-rodape rot-rodape"><span data-rot-onde></span><span class="rot-acoes">'+
         '<button type="button" class="btn btn--pequeno" data-rot-padrao>Restaurar modelo</button>'+
         '<button type="button" class="btn btn--pequeno" data-rot-texto>Copiar texto</button>'+
         '<button type="button" class="btn btn--primary btn--pequeno" data-rot-script>Copiar script do Google Forms</button></span></div>';
@@ -3755,33 +3981,34 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       RDLG.addEventListener('click',function(ev){if(ev.target===RDLG)RDLG.close()});
       RDLG.querySelector('[data-rot-padrao]').addEventListener('click',function(){
         if(!confirm('Voltar ao modelo original deste roteiro? As suas mudanças nele se perdem.'))return;
-        ROT[ROT_K]=copiaRot1(null,ROT_PADRAO[ROT_K]);desenharRoteiro();save();
+        var novo=copiaRot1(null,ROT_PADRAO[ROT_K]);if(ROT_K==='adocao')ENT_ROT=novo;else ROT[ROT_K]=novo;desenharRoteiro();rotSalvar();
       });
       var bt=RDLG.querySelector('[data-rot-texto]'),bs=RDLG.querySelector('[data-rot-script]');
-      bt.addEventListener('click',function(){copiarTexto(rotTexto(ROT[ROT_K]),bt,'Copiar texto')});
-      bs.addEventListener('click',function(){copiarTexto(rotScript(ROT[ROT_K]),bs,'Copiar script do Google Forms')});
+      bt.addEventListener('click',function(){copiarTexto(rotTexto(rotAtual()),bt,'Copiar texto')});
+      bs.addEventListener('click',function(){copiarTexto(rotScript(rotAtual()),bs,'Copiar script do Google Forms')});
     }
     RDLG.querySelector('#rot-titulo').textContent=ROT_NOME[k];
+    RDLG.querySelector('[data-rot-onde]').textContent='Salvo automaticamente, '+(k==='adocao'?'junto das Entradas.':'no arquivo da área.');
     desenharRoteiro();RDLG.showModal();
   }
   function desenharRoteiro(foco){
-    var r=ROT[ROT_K],corpo=RDLG.querySelector('[data-rot-corpo]');corpo.innerHTML='';
+    var r=rotAtual(),corpo=RDLG.querySelector('[data-rot-corpo]');corpo.innerHTML='';
     var campo=function(rot,el){var l=ce('label','rot-campo');l.appendChild(ce('span',null,rot));l.appendChild(el);return l};
     var auto=function(ta){var f=function(){ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};ta.addEventListener('input',f);requestAnimationFrame(f)};
     var cab=ce('div','rot-cab');
-    var it=ce('input','rot-in');it.value=r.titulo;it.addEventListener('input',function(){r.titulo=it.value;save()});
-    var id=ce('textarea','rot-in');id.rows=2;id.value=r.desc;id.addEventListener('input',function(){r.desc=id.value;save()});auto(id);
+    var it=ce('input','rot-in');it.value=r.titulo;it.addEventListener('input',function(){r.titulo=it.value;rotSalvar()});
+    var id=ce('textarea','rot-in');id.rows=2;id.value=r.desc;id.addEventListener('input',function(){r.desc=id.value;rotSalvar()});auto(id);
     cab.appendChild(campo('Título do formulário',it));cab.appendChild(campo('Descrição',id));corpo.appendChild(cab);
     var lista=ce('ol','rot-lista');
     r.itens.forEach(function(q,i){
       var li=ce('li','rot-q');
       li.appendChild(ce('span','rot-num',String(i+1)));
       var cs=ce('div','rot-campos');
-      var tp=ce('textarea','rot-in rot-p');tp.rows=1;tp.placeholder='Pergunta';tp.value=q.p;tp.addEventListener('input',function(){q.p=tp.value.replace(/\n+/g,' ');save()});auto(tp);
-      var ta=ce('input','rot-in rot-ajuda');ta.placeholder='Texto de ajuda ou exemplo (opcional)';ta.value=q.ajuda;ta.addEventListener('input',function(){q.ajuda=ta.value;save()});
+      var tp=ce('textarea','rot-in rot-p');tp.rows=1;tp.placeholder='Pergunta';tp.value=q.p;tp.addEventListener('input',function(){q.p=tp.value.replace(/\n+/g,' ');rotSalvar()});auto(tp);
+      var ta=ce('input','rot-in rot-ajuda');ta.placeholder='Texto de ajuda ou exemplo (opcional)';ta.value=q.ajuda;ta.addEventListener('input',function(){q.ajuda=ta.value;rotSalvar()});
       cs.appendChild(tp);cs.appendChild(ta);
       if(['multipla','caixas','lista'].indexOf(q.tipo)>=0){
-        var to=ce('textarea','rot-in rot-opc');to.rows=3;to.placeholder='Uma opção por linha';to.value=q.opc;to.addEventListener('input',function(){q.opc=to.value;save()});auto(to);cs.appendChild(to);
+        var to=ce('textarea','rot-in rot-opc');to.rows=3;to.placeholder='Uma opção por linha';to.value=q.opc;to.addEventListener('input',function(){q.opc=to.value;rotSalvar()});auto(to);cs.appendChild(to);
       }else if(q.tipo==='processos'){
         cs.appendChild(ce('span','cv__dica','Opções: '+rotOpcoes(q).join(' · ')));
       }
@@ -3789,20 +4016,20 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       var lado=ce('div','rot-lado');
       var sel=ce('select','sel-mini');RTIPOS.forEach(function(t){var o=ce('option',null,t[1]);o.value=t[0];sel.appendChild(o)});sel.value=q.tipo;
       sel.setAttribute('aria-label','Tipo da pergunta '+(i+1));
-      sel.addEventListener('change',function(){q.tipo=sel.value;desenharRoteiro();save()});
-      var lb=ce('label','rot-obrig');var cb=ce('input');cb.type='checkbox';cb.checked=q.obrig;cb.addEventListener('change',function(){q.obrig=cb.checked;save()});
+      sel.addEventListener('change',function(){q.tipo=sel.value;desenharRoteiro();rotSalvar()});
+      var lb=ce('label','rot-obrig');var cb=ce('input');cb.type='checkbox';cb.checked=q.obrig;cb.addEventListener('change',function(){q.obrig=cb.checked;rotSalvar()});
       lb.appendChild(cb);lb.appendChild(document.createTextNode(' Obrigatória'));
       var bts=ce('div','rot-bts');
       var bt=function(txt,tit,fn,dis){var b=ce('button','arq-mini',txt);b.type='button';b.title=tit;b.setAttribute('aria-label',tit+' '+(i+1));if(dis)b.disabled=true;b.addEventListener('click',fn);bts.appendChild(b)};
-      bt('↑','Subir a pergunta',function(){r.itens.splice(i-1,0,r.itens.splice(i,1)[0]);desenharRoteiro();save()},i===0);
-      bt('↓','Descer a pergunta',function(){r.itens.splice(i+1,0,r.itens.splice(i,1)[0]);desenharRoteiro();save()},i===r.itens.length-1);
-      bt('excluir','Excluir a pergunta',function(){if(q.p.trim()&&!confirm('Excluir "'+q.p.trim()+'"?'))return;r.itens.splice(i,1);desenharRoteiro();save()});
+      bt('↑','Subir a pergunta',function(){r.itens.splice(i-1,0,r.itens.splice(i,1)[0]);desenharRoteiro();rotSalvar()},i===0);
+      bt('↓','Descer a pergunta',function(){r.itens.splice(i+1,0,r.itens.splice(i,1)[0]);desenharRoteiro();rotSalvar()},i===r.itens.length-1);
+      bt('excluir','Excluir a pergunta',function(){if(q.p.trim()&&!confirm('Excluir "'+q.p.trim()+'"?'))return;r.itens.splice(i,1);desenharRoteiro();rotSalvar()});
       lado.appendChild(sel);lado.appendChild(lb);lado.appendChild(bts);li.appendChild(lado);
       lista.appendChild(li);
     });
     corpo.appendChild(lista);
     var add=ce('button','btn btn--pequeno dor-add');add.type='button';add.innerHTML=icone('i-plus')+'Adicionar pergunta';
-    add.addEventListener('click',function(){r.itens.push({p:'',tipo:'paragrafo',ajuda:'',opc:'',obrig:false});desenharRoteiro(true);save()});
+    add.addEventListener('click',function(){r.itens.push({p:'',tipo:'paragrafo',ajuda:'',opc:'',obrig:false});desenharRoteiro(true);rotSalvar()});
     corpo.appendChild(add);
     if(foco){var ps=corpo.querySelectorAll('.rot-p');if(ps.length)ps[ps.length-1].focus()}
   }
@@ -5871,7 +6098,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   /* só campos estáveis: a data de "atualizado" fica no navegador, para não regravar o índice a cada edição */
   function indiceEstavel(){return PROJ.lista.map(function(p){
     var o={id:p.id,nome:p.nome||'',area:p.area||'',tipo:p.tipo||'ciclo',urgente:!!p.urgente,criado:p.criado};
-    if(p.dor)o.dor=p.dor;if(p.resumo)o.resumo={etapa:p.resumo.etapa,dores:p.resumo.dores};return o})}
+    if(p.antes)o.antes=p.antes;if(p.sigla)o.sigla=p.sigla;if(p.exemplo)o.exemplo=true;if(p.dor)o.dor=p.dor;if(p.resumo)o.resumo={etapa:p.resumo.etapa,dores:p.resumo.dores};return o})}
   function gravarIndice(){
     var ix=indiceEstavel(),lista=JSON.stringify(ix);
     if(!pasta||!pastaOk||lista===ULT_INDICE)return Promise.resolve();
@@ -5881,7 +6108,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function mesclarIndice(ix){
     if(!ix||!Array.isArray(ix.projetos))return;
     var exc=PROJ.excluidos||[];
-    ix.projetos.forEach(function(q){if(q&&q.id&&!achaProj(q.id)&&exc.indexOf(q.id)<0)PROJ.lista.push(q)});
+    ix.projetos.forEach(function(q){if(q&&q.id&&!achaProj(q.id)&&exc.indexOf(q.id)<0&&!PROJ.lista.some(function(x){return x.antes===q.id}))PROJ.lista.push(q)});
     salvarProj();mostrarProj();desenharProjetos();
   }
   function pastaArea(criar){
@@ -5910,13 +6137,18 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     return lerJSON(pasta.getFileHandle('projetos.json')).then(mesclarIndice,function(){})
       .then(orgLerArquivo)
       .then(empLerArquivo)
+      .then(entLerArquivo)
       .then(function(){return lerJSON(pastaArea(false).then(function(d){return d.getFileHandle('setor.json')})).then(function(a){
         if(a&&Array.isArray(a.setor)){try{localStorage.setItem(AREA_KEY,JSON.stringify(a))}catch(e){}ULT_AREA=JSON.stringify(a,null,2)+'\n'}
       },function(){})})
       .then(function(){
         return lerJSON(pastaProjeto(false).then(function(d){return d.getFileHandle('dados.json')})).catch(function(e){
-          /* projeto antigo (p1): na primeira vez lê o dados.json da raiz e passa a gravar em projetos/p1/ */
-          if(e.name==='NotFoundError'&&PROJ.atual==='p1')return lerJSON(pasta.getFileHandle('dados.json')).then(function(d){if(d)d._legado=true;return d});
+          /* projeto renomeado: na primeira vez lê da pasta antiga (no p1, também o dados.json da raiz) e passa a gravar na nova */
+          var antes=projAtual().antes,legado=function(d){if(d)d._legado=true;return d};
+          if(e.name==='NotFoundError'&&antes)return lerJSON(pastaProjeto(false,antes).then(function(d){return d.getFileHandle('dados.json')})).then(legado,function(x){
+            if(x.name==='NotFoundError'&&antes==='p1')return lerJSON(pasta.getFileHandle('dados.json')).then(legado);
+            throw x;
+          });
           throw e;
         });
       })
@@ -6081,7 +6313,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       var proj=ARQ_AREA[arq]?de(pastaProjeto(false).then(function(d){return d.getDirectoryHandle('diagrams')})):Promise.reject();
       return proj.catch(function(){
         /* projeto antigo (p1): diagramas feitos antes da carteira ficaram em .aes/diagrams */
-        if(PROJ.atual!=='p1')return null;
+        if(projAtual().antes!=='p1')return null;
         return de(pastaAes(false)).catch(function(){return null});
       });
     });
@@ -6149,7 +6381,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   /* status no quadro Informações + passo "org" */
   function orgAtualizarStatus(salvar){
     var s=$p('[data-organograma-status]'),r=orgResumo();
-    if(r){if(s.textContent.trim()!==r){s.textContent=r;fixNa(s)}marcarPasso('org',true,'Organograma registrado: '+r+'.')}
+    if(projAtual().exemplo){} /* o exemplo não usa o organograma da empresa */
+    else if(r){if(s.textContent.trim()!==r){s.textContent=r;fixNa(s)}marcarPasso('org',true,'Organograma registrado: '+r+'.')}
     else if(!vazio(s.textContent)&&/^\d+ (cargos?|áreas?)\b/.test(s.textContent.trim())){s.textContent='Não informado';fixNa(s);marcarPasso('org',false)}
     ajustarOrg();
     atualizarBlocoProj();
@@ -6239,12 +6472,12 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     if(o&&o.campos&&Array.isArray(o.areas)){
       /* versão anterior guardava {chave:marcado}: viram os textos marcados */
       var obj=Array.isArray(o.objetivos)?o.objetivos:o.objetivos?Object.keys(PADRAO_OBJ).filter(function(k){return o.objetivos[k]}).map(function(k){return PADRAO_OBJ[k]}):todos;
-      return {campos:o.campos,areas:o.areas,objetivos:obj};
+      return {campos:o.campos,areas:o.areas,objetivos:obj,metas:o.metas||{}};
     }
-    return {campos:{},objetivos:todos,
+    return {campos:{},objetivos:todos,metas:{},
       areas:[['Financeiro','Contas a pagar, receber e conciliação'],['RH','Recrutamento, folha e gestão de pessoas'],['Comercial','Vendas e relacionamento'],['Compras','Aquisições e fornecedores'],['Operações','Execução dos serviços'],['TI','Sistemas, infraestrutura e suporte'],['Logística','Estoque e distribuição']].map(function(a){return {area:a[0],resp:a[1]}})};
   }
-  function empTexto(){return JSON.stringify({app:'framework-implantacao-ia',campos:EMP.campos,areas:EMP.areas,objetivos:EMP.objetivos},null,2)+'\n'}
+  function empTexto(){return JSON.stringify({app:'framework-implantacao-ia',campos:EMP.campos,areas:EMP.areas,objetivos:EMP.objetivos,metas:EMP.metas},null,2)+'\n'}
   function empGravar(){
     var txt=empTexto();
     try{localStorage.setItem(EMP_KEY,txt);localStorage.setItem(EMP_KEY+':editado','1')}catch(e){}
@@ -6262,6 +6495,9 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   /* o catálogo fica em catalogo.js (fora do Git); sem ele o sistema abre sem as sugestões */
   var OBJ_SUG=window.OBJ_SUG||[],VIT_DORES=window.VIT_DORES||[],VIT=window.VIT||[],DET_PAINEL=window.DET_PAINEL||'',DET=window.DET||{};
+  var VIT_RESULTADOS=window.VIT_RESULTADOS||[],VIT_RES=window.VIT_RES||{};
+  /* cartões de "Toda a empresa" sem marca própria herdam o resultado do tema */
+  var RES_TEMA={'Gestão de dados':'g','Tomada de decisão':'d','Governança de IA':'o','Aumento de receita':'r','Redução de custos':'k','Experiência do cliente':'x'};
   function detEsc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function detTx(x,y,t,tam,extra){return '<text x="'+x+'" y="'+y+'" font-size="'+tam+'"'+(extra?' '+extra:'')+'>'+detEsc(t)+'</text>'}
   function detCx(x,y,w,h,fundo,borda,rx){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||8)+'" fill="'+fundo+'" stroke="'+borda+'" stroke-width="1.5"/>'}
@@ -6389,12 +6625,15 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     d.querySelector('[data-det-out="mes"]').textContent=rs(ano/12);
     d.querySelector('[data-det-out="ano"]').textContent=rs(ano);
   }
-  var VIT_F={dor:'',area:''};
+  var VIT_F={dor:'',area:'',res:''};
   function vitTodas(){
-    /* "Toda a empresa" vem dos seis temas de objetivos */
-    var dores=['te','en','tec','ct','n','r'],itens=[];
+    /* "Toda a empresa" vem dos temas de objetivos */
+    var dores=['te','en','tec','ct','n','r','cn','tn','ce','te'],itens=[];
     OBJ_SUG.forEach(function(g,i){g[4].forEach(function(t){itens.push([t.replace(/\.$/,''),g[2],'Como medir: '+g[3],g[0],dores[i]])})});
-    return itens.length?VIT.concat([['Toda a empresa','🏢',itens]]):VIT;
+    /* na tela, "IA para Finanças" entra junto em "Financeiro e Fiscal" */
+    var extra=(VIT.filter(function(a){return a[0]==='IA para Finanças'})[0]||[])[2]||[];
+    var areas=VIT.filter(function(a){return a[0]!=='IA para Finanças'}).map(function(a){return a[0]==='Financeiro e Fiscal'?[a[0],a[1],a[2].concat(extra)]:a});
+    return itens.length?areas.concat([['Toda a empresa','🏢',itens]]):areas;
   }
   function vitSem(t){return t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
   function vitMontar(){
@@ -6407,11 +6646,17 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     }
     if(!OBJ_SUG.length)cards.appendChild(avisoCatalogo());
     VIT_DORES.forEach(function(d){chip(dlg.querySelector('[data-vit-dores]'),'dor',d[0],d[1],d[2])});
+    VIT_RESULTADOS.forEach(function(r){chip(dlg.querySelector('[data-vit-resultados]'),'res',r[0],r[1],r[2])});
     vitTodas().forEach(function(a){
-      chip(dlg.querySelector('[data-vit-areas]'),'area',a[0],a[1],a[0],a[2].length);
+      /* skill não é área: em vez de botão na linha, fica dentro do aviso */
+      if(a[0]==='IA com Skills'){
+        var sk=el('button','vit-chip','Ver os '+a[2].length+' projetos com skills');sk.type='button';
+        sk.setAttribute('data-vit-area',a[0]);sk.setAttribute('aria-pressed','false');
+        dlg.querySelector('.vit-skill').appendChild(sk);
+      }else chip(dlg.querySelector('[data-vit-areas]'),'area',a[0],a[1],a[0],a[2].length);
       a[2].forEach(function(p){
         var c=el('article','vit-card'),topo=el('div','vit-card__topo'),pe=el('button','btn btn--pequeno vit-add');
-        c.setAttribute('data-area',a[0]);c.setAttribute('data-dores',p[4]);c.setAttribute('data-texto',vitSem(a[0]+' '+p[0]+' '+p[1]+' '+p[3]));
+        c.setAttribute('data-area',a[0]);c.setAttribute('data-dores',p[4]);c.setAttribute('data-res',VIT_RES[p[0]]||RES_TEMA[p[3]]||'');c.setAttribute('data-texto',vitSem(a[0]+' '+p[0]+' '+p[1]+' '+p[3]));
         topo.appendChild(el('span','',a[1]+' '+a[0]));topo.appendChild(el('span','vit-tipo',p[3]));
         pe.type='button';pe.setAttribute('data-vit-pick',p[0]+'.');
         c.appendChild(topo);c.appendChild(el('h4','',p[0]));c.appendChild(el('p','',p[1]));c.appendChild(el('p','vit-ganho',p[2]));
@@ -6424,9 +6669,9 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     });
     dlg.querySelector('[data-vit-busca]').addEventListener('input',vitFiltrar);
     dlg.addEventListener('click',function(ev){
-      var b=ev.target.closest('[data-vit-dor],[data-vit-area]');
+      var b=ev.target.closest('[data-vit-dor],[data-vit-area],[data-vit-res]');
       if(b){
-        var k=b.hasAttribute('data-vit-dor')?'dor':'area',v=b.getAttribute('data-vit-'+k);
+        var k=['dor','area','res'].filter(function(n){return b.hasAttribute('data-vit-'+n)})[0],v=b.getAttribute('data-vit-'+k);
         VIT_F[k]=VIT_F[k]===v?'':v;vitFiltrar();return;
       }
       if((b=ev.target.closest('[data-vit-pick]'))){
@@ -6442,10 +6687,10 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   function vitFiltrar(){
     var dlg=document.getElementById('emp-obj-dlg'),q=vitSem(dlg.querySelector('[data-vit-busca]').value.trim()),n=0;
     [].forEach.call(dlg.querySelectorAll('.vit-card'),function(c){
-      var ok=(!VIT_F.dor||c.getAttribute('data-dores').indexOf(VIT_F.dor)>=0)&&(!VIT_F.area||c.getAttribute('data-area')===VIT_F.area)&&(!q||c.getAttribute('data-texto').indexOf(q)>=0);
+      var ok=(!VIT_F.dor||c.getAttribute('data-dores').indexOf(VIT_F.dor)>=0)&&(!VIT_F.area||c.getAttribute('data-area')===VIT_F.area)&&(!VIT_F.res||c.getAttribute('data-res').indexOf(VIT_F.res)>=0)&&(!q||c.getAttribute('data-texto').indexOf(q)>=0);
       c.hidden=!ok;if(ok)n++;
     });
-    ['dor','area'].forEach(function(k){[].forEach.call(dlg.querySelectorAll('[data-vit-'+k+']'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-vit-'+k)===VIT_F[k]))})});
+    ['dor','area','res'].forEach(function(k){[].forEach.call(dlg.querySelectorAll('[data-vit-'+k+']'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-vit-'+k)===VIT_F[k]))})});
     dlg.querySelector('.vit-skill').hidden=!!VIT_F.area&&VIT_F.area!=='IA com Skills';
     dlg.querySelector('[data-vit-total]').textContent=n?n+(n===1?' projeto':' projetos'):'Nada encontrado. Limpe um filtro ou escreva o objetivo no plano.';
   }
@@ -6471,6 +6716,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       tr.querySelector('[data-emp-c="area"]').value=a.area||'';tr.querySelector('[data-emp-c="resp"]').value=a.resp||'';
       tb.appendChild(tr);
     });
+    empDesenharEstr();
     var lo=document.querySelector('[data-emp-obj-linhas]');lo.innerHTML='';
     EMP.objetivos.forEach(function(t,i){
       var d=document.createElement('div');d.className='emp-obj-linha';
@@ -6511,6 +6757,30 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       lista.appendChild(card);
     });
   }
+  /* indicador, valor de hoje, meta e prazo de um objetivo; guardados pelo texto do objetivo */
+  function objMeta(chave,det){
+    var m=EMP.metas[chave]||{},ex='Ex.: horas gastas por mês';
+    if(det){var v=det[5].split('|');ex='Ex.: '+(/ hoje$/.test(v[2])?v[2]:v[1]).replace(/ hoje$/,'').toLowerCase()}
+    var f=document.createElement('div');f.className='obj-meta';
+    /* objetivo estratégico a que o projeto serve: um por linha no campo da página Empresa */
+    var metas=String(EMP.campos.estrategicos||'').split('\n').map(function(t){return t.replace(/^\s*(\d+[.)]|[-•*])\s*/,'').trim()}).filter(Boolean);
+    if(m.serve&&metas.indexOf(m.serve)<0)metas.push(m.serve);
+    var ls=document.createElement('label'),sel=document.createElement('select');
+    ls.className='obj-meta__larga';ls.textContent='Serve a qual objetivo da empresa?';
+    sel.add(new Option(metas.length?'Escolha…':'Escreva os objetivos na página Empresa',''));
+    metas.forEach(function(t){sel.add(new Option(t,t))});
+    sel.value=m.serve||'';sel.disabled=!metas.length;sel.title=m.serve||'';
+    sel.setAttribute('data-emp-meta','serve');sel.setAttribute('data-meta-obj',chave);
+    ls.appendChild(sel);f.appendChild(ls);
+    [['ind','Indicador',ex],['hoje','Hoje','Ex.: 40'],['meta','Meta','Ex.: 8'],['prazo','Prazo','jun/2027']].forEach(function(c){
+      var l=document.createElement('label'),i=document.createElement('input');
+      if(c[0]==='ind')l.className='obj-meta__larga';
+      l.textContent=c[1];i.value=m[c[0]]||'';i.placeholder=c[2];i.title=c[2];
+      i.setAttribute('data-emp-meta',c[0]);i.setAttribute('data-meta-obj',chave);
+      l.appendChild(i);f.appendChild(l);
+    });
+    return f;
+  }
   /* Página Objetivos: um cartão por objetivo do plano, agrupado pela área do catálogo; o que não vem do catálogo fica em "Outros" */
   function empDesenharObj(){
     var alvo=document.querySelector('[data-emp-obj-ver]');alvo.innerHTML='';
@@ -6527,6 +6797,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
           var ver=el('button','btn btn--pequeno vit-ver','🔍 Ver diagrama e valor');ver.type='button';ver.addEventListener('click',function(){detAbrir(c.p[0],c.icone)});card.appendChild(ver);
         }
       }else card.appendChild(el('h4','',t));
+      card.appendChild(objMeta(t.trim(),c&&DET[c.p[0]]));
       var des=el('button','btn btn--pequeno vit-add','↩ Desfazer');des.type='button';des.setAttribute('data-emp-obj-del',i);des.setAttribute('aria-label','Desfazer: '+t);
       card.appendChild(des);
       (grupos[g]=grupos[g]||[]).push(card);
@@ -6541,6 +6812,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   /* Ativar › Informações › Empresa: com o nome preenchido na página Empresa, o campo vem de lá (e deixa de ser editado no Ativar) */
   function empLigarAtivar(){
     var el=document.querySelector('[data-empresa]');if(!el)return false;
+    if(projAtual().exemplo)return false; /* o exemplo tem empresa própria, fictícia */
     var nome=String(EMP.campos.nome||'').trim(),n=String(EMP.campos.colaboradores||'').trim();
     if(!nome){if(el.title){el.removeAttribute('title');el.setAttribute('contenteditable','true')}return false}
     var t=nome+(n?', '+n+(/^\d[\d.]*$/.test(n)?(n==='1'?' pessoa':' pessoas'):''):'');
@@ -6549,6 +6821,32 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     el.textContent=t;fixNa(el);return true;
   }
   /* Identificação: a tela mostra o que foi preenchido na modal */
+  function empDesenharEstr(){
+    var alvo=document.querySelector('[data-emp-estr]');alvo.innerHTML='';
+    String(EMP.campos.estrategicos||'').split('\n').forEach(empLinhaEstr);
+  }
+  function empLinhaEstr(t){
+    var d=document.createElement('div');d.className='emp-obj-linha';
+    d.innerHTML='<input data-estr aria-label="Objetivo estratégico" placeholder="Ex.: Aumentar o faturamento em 20% até dezembro de 2027.">'+
+      '<button type="button" class="icon-btn" data-emp-estr-del aria-label="Remover objetivo" title="Remover"><svg class="icon" width="16" height="16"><use href="#i-x"/></svg></button>';
+    d.firstChild.value=d.firstChild.dataset.antes=t;
+    document.querySelector('[data-emp-estr]').appendChild(d);
+    return d.firstChild;
+  }
+  /* junta as caixas no campo escondido e segue o caminho normal de gravação */
+  function empJuntarEstr(){
+    var t=document.querySelector('[data-emp="estrategicos"]');
+    t.value=[].map.call(document.querySelectorAll('[data-estr]'),function(i){return i.value}).join('\n');
+    t.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  /* reescrever um objetivo leva junto os projetos que serviam a ele */
+  function empRenomearEstr(i){
+    function limpo(t){return String(t).replace(/^\s*(\d+[.)]|[-•*])\s*/,'').trim()}
+    var antes=limpo(i.dataset.antes),depois=limpo(i.value);
+    if(!depois)return;
+    if(antes&&antes!==depois)Object.keys(EMP.metas).forEach(function(k){if(EMP.metas[k].serve===antes)EMP.metas[k].serve=depois});
+    i.dataset.antes=i.value;
+  }
   function empDesenharVer(){
     var pg=document.querySelector('[data-page="empresa"]'),dl=pg.querySelector('[data-emp-ver]');dl.innerHTML='';
     [].forEach.call(pg.querySelectorAll('#emp-dlg label'),function(l){
@@ -6602,8 +6900,16 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var pg=document.querySelector('[data-page="empresa"]'),pgObj=document.querySelector('[data-page="objetivos"]');if(!pg||!pgObj)return;
     function aoDigitar(ev){
       var el=ev.target,tr=el.closest('tr'),k;
+      if(el.hasAttribute('data-estr')){empRenomearEstr(el);empJuntarEstr();return}
+      if((k=el.getAttribute('data-emp-meta'))){
+        var ch=el.getAttribute('data-meta-obj');(EMP.metas[ch]=EMP.metas[ch]||{})[k]=el.value;empAgendar();return;
+      }
       if((k=el.getAttribute('data-emp')))EMP.campos[k]=el.value;
-      else if((k=el.getAttribute('data-emp-o'))){EMP.objetivos[k]=el.value;empDesenharObj();objMarcarSugestoes()}
+      else if((k=el.getAttribute('data-emp-o'))){
+        /* reescrever o texto leva junto o indicador anotado */
+        var antes=EMP.objetivos[k].trim(),depois=el.value.trim();
+        if(antes!==depois&&EMP.metas[antes]&&!EMP.metas[depois]){EMP.metas[depois]=EMP.metas[antes];delete EMP.metas[antes]}
+        EMP.objetivos[k]=el.value;empDesenharObj();objMarcarSugestoes()}
       else if((k=el.getAttribute('data-emp-c')))EMP.areas[tr.getAttribute('data-i')][k]=el.value;
       else return;
       empDesenharVer();empDesenharMapa();empAgendar();
@@ -6616,6 +6922,12 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       if((b=ev.target.closest('[data-emp-editar]')))document.getElementById(b.getAttribute('data-emp-editar')).showModal();
       else if(ev.target.closest('[data-emp-fechar]')||ev.target.tagName==='DIALOG')ev.target.closest('dialog').close();
       else if(ev.target.closest('[data-emp-org]'))abrirOrganograma();
+      else if(ev.target.closest('[data-emp-estr-add]'))empLinhaEstr('').focus();
+      else if((b=ev.target.closest('[data-emp-estr-del]'))){
+        b.closest('.emp-obj-linha').remove();
+        if(!document.querySelector('[data-estr]'))empLinhaEstr('');
+        empJuntarEstr();
+      }
       else if(ev.target.closest('[data-emp-obj-add]')){
         EMP.objetivos.push('');empDesenhar();empAgendar();
         pgObj.querySelector('[data-emp-obj-linhas] > :last-child textarea').focus();
@@ -7056,12 +7368,72 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     g.addEventListener('click',function(){cycleTag(g)});
     g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();cycleTag(g)}});
   });
-  document.getElementById('reset').addEventListener('click',function(){
+  /* ===== Restaurar exemplo, com backup antes =====
+     Cada backup vai para o navegador (os 10 últimos) e, com a pasta conectada, para projetos/<id>/backups/ */
+  var BKP_KEY=KEY+':backups',RDL=document.getElementById('reset-dlg');
+  function bkpLocais(){try{var l=JSON.parse(localStorage.getItem(BKP_KEY)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}}
+  function bkpPasta(criar){return pastaProjeto(criar).then(function(d){return d.getDirectoryHandle('backups',{create:criar})})}
+  function resetErro(m){var e=RDL.querySelector('[data-reset-erro]');e.textContent=m||'';e.hidden=!m}
+  function fazerBackup(){
+    var obj=montarJSON(estadoAtual()),local=false;
+    var l=[obj].concat(bkpLocais()).slice(0,10);
+    while(l.length&&!local){try{localStorage.setItem(BKP_KEY,JSON.stringify(l));local=true}catch(e){l.pop()}} /* sem espaço: descarta os mais antigos */
+    if(!pasta||!pastaOk)return local?Promise.resolve():Promise.reject(new Error('sem espaço no navegador e sem pasta conectada'));
+    var nome='dados-'+obj.salvoEm.replace(/[:.]/g,'-')+'.json';
+    return escrever(bkpPasta(true).then(function(d){return d.getFileHandle(nome,{create:true})}),JSON.stringify(obj,null,2)+'\n');
+  }
+  /* junta os do navegador com os da pasta, sem repetir, do mais novo para o mais antigo */
+  async function listarBackups(){
+    var mapa={};
+    var guardar=function(b){if(b&&b.estado&&b.salvoEm)mapa[b.salvoEm]=b};
+    bkpLocais().forEach(guardar);
+    if(pasta&&pastaOk){try{
+      var dir=await bkpPasta(false);
+      for await(var h of dir.values()){if(h.kind==='file'&&/\.json$/.test(h.name)){try{guardar(await lerJSON(Promise.resolve(h)))}catch(e){}}}
+    }catch(e){}}
+    return Object.keys(mapa).sort().reverse().map(function(k){return mapa[k]});
+  }
+  /* troca os dados do projeto e recarrega; só depois de o backup do que está na tela dar certo */
+  function substituirDados(obj,exemplo){
+    resetErro('');
+    if(pasta&&!pastaOk){resetErro('Reconecte a pasta do projeto antes: sem isso o arquivo dados.json voltaria por cima da mudança.');return}
     clearTimeout(timerArq);
-    try{localStorage.removeItem(KEY)}catch(e){}
-    PADRAO.salvoEm=new Date().toISOString();
-    gravarArquivo(PADRAO).then(function(){location.reload()});
+    var botoes=[].slice.call(RDL.querySelectorAll('button'));
+    botoes.forEach(function(b){b.disabled=true});
+    var parar=function(m){botoes.forEach(function(b){b.disabled=false});resetErro(m)};
+    fazerBackup().then(function(){
+      if(exemplo)localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY,JSON.stringify(obj.estado));
+      obj=Object.assign({},obj,{salvoEm:new Date().toISOString()});
+      erroPasta('');
+      return gravarArquivo(obj).then(function(){
+        if($p('[data-pasta-erro]').textContent)parar('O backup foi feito, mas não foi possível gravar '+ARQUIVO+'.');
+        else location.reload();
+      });
+    }).catch(function(e){parar('Nada foi alterado: não foi possível concluir o backup ('+e.message+').')});
+  }
+  function desenharBackups(){
+    return listarBackups().then(function(l){
+      var ul=RDL.querySelector('[data-reset-lista]');ul.textContent='';
+      RDL.querySelector('[data-reset-backups]').hidden=!l.length;
+      l.forEach(function(b){
+        var li=document.createElement('li'),t=document.createElement('span'),bt=document.createElement('button');
+        t.textContent=new Date(b.salvoEm).toLocaleString('pt-BR');
+        bt.type='button';bt.className='btn btn--pequeno';bt.textContent='Voltar a estes dados';
+        bt.addEventListener('click',function(){substituirDados(b,false)});
+        li.appendChild(t);li.appendChild(bt);ul.appendChild(li);
+      });
+    });
+  }
+  document.getElementById('backup').addEventListener('click',function(){
+    say('Fazendo backup...');
+    fazerBackup().then(function(){
+      say(pasta&&pastaOk?'Backup guardado neste navegador e em projetos/'+PROJ.atual+'/backups/.':'Backup guardado só neste navegador.'+(pasta?' Reconecte a pasta para gravar também em arquivo.':''));
+    },function(e){say('Não foi possível fazer o backup: '+e.message)});
   });
+  document.getElementById('reset').addEventListener('click',function(){resetErro('');desenharBackups().then(function(){RDL.showModal()})});
+  [].slice.call(RDL.querySelectorAll('[data-reset-fechar]')).forEach(function(b){b.addEventListener('click',function(){RDL.close()})});
+  RDL.querySelector('[data-reset-ok]').addEventListener('click',function(){substituirDados(PADRAO,true)});
 
   /* ===== Status report semanal: edições guardadas em x.report =====
      Cada edição é uma foto (dados já calculados), para o histórico não mudar quando o projeto muda. */
@@ -7341,9 +7713,27 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     if(location.hash==='#/report')setTimeout(desenhar,0);
   })();
   /* ===== Tela Projetos: lista por área, abrir, cadastrar e editar ===== */
-  var EDITAR_PROJ=null;
+  var EDITAR_PROJ=null,ABRIR_NOVO=null,AO_CRIAR=null;
   function fmtData(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
+  /* identificador curto do card: p + iniciais da área + c (ciclo) ou d (direcionado) + número. Ex.: pfc1.
+     Gravado no projeto na primeira vez: não muda nem é reaproveitado. */
+  function darSiglas(){
+    var usadas=PROJ.siglas||(PROJ.siglas=[]),novo=false;
+    PROJ.lista.forEach(function(p){if(p.sigla&&usadas.indexOf(p.sigla)<0)usadas.push(p.sigla)});
+    PROJ.lista.filter(function(p){return !p.sigla}).sort(function(a,b){
+      return a.antes==='p1'?-1:b.antes==='p1'?1:String(a.criado).localeCompare(String(b.criado))})
+    .forEach(function(p){
+      var partes=slugArea(p.area).split('-'),letras=partes.map(function(x){return x.charAt(0)}).join(''),t=p.tipo==='direcionado'?'d':'c',i=1;
+      /* outra área com as mesmas iniciais (compras e comercial): usa mais letras */
+      var deOutra=function(l){return PROJ.lista.some(function(q){return q.sigla&&slugArea(q.area)!==slugArea(p.area)&&q.sigla.replace(/[cd]\d+$/,'')==='p'+l})};
+      while(deOutra(letras)&&i<partes[0].length)letras=partes[0].slice(0,++i);
+      var n=1;while(usadas.indexOf('p'+letras+t+n)>=0)n++;
+      p.sigla='p'+letras+t+n;usadas.push(p.sigla);novo=true;
+    });
+    if(novo)salvarProj();
+  }
   function desenharProjetos(){
+    darSiglas();
     var box=document.querySelector('[data-proj-lista]');if(!box)return;
     box.innerHTML='';
     var areas=[];PROJ.lista.forEach(function(p){var a=p.area||'Sem área';if(areas.indexOf(a)<0)areas.push(a)});
@@ -7358,12 +7748,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
           var atual=p.id===PROJ.atual,c=document.createElement('article');c.className='pj'+(atual?' is-atual':'');
           var chips='<div class="pj__chips">'+(atual?'<span class="pj__chip atual">Aberto</span>':'')+
             '<span class="pj__chip'+(p.tipo==='direcionado'?' dir':'')+'">'+(p.tipo==='direcionado'?'Direcionado':'Ciclo da área')+'</span>'+
-            (p.urgente?'<span class="pj__chip urg">Urgente</span>':'')+'</div>';
+            (p.urgente?'<span class="pj__chip urg">Urgente</span>':'')+'<span class="pj__chip pj__sigla" title="Identificador do projeto">'+p.sigla+'</span></div>';
           c.innerHTML=chips+'<h3 class="pj__nome"></h3><div><div class="pj__etapa"><b></b><span></span></div><div class="pj__barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="pj__meta"></div><div class="pj__acao"><button type="button" class="btn btn--pequeno"></button><button type="button" class="btn btn--pequeno" data-pj-editar>Editar</button></div>';
           var nm=c.querySelector('.pj__nome');nm.textContent=nomeProj(p);if(!(p.nome&&p.nome.trim())){nm.classList.add('sem');nm.title='Sem nome: defina no termo de abertura (Ativar)'}
           var r=p.resumo||{},meta=[];
           var etapa=r.etapa||'Ativar',ne=1;
           ['Ativar','Diagnóstico','Mapeamento','Redesenho','Implementação','Monitoramento'].forEach(function(n,i){if(etapa.indexOf(n)===0)ne=i+1});
+          if(etapa==='Concluído')ne=6;
           c.querySelector('.pj__etapa b').textContent=etapa;c.querySelector('.pj__etapa span').textContent='Etapa '+ne+' de 6';
           [].forEach.call(c.querySelectorAll('.pj__barra i'),function(x,i){if(i<ne)x.className='on'});
           if(p.dor)meta.push('Dor: '+p.dor);else if(r.dores!=null)meta.push(r.dores+(r.dores===1?' dor':' dores'));
@@ -7378,6 +7769,53 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var dl=document.getElementById('pj-areas');
     if(dl)dl.innerHTML=areas.map(function(a){return '<option value="'+a.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'}).join('');
   }
+  /* ===== Recuperar projeto: a exclusão tira da lista, mas a pasta projetos/<código> continua no disco ===== */
+  (function(){
+    var dlg=document.getElementById('rec-dlg'),btn=document.querySelector('[data-proj-recuperar]');
+    if(!dlg||!btn)return;
+    var msg=dlg.querySelector('[data-rec-msg]'),ul=dlg.querySelector('[data-rec-lista]');
+    /* monta a ficha do projeto a partir do dados.json dele */
+    function ficha(id,d){
+      var x=(d.estado&&d.estado.x)||d.camposExtras||{},ed=(x.report&&x.report.edicoes)||[],ult=ed[ed.length-1]||{};
+      var ia=EDIT.indexOf(document.querySelector('[data-liga="area"]')),div=document.createElement('div');
+      div.innerHTML=cleanHTML((d.estado&&d.estado.t&&d.estado.t[ia])||'');
+      var area=div.textContent.trim();if(!area||vazio(area))area=ult.area||id.split('-')[0];
+      var p={id:id,nome:(x.termo&&x.termo.nome)||(ult.semNome?'':ult.nome)||'',area:area,tipo:/-ciclo-\d+$/.test(id)?'ciclo':'direcionado',urgente:false,
+        criado:d.salvoEm||new Date().toISOString(),resumo:{etapa:'Ativar',dores:(x.dores||[]).length,salvoEm:d.salvoEm}};
+      /* devolve o identificador antigo do card, se estiver livre */
+      var n=/-ciclo-(\d+)$/.exec(id),sigla=n&&'p'+slugArea(area).split('-').map(function(v){return v.charAt(0)}).join('')+'c'+n[1];
+      if(sigla&&!PROJ.lista.some(function(q){return q.sigla===sigla}))p.sigla=sigla;
+      return p;
+    }
+    async function listar(){
+      var r=[],raiz=await pasta.getDirectoryHandle('projetos');
+      for await(var h of raiz.values()){
+        if(h.kind!=='directory'||achaProj(h.name))continue;
+        try{r.push(ficha(h.name,await lerJSON(h.getFileHandle('dados.json'))))}catch(e){}
+      }
+      return r.sort(function(a,b){return a.id.localeCompare(b.id)});
+    }
+    function recuperar(p){
+      PROJ.excluidos=(PROJ.excluidos||[]).filter(function(x){return x!==p.id});
+      PROJ.lista.push(p);salvarProj();desenharProjetos();gravarIndice();
+    }
+    function desenhar(){
+      ul.textContent='';
+      if(!pasta||!pastaOk){msg.textContent='Conecte a pasta do projeto primeiro (botão no canto inferior esquerdo).';return Promise.resolve()}
+      return listar().then(function(l){
+        msg.textContent=l.length?'Estes projetos estão na pasta, mas fora da lista.':'Nenhum projeto para recuperar.';
+        l.forEach(function(p){
+          var li=document.createElement('li'),t=document.createElement('span'),b=document.createElement('button');
+          t.textContent=(p.nome||p.area)+' ('+p.id+')';
+          b.type='button';b.className='btn btn--pequeno';b.textContent='Recuperar';
+          b.addEventListener('click',function(){recuperar(p);desenhar()});
+          li.appendChild(t);li.appendChild(b);ul.appendChild(li);
+        });
+      },function(e){msg.textContent='Não foi possível ler a pasta: '+e.message});
+    }
+    btn.addEventListener('click',function(){desenhar().then(function(){dlg.showModal()})});
+    dlg.querySelector('[data-rec-fechar]').addEventListener('click',function(){dlg.close()});
+  })();
   function abrirProjeto(id){
     if(id===PROJ.atual){location.hash='#/ativar';return}
     var velho=PROJ.atual,st=estadoAtual();
@@ -7426,11 +7864,18 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var EDIT_ID=null,tit=dlg.querySelector('#pj-titulo'),sub=dlg.querySelector('[data-pj-sub]'),ok=dlg.querySelector('[data-pj-ok]'),bx=dlg.querySelector('[data-pj-excluir]');
     var SUB_NOVO=sub.textContent;
     function modo(id){
-      EDIT_ID=id;f.reset();msg.textContent='';
+      EDIT_ID=id;AO_CRIAR=null;f.reset();msg.textContent='';
       tit.textContent=id?'Editar projeto':'Novo projeto';ok.textContent=id?'Salvar':'Criar e abrir';bx.hidden=!id;
       sub.textContent=id?'Mudar a área leva o projeto para a lista dela e passa a usar as pessoas e metas dessa área.':SUB_NOVO;
     }
     btn.addEventListener('click',function(){modo(null);f.elements.area.value=projAtual().area||'';ajustar();dlg.showModal();f.elements.area.focus()});
+    /* "Novo projeto" já preenchido (página Entradas); aoCriar recebe o código antes de o projeto abrir */
+    ABRIR_NOVO=function(v,aoCriar){
+      modo(null);AO_CRIAR=aoCriar;
+      f.querySelector('input[name=tipo][value="'+v.tipo+'"]').checked=true;
+      f.elements.area.value=v.area||'';f.elements.nome.value=v.nome||'';f.elements.dor.value=v.dor||'';
+      ajustar();f.elements.urgente.checked=!!v.urgente;dlg.showModal();f.elements.area.focus();
+    };
     EDITAR_PROJ=function(id){
       var p=achaProj(id);if(!p)return;
       modo(id);
@@ -7470,31 +7915,57 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       }
       say('Projeto atualizado.');
     }
+    var exc=document.getElementById('exc-dlg'),excId=null;
     bx.addEventListener('click',function(){
       var p=achaProj(EDIT_ID);if(!p)return;
       if(PROJ.lista.length<2){msg.textContent='Este é o único projeto: cadastre outro antes de excluir.';return}
-      if(!confirm('Excluir o projeto "'+nomeProj(p)+'"?\n\nEle sai da lista e deste navegador. Na pasta do projeto, a pasta projetos/'+p.id+' continua no disco.'))return;
-      PROJ.lista.splice(PROJ.lista.indexOf(p),1);
-      PROJ.excluidos=(PROJ.excluidos||[]).concat(p.id);
-      try{localStorage.removeItem(chaveProj(p.id))}catch(e){}
-      var atual=p.id===PROJ.atual;
-      if(atual){clearTimeout(timerArq);PROJ.atual=PROJ.lista[0].id}
-      salvarProj();dlg.close();
-      gravarIndice().then(function(){if(atual){location.hash='#/projetos';location.reload()}else{desenharProjetos();say('Projeto excluído.')}});
+      excId=p.id;
+      var comPasta=!!(pasta&&pastaOk),fica=exc.querySelector('[data-exc-fica]'),av=exc.querySelector('[data-exc-aviso]');
+      exc.querySelector('[data-exc-nome]').textContent=nomeProj(p);
+      fica.textContent='';
+      (comPasta?['A pasta projetos/'+p.id+'/ continua no seu computador, com os dados e os backups.',
+                 'Para trazer o projeto de volta, clique em "Recuperar projeto" na página Projetos.',
+                 'Pessoas, arquitetura e metas da área não mudam.']
+               :['Pessoas, arquitetura e metas da área não mudam.']).forEach(function(t){var li=document.createElement('li');li.textContent=t;fica.appendChild(li)});
+      av.hidden=comPasta;
+      av.textContent=comPasta?'':'A pasta do projeto não está conectada. O que não tiver sido gravado nela será perdido. Cancele e conecte a pasta antes.';
+      exc.showModal();
     });
-    f.addEventListener('submit',function(ev){
+    [].slice.call(exc.querySelectorAll('[data-exc-fechar]')).forEach(function(b){b.addEventListener('click',function(){exc.close()})});
+    exc.querySelector('[data-exc-ok]').addEventListener('click',function(){
+      var p=achaProj(excId);if(!p)return;
+      var atual=p.id===PROJ.atual;
+      exc.close();dlg.close();
+      clearTimeout(timerArq);
+      /* o projeto aberto é gravado uma última vez, para a pasta ficar com o que está na tela */
+      (atual?gravarArquivo(montarJSON(estadoAtual())):Promise.resolve()).then(function(){
+        PROJ.lista.splice(PROJ.lista.indexOf(p),1);
+        PROJ.excluidos=(PROJ.excluidos||[]).concat(p.id);
+        try{localStorage.removeItem(chaveProj(p.id))}catch(e){}
+        if(atual)PROJ.atual=PROJ.lista[0].id;
+        salvarProj();
+        return gravarIndice().then(function(){if(atual){location.hash='#/projetos';location.reload()}else{desenharProjetos();say('Projeto excluído.')}});
+      });
+    });
+    f.addEventListener('submit',async function(ev){
       ev.preventDefault();
       if(EDIT_ID){salvarEdicao();return}
       var el=f.elements,dir=tipo()==='direcionado',area=el.area.value.trim(),nome=el.nome.value.trim(),dor=el.dor.value.trim();
       if(!area){msg.textContent='Informe a área.';el.area.focus();return}
       if(dir&&!nome){msg.textContent='Dê um nome ao projeto direcionado.';el.nome.focus();return}
       if(dir&&!dor){msg.textContent='Descreva a dor que o projeto vai resolver.';el.dor.focus();return}
-      var id='p'+Date.now().toString(36);
-      var novo={id:id,nome:nome,area:area,tipo:dir?'direcionado':'ciclo',urgente:dir&&el.urgente.checked,criado:new Date().toISOString()};
+      var novo={nome:nome,area:area,tipo:dir?'direcionado':'ciclo',urgente:dir&&el.urgente.checked,criado:new Date().toISOString()};
+      /* não reaproveita código de projeto da lista, excluído ou com pasta já no disco */
+      var usados=PROJ.lista.map(function(x){return x.id}).concat(PROJ.excluidos||[]);
+      ok.disabled=true;
+      if(pasta&&pastaOk){try{var raiz=await pasta.getDirectoryHandle('projetos');for await(var h of raiz.values())usados.push(h.name)}catch(e){}}
+      ok.disabled=false;
+      var id=novo.id=codigoProj(novo,usados);
       if(dir)novo.dor=dor;
       var st=estadoNovo({area:area,nome:nome,dor:dir?dor:'',setor:setorDaArea(area)});
       try{localStorage.setItem(chaveProj(id),JSON.stringify(st))}catch(e){msg.textContent='Não foi possível salvar neste navegador.';return}
       PROJ.lista.push(novo);salvarProj();dlg.close();
+      if(AO_CRIAR){var cb=AO_CRIAR;AO_CRIAR=null;try{await cb(id)}catch(e){erroPasta('Não foi possível gravar entradas.json: '+e.message)}}
       abrirProjeto(id);
     });
     dlg.querySelector('[data-pj-cancelar]').addEventListener('click',function(){dlg.close()});
@@ -7502,6 +7973,225 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   })();
   atualizarResumo(false);desenharProjetos();
   window.addEventListener('hashchange',function(){if(location.hash==='#/projetos')desenharProjetos()});
+
+  /* ===== Página Entradas: tudo o que chega, antes de virar projeto ou dor. Vale para a empresa: .aes/entradas.json ===== */
+  var ENT_KEY='fw-entradas',ENT_JSON='entradas.json',ENT=[],ENT_FILTRO='',ENT_EDIT=null,ENT_CLASS=null;
+  var ENT_DEST={processo:'Projeto de processo',adocao:'Projeto de adoção',area:'Levantamento de área',dor:'Dor',existente:'Já está em um projeto'};
+  function entNormalizar(a){
+    return (Array.isArray(a)?a:[]).filter(function(x){return x&&x.id&&typeof x.texto==='string'}).map(function(x){
+      return {id:String(x.id),texto:x.texto,area:String(x.area||''),quem:String(x.quem||''),urgente:!!x.urgente,prio:!!x.prio,risco:/^(Baixo|Médio|Alto)$/.test(x.risco)?x.risco:'',imp:/^[1-4]$/.test(x.imp)?x.imp:'',esf:/^[1-4]$/.test(x.esf)?x.esf:'',destino:ENT_DEST[x.destino]?x.destino:'',proj:String(x.proj||''),criado:String(x.criado||'')};
+    });
+  }
+  try{ENT=entNormalizar(JSON.parse(localStorage.getItem(ENT_KEY)||'[]'))}catch(e){}
+  var ENT_ROT=copiaRot1(null,ROT_PADRAO.adocao);
+  try{ENT_ROT=copiaRot1(JSON.parse(localStorage.getItem(ENT_KEY+':roteiro')),ROT_PADRAO.adocao)}catch(e){}
+  function entTexto(){return JSON.stringify({app:'framework-implantacao-ia',entradas:ENT,roteiroAdocao:ENT_ROT},null,2)+'\n'}
+  function entGravar(){
+    try{localStorage.setItem(ENT_KEY,JSON.stringify(ENT));localStorage.setItem(ENT_KEY+':roteiro',JSON.stringify(ENT_ROT))}catch(e){}
+    if(!pasta||!pastaOk)return Promise.resolve();
+    return escrever(pasta.getDirectoryHandle('.aes',{create:true}).then(function(d){return d.getFileHandle(ENT_JSON,{create:true})}),entTexto());
+  }
+  function entMudou(){entDesenhar();entGravar().catch(function(e){erroPasta('Não foi possível gravar '+ENT_JSON+': '+e.message)})}
+  /* Ao conectar a pasta: o arquivo manda; sem arquivo, grava o que já foi anotado neste navegador */
+  function entLerArquivo(){
+    return lerJSON(pasta.getDirectoryHandle('.aes').then(function(d){return d.getFileHandle(ENT_JSON)})).then(function(o){
+      ENT=entNormalizar(o&&o.entradas);ENT_ROT=copiaRot1(o&&o.roteiroAdocao,ROT_PADRAO.adocao);try{localStorage.setItem(ENT_KEY,JSON.stringify(ENT));localStorage.setItem(ENT_KEY+':roteiro',JSON.stringify(ENT_ROT))}catch(e){}entDesenhar();
+    },function(e){if(e.name==='NotFoundError'){if(ENT.length)return entGravar()}else erroPasta('Não foi possível ler '+ENT_JSON+': '+e.message)});
+  }
+  /* o projeto ligado à entrada, se ainda existir */
+  function entProj(x){return x.proj?achaProj(x.proj):null}
+  var ENT_FILTROS=[['','Todas',function(){return true}],
+    ['classificar','A classificar',function(x){return !x.destino}],
+    ['projeto','Projeto a criar',function(x){return !entProj(x)&&(x.destino==='processo'||x.destino==='adocao')}],
+    ['discovery','Discovery',function(x){return !entProj(x)&&(x.destino==='area'||x.destino==='dor')}],
+    ['ligada','Já em projeto',function(x){return !!entProj(x)}]];
+  function entAreas(){
+    var a=[];
+    ['Toda a empresa'].concat(EMP.areas.map(function(x){return x.area}),PROJ.lista.map(function(p){return p.area}),ENT.map(function(x){return x.area}))
+      .forEach(function(n){n=String(n||'').trim();if(n&&a.indexOf(n)<0)a.push(n)});
+    return a;
+  }
+  function entBotao(txt,cls,fn){var b=ce('button','btn btn--pequeno'+(cls?' '+cls:''),txt);b.type='button';b.addEventListener('click',fn);return b}
+  function entCriarProjeto(x){
+    var tipo=x.destino==='area'?'ciclo':'direcionado',nome=tipo==='ciclo'?'':x.texto;
+    ABRIR_NOVO({tipo:tipo,area:x.area,nome:nome,dor:tipo==='ciclo'?'':x.texto,urgente:x.urgente},function(id){x.proj=id;return entGravar()});
+  }
+  /* Prioridade (matriz Impacto x Esforço, a mesma das dores): só o que foi marcado na Triagem.
+     O que já é parte de um projeto não se marca: é tratado dentro dele. */
+  var ENT_IMP=['pouco','algum','grande','muito grande'],ENT_ESF=['dias','semanas','1–2 meses','meses'];
+  function entPodePriorizar(x){return x.destino!=='existente'}
+  function entPrioriza(x){return x.prio&&entPodePriorizar(x)}
+  function entOrdem(){
+    return ENT.filter(entPrioriza).sort(function(a,b){
+      var qa=quadrante(a),qb=quadrante(b);
+      return (b.urgente?1:0)-(a.urgente?1:0)
+        ||(qa?qa.ord:9)-(qb?qb.ord:9)
+        ||((+b.imp||0)-(+b.esf||0))-((+a.imp||0)-(+a.esf||0))
+        ||(+b.imp||0)-(+a.imp||0)
+        ||(a.risco in RORD?RORD[a.risco]:3)-(b.risco in RORD?RORD[b.risco]:3)
+        ||a.criado.localeCompare(b.criado);
+    });
+  }
+  function entNota(x,campo,rotulos,nome,valores){
+    var s=ce('select','sel-mini');s.setAttribute('aria-label',nome+' de '+x.texto);s.setAttribute('data-ent-nota',x.id+':'+campo);
+    ['—'].concat(rotulos.map(function(r,i){return (i+1)+' · '+r})).forEach(function(t,i){var o=ce('option',null,t);o.value=i?(valores?valores[i-1]:String(i)):'';if(valores&&i)o.textContent=valores[i-1];s.appendChild(o)});
+    s.value=x[campo];
+    s.addEventListener('change',function(){
+      x[campo]=s.value;entMudou();
+      var n=document.querySelector('[data-ent-nota="'+x.id+':'+campo+'"]');if(n)n.focus();
+    });
+    return s;
+  }
+  function entPrioridade(){
+    var mz=document.querySelector('[data-ent-matriz]'),box=document.querySelector('[data-ent-ordem]');
+    var lista=entOrdem(),pos=function(x){return lista.indexOf(x)+1};
+    mz.textContent='';box.textContent='';
+    QUAD.forEach(function(q){
+      var c=ce('div','ent-quad');c.style.setProperty('--cor',q.cor);c.style.setProperty('--fundo',q.fundo);
+      c.appendChild(ce('h3',null,q.nome));c.appendChild(ce('small',null,q.rot.toLowerCase()));
+      var ul=ce('ul');
+      lista.forEach(function(x){var k=quadrante(x);if(k&&k.id===q.id)ul.appendChild(ce('li',null,pos(x)+'º '+x.texto+(x.urgente?' (urgente)':'')))});
+      c.appendChild(ul);mz.appendChild(c);
+    });
+    if(!lista.length){box.appendChild(ce('p','cv-vazio','Nada para priorizar. Marque na Triagem, na coluna Priorizar, o que deve entrar.'));return}
+    var t=ce('table'),h=ce('tr'),th=ce('thead'),tb=ce('tbody');
+    ['Ordem','Entrada','Impacto','Esforço','Risco','Quadrante'].forEach(function(c){h.appendChild(ce('th',null,c))});
+    th.appendChild(h);t.appendChild(th);t.appendChild(tb);
+    lista.forEach(function(x){
+      var tr=ce('tr'),q=quadrante(x),c=ce('td',null,x.texto);
+      if(x.urgente)c.appendChild(ce('small',null,'Urgente'));
+      tr.appendChild(ce('td',null,pos(x)+'º'));tr.appendChild(c);
+      var i=ce('td');i.appendChild(entNota(x,'imp',ENT_IMP,'Impacto'));tr.appendChild(i);
+      var e=ce('td');e.appendChild(entNota(x,'esf',ENT_ESF,'Esforço'));tr.appendChild(e);
+      var rk=ce('td');rk.appendChild(entNota(x,'risco',DOPC.risco,'Risco',DOPC.risco));tr.appendChild(rk);
+      tr.appendChild(ce('td',null,q?q.nome:'Falta a nota'));tb.appendChild(tr);
+    });
+    box.appendChild(t);
+  }
+  function entDesenhar(){
+    var box=document.querySelector('[data-ent-lista]');if(!box)return;
+    entPrioridade();
+    var fb=document.querySelector('[data-ent-filtros]');fb.textContent='';
+    ENT_FILTROS.forEach(function(f){
+      var b=entBotao(f[1]+' ('+ENT.filter(f[2]).length+')','',function(){ENT_FILTRO=f[0];entDesenhar()});
+      b.setAttribute('aria-pressed',String(ENT_FILTRO===f[0]));fb.appendChild(b);
+    });
+    var dl=document.getElementById('ent-areas');dl.textContent='';
+    entAreas().forEach(function(n){var o=ce('option');o.value=n;dl.appendChild(o)});
+    var filtro=ENT_FILTROS.filter(function(f){return f[0]===ENT_FILTRO})[0][2];
+    var lista=ENT.filter(filtro).sort(function(a,b){return (b.urgente?1:0)-(a.urgente?1:0)||b.criado.localeCompare(a.criado)});
+    box.textContent='';
+    if(!lista.length){box.appendChild(ce('p','cv-vazio',ENT.length?'Nenhuma entrada neste filtro.':'Nenhuma entrada ainda. Anote o primeiro pedido acima.'));return}
+    var t=ce('table'),h=ce('tr'),th=ce('thead'),tb=ce('tbody');
+    ['Priorizar','Entrada','Área','Quem trouxe','Destino'].forEach(function(c){h.appendChild(ce('th',null,c))});
+    var tha=ce('th');tha.appendChild(ce('span','sr','Ações'));h.appendChild(tha);th.appendChild(h);t.appendChild(th);t.appendChild(tb);
+    lista.forEach(function(x){
+      var tr=ce('tr'),p=entProj(x),c=ce('td',null,x.texto);
+      if(x.urgente)c.appendChild(ce('small',null,'Urgente'));
+      var tm=ce('td','ent-marca'),mk=ce('input');mk.type='checkbox';mk.checked=entPrioriza(x);mk.disabled=!entPodePriorizar(x);
+      mk.setAttribute('aria-label','Priorizar '+x.texto);mk.setAttribute('data-ent-marca',x.id);
+      if(mk.disabled)mk.title='Já está em um projeto: trate dentro dele';
+      mk.addEventListener('change',function(){
+        x.prio=mk.checked;entMudou();
+        var n=document.querySelector('[data-ent-marca="'+x.id+'"]');if(n)n.focus();
+      });
+      tm.appendChild(mk);tr.appendChild(tm);
+      tr.appendChild(c);tr.appendChild(ce('td',null,x.area||'—'));tr.appendChild(ce('td',null,x.quem||'—'));
+      var d=ce('td',null,x.destino?ENT_DEST[x.destino]:'A classificar');
+      if(p)d.appendChild(ce('small',null,'Projeto: '+nomeProj(p)));
+      else if(x.destino==='dor')d.appendChild(ce('small',null,'Aguarda o Discovery'));
+      else if(x.destino==='adocao')d.appendChild(ce('small',null,'O tipo Adoção ainda não existe: cria como Direcionado'));
+      tr.appendChild(d);
+      var ac=ce('div','ent-acoes');
+      ac.appendChild(entBotao(x.destino?'Reclassificar':'Classificar',x.destino?'':'btn--primary',function(){entClassificar(x)}));
+      if(p)ac.appendChild(entBotao('Abrir projeto','',function(){abrirProjeto(p.id)}));
+      else if(x.destino==='processo'||x.destino==='adocao'||x.destino==='area')ac.appendChild(entBotao('Criar projeto','btn--primary',function(){entCriarProjeto(x)}));
+      if(x.destino==='adocao')ac.appendChild(entBotao('Roteiro','',function(){abrirRoteiro('adocao')}));
+      ac.appendChild(entBotao('Editar','',function(){entEditar(x)}));
+      ac.appendChild(entBotao('Excluir','',function(){
+        if(!confirm('Excluir a entrada "'+x.texto+'"?'+(p?' O projeto continua.':'')))return;
+        ENT.splice(ENT.indexOf(x),1);if(ENT_EDIT===x)entEditar(null);entMudou();
+      }));
+      var ta=ce('td');ta.appendChild(ac);tr.appendChild(ta);tb.appendChild(tr);
+    });
+    box.appendChild(t);
+  }
+  var entForm=document.querySelector('[data-ent-form]');
+  function entEditar(x){
+    var el=entForm.elements;ENT_EDIT=x;entForm.reset();
+    if(x){el.texto.value=x.texto;el.area.value=x.area;el.quem.value=x.quem;el.urgente.checked=x.urgente;el.texto.focus()}
+    document.querySelector('[data-ent-form-titulo]').textContent=x?'Editar entrada':'Nova entrada';
+    document.querySelector('[data-ent-ok]').textContent=x?'Salvar':'Anotar';
+    document.querySelector('[data-ent-cancelar]').hidden=!x;
+  }
+  entForm.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var el=entForm.elements,v={texto:el.texto.value.trim(),area:el.area.value.trim(),quem:el.quem.value.trim(),urgente:el.urgente.checked};
+    if(!v.texto){el.texto.focus();return}
+    if(ENT_EDIT)Object.assign(ENT_EDIT,v);
+    else{ENT.push(Object.assign({id:novoId('e'),prio:false,risco:'',imp:'',esf:'',destino:'',proj:'',criado:new Date().toISOString()},v));ENT_FILTRO=''}
+    entEditar(null);entMudou();el.texto.focus();
+  });
+  document.querySelector('[data-ent-cancelar]').addEventListener('click',function(){entEditar(null)});
+  /* classificação: as perguntas aparecem uma a uma e sugerem o destino; a pessoa confirma ou muda */
+  var entDlg=document.getElementById('ent-dlg'),entCf=entDlg.querySelector('[data-ent-class]');
+  var ENT_SIM=['existente','area','adocao','processo'];
+  function entPerguntas(){
+    var segue=true,sugerido='';
+    [].forEach.call(entCf.querySelectorAll('[data-ent-p]'),function(fs,i){
+      fs.hidden=!segue;
+      var r=fs.querySelector('input:checked'),v=segue&&r?r.value:'';
+      if(v==='s')sugerido=ENT_SIM[i];
+      if(v==='n'&&i===3)sugerido='dor';
+      segue=v==='n';
+    });
+    return sugerido;
+  }
+  function entMostrarProj(){entCf.querySelector('[data-ent-proj]').hidden=entCf.elements.destino.value!=='existente'}
+  function entClassificar(x){
+    ENT_CLASS=x;entCf.reset();
+    entDlg.querySelector('[data-ent-texto]').textContent=x.texto;
+    entDlg.querySelector('[data-ent-meta]').textContent=[x.area,x.quem?'Quem trouxe: '+x.quem:'',x.urgente?'Urgente':''].filter(Boolean).join(' · ');
+    entDlg.querySelector('[data-ent-msg]').textContent='';
+    var sp=entCf.elements.proj;sp.textContent='';
+    var o0=ce('option',null,'Escolha o projeto');o0.value='';sp.appendChild(o0);
+    PROJ.lista.forEach(function(p){var o=ce('option',null,nomeProj(p)+(p.area?' ('+p.area+')':''));o.value=p.id;sp.appendChild(o)});
+    var p=entProj(x);sp.value=p?p.id:'';
+    entCf.elements.destino.value=x.destino;
+    entPerguntas();entMostrarProj();entDlg.showModal();
+  }
+  entCf.addEventListener('change',function(ev){
+    if(ev.target.type==='radio'){entCf.elements.destino.value=entPerguntas();}
+    entMostrarProj();
+  });
+  entCf.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var d=entCf.elements.destino.value,proj=entCf.elements.proj.value;
+    if(d==='existente'&&!proj){entDlg.querySelector('[data-ent-msg]').textContent='Escolha o projeto.';return}
+    /* dor não tem projeto; nos outros destinos o projeto já criado a partir da entrada continua ligado */
+    if(d==='existente')ENT_CLASS.proj=proj;
+    else if(d===''||d==='dor'||ENT_CLASS.destino==='existente')ENT_CLASS.proj='';
+    ENT_CLASS.destino=d;entDlg.close();entMudou();
+  });
+  [].forEach.call(entDlg.querySelectorAll('[data-ent-fechar]'),function(b){b.addEventListener('click',function(){entDlg.close()})});
+  var entMod=document.getElementById('ent-mod-dlg');
+  document.querySelector('[data-ent-modelos]').addEventListener('click',function(){entMod.showModal()});
+  entMod.addEventListener('click',function(ev){
+    var usar=ev.target.closest('[data-ent-usar]');
+    if(usar){
+      var c=usar.closest('tr').cells,el=entForm.elements;
+      entEditar(null);
+      el.texto.value=c[0].textContent;el.area.value=c[1].textContent;el.quem.value=c[2].textContent;el.urgente.checked=c[3].textContent==='Sim';
+    }
+    if(usar||ev.target===entMod||ev.target.closest('[data-ent-mod-fechar]'))entMod.close();
+    if(usar)entForm.elements.texto.focus();
+  });
+  document.querySelector('[data-ent-leg]').addEventListener('click',function(){document.getElementById('leg-dlg').showModal()});
+  var entEx=document.getElementById('ent-ex-dlg');
+  document.querySelector('[data-ent-ajuda]').addEventListener('click',function(){entEx.showModal()});
+  entEx.addEventListener('click',function(ev){if(ev.target===entEx||ev.target.closest('[data-ent-ex-fechar]'))entEx.close()});
+  entDesenhar();
+  window.addEventListener('hashchange',function(){if(location.hash==='#/entradas')entDesenhar()});
 
   /* ===== Notas: bloco de notas em Markdown (.aes/notes/*.md), igual ao do AES Factory ===== */
   var renderMarkdown;
