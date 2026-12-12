@@ -166,6 +166,17 @@ O projeto do assistente que já existe passa a usar essa página. O que foi pree
 - Cada um dos três projetos abre em um lugar diferente e correto.
 - Nenhum dado salvo é apagado.
 
+## Levantamento de área em 4 etapas
+
+**Situação: construído e testado numa cópia dos dados. Falta conferir no uso.**
+
+| Etapa | O que se faz | Pronta quando |
+|---|---|---|
+| 1. Pessoas | Responsável, prazo, pessoas da área e roteiro do formulário | há responsável, prazo e pessoas |
+| 2. Processos | Macroprocessos, processos e o Canvas de cada pessoa | há processos e quem responde pela área confirmou |
+| 3. Dores | Cada dor dentro do seu processo | cada dor tem processo, impacto, esforço e risco |
+| 4. Prioridade | Matriz e criação dos projetos | alguma dor tem impacto e esforço e existe um projeto na área |
+
 ## 7. Em aberto
 
 - Como começar o assistente pessoal: com todos ou com um grupo piloto?

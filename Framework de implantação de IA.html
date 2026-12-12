@@ -80,6 +80,7 @@ button.case-box:hover{background:var(--color-hover)}
 .nav__item > span.lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .step-num{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;font-size:10px;font-weight:600;line-height:1}
 .nav__item.is-active .step-num{background:var(--color-brand);border-color:var(--color-brand);color:var(--color-brand-text)}
+.cnt[hidden]{display:none}
 .cnt{display:inline-flex;gap:3px;font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
 .cnt i{font-style:normal;min-width:16px;text-align:center;padding:0 4px;border-radius:99px}
 .cnt .c{background:var(--ok-soft);color:var(--ok)}
@@ -1447,10 +1448,16 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       <ul>
         <li><a class="nav__item" href="#/empresa" data-link><svg class="icon" width="18" height="18"><use href="#i-cv-empresa"/></svg><span class="lbl">Empresa</span></a></li>
         <li><a class="nav__item" href="#/entradas" data-link><svg class="icon" width="18" height="18"><use href="#i-notas"/></svg><span class="lbl">Entradas</span></a></li>
-        <li><a class="nav__item" href="#/discovery" data-link><svg class="icon" width="18" height="18"><use href="#i-lampada"/></svg><span class="lbl">Discovery</span></a></li>
         <li><a class="nav__item" href="#/projetos" data-link><svg class="icon" width="18" height="18"><use href="#i-org"/></svg><span class="lbl">Projetos</span></a></li>
       </ul>
-      <div class="nav__label">Etapas</div>
+      <div class="nav__label">Levantamento de área</div>
+      <ul>
+        <li><a class="nav__item" href="#/discovery/pessoas" data-link data-lev-nav="0" title="Levantamento: Pessoas"><span class="step-num">1</span><span class="lbl">Pessoas</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+        <li><a class="nav__item" href="#/discovery/processos" data-link data-lev-nav="1" title="Levantamento: Processos"><span class="step-num">2</span><span class="lbl">Processos</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+        <li><a class="nav__item" href="#/discovery/dores" data-link data-lev-nav="2" title="Levantamento: Dores"><span class="step-num">3</span><span class="lbl">Dores</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+        <li><a class="nav__item" href="#/discovery/prioridade" data-link data-lev-nav="3" title="Levantamento: Prioridade"><span class="step-num">4</span><span class="lbl">Prioridade</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+      </ul>
+      <div class="nav__label">Projeto de processo</div>
       <ul>
         <li><a class="nav__item" href="#/ativar" data-link data-cnt="0"><span class="step-num">1</span><span class="lbl">Ativar</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
         <li><a class="nav__item" href="#/diagnostico" data-link data-cnt="1"><span class="step-num">2</span><span class="lbl">Diagnóstico</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
@@ -1458,6 +1465,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <li><a class="nav__item" href="#/redesenho" data-link data-cnt="3"><span class="step-num">4</span><span class="lbl">Redesenho</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
         <li><a class="nav__item" href="#/implementacao" data-link data-cnt="4"><span class="step-num">5</span><span class="lbl">Implementação</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
         <li><a class="nav__item" href="#/monitoramento" data-link data-cnt="5"><span class="step-num">6</span><span class="lbl">Monitoramento</span><span class="cnt"><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+      </ul>
+      <div class="nav__label">Projeto de adoção</div>
+      <ul>
+        <li><a class="nav__item" href="#/adocao/termo" data-link data-adoc-nav="0" title="Adoção: Termo"><span class="step-num">1</span><span class="lbl">Termo</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+        <li><a class="nav__item" href="#/adocao/levantamento" data-link data-adoc-nav="1" title="Adoção: Levantamento"><span class="step-num">2</span><span class="lbl">Levantamento</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+        <li><a class="nav__item" href="#/adocao/treinamento" data-link data-adoc-nav="2" title="Adoção: Treinamento"><span class="step-num">3</span><span class="lbl">Treinamento</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
+        <li><a class="nav__item" href="#/adocao/uso" data-link data-adoc-nav="3" title="Adoção: Uso"><span class="step-num">4</span><span class="lbl">Uso</span><span class="cnt" hidden><i class="c"></i><i class="p"></i><i class="f"></i></span></a></li>
       </ul>
       <ul style="margin-top:var(--space-4)">
         <li><a class="nav__item" href="#/" data-link><svg class="icon" width="18" height="18"><use href="#i-home"/></svg><span class="lbl">Metodologia</span></a></li>
@@ -1926,15 +1940,15 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     </section>
     <section class="page" data-page="discovery" data-title="Discovery" hidden>
       <div class="page__head">
-        <div><div class="page__eyebrow">Carteira</div><h1 class="page__title">Discovery</h1><p class="page__subtitle">O que a área faz, onde dói e o que vale virar projeto. Uma visão por área.</p></div>
-        <div class="actions"><select class="disc-area" data-disc-area aria-label="Área"></select></div>
+        <div><div class="page__eyebrow" data-disc-sobre>Levantamento de área</div><h1 class="page__title">Discovery</h1><p class="page__subtitle">O que a área faz, onde dói e o que vale virar projeto. Uma visão por área.</p></div>
+        <div class="actions"><select class="disc-area" data-disc-area aria-label="Área"></select><span class="actions" data-disc-acoes></span></div>
       </div>
       <div data-disc-corpo></div>
     </section>
     <section class="page" data-page="adocao" data-title="Adoção" hidden>
       <div class="page__head">
-        <div><div class="page__eyebrow">Projeto de adoção</div><h1 class="page__title" data-adoc-titulo>Adoção</h1><p class="page__subtitle">Dar o assistente a quem vai usar, sem mudar o processo: termo, levantamento, treinamento e uso.</p></div>
-        <div class="actions"><a class="btn" href="#/projetos"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Projetos</a></div>
+        <div><div class="page__eyebrow" data-adoc-sobre>Projeto de adoção</div><h1 class="page__title" data-adoc-titulo>Adoção</h1><p class="page__subtitle">Dar o assistente a quem vai usar, sem mudar o processo: termo, levantamento, treinamento e uso.</p></div>
+        <div class="actions" data-adoc-acoes></div>
       </div>
       <div data-adoc-corpo></div>
     </section>
@@ -2579,10 +2593,10 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
 
   /* ===== Rotas: #/ , #/ativar ... #/preferencias ===== */
   function show(){
-    var r=location.hash.replace(/^#\/?/,'');
+    var r=location.hash.replace(/^#\/?/,'').replace(/^(adocao|discovery)\/.*/,'$1');
     var page=document.querySelector('[data-page="'+r+'"]')||pages[0];
     pages.forEach(function(p){p.hidden=p!==page});
-    var href='#/'+page.getAttribute('data-page');
+    var href=/^(adocao|discovery)$/.test(page.getAttribute('data-page'))?location.hash:'#/'+page.getAttribute('data-page');
     links.forEach(function(l){
       var on=l.getAttribute('href')===href;
       l.classList.toggle('is-active',on);
@@ -5539,7 +5553,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   var TERMO=termoNovo();
   var REPORT={edicoes:[],rascunho:''}; /* status report (definido mais abaixo); declarado aqui porque o estado salvo é aplicado antes */
   /* projeto de adoção (página Adoção): guardado em x.adocao */
-  var ADOC=null,ADOC_ETAPAS=['Termo','Levantamento','Treinamento','Uso'],ADOC_SIT=['A convidar','Convidado','Treinado','Usando'];
+  var ADOC=null,ADOC_ETAPAS=['Termo','Levantamento','Treinamento','Uso'],ADOC_ROTAS=['termo','levantamento','treinamento','uso'],ADOC_SIT=['A convidar','Convidado','Treinado','Usando'];
   var ADOC_CAMPOS=['quem','prazo','ferramentas','sistemas','tarefas','iaAtual','dados','assistente','regras','usos'];
   function copiaAdoc(a){
     a=a&&typeof a==='object'?a:{};
@@ -5550,6 +5564,9 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     return n;
   }
   ADOC=copiaAdoc();
+  /* levantamento de área (páginas do Discovery): o que é do projeto, guardado em x.lev; o responsável é o do termo */
+  var LEV={prazo:'',confirmada:false},LEV_ETAPAS=['Pessoas','Processos','Dores','Prioridade'],LEV_ROTAS=['pessoas','processos','dores','prioridade'];
+  function copiaLev(a){a=a&&typeof a==='object'?a:{};return {prazo:typeof a.prazo==='string'?a.prazo:'',confirmada:!!a.confirmada}}
   function termoProg(){
     var t=TERMO,itens=[t.nome,t.resp,t.objetivo,t.justificativa].filter(function(v){return v.trim()}).length;
     if(t.crono.some(function(c){return c.etapa.trim()&&c.m.some(Boolean)})||Object.keys(t.pd).length)itens++;
@@ -5959,7 +5976,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     dlg.addEventListener('mousedown',function(ev){taFundo=ev.target===dlg});
     dlg.addEventListener('click',function(ev){if(ev.target===dlg&&taFundo)dlg.close();taFundo=false});
   })();
-  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.termo=copiaTermo(TERMO);o.adocao=copiaAdoc(ADOC);o.fora=copiaFora(FORA);o.report=copiaReport(REPORT);o.perguntas=copiaPerguntas(PERGUNTAS);o.decisaoProc=DEC_PROC;o.arquitetura=copiaArq(ARQ);o.roteiros=copiaRot(ROT);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id)||achaProc(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;o.chaveIni=X_CHAVE;o.legado=copiaLegado(LEGADO);o.jornadas=copiaJorn(JORN);
+  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.termo=copiaTermo(TERMO);o.adocao=copiaAdoc(ADOC);o.lev=copiaLev(LEV);o.fora=copiaFora(FORA);o.report=copiaReport(REPORT);o.perguntas=copiaPerguntas(PERGUNTAS);o.decisaoProc=DEC_PROC;o.arquitetura=copiaArq(ARQ);o.roteiros=copiaRot(ROT);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id)||achaProc(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;o.chaveIni=X_CHAVE;o.legado=copiaLegado(LEGADO);o.jornadas=copiaJorn(JORN);
     var so=function(M,fn){var r={};Object.keys(M).forEach(function(id){if(achaDor(id)||achaProc(id))r[id]=fn(M[id])});return r}; /* chave: dor ou processo */o.tobe=so(TOBE,copiaTobe);o.impl=so(IMPL,copiaImpl);o.mon=so(MON,copiaMon);var pa=copiaParado(PARADO);Object.keys(pa).forEach(function(k){pa[k]=so(pa[k],function(x){return x})});o.parado=pa;return o}
   function aplicarX(o){
     XS.forEach(function(e){var k=e.getAttribute('data-x');if(typeof o[k]==='string')e.innerText=o[k]});
@@ -5970,7 +5987,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var da=lerArea(); /* a área manda: o que está em x.setor é só a cópia de quando o projeto foi salvo */
     SETOR=da?copiaSetor(da.setor):Array.isArray(o.setor)?copiaSetor(o.setor):[];desenharSetor();
     ARQ=copiaArq(da&&da.arquitetura?da.arquitetura:o.arquitetura);ROT=copiaRot(da&&da.roteiros?da.roteiros:o.roteiros);
-    TERMO=copiaTermo(o.termo);ADOC=copiaAdoc(o.adocao);mostrarTermoProg();
+    TERMO=copiaTermo(o.termo);ADOC=copiaAdoc(o.adocao);LEV=copiaLev(o.lev);mostrarTermoProg();
     REPORT=copiaReport(o.report);
     desenharPessoas();
     PERGUNTAS=Array.isArray(o.perguntas)?copiaPerguntas(o.perguntas):[];desenharPerguntas();
@@ -6023,7 +6040,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       if(passos[i]&&[].some.call(passos[i].querySelectorAll('[data-s]'),function(r){return r.getAttribute('data-s')!=='c'})){et=panels[i].getAttribute('data-title');break}
     }
     if(p.adocao)et=ADOC_ETAPAS[adocEtapa()]||'Concluído';
-    var ant=p.resumo&&p.resumo.salvoEm;p.resumo={etapa:et,dores:DORES.length,salvoEm:salvou?new Date().toISOString():ant};
+    var nd=DORES.length;
+    if(fluxoProj(p)==='levantamento'){
+      var lv=levAtual();
+      if(lv){et=LEV_ETAPAS[levEtapa(levPontos(lv))]||'Concluído';nd=lv.dores.length}
+      else{et=(p.resumo&&p.resumo.etapa)||'Pessoas';nd=(p.resumo&&p.resumo.dores)||0}
+    }
+    var ant=p.resumo&&p.resumo.salvoEm;p.resumo={etapa:et,dores:nd,salvoEm:salvou?new Date().toISOString():ant};
     if(TERMO&&TERMO.nome&&TERMO.nome.trim())p.nome=TERMO.nome.trim();
     salvarProj();mostrarProj();atualizarAviso();
   }
@@ -6213,7 +6236,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       })
       .then(function(d){
         if(d&&d._legado)setTimeout(function(){gravarArquivo(montarJSON(estadoAtual()))},0);
-        if(aplicarEstado(d&&d.estado)){ajustarOrg();if(ORG.itens.length)orgAtualizarStatus(false);empLigarAtivar();conferirLigados();summarize();restaurarFoco();try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}atualizarResumo(false);desenharProjetos();if(location.hash==='#/adocao')adocDesenhar();mostrarPasta('Dados carregados de '+ARQUIVO+'.');say('Dados carregados de '+ARQUIVO+'.')}
+        if(aplicarEstado(d&&d.estado)){ajustarOrg();if(ORG.itens.length)orgAtualizarStatus(false);empLigarAtivar();conferirLigados();summarize();restaurarFoco();try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}atualizarResumo(false);desenharProjetos();if(naAdoc())adocDesenhar();mostrarPasta('Dados carregados de '+ARQUIVO+'.');say('Dados carregados de '+ARQUIVO+'.')}
         else{erroPasta(ARQUIVO+' não corresponde a esta versão da página; ele será regravado ao editar.')}
       })
       .catch(function(e){
@@ -7812,13 +7835,12 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
           var nm=c.querySelector('.pj__nome');nm.textContent=nomeProj(p);if(!(p.nome&&p.nome.trim())){nm.classList.add('sem');nm.title='Sem nome: defina no termo de abertura (Ativar)'}
           var r=p.resumo||{},meta=[];
           var etapa=r.etapa||'Ativar',ne=1;
-          var fluxo=fluxoProj(p),nomes=fluxo==='adocao'?ADOC_ETAPAS:['Ativar','Diagnóstico','Mapeamento','Redesenho','Implementação','Monitoramento'];
-          if(fluxo==='adocao'&&nomes.indexOf(etapa)<0&&etapa!=='Concluído')etapa='Termo';
+          var fluxo=fluxoProj(p),nomes=fluxo==='adocao'?ADOC_ETAPAS:fluxo==='levantamento'?LEV_ETAPAS:['Ativar','Diagnóstico','Mapeamento','Redesenho','Implementação','Monitoramento'];
+          if((fluxo==='adocao'||fluxo==='levantamento')&&nomes.indexOf(etapa)<0&&etapa!=='Concluído')etapa=nomes[0];
           nomes.forEach(function(n,i){if(etapa.indexOf(n)===0)ne=i+1});
           if(etapa==='Concluído')ne=nomes.length;
           c.querySelector('.pj__etapa b').textContent=etapa;c.querySelector('.pj__etapa span').textContent='Etapa '+ne+' de '+nomes.length;
           [].forEach.call(c.querySelectorAll('.pj__barra i'),function(x,i){x.hidden=i>=nomes.length});
-          if(fluxo==='levantamento'){c.querySelector('.pj__etapa b').textContent='Discovery';c.querySelector('.pj__etapa span').textContent='Pessoas, processos e dores';c.querySelector('.pj__barra').hidden=true}
           [].forEach.call(c.querySelectorAll('.pj__barra i'),function(x,i){if(i<ne)x.className='on'});
           if(p.dor)meta.push('Dor: '+p.dor);else if(r.dores!=null)meta.push(r.dores+(r.dores===1?' dor':' dores'));
           var dt=fmtData(r.salvoEm||p.criado);if(dt)meta.push((r.salvoEm?'atualizado ':'criado ')+dt);
@@ -7891,7 +7913,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var f=fluxoProj(p);
     if(!hash)hash=f==='adocao'?'#/adocao':f==='levantamento'?'#/discovery':f==='processo'?'#/'+etapaDoProj(p).getAttribute('data-page'):'#/ativar';
     if(id===PROJ.atual){
-      if(hash==='#/discovery'){DISC_AREA=p.area;if(location.hash===hash)discDesenhar()}
+      if(hash==='#/discovery'){DISC_AREA=p.area;if(naDisc())discDesenhar()}
       location.hash=hash;return;
     }
     var velho=PROJ.atual,st=estadoAtual();
@@ -7909,7 +7931,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     x.dores=cfg.dor?[{id:did,dor:cfg.dor,horas:'',regra:'',dado:'',imp:'',esf:'',risco:'',ret:'',prio:'1'}]:[];
     x.decisaoDor=cfg.dor?did:'';x.inv=[];x.pessoasLista=[];x.perguntas=[];x.escopo={};x.escopoDor='';
     x.tobe={};x.impl={};x.mon={};x.parado={asis:{},tobe:{},impl:{},mon:{}};x.dona='';x.resultado='';
-    x.setor=cfg.setor||[];x.termo={nome:cfg.nome||''};x.adocao={};delete x.obs;
+    x.setor=cfg.setor||[];x.termo={nome:cfg.nome||''};x.adocao={};x.lev={};delete x.obs;
     st.ap={};
     var ia=EDIT.indexOf(document.querySelector('[data-liga="area"]'));if(ia>=0)st.t[ia]=cfg.area;
     [].slice.call(document.querySelectorAll('.row')).forEach(function(r){ /* passos e saídas começam em Falta (as automáticas são recalculadas) */
@@ -8069,11 +8091,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     if(!pasta||!pastaOk)return Promise.resolve();
     return escrever(pasta.getDirectoryHandle('.aes',{create:true}).then(function(d){return d.getFileHandle(ENT_JSON,{create:true})}),entTexto());
   }
-  function entMudou(){entDesenhar();if(location.hash==='#/discovery')discDesenhar();entGravar().catch(function(e){erroPasta('Não foi possível gravar '+ENT_JSON+': '+e.message)})}
+  function entMudou(){entDesenhar();if(naDisc())discDesenhar();entGravar().catch(function(e){erroPasta('Não foi possível gravar '+ENT_JSON+': '+e.message)})}
   /* Ao conectar a pasta: o arquivo manda; sem arquivo, grava o que já foi anotado neste navegador */
   function entLerArquivo(){
     return lerJSON(pasta.getDirectoryHandle('.aes').then(function(d){return d.getFileHandle(ENT_JSON)})).then(function(o){
-      ENT=entNormalizar(o&&o.entradas);ENT_ROT=copiaRot1(o&&o.roteiroAdocao,ROT_PADRAO.adocao);try{localStorage.setItem(ENT_KEY,JSON.stringify(ENT));localStorage.setItem(ENT_KEY+':roteiro',JSON.stringify(ENT_ROT))}catch(e){}entDesenhar();marcarAdocao();if(location.hash==='#/discovery')discDesenhar();
+      ENT=entNormalizar(o&&o.entradas);ENT_ROT=copiaRot1(o&&o.roteiroAdocao,ROT_PADRAO.adocao);try{localStorage.setItem(ENT_KEY,JSON.stringify(ENT));localStorage.setItem(ENT_KEY+':roteiro',JSON.stringify(ENT_ROT))}catch(e){}entDesenhar();marcarAdocao();if(naDisc())discDesenhar();
     },function(e){if(e.name==='NotFoundError'){if(ENT.length)return entGravar()}else erroPasta('Não foi possível ler '+ENT_JSON+': '+e.message)});
   }
   /* projetos criados antes de existir o tipo Adoção: reconhecidos pela entrada ligada a eles */
@@ -8361,39 +8383,17 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     corpo.textContent='';
     var vivo=discVivo(slug,area),macros=vivo.arquitetura.macros||[],gente=vivo.setor||[];
     var procs={};macros.forEach(function(m){(m.procs||[]).forEach(function(q){procs[q.id]=q.nome})});
-    var lev=estados.filter(function(e){return e.p.tipo!=='direcionado'}).sort(function(a,b){return String(b.p.criado).localeCompare(String(a.p.criado))})[0];
+    var lev=estados.filter(function(e){return e.p.tipo!=='direcionado'&&!e.p.exemplo}).sort(function(a,b){return String(b.p.criado).localeCompare(String(a.p.criado))})[0];
     function titulo(t,dica){corpo.appendChild(ce('h2','ent-tit',t));if(dica)corpo.appendChild(ce('p','ent-regra',dica))}
     /* mudança na estrutura: grava, redesenha e põe o foco no que acabou de entrar */
     function mudou(focar){DISC_FOCO=focar||'';discGravar(slug,area);discRefletir(slug);discDesenhar()}
     function arqAlterada(){var a=discVivo(slug,area).arquitetura;a.alterada=new Date().toISOString()}
     function achaM(id){return (discVivo(slug,area).arquitetura.macros||[]).filter(function(m){return m.id===id})[0]}
     function acaoLev(){
-      return lev?entBotao('Abrir as etapas do levantamento','',function(){abrirProjeto(lev.p.id,'#/ativar')})
-        :entBotao('Criar levantamento da área','',function(){ABRIR_NOVO({tipo:'ciclo',area:DISC_AREA,nome:'',dor:''},function(id){
+      return entBotao('Criar levantamento da área','',function(){ABRIR_NOVO({tipo:'ciclo',area:DISC_AREA,nome:'',dor:''},function(id){
           var x=ENT.filter(function(x){return x.destino==='area'&&!entProj(x)&&slugArea(x.area)===slug})[0];
           if(x)x.proj=id;return entGravar()})});
     }
-
-    /* 1. Pessoas */
-    titulo('1. Pessoas','Quem faz o trabalho da área. Edite direto nos campos.');
-    var b1=ce('div','emp-bloco'),lp=ce('div','disc-pessoas');
-    gente.forEach(function(v){
-      var l=ce('div','disc-linha'),achar=function(){return (discVivo(slug,area).setor||[]).filter(function(x){return x.id===v.id})[0]};
-      var campo=function(k,rot){var i=discCampo(v[k],rot,rot,function(t){var x=achar();if(x){x[k]=t;discGravar(slug,area)}},function(){discRefletir(slug)});return i};
-      var n=campo('nome','Nome');n.setAttribute('data-foco',v.id);
-      l.appendChild(n);l.appendChild(campo('funcao','Função'));
-      l.appendChild(discX('Excluir '+(v.nome||'a pessoa'),function(){
-        if((v.nome||v.funcao)&&!confirm('Excluir "'+(v.nome||'sem nome')+'" da área? O Canvas dessa pessoa também sai.'))return;
-        var s=discVivo(slug,area).setor,x=achar();if(x)s.splice(s.indexOf(x),1);
-        if(slug===AREA_SLUG){PESSOAS.forEach(function(p){if(p.sid===v.id)delete p.sid});desenharPessoas()}
-        mudou();
-      }));
-      lp.appendChild(l);
-    });
-    b1.appendChild(lp);
-    var r1=ce('div','disc-nova');
-    r1.appendChild(entBotao('+ Pessoa','',function(){var id=novoId('s');discVivo(slug,area).setor.push({id:id,nome:'',funcao:''});mudou(id)}));
-    r1.appendChild(acaoLev());b1.appendChild(r1);corpo.appendChild(b1);
 
     /* dores: as anotadas na área (entradas) e as dos projetos */
     var linhas=[],vistas={};
@@ -8463,64 +8463,162 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       d.appendChild(ac);return d;
     }
 
-    /* 2. Processos e dores */
-    titulo('2. Processos e dores','Na entrevista, ajuste o que a área faz (processo) e anote embaixo o que dá errado ou toma tempo (dor).');
-    macros.forEach(function(m){
-      var b=ce('div','emp-bloco disc-macro'),cab=ce('div','disc-linha disc-mcab');
-      var nm=discCampo(m.nome,'Nome do macroprocesso','Nome do macroprocesso',function(t){var x=achaM(m.id);if(x){x.nome=t;arqAlterada();discGravar(slug,area)}},function(){discRefletir(slug)});
-      nm.setAttribute('data-foco',m.id);cab.appendChild(nm);
-      cab.appendChild(discX('Excluir o macroprocesso '+(m.nome||'sem nome'),function(){
-        var x=achaM(m.id);if(!x)return;
-        var presos=discPresos(x.procs.map(function(p){return p.id}),estados);
-        if(presos.length){alert('Este macroprocesso tem mapeamento no projeto "'+presos[0]+'". Exclua pelo projeto para não perder o trabalho.');return}
-        if(slug===AREA_SLUG){excluirMacro(x);discDesenhar();return}
-        if(x.procs.length&&!confirm('Excluir o macroprocesso "'+(x.nome||'sem nome')+'" e os processos dele?'))return;
-        var l=discVivo(slug,area).arquitetura.macros;l.splice(l.indexOf(x),1);arqAlterada();mudou();
-      }));
-      b.appendChild(cab);
-      (m.procs||[]).forEach(function(q){
-        var bloco=ce('div','disc-procb'),l=ce('div','disc-linha');
-        var achaP=function(){var x=achaM(m.id);return x&&x.procs.filter(function(p){return p.id===q.id})[0]};
-        var n=discCampo(q.nome,'Nome do processo','Nome do processo (comece por um verbo)',function(t){var p=achaP();if(p){p.nome=t;arqAlterada();discGravar(slug,area)}},function(){discRefletir(slug);discDesenhar()});
-        n.setAttribute('data-foco',q.id);l.appendChild(n);
-        var f=formDor(q.id,'O que dá errado ou toma tempo aqui?');f.hidden=true;
-        l.appendChild(entBotao('+ Dor','',function(){f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus()}));
-        l.appendChild(discX('Excluir o processo '+(q.nome||'sem nome'),function(){
-          var x=achaM(m.id),p=achaP();if(!p)return;
-          var presos=discPresos([p.id],estados);
-          if(presos.length){alert('Este processo tem mapeamento no projeto "'+presos[0]+'". Exclua pelo projeto para não perder o trabalho.');return}
-          if(slug===AREA_SLUG){excluirProc(x,p);discDesenhar();return}
-          if(p.nome&&!confirm('Excluir o processo "'+p.nome+'"? As dores dele ficam sem processo.'))return;
-          x.procs.splice(x.procs.indexOf(p),1);arqAlterada();mudou();
-        }));
-        bloco.appendChild(l);
-        linhas.filter(function(d){return d.proc===q.id}).forEach(function(d){bloco.appendChild(linhaDor(d))});
-        bloco.appendChild(f);b.appendChild(bloco);
+    var doLev=!!lev&&lev.p.id===PROJ.atual;
+    var levX=lev&&lev.st&&lev.st.x||{},respLev=doLev?TERMO.resp:((levX.termo&&levX.termo.resp)||''),dadoLev=doLev?LEV:copiaLev(levX.lev);
+    var idsProc=Object.keys(procs);
+    function dadosEtapas(){
+      var v=discVivo(slug,area);
+      return {gente:(v.setor||[]).some(function(q){return (q.nome||'').trim()}),resp:doLev?TERMO.resp:respLev,prazo:doLev?LEV.prazo:dadoLev.prazo,
+        procs:idsProc,confirmada:doLev?LEV.confirmada:dadoLev.confirmada,temProj:levTemProj(slug),
+        dores:linhas.map(function(l){return {proc:l.proc,imp:l.imp,esf:l.esf,risco:l.risco,editavel:!!l.ent}})};
+    }
+    var et=levEtapa(levPontos(dadosEtapas())),i=LEV_ROTAS.indexOf(location.hash.split('/')[2]),vista=i<0?Math.min(et,3):i;
+    /* fixa a etapa no endereço, para a página não pular de etapa enquanto se preenche */
+    if(naDisc())history.replaceState(null,'','#/discovery/'+LEV_ROTAS[vista]);
+    discAcoes(vista);
+    var topo=ce('div');corpo.appendChild(topo);
+    function desenharTopo(){
+      var pt=levPontos(dadosEtapas()),e=levEtapa(pt);topo.textContent='';
+      var nav=ce('nav','fluxo'),ol=ce('ol');nav.setAttribute('aria-label','Etapas do levantamento');
+      LEV_ETAPAS.forEach(function(nome,k){
+        var li=ce('li'),a=ce('a',levPronta(pt[k])?'is-feito':null,nome);a.href='#/discovery/'+LEV_ROTAS[k];a.title='Etapa '+(k+1)+': '+nome;
+        if(k===vista)a.setAttribute('aria-current','step');li.appendChild(a);ol.appendChild(li);
       });
-      var r=ce('div','disc-nova');
-      r.appendChild(entBotao('+ Processo','',function(){var x=achaM(m.id);if(!x)return;var id=novoId('p');x.procs.push({id:id,nome:''});arqAlterada();mudou(id)}));
-      b.appendChild(r);corpo.appendChild(b);
-    });
-    var r2=ce('div','disc-nova');
-    r2.appendChild(entBotao('+ Macroprocesso','',function(){var id=novoId('m');discVivo(slug,area).arquitetura.macros.push({id:id,nome:'',tipo:'ciclo',procs:[]});arqAlterada();mudou(id)}));
-    corpo.appendChild(r2);
+      nav.appendChild(ol);topo.appendChild(nav);
+      var av=ce('p','prox-aviso',e<4?(e===vista?'Próximo passo: ':'Próximo passo em '+LEV_ETAPAS[e]+': ')+LEV_FALTA[e]:'O levantamento está completo. Cada projeto criado segue o próprio caminho.');
+      if(e<4&&e!==vista){var ir=ce('a',null,'Ir para a etapa');ir.href='#/discovery/'+LEV_ROTAS[e];av.appendChild(ir)}
+      topo.appendChild(av);
+    }
+    desenharTopo();
+    function semLev(){
+      var b=ce('div','emp-bloco');
+      b.appendChild(ce('p','ent-regra',lev?'O responsável, o prazo e a confirmação são do projeto de levantamento desta área.':'Esta área ainda não tem um projeto de levantamento.'));
+      if(lev)b.appendChild(entBotao('Abrir este levantamento','',function(){abrirProjeto(lev.p.id,'#/discovery/'+LEV_ROTAS[vista])}));
+      else b.appendChild(acaoLev());
+      return b;
+    }
 
-    var soltas=ce('div','emp-bloco disc-macro');
-    soltas.appendChild(ce('h3','disc-semproc','Dores sem processo'));
-    var sem=linhas.filter(function(d){return procs[d.proc]===undefined});
-    sem.forEach(function(d){soltas.appendChild(linhaDor(d))});
-    soltas.appendChild(formDor('','Nova dor que ainda não sei de qual processo é'));
-    corpo.appendChild(soltas);
+    if(vista===0){
+      titulo('1. Pessoas','Quem responde pelo levantamento, até quando e quem faz o trabalho da área.');
+      if(doLev){
+        var cab=ce('div','emp-bloco'),gd=ce('div','adoc-grade');
+        var campoLev=function(rot,valor,tipo,aoMudar){var e=ce('input','adoc-in');e.type=tipo;e.value=valor;e.addEventListener('input',function(){aoMudar(e.value);save();desenharTopo()});gd.appendChild(adocCampo(rot,'',e))};
+        campoLev('Responsável pela área',TERMO.resp,'text',function(v){TERMO.resp=v});
+        campoLev('Prazo do levantamento',LEV.prazo,'date',function(v){LEV.prazo=v});
+        cab.appendChild(gd);corpo.appendChild(cab);
+      }else corpo.appendChild(semLev());
+      var b1=ce('div','emp-bloco'),lp=ce('div','disc-pessoas');
+      gente.forEach(function(v){
+        var l=ce('div','disc-linha'),achar=function(){return (discVivo(slug,area).setor||[]).filter(function(x){return x.id===v.id})[0]};
+        var campo=function(k,rot){var i=discCampo(v[k],rot,rot,function(t){var x=achar();if(x){x[k]=t;discGravar(slug,area)}},function(){discRefletir(slug)});return i};
+        var n=campo('nome','Nome');n.setAttribute('data-foco',v.id);
+        l.appendChild(n);l.appendChild(campo('funcao','Função'));
+        l.appendChild(discX('Excluir '+(v.nome||'a pessoa'),function(){
+          if((v.nome||v.funcao)&&!confirm('Excluir "'+(v.nome||'sem nome')+'" da área? O Canvas dessa pessoa também sai.'))return;
+          var s=discVivo(slug,area).setor,x=achar();if(x)s.splice(s.indexOf(x),1);
+          if(slug===AREA_SLUG){PESSOAS.forEach(function(p){if(p.sid===v.id)delete p.sid});desenharPessoas()}
+          mudou();
+        }));
+        lp.appendChild(l);
+      });
+      b1.appendChild(lp);
+      var r1=ce('div','disc-nova');
+      r1.appendChild(entBotao('+ Pessoa','',function(){var id=novoId('s');discVivo(slug,area).setor.push({id:id,nome:'',funcao:''});mudou(id)}));
+      b1.appendChild(r1);corpo.appendChild(b1);
+      if(slug===AREA_SLUG){var rr=ce('div','disc-nova');rr.appendChild(entBotao('Roteiro do formulário de atividades','',function(){abrirRoteiro('ativ')}));corpo.appendChild(rr)}
+    }
 
-    titulo('3. Matriz','Entram as dores com impacto e esforço.');
-    var mz=ce('div','ent-matriz');desenharQuadrantes(mz,linhas);corpo.appendChild(mz);
+    function macroNome(m){return m.nome||'(macroprocesso sem nome)'}
+    if(vista===1){
+      titulo('2. Processos','O que a área faz: macroprocessos e, dentro de cada um, os processos (verbo + objeto).');
+      macros.forEach(function(m){
+        var b=ce('div','emp-bloco disc-macro'),cab=ce('div','disc-linha disc-mcab');
+        var nm=discCampo(m.nome,'Nome do macroprocesso','Nome do macroprocesso',function(t){var x=achaM(m.id);if(x){x.nome=t;arqAlterada();discGravar(slug,area)}},function(){discRefletir(slug)});
+        nm.setAttribute('data-foco',m.id);cab.appendChild(nm);
+        cab.appendChild(discX('Excluir o macroprocesso '+(m.nome||'sem nome'),function(){
+          var x=achaM(m.id);if(!x)return;
+          var presos=discPresos(x.procs.map(function(p){return p.id}),estados);
+          if(presos.length){alert('Este macroprocesso tem mapeamento no projeto "'+presos[0]+'". Exclua pelo projeto para não perder o trabalho.');return}
+          if(slug===AREA_SLUG){excluirMacro(x);discDesenhar();return}
+          if(x.procs.length&&!confirm('Excluir o macroprocesso "'+(x.nome||'sem nome')+'" e os processos dele?'))return;
+          var l=discVivo(slug,area).arquitetura.macros;l.splice(l.indexOf(x),1);arqAlterada();mudou();
+        }));
+        b.appendChild(cab);
+        (m.procs||[]).forEach(function(q){
+          var bloco=ce('div','disc-procb'),l=ce('div','disc-linha');
+          var achaP=function(){var x=achaM(m.id);return x&&x.procs.filter(function(p){return p.id===q.id})[0]};
+          var n=discCampo(q.nome,'Nome do processo','Nome do processo (comece por um verbo)',function(t){var p=achaP();if(p){p.nome=t;arqAlterada();discGravar(slug,area)}},function(){discRefletir(slug)});
+          n.setAttribute('data-foco',q.id);l.appendChild(n);
+          l.appendChild(discX('Excluir o processo '+(q.nome||'sem nome'),function(){
+            var x=achaM(m.id),p=achaP();if(!p)return;
+            var presos=discPresos([p.id],estados);
+            if(presos.length){alert('Este processo tem mapeamento no projeto "'+presos[0]+'". Exclua pelo projeto para não perder o trabalho.');return}
+            if(slug===AREA_SLUG){excluirProc(x,p);discDesenhar();return}
+            if(p.nome&&!confirm('Excluir o processo "'+p.nome+'"? As dores dele ficam sem processo.'))return;
+            x.procs.splice(x.procs.indexOf(p),1);arqAlterada();mudou();
+          }));
+          bloco.appendChild(l);b.appendChild(bloco);
+        });
+        var r=ce('div','disc-nova');
+        r.appendChild(entBotao('+ Processo','',function(){var x=achaM(m.id);if(!x)return;var id=novoId('p');x.procs.push({id:id,nome:''});arqAlterada();mudou(id)}));
+        b.appendChild(r);corpo.appendChild(b);
+      });
+      var r2=ce('div','disc-nova');
+      r2.appendChild(entBotao('+ Macroprocesso','',function(){var id=novoId('m');discVivo(slug,area).arquitetura.macros.push({id:id,nome:'',tipo:'ciclo',procs:[]});arqAlterada();mudou(id)}));
+      corpo.appendChild(r2);
+      if(slug===AREA_SLUG&&gente.length){
+        var at=ce('div','emp-bloco disc-macro');
+        at.appendChild(ce('h3','disc-semproc','Atividades de cada pessoa'));
+        at.appendChild(ce('p','ent-regra','O Canvas do primeiro encontro: o que cada pessoa faz no dia a dia.'));
+        var lc=ce('div','disc-nova');lc.style.flexWrap='wrap';
+        SETOR.forEach(function(v){if((v.nome||'').trim())lc.appendChild(entBotao('Canvas de '+v.nome+' ('+pcFeitos(v)+'/'+PC_ENC1.length+')','',function(){abrirPc(v)}))});
+        at.appendChild(lc);corpo.appendChild(at);
+      }
+      if(doLev){
+        var ok=ce('label','adoc-linha'),ck=ce('input');ck.type='checkbox';ck.checked=LEV.confirmada;ck.setAttribute('data-lev-ok','');
+        ck.addEventListener('change',function(){LEV.confirmada=ck.checked;save();desenharTopo()});
+        ok.appendChild(ck);ok.appendChild(document.createTextNode('Quem responde pela área confirmou estes processos'));corpo.appendChild(ok);
+      }else corpo.appendChild(semLev());
+    }
+
+    if(vista===2){
+      titulo('3. Dores','O que dá errado ou toma tempo em cada processo, com impacto, esforço e risco.');
+      macros.forEach(function(m){
+        var b=ce('div','emp-bloco disc-macro');b.appendChild(ce('h3','disc-semproc',macroNome(m)));
+        (m.procs||[]).forEach(function(q){
+          var bloco=ce('div','disc-procb'),l=ce('div','disc-linha');
+          var n=ce('b',null,q.nome||'(processo sem nome)');n.style.flex='1';l.appendChild(n);
+          var f=formDor(q.id,'O que dá errado ou toma tempo aqui?');f.hidden=true;
+          l.appendChild(entBotao('+ Dor','',function(){f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus()}));
+          bloco.appendChild(l);
+          linhas.filter(function(d){return d.proc===q.id}).forEach(function(d){bloco.appendChild(linhaDor(d))});
+          bloco.appendChild(f);b.appendChild(bloco);
+        });
+        corpo.appendChild(b);
+      });
+      var soltas=ce('div','emp-bloco disc-macro');
+      soltas.appendChild(ce('h3','disc-semproc','Dores sem processo'));
+      linhas.filter(function(d){return procs[d.proc]===undefined}).forEach(function(d){soltas.appendChild(linhaDor(d))});
+      soltas.appendChild(formDor('','Nova dor que ainda não sei de qual processo é'));
+      corpo.appendChild(soltas);
+    }
+
+    if(vista===3){
+      titulo('4. Prioridade','Entram na matriz as dores com impacto e esforço. Crie o projeto das escolhidas.');
+      var mz=ce('div','ent-matriz');desenharQuadrantes(mz,linhas);corpo.appendChild(mz);
+      var lista=ce('div','emp-bloco disc-macro');
+      linhas.forEach(function(d){lista.appendChild(linhaDor(d))});
+      if(!linhas.length)lista.appendChild(ce('p','ent-regra','Nenhuma dor anotada ainda.'));
+      corpo.appendChild(lista);
+    }
+    atualizarResumo(false);
     var alvo=DISC_FOCO?corpo.querySelector('[data-foco="'+DISC_FOCO+'"]'):foco?corpo.querySelector('[data-ent-nota="'+foco+'"]'):null;
     DISC_FOCO='';if(alvo)alvo.focus();
   }
   document.querySelector('[data-disc-area]').addEventListener('change',function(){DISC_AREA=this.value;discDesenhar()});
-  window.addEventListener('hashchange',function(){if(location.hash==='#/discovery')discDesenhar()});
+  window.addEventListener('hashchange',function(){if(naDisc())discDesenhar()});
   try{DISC_AREA=sessionStorage.getItem('fw-disc-area')||DISC_AREA;sessionStorage.removeItem('fw-disc-area')}catch(e){}
-  if(location.hash==='#/discovery')discDesenhar();
+  if(naDisc())discDesenhar();
 
   /* ===== Aviso no topo das etapas: qual é o próximo passo, ou onde este projeto é trabalhado ===== */
   function proximoPasso(j){
@@ -8532,9 +8630,58 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var n=r.querySelector('.n').textContent.trim();
     return r.querySelector('b').textContent.trim()+(n&&n!=='Nada registrado ainda.'?'. '+n:'.');
   }
+  /* ----- levantamento de área: quatro etapas, cada uma com os seus pontos (c pronto, p começado, f falta) ----- */
+  var LEV_FALTA=['diga o responsável e o prazo e cadastre as pessoas da área.',
+    'desenhe os processos da área e confirme com quem responde por ela.',
+    'entreviste a equipe e anote cada dor no seu processo, com impacto, esforço e risco.',
+    'escolha uma dor e clique em Criar projeto.'];
+  function levPontos(d){
+    var tem=function(v){return v&&String(v).trim()?'c':'f'},ed=d.dores.filter(function(x){return x.editavel}),n=d.dores.length;
+    function todas(fn){return n&&ed.every(fn)?'c':ed.some(fn)?'p':'f'}
+    return [[d.gente?'c':'f',tem(d.resp),tem(d.prazo)],
+      [d.procs.length?'c':'f',d.confirmada?'c':'f'],
+      [n?'c':'f',todas(function(x){return d.procs.indexOf(x.proc)>=0}),todas(function(x){return !!(x.imp&&x.esf&&x.risco)})],
+      [d.dores.some(function(x){return x.imp&&x.esf})?'c':'f',d.temProj?'c':'f']];
+  }
+  function levPronta(p){return p.every(function(x){return x==='c'})}
+  /* 0 a 3: primeira etapa incompleta; 4: todas completas */
+  function levEtapa(pontos){var i=pontos.map(levPronta).indexOf(false);return i<0?4:i}
+  function levTemProj(slug){return PROJ.lista.some(function(p){return p.tipo==='direcionado'&&!p.adocao&&slugArea(p.area)===slug})}
+  /* os dados do levantamento aberto; null enquanto as entradas ainda não foram lidas */
+  function levAtual(){
+    if(!ENT||!discNorm)return null;
+    var ids=[],vistas={},dores=[];
+    ((ARQ&&ARQ.macros)||[]).forEach(function(m){(m.procs||[]).forEach(function(q){ids.push(q.id)})});
+    function por(t,o,ed){var k=discNorm(t);if(!k||vistas[k])return;vistas[k]=1;dores.push({proc:o.proc,imp:o.imp,esf:o.esf,risco:o.risco,editavel:ed})}
+    ENT.forEach(function(x){if((x.destino==='dor'||x.destino==='processo')&&slugArea(x.area)===AREA_SLUG)por(x.texto,x,true)});
+    (DORES||[]).forEach(function(d){por(d.dor,d,false)});
+    PROJ.lista.forEach(function(p){if(p.tipo==='direcionado'&&!p.adocao&&slugArea(p.area)===AREA_SLUG)por(p.dor||nomeProj(p),{},false)});
+    return {gente:(SETOR||[]).some(function(v){return (v.nome||'').trim()}),resp:TERMO.resp,prazo:LEV.prazo,procs:ids,confirmada:LEV.confirmada,temProj:levTemProj(AREA_SLUG),dores:dores};
+  }
+  function naDisc(){return /^#\/discovery(\/|$)/.test(location.hash)}
+  function discAcoes(vista){
+    var box=document.querySelector('[data-disc-acoes]'),sobre=document.querySelector('[data-disc-sobre]');if(!box)return;
+    box.textContent='';sobre.textContent='Levantamento de área · Etapa '+(vista+1)+' de 4';
+    if(vista>0){var a=ce('a','btn','Anterior');a.href='#/discovery/'+LEV_ROTAS[vista-1];box.appendChild(a)}
+    if(vista<3){var p=ce('a','btn','Próxima etapa');p.href='#/discovery/'+LEV_ROTAS[vista+1];box.appendChild(p)}
+  }
+  /* itens do menu: contadores quando o projeto aberto é um levantamento, e a etapa em vista */
+  function levNav(f){
+    var lv=f==='levantamento'?levAtual():null,pontos=lv&&levPontos(lv),vista=LEV_ROTAS.indexOf(location.hash.split('/')[2]);
+    [].forEach.call(document.querySelectorAll('[data-lev-nav]'),function(a){
+      var i=Number(a.getAttribute('data-lev-nav')),cnt=a.querySelector('.cnt');cnt.hidden=!pontos;
+      if(pontos)['c','p','f'].forEach(function(k){cnt.querySelector('.'+k).textContent=pontos[i].filter(function(x){return x===k}).length});
+      if(naDisc()){
+        a.classList.toggle('is-active',i===vista);
+        if(i===vista)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+      }
+    });
+  }
   function atualizarAviso(){
     if(!PROJ||typeof ce!=='function')return;
+    adocNav();
     var p=projAtual(),f=fluxoProj(p);
+    levNav(f);
     panels.forEach(function(sec,i){
       var av=sec.querySelector('[data-prox]');
       if(!av){var ref=sec.querySelector('.fluxo');if(!ref)return;av=ce('p','prox-aviso');av.setAttribute('data-prox','');ref.before(av)}
@@ -8559,6 +8706,9 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       tem(ADOC.assistente)&&tem(ADOC.regras)&&usos>=3&&ADOC.pessoas.length>0&&ADOC.pessoas.every(function(p){return p.sit==='Treinado'||p.sit==='Usando'}),
       ADOC.meses.some(function(m){return tem(m.quantos)})];
   }
+  /* cada etapa tem o seu endereço (#/adocao/uso); #/adocao abre a primeira incompleta */
+  function naAdoc(){return /^#\/adocao(\/|$)/.test(location.hash)}
+  function adocVista(){var i=ADOC_ROTAS.indexOf(location.hash.split('/')[2]);return i<0?Math.min(adocEtapa(),3):i}
   /* 0 a 3: primeira etapa incompleta; 4: todas completas */
   function adocEtapa(){var i=adocFeito().indexOf(false);return i<0?4:i}
   var ADOC_FALTA=['diga quem recebe, a meta de uso, o responsável e o prazo.',
@@ -8567,18 +8717,48 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     'anote quantos usaram no mês e para quê.'];
   function adocTopo(){
     var box=document.querySelector('[data-adoc-topo]');if(!box)return;
-    var feito=adocFeito(),et=adocEtapa();box.textContent='';
+    var feito=adocFeito(),et=adocEtapa(),vista=adocVista();box.textContent='';
     var nav=ce('nav','fluxo'),ol=ce('ol');nav.setAttribute('aria-label','Etapas da adoção');
     ADOC_ETAPAS.forEach(function(nome,i){
-      var li=ce('li'),a=ce('a',feito[i]?'is-feito':null,nome);a.href='#/adocao';
-      if(i===et)a.setAttribute('aria-current','step');
-      a.addEventListener('click',function(ev){ev.preventDefault();var alvo=document.querySelector('[data-adoc-etapa="'+i+'"]');if(alvo)alvo.scrollIntoView({behavior:'smooth',block:'start'})});
+      var li=ce('li'),a=ce('a',feito[i]?'is-feito':null,nome);a.href='#/adocao/'+ADOC_ROTAS[i];a.title='Etapa '+(i+1)+': '+nome;
+      if(i===vista)a.setAttribute('aria-current','step');
       li.appendChild(a);ol.appendChild(li);
     });
     nav.appendChild(ol);box.appendChild(nav);
-    box.appendChild(ce('p','prox-aviso',et<4?'Próximo passo ('+ADOC_ETAPAS[et]+'): '+ADOC_FALTA[et]:'As 4 etapas estão preenchidas. Continue anotando o uso todo mês.'));
+    var av=ce('p','prox-aviso',et<4?(et===vista?'Próximo passo: ':'Próximo passo em '+ADOC_ETAPAS[et]+': ')+ADOC_FALTA[et]:'As 4 etapas estão preenchidas. Continue anotando o uso todo mês.');
+    if(et<4&&et!==vista){var ir=ce('a',null,'Ir para a etapa');ir.href='#/adocao/'+ADOC_ROTAS[et];av.appendChild(ir)}
+    box.appendChild(av);
   }
-  function adocMudou(){save();adocTopo()}
+  function adocAcoes(vista){
+    var box=document.querySelector('[data-adoc-acoes]'),sobre=document.querySelector('[data-adoc-sobre]');if(!box)return;
+    box.textContent='';sobre.textContent='Projeto de adoção'+(vista<0?'':' · Etapa '+(vista+1)+' de 4');
+    function botao(rot,href,icone,depois){
+      var a=ce('a','btn');a.href=href;a.innerHTML='<svg class="icon" width="14" height="14"><use href="#'+icone+'"/></svg>';
+      if(depois)a.insertBefore(document.createTextNode(rot),a.firstChild);else a.appendChild(document.createTextNode(rot));
+      box.appendChild(a);
+    }
+    if(vista>0)botao('Anterior','#/adocao/'+ADOC_ROTAS[vista-1],'i-chev-l');else botao('Projetos','#/projetos','i-chev-l');
+    if(vista>=0&&vista<3)botao('Próxima etapa','#/adocao/'+ADOC_ROTAS[vista+1],'i-chev-r',true);
+  }
+  /* itens do menu: quantos pontos de cada etapa estão prontos (c), começados (p) e faltando (f) */
+  function adocNav(){
+    var adoc=!!projAtual().adocao,vista=naAdoc()&&adoc?adocVista():-1,tem=function(v){return String(v||'').trim()?'c':'f'};
+    var usos=ADOC.usos.split('\n').filter(function(v){return v.trim()}).length,n=ADOC.pessoas.length,
+      tr=ADOC.pessoas.filter(function(x){return x.sit==='Treinado'||x.sit==='Usando'}).length;
+    var pontos=[[tem(ADOC.quem),tem(TERMO.objetivo),tem(TERMO.resp),tem(ADOC.prazo)],
+      [tem(ADOC.ferramentas),tem(ADOC.tarefas)],
+      [tem(ADOC.assistente),tem(ADOC.regras),usos>=3?'c':usos?'p':'f',n&&tr===n?'c':tr?'p':'f'],
+      [ADOC.meses.some(function(m){return String(m.quantos||'').trim()})?'c':ADOC.meses.length?'p':'f']];
+    [].forEach.call(document.querySelectorAll('[data-adoc-nav]'),function(a){
+      var i=Number(a.getAttribute('data-adoc-nav')),cnt=a.querySelector('.cnt');cnt.hidden=!adoc;
+      ['c','p','f'].forEach(function(k){cnt.querySelector('.'+k).textContent=pontos[i].filter(function(x){return x===k}).length});
+      if(naAdoc()){
+        a.classList.toggle('is-active',i===vista);
+        if(i===vista)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+      }
+    });
+  }
+  function adocMudou(){save();adocTopo();adocNav()}
   function adocIn(valor,aoMudar,cfg){
     cfg=cfg||{};
     var e=ce(cfg.linhas?'textarea':cfg.opcoes?'select':'input','adoc-in');
@@ -8600,18 +8780,23 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var corpo=document.querySelector('[data-adoc-corpo]'),tit=document.querySelector('[data-adoc-titulo]');if(!corpo||typeof ce!=='function')return;
     var p=projAtual();corpo.textContent='';
     if(!p.adocao){
-      tit.textContent='Adoção';
+      tit.textContent='Adoção';adocAcoes(-1);
       var outros=PROJ.lista.filter(function(x){return x.adocao});
       var v=ce('div','emp-bloco');v.appendChild(ce('p','ent-regra',outros.length?'O projeto aberto não é de adoção. Escolha um:':'Nenhum projeto de adoção. Crie um em Entradas ou em Projetos.'));
       outros.forEach(function(x){v.appendChild(entBotao(nomeProj(x),'',function(){abrirProjeto(x.id)}))});
-      corpo.appendChild(v);return;
+      corpo.appendChild(v);adocNav();return;
     }
     tit.textContent=nomeProj(p);
+    /* fixa a etapa no endereço, para a página não pular de etapa enquanto se preenche */
+    var vista=adocVista();
+    if(naAdoc())history.replaceState(null,'','#/adocao/'+ADOC_ROTAS[vista]);
+    adocAcoes(vista);
     var topo=ce('div');topo.setAttribute('data-adoc-topo','');corpo.appendChild(topo);
     function bloco(i,titulo,dica){
-      var h=ce('h2','ent-tit',(i+1)+'. '+titulo);h.setAttribute('data-adoc-etapa',i);corpo.appendChild(h);
-      if(dica)corpo.appendChild(ce('p','ent-regra',dica));
-      var b=ce('div','emp-bloco');corpo.appendChild(b);return b;
+      /* só a etapa vista entra na página; as outras são montadas fora dela */
+      var alvo=i===vista?corpo:ce('div'),h=ce('h2','ent-tit',(i+1)+'. '+titulo);alvo.appendChild(h);
+      if(dica)alvo.appendChild(ce('p','ent-regra',dica));
+      var b=ce('div','emp-bloco');alvo.appendChild(b);return b;
     }
     function campo(k,cfg){cfg.id=k;return adocIn(ADOC[k],function(v){ADOC[k]=v},cfg)}
     function termo(k,cfg){cfg.id=k;return adocIn(TERMO[k],function(v){TERMO[k]=v},cfg)}
@@ -8682,11 +8867,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     r=ce('div','adoc-linha');
     r.appendChild(entBotao('+ Mês','',function(){var h=new Date();ADOC.meses.push({mes:h.getFullYear()+'-'+('0'+(h.getMonth()+1)).slice(-2),quantos:'',para:''});adocMudou();adocDesenhar()}));
     b.appendChild(r);
-    adocTopo();
+    adocTopo();adocNav();
   }
-  window.addEventListener('hashchange',function(){if(location.hash==='#/adocao')adocDesenhar();atualizarAviso()});
+  window.addEventListener('hashchange',function(){if(naAdoc())adocDesenhar();atualizarAviso()});
   marcarAdocao();atualizarAviso();
-  if(location.hash==='#/adocao')adocDesenhar();
+  if(naAdoc())adocDesenhar();
 
   /* ===== Notas: bloco de notas em Markdown (.aes/notes/*.md), igual ao do AES Factory ===== */
   var renderMarkdown;
