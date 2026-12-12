@@ -412,6 +412,15 @@ button.case-box:hover{background:var(--color-hover)}
 .ent-quad small{color:var(--color-text-muted)}
 .ent-quad ul{list-style:none;margin:6px 0 0;padding:0}
 .ent-matriz+.emp-bloco{margin-top:var(--space-2)}
+.prox-aviso{margin:var(--space-4) 0 0;padding:8px 12px;border:1px solid var(--color-border);border-left:3px solid var(--color-brand);border-radius:var(--radius-md);background:var(--color-surface);font-size:var(--text-sm)}
+.prox-aviso a{margin-left:6px;font-weight:600}
+.adoc-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-3)}
+.adoc-campo{display:flex;flex-direction:column;gap:4px;font-size:var(--text-sm);font-weight:600;margin-top:var(--space-3)}
+.adoc-campo small{font-weight:400;color:var(--color-text-muted)}
+.adoc-in{font:inherit;font-size:var(--text-sm);font-weight:400;color:inherit;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:6px 8px;min-width:0;width:100%}
+textarea.adoc-in{resize:vertical;min-height:76px}
+.adoc-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.adoc-linha .adoc-in{flex:1 1 140px;width:auto}
 .ent-tit{font-size:18px;margin:var(--space-6) 0 var(--space-2)}
 .ent-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--space-2)}
 .ent-filtros .btn[aria-pressed=true]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
@@ -1843,7 +1852,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
 
     <section class="page" data-page="projetos" data-title="Projetos" hidden>
       <div class="page__head">
-        <div><div class="page__eyebrow">Carteira</div><h1 class="page__title">Projetos</h1><p class="page__subtitle">Cada projeto passa pelas 6 etapas e tem suas iniciativas (as dores levantadas). Escolha um para trabalhar ou cadastre um novo.</p></div>
+        <div><div class="page__eyebrow">Carteira</div><h1 class="page__title">Projetos</h1><p class="page__subtitle">Cada tipo tem seu caminho: o levantamento fica no Discovery, o processo passa pelas 6 etapas e a adoção tem 4. Escolha um para continuar ou cadastre um novo.</p></div>
         <div class="actions"><a class="btn" href="#/notas" title="Bloco de notas em Markdown, salvo em .aes/notes"><svg class="icon" width="14" height="14"><use href="#i-notas"/></svg>Notas</a><button class="btn" type="button" data-proj-recuperar title="Trazer de volta um projeto excluído da lista">Recuperar projeto</button><button class="btn btn--primary" type="button" data-proj-novo><svg class="icon" width="14" height="14"><use href="#i-plus"/></svg>Novo projeto</button></div>
       </div>
       <div class="emp-bloco"><h2>Indicadores gerais do projeto</h2>
@@ -1921,6 +1930,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         <div class="actions"><select class="disc-area" data-disc-area aria-label="Área"></select></div>
       </div>
       <div data-disc-corpo></div>
+    </section>
+    <section class="page" data-page="adocao" data-title="Adoção" hidden>
+      <div class="page__head">
+        <div><div class="page__eyebrow">Projeto de adoção</div><h1 class="page__title" data-adoc-titulo>Adoção</h1><p class="page__subtitle">Dar o assistente a quem vai usar, sem mudar o processo: termo, levantamento, treinamento e uso.</p></div>
+        <div class="actions"><a class="btn" href="#/projetos"><svg class="icon" width="14" height="14"><use href="#i-chev-l"/></svg>Projetos</a></div>
+      </div>
+      <div data-adoc-corpo></div>
     </section>
     <section class="page" data-page="empresa" data-title="Empresa" hidden>
       <div class="page__head">
@@ -2259,13 +2275,14 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   </dialog>
   <dialog class="matriz-dlg pj-dlg" id="pj-dlg" aria-labelledby="pj-titulo">
     <div class="matriz-topo">
-      <div><h2 id="pj-titulo">Novo projeto</h2><p class="matriz-sub" data-pj-sub>O projeto começa no Ativar. As pessoas do setor e as metas são da área: um projeto novo numa área existente já as encontra.</p></div>
+      <div><h2 id="pj-titulo">Novo projeto</h2><p class="matriz-sub" data-pj-sub>Levantamento abre no Discovery, processo no Ativar e adoção na página própria. As pessoas do setor e as metas são da área: um projeto novo numa área existente já as encontra.</p></div>
       <button type="button" class="icon-btn" data-pj-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
     </div>
     <form class="pj-form" data-pj-form novalidate>
       <fieldset class="pj-tipos"><legend>Tipo</legend>
         <label class="pj-tipo"><input type="radio" name="tipo" value="ciclo" checked><div><b>Ciclo da área</b><span>Levanta várias dores no Diagnóstico e escolhe por onde começar.</span></div></label>
         <label class="pj-tipo"><input type="radio" name="tipo" value="direcionado"><div><b>Direcionado</b><span>Já nasce com uma dor definida e um nome próprio. Use para demandas urgentes.</span></div></label>
+        <label class="pj-tipo"><input type="radio" name="tipo" value="adocao"><div><b>Adoção</b><span>Dar uma ferramenta às pessoas sem mudar o processo: termo, levantamento, treinamento e uso.</span></div></label>
       </fieldset>
       <label>Área<input type="text" name="area" list="pj-areas" autocomplete="off" placeholder="Ex.: Financeiro, Compras, Comercial"></label>
       <datalist id="pj-areas"></datalist>
@@ -2628,7 +2645,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     '<div class="pa-passo"><b>1. Conversa com o diretor</b><p>Uma conversa só, antes de criar o projeto. As perguntas estão no botão <b>Primeiro contato</b>.</p></div>'+
     '<div class="pa-passo"><b>2. Criar o projeto</b><p>Clique em <b>Novo projeto</b> e informe o tipo, a área e, se já tiver, o nome.</p><p class="pa-atual" data-pa-atual></p></div>'+
     '<div class="pa-passo"><b>3. Preencher o Termo de abertura</b><p>Com as respostas do diretor: objetivo (resultado com número e prazo), justificativa e responsável (patrocinador). Fica em Ativar › Informações › Termo de abertura.</p><p class="pa-atual" data-pa-termo></p></div>'+
-    '<div class="pa-passo"><b>4. Abrir o Ativar</b><p>No cartão do projeto, clique em <b>Continuar</b>. O Ativar começa pelas Informações: empresa, organograma e área escolhida.</p></div>';
+    '<div class="pa-passo"><b>4. Continuar o projeto</b><p>No cartão, o botão leva ao lugar do tipo: levantamento abre o <b>Discovery</b>, processo abre a etapa em que está e adoção abre a página com as 4 etapas.</p></div>';
   function atualizarBlocoProj(){
     if(typeof projAtual!=='function'||!blocoProj)return;
     var p=projAtual(),el=blocoProj.querySelector('[data-pa-atual]');
@@ -2884,7 +2901,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   function mostrarProj(){
     var p=projAtual(),a=document.querySelector('[data-proj-area]'),n=document.querySelector('[data-proj-nome]');
-    if(a)a.textContent=(p.area||'Sem área')+(p.tipo==='direcionado'?' · direcionado':'')+(p.urgente?' · urgente':'');
+    if(a)a.textContent=(p.area||'Sem área')+(p.adocao?' · adoção':p.tipo==='direcionado'?' · direcionado':'')+(p.urgente?' · urgente':'');
     if(n)n.textContent=nomeProj(p);
   }
   var KEY=chaveProj(PROJ.atual);
@@ -5521,6 +5538,18 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   var TERMO=termoNovo();
   var REPORT={edicoes:[],rascunho:''}; /* status report (definido mais abaixo); declarado aqui porque o estado salvo é aplicado antes */
+  /* projeto de adoção (página Adoção): guardado em x.adocao */
+  var ADOC=null,ADOC_ETAPAS=['Termo','Levantamento','Treinamento','Uso'],ADOC_SIT=['A convidar','Convidado','Treinado','Usando'];
+  var ADOC_CAMPOS=['quem','prazo','ferramentas','sistemas','tarefas','iaAtual','dados','assistente','regras','usos'];
+  function copiaAdoc(a){
+    a=a&&typeof a==='object'?a:{};
+    var s=function(v){return typeof v==='string'?v:''},n={};
+    ADOC_CAMPOS.forEach(function(k){n[k]=s(a[k])});
+    n.pessoas=(Array.isArray(a.pessoas)?a.pessoas:[]).filter(Boolean).map(function(p){return {id:s(p.id),nome:s(p.nome),area:s(p.area),sit:ADOC_SIT.indexOf(p.sit)>=0?p.sit:ADOC_SIT[0]}});
+    n.meses=(Array.isArray(a.meses)?a.meses:[]).filter(Boolean).map(function(m){return {mes:s(m.mes),quantos:s(m.quantos),para:s(m.para)}});
+    return n;
+  }
+  ADOC=copiaAdoc();
   function termoProg(){
     var t=TERMO,itens=[t.nome,t.resp,t.objetivo,t.justificativa].filter(function(v){return v.trim()}).length;
     if(t.crono.some(function(c){return c.etapa.trim()&&c.m.some(Boolean)})||Object.keys(t.pd).length)itens++;
@@ -5930,7 +5959,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     dlg.addEventListener('mousedown',function(ev){taFundo=ev.target===dlg});
     dlg.addEventListener('click',function(ev){if(ev.target===dlg&&taFundo)dlg.close();taFundo=false});
   })();
-  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.termo=copiaTermo(TERMO);o.fora=copiaFora(FORA);o.report=copiaReport(REPORT);o.perguntas=copiaPerguntas(PERGUNTAS);o.decisaoProc=DEC_PROC;o.arquitetura=copiaArq(ARQ);o.roteiros=copiaRot(ROT);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id)||achaProc(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;o.chaveIni=X_CHAVE;o.legado=copiaLegado(LEGADO);o.jornadas=copiaJorn(JORN);
+  function lerX(){var o={};XS.forEach(function(e){o[e.getAttribute('data-x')]=e.innerText.replace(/\n+$/,'')});o.dores=copiaDores(DORES);o.inv=copiaInv(INV);o.decisaoDor=DEC_DOR;o.pessoasLista=copiaPessoas(PESSOAS);o.setor=copiaSetor(SETOR);o.termo=copiaTermo(TERMO);o.adocao=copiaAdoc(ADOC);o.fora=copiaFora(FORA);o.report=copiaReport(REPORT);o.perguntas=copiaPerguntas(PERGUNTAS);o.decisaoProc=DEC_PROC;o.arquitetura=copiaArq(ARQ);o.roteiros=copiaRot(ROT);var es={};Object.keys(ESC).forEach(function(id){if(achaDor(id)||achaProc(id))es[id]=ESC[id]});o.escopo=copiaEsc(es);o.escopoDor=ESC_DOR;o.chaveIni=X_CHAVE;o.legado=copiaLegado(LEGADO);o.jornadas=copiaJorn(JORN);
     var so=function(M,fn){var r={};Object.keys(M).forEach(function(id){if(achaDor(id)||achaProc(id))r[id]=fn(M[id])});return r}; /* chave: dor ou processo */o.tobe=so(TOBE,copiaTobe);o.impl=so(IMPL,copiaImpl);o.mon=so(MON,copiaMon);var pa=copiaParado(PARADO);Object.keys(pa).forEach(function(k){pa[k]=so(pa[k],function(x){return x})});o.parado=pa;return o}
   function aplicarX(o){
     XS.forEach(function(e){var k=e.getAttribute('data-x');if(typeof o[k]==='string')e.innerText=o[k]});
@@ -5941,7 +5970,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var da=lerArea(); /* a área manda: o que está em x.setor é só a cópia de quando o projeto foi salvo */
     SETOR=da?copiaSetor(da.setor):Array.isArray(o.setor)?copiaSetor(o.setor):[];desenharSetor();
     ARQ=copiaArq(da&&da.arquitetura?da.arquitetura:o.arquitetura);ROT=copiaRot(da&&da.roteiros?da.roteiros:o.roteiros);
-    TERMO=copiaTermo(o.termo);mostrarTermoProg();
+    TERMO=copiaTermo(o.termo);ADOC=copiaAdoc(o.adocao);mostrarTermoProg();
     REPORT=copiaReport(o.report);
     desenharPessoas();
     PERGUNTAS=Array.isArray(o.perguntas)?copiaPerguntas(o.perguntas):[];desenharPerguntas();
@@ -5993,9 +6022,10 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     for(var i=0;i<panels.length;i++){
       if(passos[i]&&[].some.call(passos[i].querySelectorAll('[data-s]'),function(r){return r.getAttribute('data-s')!=='c'})){et=panels[i].getAttribute('data-title');break}
     }
+    if(p.adocao)et=ADOC_ETAPAS[adocEtapa()]||'Concluído';
     var ant=p.resumo&&p.resumo.salvoEm;p.resumo={etapa:et,dores:DORES.length,salvoEm:salvou?new Date().toISOString():ant};
     if(TERMO&&TERMO.nome&&TERMO.nome.trim())p.nome=TERMO.nome.trim();
-    salvarProj();mostrarProj();
+    salvarProj();mostrarProj();atualizarAviso();
   }
   function aplicarEstado(st){
     if(!st)return false;
@@ -6127,7 +6157,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   /* só campos estáveis: a data de "atualizado" fica no navegador, para não regravar o índice a cada edição */
   function indiceEstavel(){return PROJ.lista.map(function(p){
     var o={id:p.id,nome:p.nome||'',area:p.area||'',tipo:p.tipo||'ciclo',urgente:!!p.urgente,criado:p.criado};
-    if(p.antes)o.antes=p.antes;if(p.sigla)o.sigla=p.sigla;if(p.exemplo)o.exemplo=true;if(p.dor)o.dor=p.dor;if(p.resumo)o.resumo={etapa:p.resumo.etapa,dores:p.resumo.dores};return o})}
+    if(p.antes)o.antes=p.antes;if(p.sigla)o.sigla=p.sigla;if(p.exemplo)o.exemplo=true;if(p.dor)o.dor=p.dor;if(p.adocao!==undefined)o.adocao=!!p.adocao;if(p.resumo)o.resumo={etapa:p.resumo.etapa,dores:p.resumo.dores};return o})}
   function gravarIndice(){
     var ix=indiceEstavel(),lista=JSON.stringify(ix);
     if(!pasta||!pastaOk||lista===ULT_INDICE)return Promise.resolve();
@@ -6183,7 +6213,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       })
       .then(function(d){
         if(d&&d._legado)setTimeout(function(){gravarArquivo(montarJSON(estadoAtual()))},0);
-        if(aplicarEstado(d&&d.estado)){ajustarOrg();if(ORG.itens.length)orgAtualizarStatus(false);empLigarAtivar();conferirLigados();summarize();restaurarFoco();try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}atualizarResumo(false);desenharProjetos();mostrarPasta('Dados carregados de '+ARQUIVO+'.');say('Dados carregados de '+ARQUIVO+'.')}
+        if(aplicarEstado(d&&d.estado)){ajustarOrg();if(ORG.itens.length)orgAtualizarStatus(false);empLigarAtivar();conferirLigados();summarize();restaurarFoco();try{localStorage.setItem(KEY,JSON.stringify(estadoAtual()))}catch(e){}atualizarResumo(false);desenharProjetos();if(location.hash==='#/adocao')adocDesenhar();mostrarPasta('Dados carregados de '+ARQUIVO+'.');say('Dados carregados de '+ARQUIVO+'.')}
         else{erroPasta(ARQUIVO+' não corresponde a esta versão da página; ele será regravado ao editar.')}
       })
       .catch(function(e){
@@ -7776,20 +7806,24 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
         .forEach(function(p){
           var atual=p.id===PROJ.atual,c=document.createElement('article');c.className='pj'+(atual?' is-atual':'');
           var chips='<div class="pj__chips">'+(atual?'<span class="pj__chip atual">Aberto</span>':'')+
-            '<span class="pj__chip'+(p.tipo==='direcionado'?' dir':'')+'">'+(p.tipo==='direcionado'?'Direcionado':'Ciclo da área')+'</span>'+
+            '<span class="pj__chip'+(p.tipo==='direcionado'?' dir':'')+'">'+(p.adocao?'Adoção':p.tipo==='direcionado'?'Direcionado':'Ciclo da área')+'</span>'+
             (p.urgente?'<span class="pj__chip urg">Urgente</span>':'')+'<span class="pj__chip pj__sigla" title="Identificador do projeto">'+p.sigla+'</span></div>';
           c.innerHTML=chips+'<h3 class="pj__nome"></h3><div><div class="pj__etapa"><b></b><span></span></div><div class="pj__barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="pj__meta"></div><div class="pj__acao"><button type="button" class="btn btn--pequeno"></button><button type="button" class="btn btn--pequeno" data-pj-editar>Editar</button></div>';
           var nm=c.querySelector('.pj__nome');nm.textContent=nomeProj(p);if(!(p.nome&&p.nome.trim())){nm.classList.add('sem');nm.title='Sem nome: defina no termo de abertura (Ativar)'}
           var r=p.resumo||{},meta=[];
           var etapa=r.etapa||'Ativar',ne=1;
-          ['Ativar','Diagnóstico','Mapeamento','Redesenho','Implementação','Monitoramento'].forEach(function(n,i){if(etapa.indexOf(n)===0)ne=i+1});
-          if(etapa==='Concluído')ne=6;
-          c.querySelector('.pj__etapa b').textContent=etapa;c.querySelector('.pj__etapa span').textContent='Etapa '+ne+' de 6';
+          var fluxo=fluxoProj(p),nomes=fluxo==='adocao'?ADOC_ETAPAS:['Ativar','Diagnóstico','Mapeamento','Redesenho','Implementação','Monitoramento'];
+          if(fluxo==='adocao'&&nomes.indexOf(etapa)<0&&etapa!=='Concluído')etapa='Termo';
+          nomes.forEach(function(n,i){if(etapa.indexOf(n)===0)ne=i+1});
+          if(etapa==='Concluído')ne=nomes.length;
+          c.querySelector('.pj__etapa b').textContent=etapa;c.querySelector('.pj__etapa span').textContent='Etapa '+ne+' de '+nomes.length;
+          [].forEach.call(c.querySelectorAll('.pj__barra i'),function(x,i){x.hidden=i>=nomes.length});
+          if(fluxo==='levantamento'){c.querySelector('.pj__etapa b').textContent='Discovery';c.querySelector('.pj__etapa span').textContent='Pessoas, processos e dores';c.querySelector('.pj__barra').hidden=true}
           [].forEach.call(c.querySelectorAll('.pj__barra i'),function(x,i){if(i<ne)x.className='on'});
           if(p.dor)meta.push('Dor: '+p.dor);else if(r.dores!=null)meta.push(r.dores+(r.dores===1?' dor':' dores'));
           var dt=fmtData(r.salvoEm||p.criado);if(dt)meta.push((r.salvoEm?'atualizado ':'criado ')+dt);
           c.querySelector('.pj__meta').textContent=meta.join(' · ');
-          var b=c.querySelector('button');b.textContent=atual?'Continuar':'Abrir';if(atual)b.classList.add('btn--primary');
+          var b=c.querySelector('button');b.textContent=rotuloAbrir(p);if(atual)b.classList.add('btn--primary');
           b.addEventListener('click',function(){abrirProjeto(p.id)});
           c.querySelector('[data-pj-editar]').addEventListener('click',function(){if(EDITAR_PROJ)EDITAR_PROJ(p.id)});
           g.appendChild(c);
@@ -7845,13 +7879,27 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     btn.addEventListener('click',function(){desenhar().then(function(){dlg.showModal()})});
     dlg.querySelector('[data-rec-fechar]').addEventListener('click',function(){dlg.close()});
   })();
-  function abrirProjeto(id){
-    if(id===PROJ.atual){location.hash='#/ativar';return}
+  /* cada tipo de projeto tem seu caminho: levantamento no Discovery, processo na etapa em que está, adoção na página própria */
+  function fluxoProj(p){return p.exemplo?'exemplo':p.adocao?'adocao':p.tipo==='direcionado'?'processo':'levantamento'}
+  function etapaDoProj(p){
+    var e=(p.resumo&&p.resumo.etapa)||'Ativar';if(e==='Concluído')return panels[panels.length-1];
+    return panels.filter(function(x){return x.getAttribute('data-title')===e})[0]||panels[0];
+  }
+  function rotuloAbrir(p){var f=fluxoProj(p);return f==='levantamento'?'Abrir Discovery':f==='exemplo'?'Abrir':'Continuar'}
+  function abrirProjeto(id,hash){
+    var p=achaProj(id);if(!p)return;
+    var f=fluxoProj(p);
+    if(!hash)hash=f==='adocao'?'#/adocao':f==='levantamento'?'#/discovery':f==='processo'?'#/'+etapaDoProj(p).getAttribute('data-page'):'#/ativar';
+    if(id===PROJ.atual){
+      if(hash==='#/discovery'){DISC_AREA=p.area;if(location.hash===hash)discDesenhar()}
+      location.hash=hash;return;
+    }
     var velho=PROJ.atual,st=estadoAtual();
     clearTimeout(timerArq);
     try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+    if(hash==='#/discovery')try{sessionStorage.setItem('fw-disc-area',p.area)}catch(e){}
     PROJ.atual=id;salvarProj();
-    var fim=function(){location.hash='#/ativar';location.reload()};
+    var fim=function(){location.hash=hash;location.reload()};
     (pasta&&pastaOk?gravarArquivo(montarJSON(st),velho):Promise.resolve()).then(fim,fim);
   }
   /* estado inicial de um projeto novo: a estrutura do exemplo, sem os dados do exemplo */
@@ -7861,7 +7909,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     x.dores=cfg.dor?[{id:did,dor:cfg.dor,horas:'',regra:'',dado:'',imp:'',esf:'',risco:'',ret:'',prio:'1'}]:[];
     x.decisaoDor=cfg.dor?did:'';x.inv=[];x.pessoasLista=[];x.perguntas=[];x.escopo={};x.escopoDor='';
     x.tobe={};x.impl={};x.mon={};x.parado={asis:{},tobe:{},impl:{},mon:{}};x.dona='';x.resultado='';
-    x.setor=cfg.setor||[];x.termo={nome:cfg.nome||''};delete x.obs;
+    x.setor=cfg.setor||[];x.termo={nome:cfg.nome||''};x.adocao={};delete x.obs;
     st.ap={};
     var ia=EDIT.indexOf(document.querySelector('[data-liga="area"]'));if(ia>=0)st.t[ia]=cfg.area;
     [].slice.call(document.querySelectorAll('.row')).forEach(function(r){ /* passos e saídas começam em Falta (as automáticas são recalculadas) */
@@ -7885,9 +7933,9 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var f=dlg.querySelector('[data-pj-form]'),msg=dlg.querySelector('[data-pj-msg]');
     function tipo(){return f.elements.tipo.value}
     function ajustar(){
-      var dir=tipo()==='direcionado';
-      dlg.querySelector('[data-pj-dor]').hidden=!dir;dlg.querySelector('[data-pj-urg]').hidden=!dir;
-      dlg.querySelector('[data-pj-nome-dica]').textContent=dir?'Obrigatório no projeto direcionado.':'Opcional: pode ser definido depois no termo de abertura.';
+      var dir=tipo()!=='ciclo';
+      dlg.querySelector('[data-pj-dor]').hidden=tipo()!=='direcionado';dlg.querySelector('[data-pj-urg]').hidden=!dir;
+      dlg.querySelector('[data-pj-nome-dica]').textContent=dir?'Obrigatório.':'Opcional: pode ser definido depois no termo de abertura.';
     }
     [].forEach.call(f.elements.tipo,function(r){r.addEventListener('change',ajustar)});
     var EDIT_ID=null,tit=dlg.querySelector('#pj-titulo'),sub=dlg.querySelector('[data-pj-sub]'),ok=dlg.querySelector('[data-pj-ok]'),bx=dlg.querySelector('[data-pj-excluir]');
@@ -7908,7 +7956,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     EDITAR_PROJ=function(id){
       var p=achaProj(id);if(!p)return;
       modo(id);
-      f.querySelector('input[name=tipo][value="'+(p.tipo==='direcionado'?'direcionado':'ciclo')+'"]').checked=true;
+      f.querySelector('input[name=tipo][value="'+(p.adocao?'adocao':p.tipo==='direcionado'?'direcionado':'ciclo')+'"]').checked=true;
       f.elements.area.value=p.area||'';f.elements.nome.value=p.nome||'';f.elements.dor.value=p.dor||'';f.elements.urgente.checked=!!p.urgente;
       ajustar();dlg.showModal();f.elements.nome.focus();
     };
@@ -7924,11 +7972,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       var ia=EDIT.indexOf(document.querySelector('[data-liga="area"]'));if(ia>=0&&st.t&&st.t.length===EDIT.length)st.t[ia]=area;
     }
     function salvarEdicao(){
-      var el=f.elements,p=achaProj(EDIT_ID),dir=tipo()==='direcionado',area=el.area.value.trim(),nome=el.nome.value.trim(),dor=el.dor.value.trim();
+      var el=f.elements,p=achaProj(EDIT_ID),dir=tipo()!=='ciclo',area=el.area.value.trim(),nome=el.nome.value.trim(),dor=el.dor.value.trim();
       if(!area){msg.textContent='Informe a área.';el.area.focus();return}
-      if(dir&&!nome){msg.textContent='Dê um nome ao projeto direcionado.';el.nome.focus();return}
+      if(dir&&!nome){msg.textContent='Dê um nome ao projeto.';el.nome.focus();return}
       var mudouArea=area!==p.area;
-      p.nome=nome;p.area=area;p.tipo=dir?'direcionado':'ciclo';p.urgente=dir&&el.urgente.checked;
+      p.nome=nome;p.area=area;p.tipo=dir?'direcionado':'ciclo';p.urgente=dir&&el.urgente.checked;p.adocao=tipo()==='adocao';
       if(dir&&dor)p.dor=dor;else delete p.dor;
       salvarProj();dlg.close();
       if(p.id===PROJ.atual){
@@ -7979,10 +8027,10 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     f.addEventListener('submit',async function(ev){
       ev.preventDefault();
       if(EDIT_ID){salvarEdicao();return}
-      var el=f.elements,dir=tipo()==='direcionado',area=el.area.value.trim(),nome=el.nome.value.trim(),dor=el.dor.value.trim();
+      var el=f.elements,dir=tipo()!=='ciclo',adoc=tipo()==='adocao',area=el.area.value.trim(),nome=el.nome.value.trim(),dor=el.dor.value.trim();
       if(!area){msg.textContent='Informe a área.';el.area.focus();return}
-      if(dir&&!nome){msg.textContent='Dê um nome ao projeto direcionado.';el.nome.focus();return}
-      if(dir&&!dor){msg.textContent='Descreva a dor que o projeto vai resolver.';el.dor.focus();return}
+      if(dir&&!nome){msg.textContent='Dê um nome ao projeto.';el.nome.focus();return}
+      if(dir&&!adoc&&!dor){msg.textContent='Descreva a dor que o projeto vai resolver.';el.dor.focus();return}
       var novo={nome:nome,area:area,tipo:dir?'direcionado':'ciclo',urgente:dir&&el.urgente.checked,criado:new Date().toISOString()};
       /* não reaproveita código de projeto da lista, excluído ou com pasta já no disco */
       var usados=PROJ.lista.map(function(x){return x.id}).concat(PROJ.excluidos||[]);
@@ -7990,8 +8038,9 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       if(pasta&&pastaOk){try{var raiz=await pasta.getDirectoryHandle('projetos');for await(var h of raiz.values())usados.push(h.name)}catch(e){}}
       ok.disabled=false;
       var id=novo.id=codigoProj(novo,usados);
-      if(dir)novo.dor=dor;
-      var st=estadoNovo({area:area,nome:nome,dor:dir?dor:'',setor:setorDaArea(area)});
+      if(dir&&!adoc)novo.dor=dor;
+      if(adoc)novo.adocao=true;
+      var st=estadoNovo({area:area,nome:nome,dor:novo.dor||'',setor:setorDaArea(area)});
       try{localStorage.setItem(chaveProj(id),JSON.stringify(st))}catch(e){msg.textContent='Não foi possível salvar neste navegador.';return}
       PROJ.lista.push(novo);salvarProj();dlg.close();
       if(AO_CRIAR){var cb=AO_CRIAR;AO_CRIAR=null;try{await cb(id)}catch(e){erroPasta('Não foi possível gravar entradas.json: '+e.message)}}
@@ -8024,8 +8073,14 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   /* Ao conectar a pasta: o arquivo manda; sem arquivo, grava o que já foi anotado neste navegador */
   function entLerArquivo(){
     return lerJSON(pasta.getDirectoryHandle('.aes').then(function(d){return d.getFileHandle(ENT_JSON)})).then(function(o){
-      ENT=entNormalizar(o&&o.entradas);ENT_ROT=copiaRot1(o&&o.roteiroAdocao,ROT_PADRAO.adocao);try{localStorage.setItem(ENT_KEY,JSON.stringify(ENT));localStorage.setItem(ENT_KEY+':roteiro',JSON.stringify(ENT_ROT))}catch(e){}entDesenhar();if(location.hash==='#/discovery')discDesenhar();
+      ENT=entNormalizar(o&&o.entradas);ENT_ROT=copiaRot1(o&&o.roteiroAdocao,ROT_PADRAO.adocao);try{localStorage.setItem(ENT_KEY,JSON.stringify(ENT));localStorage.setItem(ENT_KEY+':roteiro',JSON.stringify(ENT_ROT))}catch(e){}entDesenhar();marcarAdocao();if(location.hash==='#/discovery')discDesenhar();
     },function(e){if(e.name==='NotFoundError'){if(ENT.length)return entGravar()}else erroPasta('Não foi possível ler '+ENT_JSON+': '+e.message)});
+  }
+  /* projetos criados antes de existir o tipo Adoção: reconhecidos pela entrada ligada a eles */
+  function marcarAdocao(){
+    var mudou=false;
+    ENT.forEach(function(x){var p=x.destino==='adocao'&&x.proj&&achaProj(x.proj);if(p&&p.adocao===undefined){p.adocao=true;mudou=true}});
+    if(mudou){salvarProj();atualizarResumo(false);desenharProjetos();gravarIndice()}
   }
   /* o projeto ligado à entrada, se ainda existir */
   function entProj(x){return x.proj?achaProj(x.proj):null}
@@ -8042,7 +8097,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   function entBotao(txt,cls,fn){var b=ce('button','btn btn--pequeno'+(cls?' '+cls:''),txt);b.type='button';b.addEventListener('click',fn);return b}
   function entCriarProjeto(x){
-    var tipo=x.destino==='area'?'ciclo':'direcionado',nome=tipo==='ciclo'?'':x.texto;
+    var tipo=x.destino==='area'?'ciclo':x.destino==='adocao'?'adocao':'direcionado',nome=tipo==='ciclo'?'':x.texto;
     ABRIR_NOVO({tipo:tipo,area:x.area,nome:nome,dor:tipo==='ciclo'?'':x.texto,urgente:x.urgente},function(id){x.proj=id;return entGravar()});
   }
   /* Prioridade (matriz Impacto x Esforço, a mesma das dores): só o que foi marcado na Triagem.
@@ -8132,11 +8187,10 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       var d=ce('td',null,x.destino?ENT_DEST[x.destino]:'A classificar');
       if(p)d.appendChild(ce('small',null,'Projeto: '+nomeProj(p)));
       else if(x.destino==='dor')d.appendChild(ce('small',null,'No Discovery'+(x.area?' de '+x.area:'')));
-      else if(x.destino==='adocao')d.appendChild(ce('small',null,'O tipo Adoção ainda não existe: cria como Direcionado'));
       tr.appendChild(d);
       var ac=ce('div','ent-acoes');
       ac.appendChild(entBotao(x.destino?'Reclassificar':'Classificar',x.destino?'':'btn--primary',function(){entClassificar(x)}));
-      if(p)ac.appendChild(entBotao('Abrir projeto','',function(){abrirProjeto(p.id)}));
+      if(p)ac.appendChild(entBotao(rotuloAbrir(p),'',function(){abrirProjeto(p.id)}));
       else if(x.destino==='processo'||x.destino==='adocao'||x.destino==='area')ac.appendChild(entBotao('Criar projeto','btn--primary',function(){entCriarProjeto(x)}));
       if(x.destino==='adocao')ac.appendChild(entBotao('Roteiro','',function(){abrirRoteiro('adocao')}));
       ac.appendChild(entBotao('Editar','',function(){entEditar(x)}));
@@ -8314,7 +8368,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     function arqAlterada(){var a=discVivo(slug,area).arquitetura;a.alterada=new Date().toISOString()}
     function achaM(id){return (discVivo(slug,area).arquitetura.macros||[]).filter(function(m){return m.id===id})[0]}
     function acaoLev(){
-      return lev?entBotao('Abrir o projeto de levantamento','',function(){abrirProjeto(lev.p.id)})
+      return lev?entBotao('Abrir as etapas do levantamento','',function(){abrirProjeto(lev.p.id,'#/ativar')})
         :entBotao('Criar levantamento da área','',function(){ABRIR_NOVO({tipo:'ciclo',area:DISC_AREA,nome:'',dor:''},function(id){
           var x=ENT.filter(function(x){return x.destino==='area'&&!entProj(x)&&slugArea(x.area)===slug})[0];
           if(x)x.proj=id;return entGravar()})});
@@ -8349,6 +8403,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     });
     estados.forEach(function(e){
       var dores=((e.st&&e.st.x&&e.st.x.dores)||[]).filter(function(d){return (d.dor||'').trim()});
+      if(e.p.adocao)return;
       if(e.p.tipo==='direcionado'){
         var t=e.p.dor||nomeProj(e.p);
         if(vistas[discNorm(t)]||linhas.some(function(l){return l.proj===e.p}))return;
@@ -8395,12 +8450,12 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       }
       d.appendChild(notas);
       var ac=ce('div','ent-acoes');
-      if(l.proj)ac.appendChild(entBotao('Abrir projeto','',function(){abrirProjeto(l.proj.id)}));
+      if(l.proj)ac.appendChild(entBotao(rotuloAbrir(l.proj),'',function(){abrirProjeto(l.proj.id)}));
       else ac.appendChild(entBotao('Criar projeto','btn--primary',function(){
         ABRIR_NOVO({tipo:'direcionado',area:DISC_AREA,nome:l.texto,dor:l.texto,urgente:l.urgente},function(id){
           if(!x)return Promise.resolve();x.destino='processo';x.proj=id;return entGravar()});
       }));
-      if(l.doProjeto&&!l.proj)ac.appendChild(entBotao('Editar no projeto','',function(){abrirProjeto(l.doProjeto.id)}));
+      if(l.doProjeto&&!l.proj)ac.appendChild(entBotao('Editar no projeto','',function(){abrirProjeto(l.doProjeto.id,'#/diagnostico')}));
       if(x)ac.appendChild(discX('Excluir a dor '+x.texto,function(){
         if(!confirm('Excluir a dor "'+x.texto+'"?'+(l.proj?' O projeto continua.':'')))return;
         ENT.splice(ENT.indexOf(x),1);entMudou();
@@ -8464,7 +8519,174 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   }
   document.querySelector('[data-disc-area]').addEventListener('change',function(){DISC_AREA=this.value;discDesenhar()});
   window.addEventListener('hashchange',function(){if(location.hash==='#/discovery')discDesenhar()});
+  try{DISC_AREA=sessionStorage.getItem('fw-disc-area')||DISC_AREA;sessionStorage.removeItem('fw-disc-area')}catch(e){}
   if(location.hash==='#/discovery')discDesenhar();
+
+  /* ===== Aviso no topo das etapas: qual é o próximo passo, ou onde este projeto é trabalhado ===== */
+  function proximoPasso(j){
+    if(j===0){
+      var f=[];if(!TERMO.objetivo.trim())f.push('objetivo');if(!TERMO.justificativa.trim())f.push('justificativa');if(!TERMO.resp.trim())f.push('responsável');
+      if(f.length)return 'preencha '+f.join(', ').replace(/, ([^,]*)$/,' e $1')+' no termo de abertura.';
+    }
+    var r=passos[j]&&passos[j].querySelector('[data-s]:not([data-s="c"])');if(!r)return '';
+    var n=r.querySelector('.n').textContent.trim();
+    return r.querySelector('b').textContent.trim()+(n&&n!=='Nada registrado ainda.'?'. '+n:'.');
+  }
+  function atualizarAviso(){
+    if(!PROJ||typeof ce!=='function')return;
+    var p=projAtual(),f=fluxoProj(p);
+    panels.forEach(function(sec,i){
+      var av=sec.querySelector('[data-prox]');
+      if(!av){var ref=sec.querySelector('.fluxo');if(!ref)return;av=ce('p','prox-aviso');av.setAttribute('data-prox','');ref.before(av)}
+      av.textContent='';av.hidden=f==='exemplo';if(av.hidden)return;
+      var link=function(t,h){var a=ce('a',null,t);a.href=h;av.appendChild(a)};
+      if(f==='levantamento'){av.textContent='Este projeto é um levantamento de área: o trabalho começa no Discovery.';link('Abrir Discovery','#/discovery')}
+      else if(f==='adocao'){av.textContent='Este projeto é uma adoção: ele tem 4 etapas na própria página.';link('Abrir a adoção','#/adocao')}
+      else{
+        var alvo=etapaDoProj(p),j=panels.indexOf(alvo),t=proximoPasso(j);
+        if(!t){av.textContent='Todos os passos desta etapa estão cobertos.';return}
+        av.textContent=(j===i?'Próximo passo: ':'Próximo passo em '+alvo.getAttribute('data-title')+': ')+t;
+        if(j!==i)link('Ir para a etapa','#/'+alvo.getAttribute('data-page'));
+      }
+    });
+  }
+
+  /* ===== Página Adoção: as 4 etapas do projeto aberto ===== */
+  function adocFeito(){
+    var tem=function(v){return !!String(v||'').trim()},usos=ADOC.usos.split('\n').filter(tem).length;
+    return [tem(ADOC.quem)&&tem(TERMO.objetivo)&&tem(TERMO.resp)&&tem(ADOC.prazo),
+      tem(ADOC.ferramentas)&&tem(ADOC.tarefas),
+      tem(ADOC.assistente)&&tem(ADOC.regras)&&usos>=3&&ADOC.pessoas.length>0&&ADOC.pessoas.every(function(p){return p.sit==='Treinado'||p.sit==='Usando'}),
+      ADOC.meses.some(function(m){return tem(m.quantos)})];
+  }
+  /* 0 a 3: primeira etapa incompleta; 4: todas completas */
+  function adocEtapa(){var i=adocFeito().indexOf(false);return i<0?4:i}
+  var ADOC_FALTA=['diga quem recebe, a meta de uso, o responsável e o prazo.',
+    'aplique o roteiro e anote as ferramentas e as tarefas gerais.',
+    'escolha o assistente, escreva as regras e três usos comuns e marque cada colaborador como treinado.',
+    'anote quantos usaram no mês e para quê.'];
+  function adocTopo(){
+    var box=document.querySelector('[data-adoc-topo]');if(!box)return;
+    var feito=adocFeito(),et=adocEtapa();box.textContent='';
+    var nav=ce('nav','fluxo'),ol=ce('ol');nav.setAttribute('aria-label','Etapas da adoção');
+    ADOC_ETAPAS.forEach(function(nome,i){
+      var li=ce('li'),a=ce('a',feito[i]?'is-feito':null,nome);a.href='#/adocao';
+      if(i===et)a.setAttribute('aria-current','step');
+      a.addEventListener('click',function(ev){ev.preventDefault();var alvo=document.querySelector('[data-adoc-etapa="'+i+'"]');if(alvo)alvo.scrollIntoView({behavior:'smooth',block:'start'})});
+      li.appendChild(a);ol.appendChild(li);
+    });
+    nav.appendChild(ol);box.appendChild(nav);
+    box.appendChild(ce('p','prox-aviso',et<4?'Próximo passo ('+ADOC_ETAPAS[et]+'): '+ADOC_FALTA[et]:'As 4 etapas estão preenchidas. Continue anotando o uso todo mês.'));
+  }
+  function adocMudou(){save();adocTopo()}
+  function adocIn(valor,aoMudar,cfg){
+    cfg=cfg||{};
+    var e=ce(cfg.linhas?'textarea':cfg.opcoes?'select':'input','adoc-in');
+    if(cfg.opcoes){
+      var lista=[''].concat(cfg.opcoes);if(valor&&lista.indexOf(valor)<0)lista.push(valor);
+      lista.forEach(function(v){var o=ce('option',null,v||'—');o.value=v;e.appendChild(o)});
+    }else if(cfg.linhas)e.rows=cfg.linhas;
+    else e.type=cfg.tipo||'text';
+    if(cfg.lista)e.setAttribute('list',cfg.lista);
+    if(cfg.ph)e.placeholder=cfg.ph;if(cfg.rot)e.setAttribute('aria-label',cfg.rot);if(cfg.id)e.setAttribute('data-adoc',cfg.id);
+    e.value=valor;
+    e.addEventListener(cfg.opcoes?'change':'input',function(){aoMudar(e.value);adocMudou()});
+    return e;
+  }
+  function adocCampo(rot,dica,controle){
+    var l=ce('label','adoc-campo',rot);if(dica)l.appendChild(ce('small',null,dica));l.appendChild(controle);return l;
+  }
+  function adocDesenhar(){
+    var corpo=document.querySelector('[data-adoc-corpo]'),tit=document.querySelector('[data-adoc-titulo]');if(!corpo||typeof ce!=='function')return;
+    var p=projAtual();corpo.textContent='';
+    if(!p.adocao){
+      tit.textContent='Adoção';
+      var outros=PROJ.lista.filter(function(x){return x.adocao});
+      var v=ce('div','emp-bloco');v.appendChild(ce('p','ent-regra',outros.length?'O projeto aberto não é de adoção. Escolha um:':'Nenhum projeto de adoção. Crie um em Entradas ou em Projetos.'));
+      outros.forEach(function(x){v.appendChild(entBotao(nomeProj(x),'',function(){abrirProjeto(x.id)}))});
+      corpo.appendChild(v);return;
+    }
+    tit.textContent=nomeProj(p);
+    var topo=ce('div');topo.setAttribute('data-adoc-topo','');corpo.appendChild(topo);
+    function bloco(i,titulo,dica){
+      var h=ce('h2','ent-tit',(i+1)+'. '+titulo);h.setAttribute('data-adoc-etapa',i);corpo.appendChild(h);
+      if(dica)corpo.appendChild(ce('p','ent-regra',dica));
+      var b=ce('div','emp-bloco');corpo.appendChild(b);return b;
+    }
+    function campo(k,cfg){cfg.id=k;return adocIn(ADOC[k],function(v){ADOC[k]=v},cfg)}
+    function termo(k,cfg){cfg.id=k;return adocIn(TERMO[k],function(v){TERMO[k]=v},cfg)}
+
+    var b=bloco(0,'Termo','O combinado antes de começar.'),g=ce('div','adoc-grade');
+    g.appendChild(adocCampo('Quem recebe','',campo('quem',{ph:'Ex.: todos os colaboradores, ou um grupo piloto'})));
+    g.appendChild(adocCampo('Meta de uso','',termo('objetivo',{ph:'Ex.: 8 em cada 10 usando toda semana'})));
+    g.appendChild(adocCampo('Responsável','',termo('resp',{ph:'Quem conduz a adoção'})));
+    g.appendChild(adocCampo('Prazo','',campo('prazo',{tipo:'date'})));
+    b.appendChild(g);
+
+    b=bloco(1,'Levantamento','Um formulário curto para saber com o que as pessoas trabalham. Anote aqui o resumo das respostas.');
+    var r=ce('div','adoc-linha');r.appendChild(entBotao('Roteiro do formulário','',function(){abrirRoteiro('adocao')}));b.appendChild(r);
+    g=ce('div','adoc-grade');
+    g.appendChild(adocCampo('Ferramentas principais','E-mail, documentos, planilhas e agenda',campo('ferramentas',{opcoes:['Google','Microsoft','Google e Microsoft','Outras']})));
+    g.appendChild(adocCampo('Outros sistemas','',campo('sistemas',{ph:'Ex.: ERP, CRM, WhatsApp Business'})));
+    b.appendChild(g);
+    g=ce('div','adoc-grade');
+    g.appendChild(adocCampo('Tarefas gerais','Uma por linha, começando com um verbo',campo('tarefas',{linhas:5,ph:'Responder e-mails de clientes'})));
+    g.appendChild(adocCampo('Uso de IA hoje','Quem já usa e qual',campo('iaAtual',{linhas:5})));
+    g.appendChild(adocCampo('Dados sensíveis','O que não pode ir para o assistente',campo('dados',{linhas:5})));
+    b.appendChild(g);
+
+    b=bloco(2,'Treinamento','Escolher a ferramenta, combinar as regras e acompanhar cada pessoa.');
+    var dl=ce('datalist');dl.id='adoc-assist';['Claude','ChatGPT','Gemini','Microsoft Copilot'].forEach(function(n){var o=ce('option');o.value=n;dl.appendChild(o)});b.appendChild(dl);
+    b.appendChild(adocCampo('Assistente escolhido','',campo('assistente',{lista:'adoc-assist'})));
+    g=ce('div','adoc-grade');
+    g.appendChild(adocCampo('Regras de uso','',campo('regras',{linhas:5,ph:'Ex.: não colar dados de cliente; revisar antes de enviar'})));
+    g.appendChild(adocCampo('Usos comuns a ensinar','De três a cinco, um por linha',campo('usos',{linhas:5,ph:'Redigir e-mail'})));
+    b.appendChild(g);
+    var cont=ADOC.pessoas.filter(function(x){return x.sit==='Treinado'||x.sit==='Usando'}).length;
+    var ct=ce('p','ent-regra',ADOC.pessoas.length?cont+' de '+ADOC.pessoas.length+' colaboradores treinados.':'Nenhum colaborador na lista.');ct.style.marginTop='16px';b.appendChild(ct);
+    function contar(){var n=ADOC.pessoas.filter(function(x){return x.sit==='Treinado'||x.sit==='Usando'}).length;ct.textContent=ADOC.pessoas.length?n+' de '+ADOC.pessoas.length+' colaboradores treinados.':'Nenhum colaborador na lista.'}
+    ADOC.pessoas.forEach(function(x,i){
+      var l=ce('div','adoc-linha');
+      l.appendChild(adocIn(x.nome,function(v){x.nome=v},{rot:'Nome',ph:'Nome',id:'p'+i}));
+      l.appendChild(adocIn(x.area,function(v){x.area=v},{rot:'Área',ph:'Área'}));
+      var sel=adocIn(x.sit,function(v){x.sit=v||ADOC_SIT[0];contar()},{opcoes:ADOC_SIT,rot:'Situação de '+(x.nome||'colaborador')});sel.options[0].remove();sel.value=x.sit;l.appendChild(sel);
+      l.appendChild(entBotao('×','',function(){if(x.nome&&!confirm('Tirar "'+x.nome+'" da lista?'))return;ADOC.pessoas.splice(ADOC.pessoas.indexOf(x),1);adocMudou();adocDesenhar()}));
+      b.appendChild(l);
+    });
+    r=ce('div','adoc-linha');
+    r.appendChild(entBotao('+ Colaborador','',function(){ADOC.pessoas.push({id:novoId('c'),nome:'',area:'',sit:ADOC_SIT[0]});adocMudou();adocDesenhar();var n=document.querySelector('[data-adoc="p'+(ADOC.pessoas.length-1)+'"]');if(n)n.focus()}));
+    r.appendChild(entBotao('Trazer as pessoas das áreas','',function(){
+      var areas=discAreas();
+      Promise.all(areas.map(function(n){return discDadosArea(slugArea(n),[]).then(function(d){return {area:n,setor:(d&&d.setor)||[]}},function(){return {area:n,setor:[]}})})).then(function(l){
+        var novos=0;
+        l.forEach(function(a){a.setor.forEach(function(q){
+          var nome=(q.nome||'').trim();if(!nome||ADOC.pessoas.some(function(x){return discNorm(x.nome)===discNorm(nome)}))return;
+          ADOC.pessoas.push({id:novoId('c'),nome:nome,area:a.area,sit:ADOC_SIT[0]});novos++;
+        })});
+        if(novos){adocMudou();adocDesenhar()}
+        say(novos?novos+' colaboradores incluídos.':'Nenhuma pessoa nova nas áreas cadastradas.');
+        if(!novos)alert('Nenhuma pessoa nova nas áreas cadastradas.');
+      });
+    }));
+    b.appendChild(r);
+
+    b=bloco(3,'Uso','Uma linha por mês: quantos usam e para quê.');
+    ADOC.meses.forEach(function(m,i){
+      var l=ce('div','adoc-linha');
+      l.appendChild(adocIn(m.mes,function(v){m.mes=v},{tipo:'month',rot:'Mês',id:'m'+i}));
+      l.appendChild(adocIn(m.quantos,function(v){m.quantos=v},{tipo:'number',rot:'Quantos usam',ph:'Quantos usam'}));
+      l.appendChild(adocIn(m.para,function(v){m.para=v},{rot:'Para quê',ph:'Para quê'}));
+      l.appendChild(entBotao('×','',function(){if((m.quantos||m.para)&&!confirm('Excluir este mês?'))return;ADOC.meses.splice(ADOC.meses.indexOf(m),1);adocMudou();adocDesenhar()}));
+      b.appendChild(l);
+    });
+    r=ce('div','adoc-linha');
+    r.appendChild(entBotao('+ Mês','',function(){var h=new Date();ADOC.meses.push({mes:h.getFullYear()+'-'+('0'+(h.getMonth()+1)).slice(-2),quantos:'',para:''});adocMudou();adocDesenhar()}));
+    b.appendChild(r);
+    adocTopo();
+  }
+  window.addEventListener('hashchange',function(){if(location.hash==='#/adocao')adocDesenhar();atualizarAviso()});
+  marcarAdocao();atualizarAviso();
+  if(location.hash==='#/adocao')adocDesenhar();
 
   /* ===== Notas: bloco de notas em Markdown (.aes/notes/*.md), igual ao do AES Factory ===== */
   var renderMarkdown;
@@ -8914,6 +9136,7 @@ O usuário deseja realizar a seguinte alteração:`;
   /* links antigos (#ativar) continuam funcionando */
   if(/^#[a-z]/.test(location.hash))location.replace('#/'+location.hash.slice(1));
   summarize();
+  atualizarResumo(false);desenharProjetos();
   show();
   /* se a página recarregar (ex.: Live Server ao gravar dados.json), volta para o mesmo ponto da tela */
   try{

@@ -74,7 +74,7 @@ JÁ EM PROJETO  Entra no projeto que existe, na etapa em que ele está
 | Monitoramento | Horas, erros e dias | Quantos usam e para quê | Não tem |
 | Termina quando | A meta é atingida | As pessoas usam na rotina | As dores viram projetos ou entram na fila |
 
-**Como está no app hoje:** todo projeto mostra as 6 etapas. Na adoção, o levantamento fica no Diagnóstico e as etapas 3 e 4 são puladas; o levantamento usa só as etapas 1 e 2 de um projeto de ciclo. O Discovery e o tipo Adoção vão mostrar apenas as etapas de cada caso.
+**Como está no app hoje:** o levantamento abre no Discovery, o processo abre na etapa em que está (as 6 continuam disponíveis) e a adoção tem uma página própria com Termo, Levantamento, Treinamento e Uso.
 
 ### Levantamento da adoção
 
@@ -120,10 +120,51 @@ O app registra e acompanha o projeto. A automação em si (a skill de conciliaç
 - [x] Criar a página Discovery: uma visão por área, com pessoas, arquitetura, dores e matriz. Pessoas, processos e dores são editados na própria página, com cada dor dentro do seu processo.
 - [x] Dores novas ficam ligadas à área (registradas como entradas). As dores dos projetos de ciclo continuam neles e o Discovery apenas as lê: não houve conversão, porque as etapas seguintes dependem delas.
 - [ ] Simplificar Projetos (o botão "Criar projeto" a partir da dor já está no Discovery).
-- [ ] Acrescentar o tipo Adoção. Até lá, a entrada de adoção cria um projeto Direcionado.
+- [x] Acrescentar o tipo Adoção, com página própria de 4 etapas.
 - [ ] Calcular os indicadores e refazer o exemplo, corrigindo Impacto e Esforço.
 
 Também: sugerir no novo projeto as áreas do organograma e permitir, na reunião com o diretor, mais de um tipo de início.
+
+## Próximo passo: cada projeto leva ao lugar certo
+
+**Situação: construído e testado numa cópia dos dados. Falta conferir no uso.**
+
+### O problema
+
+Hoje todo projeto é tratado igual: **Abrir projeto** leva sempre à etapa 1 (Ativar), com as 6 etapas, seja qual for o tipo.
+
+### O que vai mudar
+
+| Ordem | Tipo | Botão | Leva para | Tamanho |
+|---|---|---|---|---|
+| 1 | Levantamento (Financeiro) | Abrir Discovery | Discovery da área | Pequeno |
+| 2 | Processo (conciliação) | Continuar | A etapa em que o projeto está | Pequeno |
+| 3 | Adoção (assistente) | Continuar | Uma página própria, com 4 etapas | Maior |
+
+**1. Levantamento**
+- Em Entradas e em Projetos, o botão abre o Discovery já na área do projeto.
+- O menu de etapas deixa de ser o caminho desse projeto.
+
+**2. Processo**
+- **Continuar** abre a etapa atual, e não sempre o Ativar. Um projeto novo começa no termo.
+- No topo da etapa, um aviso de uma linha diz o próximo passo. Ex.: "Preencha objetivo, justificativa e responsável no termo".
+- As 6 etapas continuam disponíveis. O que o Discovery já respondeu (área, processos, dores) não precisa ser refeito.
+
+**3. Adoção**
+
+| Etapa | O que a página mostra |
+|---|---|
+| Termo | Quem recebe, meta de uso, responsável e prazo |
+| Levantamento | Roteiro do formulário, ferramentas (Google ou Microsoft) e tarefas gerais |
+| Treinamento | Assistente escolhido, regras de uso, três a cinco usos comuns e lista de colaboradores com a situação de cada um |
+| Uso | Quantos usam e para quê, mês a mês |
+
+O projeto do assistente que já existe passa a usar essa página. O que foi preenchido nele é mantido.
+
+### Como saber que ficou pronto
+
+- Cada um dos três projetos abre em um lugar diferente e correto.
+- Nenhum dado salvo é apagado.
 
 ## 7. Em aberto
 
