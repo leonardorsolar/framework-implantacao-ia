@@ -40,6 +40,8 @@ Todo pedido ou observação é anotado na página **Entradas** antes de virar pr
 | É dar uma ferramenta às pessoas, sem mudar um processo? | Projeto de adoção |
 | Alguém pediu para resolver já? | Projeto de processo; se não, é uma dor |
 
+O pedido que **não vira projeto** (resolver direto, fora do escopo ou adiado) fica guardado com o motivo e a resposta a quem pediu, fora da prioridade.
+
 | Entrada | Quem trouxe | Destino |
 |---|---|---|
 | Assistente pessoal para cada colaborador | Diretor | Adoção |

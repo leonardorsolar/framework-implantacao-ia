@@ -435,7 +435,7 @@ textarea.adoc-in{resize:vertical;min-height:76px}
 .ent-graf h3{font-size:16px;margin:0}
 .ent-legenda{display:flex;flex-wrap:wrap;gap:4px 16px;margin:var(--space-2) 0;font-size:12px;color:var(--color-text-muted)}
 .ent-legenda span+span::before{content:"→ "}
-.ent-graf ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ent-graf ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .ent-graf li{display:flex;flex-direction:column;align-items:stretch;text-align:center;font-size:12px}
 .ent-graf li>*{display:flex;align-items:center;justify-content:center;padding:8px}
 .ent-graf i{font-style:normal;color:var(--color-text-muted);padding:2px}
@@ -1886,13 +1886,13 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       </div>
       <dialog class="matriz-dlg emp-dlg emp-dlg--larga" id="ent-ex-dlg" aria-labelledby="ent-ex-titulo">
         <div class="matriz-topo">
-          <div><h2 id="ent-ex-titulo">Como classificar e o que fazer</h2><p class="matriz-sub">Ao classificar, as perguntas vêm nesta ordem: já está em um projeto? É uma área toda? É só dar uma ferramenta? Precisa resolver já?</p></div>
+          <div><h2 id="ent-ex-titulo">Como classificar e o que fazer</h2><p class="matriz-sub">Ao classificar, as perguntas vêm nesta ordem: já está em um projeto? É uma área toda? É só dar uma ferramenta? Precisa resolver já? Se o pedido não for virar projeto, escolha esse destino direto.</p></div>
           <button type="button" class="icon-btn" data-ent-ex-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
         </div>
-        <div class="ent-ex"><table><thead><tr><th>Entrada</th><th>Classificação</th><th>Exemplos</th><th>O que fazer</th></tr></thead><tbody><tr><td>Desejo do colaborador, entrevista ou mapeamento</td><th scope="row">Dor<small>A dor é conhecida, mas pode esperar.</small></th><td><ul><li>Comprovantes do Comercial chegam atrasados</li><li>Cobrança de atrasados feita à mão</li><li>Relatório para a direção demora</li></ul></td><td>Só classifique. Ela fica na lista até ser comparada com as outras. Se virar urgente, reclassifique como projeto de processo.</td></tr><tr><td>Solicitação da direção</td><th scope="row">Projeto de adoção<small>Dá uma ferramenta às pessoas sem mudar um processo. Não precisa de mapeamento.</small></th><td><ul><li>Assistente pessoal para cada colaborador</li><li>Liberar um assistente de IA para o time de vendas</li></ul></td><td>Clique em <b>Criar projeto</b>. Defina quem recebe, as regras de uso e o treinamento; depois acompanhe o uso. Por enquanto ele é criado como Direcionado.</td></tr><tr><td>Pedido urgente da área ou da direção</td><th scope="row">Projeto de processo<small>A dor é conhecida, muda um processo e alguém quer resolver já.</small></th><td><ul><li>Conciliação bancária com IA (urgente)</li><li>Automatizar a emissão de notas, que está atrasando o faturamento</li></ul></td><td>Clique em <b>Criar projeto</b>. Preencha o termo, mapeie só o processo afetado, redesenhe, implante e monitore.</td></tr><tr><td>Observação do mapeamento ou pedido repetido</td><th scope="row">Já está em um projeto<small>O pedido repete ou detalha algo que um projeto já trata.</small></th><td><ul><li>Analisar a conciliação da planilha com o ERP</li><li>Extrato digitado à mão</li><li>Tarifas lançadas uma a uma</li></ul></td><td>Classifique, escolha o projeto e salve. Trate o assunto dentro dele, em <b>Abrir projeto</b>.</td></tr><tr><td>Solicitação da direção ou proposta do consultor</td><th scope="row">Levantamento de área<small>Ninguém sabe ainda quais são as dores: é preciso entrevistar.</small></th><td><ul><li>Trabalhar a área do Financeiro</li><li>Ver onde o Comercial perde tempo</li></ul></td><td>Clique em <b>Criar projeto</b> (ciclo da área). Depois entreviste as pessoas, desenhe os processos e liste as dores.</td></tr></tbody></table>
+        <div class="ent-ex"><table><thead><tr><th>Entrada</th><th>Classificação</th><th>Exemplos</th><th>O que fazer</th></tr></thead><tbody><tr><td>Desejo do colaborador, entrevista ou mapeamento</td><th scope="row">Dor<small>A dor é conhecida, mas pode esperar.</small></th><td><ul><li>Comprovantes do Comercial chegam atrasados</li><li>Cobrança de atrasados feita à mão</li><li>Relatório para a direção demora</li></ul></td><td>Só classifique. Ela fica na lista até ser comparada com as outras. Se virar urgente, reclassifique como projeto de processo.</td></tr><tr><td>Solicitação da direção</td><th scope="row">Projeto de adoção<small>Dá uma ferramenta às pessoas sem mudar um processo. Não precisa de mapeamento.</small></th><td><ul><li>Assistente pessoal para cada colaborador</li><li>Liberar um assistente de IA para o time de vendas</li></ul></td><td>Clique em <b>Criar projeto</b>. Defina quem recebe, as regras de uso e o treinamento; depois acompanhe o uso.</td></tr><tr><td>Pedido urgente da área ou da direção</td><th scope="row">Projeto de processo<small>A dor é conhecida, muda um processo e alguém quer resolver já.</small></th><td><ul><li>Conciliação bancária com IA (urgente)</li><li>Automatizar a emissão de notas, que está atrasando o faturamento</li></ul></td><td>Clique em <b>Criar projeto</b>. Preencha o termo, mapeie só o processo afetado, redesenhe, implante e monitore.</td></tr><tr><td>Observação do mapeamento ou pedido repetido</td><th scope="row">Já está em um projeto<small>O pedido repete ou detalha algo que um projeto já trata.</small></th><td><ul><li>Analisar a conciliação da planilha com o ERP</li><li>Extrato digitado à mão</li><li>Tarifas lançadas uma a uma</li></ul></td><td>Classifique, escolha o projeto e salve. Trate o assunto dentro dele.</td></tr><tr><td>Solicitação da direção ou proposta do consultor</td><th scope="row">Levantamento de área<small>Ninguém sabe ainda quais são as dores: é preciso entrevistar.</small></th><td><ul><li>Trabalhar a área do Financeiro</li><li>Ver onde o Comercial perde tempo</li></ul></td><td>Clique em <b>Criar projeto</b> (ciclo da área). Depois entreviste as pessoas, desenhe os processos e liste as dores.</td></tr><tr><td>Qualquer pedido</td><th scope="row">Não vira projeto<small>Resolve-se direto, está fora do escopo ou fica para depois.</small></th><td><ul><li>Liberar acesso ao ERP para o novo analista</li><li>Trocar o ERP da empresa</li><li>IA para prever o faturamento, ainda sem histórico</li></ul></td><td>Classifique, escolha o motivo e responda a quem pediu. Os adiados podem ser reclassificados depois.</td></tr></tbody></table>
         <div class="ent-graf"><h3>Da entrada à classificação</h3>
         <div class="ent-legenda" aria-hidden="true"><span>Entrada (de onde vem)</span><span>Classificação</span><span>O que acontece</span></div>
-        <ol><li style="--cor:#b0861c"><span class="ent-de">Desejo do colaborador, entrevista ou mapeamento</span><i aria-hidden="true">↓</i><b>Dor</b><i aria-hidden="true">↓</i><span class="ent-faz">Fica na lista até ser priorizada</span></li><li style="--cor:#7a57b5"><span class="ent-de">Solicitação da direção</span><i aria-hidden="true">↓</i><b>Projeto de adoção</b><i aria-hidden="true">↓</i><span class="ent-faz">Treinar e acompanhar o uso</span></li><li style="--cor:#2f8f46"><span class="ent-de">Pedido urgente da área ou da direção</span><i aria-hidden="true">↓</i><b>Projeto de processo</b><i aria-hidden="true">↓</i><span class="ent-faz">Mapear o processo e implantar</span></li><li style="--cor:#6b7280"><span class="ent-de">Observação do mapeamento ou pedido repetido</span><i aria-hidden="true">↓</i><b>Já está em um projeto</b><i aria-hidden="true">↓</i><span class="ent-faz">Tratar dentro do projeto</span></li><li style="--cor:#3c6fb0"><span class="ent-de">Solicitação da direção ou proposta do consultor</span><i aria-hidden="true">↓</i><b>Levantamento de área</b><i aria-hidden="true">↓</i><span class="ent-faz">Entrevistar e listar as dores</span></li></ol>
+        <ol><li style="--cor:#b0861c"><span class="ent-de">Desejo do colaborador, entrevista ou mapeamento</span><i aria-hidden="true">↓</i><b>Dor</b><i aria-hidden="true">↓</i><span class="ent-faz">Fica na lista até ser priorizada</span></li><li style="--cor:#7a57b5"><span class="ent-de">Solicitação da direção</span><i aria-hidden="true">↓</i><b>Projeto de adoção</b><i aria-hidden="true">↓</i><span class="ent-faz">Treinar e acompanhar o uso</span></li><li style="--cor:#2f8f46"><span class="ent-de">Pedido urgente da área ou da direção</span><i aria-hidden="true">↓</i><b>Projeto de processo</b><i aria-hidden="true">↓</i><span class="ent-faz">Mapear o processo e implantar</span></li><li style="--cor:#6b7280"><span class="ent-de">Observação do mapeamento ou pedido repetido</span><i aria-hidden="true">↓</i><b>Já está em um projeto</b><i aria-hidden="true">↓</i><span class="ent-faz">Tratar dentro do projeto</span></li><li style="--cor:#3c6fb0"><span class="ent-de">Solicitação da direção ou proposta do consultor</span><i aria-hidden="true">↓</i><b>Levantamento de área</b><i aria-hidden="true">↓</i><span class="ent-faz">Entrevistar e listar as dores</span></li><li style="--cor:#a34b4b"><span class="ent-de">Qualquer pedido</span><i aria-hidden="true">↓</i><b>Não vira projeto</b><i aria-hidden="true">↓</i><span class="ent-faz">Registrar o motivo e responder</span></li></ol>
       </div></div>
       </dialog>
       <dialog class="matriz-dlg emp-dlg emp-dlg--larga" id="ent-mod-dlg" aria-labelledby="ent-mod-titulo">
@@ -1900,7 +1900,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
           <div><h2 id="ent-mod-titulo">Exemplos de entrada</h2><p class="matriz-sub">Escreva o pedido com as palavras de quem trouxe. Clique em <b>Usar</b> para preencher o formulário e ajuste o que quiser.</p></div>
           <button type="button" class="icon-btn" data-ent-mod-fechar aria-label="Fechar" title="Fechar (Esc)"><svg class="icon" width="18" height="18"><use href="#i-x"/></svg></button>
         </div>
-        <div class="ent-mod"><table><thead><tr><th>Pedido ou observação</th><th>Área</th><th>Quem trouxe</th><th>Urgente</th><th>Classificação esperada</th><th><span class="sr">Ações</span></th></tr></thead><tbody><tr><td>Comprovantes do Comercial chegam atrasados</td><td>Financeiro</td><td>João (analista)</td><td>Não</td><td>Dor</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Comprovantes do Comercial chegam atrasados">Usar</button></td></tr><tr><td>Assistente pessoal para cada colaborador</td><td>Toda a empresa</td><td>Diretor</td><td>Não</td><td>Projeto de adoção</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Assistente pessoal para cada colaborador">Usar</button></td></tr><tr><td>Conciliação bancária com IA</td><td>Financeiro</td><td>Marina (diretora financeira)</td><td>Sim</td><td>Projeto de processo</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Conciliação bancária com IA">Usar</button></td></tr><tr><td>Analisar a conciliação da planilha com o ERP</td><td>Financeiro</td><td>João (analista)</td><td>Não</td><td>Já está em um projeto</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Analisar a conciliação da planilha com o ERP">Usar</button></td></tr><tr><td>Trabalhar a área do Financeiro</td><td>Financeiro</td><td>Diretor</td><td>Não</td><td>Levantamento de área</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Trabalhar a área do Financeiro">Usar</button></td></tr></tbody></table></div>
+        <div class="ent-mod"><table><thead><tr><th>Pedido ou observação</th><th>Área</th><th>Quem trouxe</th><th>Urgente</th><th>Classificação esperada</th><th><span class="sr">Ações</span></th></tr></thead><tbody><tr><td>Comprovantes do Comercial chegam atrasados</td><td>Financeiro</td><td>João (analista)</td><td>Não</td><td>Dor</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Comprovantes do Comercial chegam atrasados">Usar</button></td></tr><tr><td>Assistente pessoal para cada colaborador</td><td>Toda a empresa</td><td>Diretor</td><td>Não</td><td>Projeto de adoção</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Assistente pessoal para cada colaborador">Usar</button></td></tr><tr><td>Conciliação bancária com IA</td><td>Financeiro</td><td>Marina (diretora financeira)</td><td>Sim</td><td>Projeto de processo</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Conciliação bancária com IA">Usar</button></td></tr><tr><td>Analisar a conciliação da planilha com o ERP</td><td>Financeiro</td><td>João (analista)</td><td>Não</td><td>Já está em um projeto</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Analisar a conciliação da planilha com o ERP">Usar</button></td></tr><tr><td>Trabalhar a área do Financeiro</td><td>Financeiro</td><td>Diretor</td><td>Não</td><td>Levantamento de área</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Trabalhar a área do Financeiro">Usar</button></td></tr><tr><td>Liberar acesso ao ERP para o novo analista</td><td>Financeiro</td><td>João (analista)</td><td>Não</td><td>Não vira projeto</td><td><button type="button" class="btn btn--pequeno" data-ent-usar aria-label="Usar o exemplo: Liberar acesso ao ERP para o novo analista">Usar</button></td></tr></tbody></table></div>
       </dialog>
       <div class="emp-bloco"><div class="ent-cab"><h2 data-ent-form-titulo>Nova entrada</h2><button type="button" class="icon-btn" data-ent-modelos aria-haspopup="dialog" aria-label="Exemplos de entrada" title="Exemplos de entrada"><svg class="icon" width="16" height="16"><use href="#i-lampada"/></svg></button></div>
         <form class="ent-nova" data-ent-form>
@@ -1931,7 +1931,9 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
           <fieldset class="ent-perg" data-ent-p="2" hidden><legend>Pede para olhar uma área toda?</legend><label><input type="radio" name="p2" value="s">Sim</label><label><input type="radio" name="p2" value="n">Não</label></fieldset>
           <fieldset class="ent-perg" data-ent-p="3" hidden><legend>É dar uma ferramenta às pessoas, sem mudar um processo?</legend><label><input type="radio" name="p3" value="s">Sim</label><label><input type="radio" name="p3" value="n">Não</label></fieldset>
           <fieldset class="ent-perg" data-ent-p="4" hidden><legend>Alguém pediu para resolver já?</legend><label><input type="radio" name="p4" value="s">Sim</label><label><input type="radio" name="p4" value="n">Não</label></fieldset>
-          <label>Destino<select name="destino"><option value="">A classificar</option><option value="processo">Projeto de processo</option><option value="adocao">Projeto de adoção</option><option value="area">Levantamento de área (Discovery)</option><option value="dor">Dor (Discovery)</option><option value="existente">Já está em um projeto</option></select></label>
+          <label>Destino<select name="destino"><option value="">A classificar</option><option value="processo">Projeto de processo</option><option value="adocao">Projeto de adoção</option><option value="area">Levantamento de área (Discovery)</option><option value="dor">Dor (Discovery)</option><option value="existente">Já está em um projeto</option><option value="fora">Não vira projeto</option></select></label>
+          <label data-ent-fora hidden>Por quê?<select name="motivo"><option value="">Escolha o motivo</option><option>Resolver direto</option><option>Fora do escopo</option><option>Adiado</option></select></label>
+          <label data-ent-fora hidden>Resposta a quem pediu <small>Opcional</small><input type="text" name="resposta" autocomplete="off" placeholder="Ex.: a TI libera o acesso esta semana"></label>
           <label data-ent-proj hidden>Qual projeto?<select name="proj"></select></label>
           <p class="pj-msg" data-ent-msg role="alert"></p>
           <div class="pj-botoes"><button type="button" class="btn" data-ent-fechar>Cancelar</button><button type="submit" class="btn btn--primary">Salvar</button></div>
@@ -8076,10 +8078,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
 
   /* ===== Página Entradas: tudo o que chega, antes de virar projeto ou dor. Vale para a empresa: .aes/entradas.json ===== */
   var ENT_KEY='fw-entradas',ENT_JSON='entradas.json',ENT=[],ENT_FILTRO='',ENT_EDIT=null,ENT_CLASS=null;
-  var ENT_DEST={processo:'Projeto de processo',adocao:'Projeto de adoção',area:'Levantamento de área',dor:'Dor',existente:'Já está em um projeto'};
+  var ENT_DEST={processo:'Projeto de processo',adocao:'Projeto de adoção',area:'Levantamento de área',dor:'Dor',existente:'Já está em um projeto',fora:'Não vira projeto'};
+  var ENT_MOTIVOS=['Resolver direto','Fora do escopo','Adiado'];
   function entNormalizar(a){
     return (Array.isArray(a)?a:[]).filter(function(x){return x&&x.id&&typeof x.texto==='string'}).map(function(x){
-      return {id:String(x.id),texto:x.texto,area:String(x.area||''),quem:String(x.quem||''),urgente:!!x.urgente,prio:!!x.prio,risco:/^(Baixo|Médio|Alto)$/.test(x.risco)?x.risco:'',imp:/^[1-4]$/.test(x.imp)?x.imp:'',esf:/^[1-4]$/.test(x.esf)?x.esf:'',destino:ENT_DEST[x.destino]?x.destino:'',proj:String(x.proj||''),proc:String(x.proc||''),criado:String(x.criado||'')};
+      return {motivo:ENT_MOTIVOS.indexOf(x.motivo)>=0?x.motivo:'',resposta:String(x.resposta||''),id:String(x.id),texto:x.texto,area:String(x.area||''),quem:String(x.quem||''),urgente:!!x.urgente,prio:!!x.prio,risco:/^(Baixo|Médio|Alto)$/.test(x.risco)?x.risco:'',imp:/^[1-4]$/.test(x.imp)?x.imp:'',esf:/^[1-4]$/.test(x.esf)?x.esf:'',destino:ENT_DEST[x.destino]?x.destino:'',proj:String(x.proj||''),proc:String(x.proc||''),criado:String(x.criado||'')};
     });
   }
   try{ENT=entNormalizar(JSON.parse(localStorage.getItem(ENT_KEY)||'[]'))}catch(e){}
@@ -8110,7 +8113,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     ['classificar','A classificar',function(x){return !x.destino}],
     ['projeto','Projeto a criar',function(x){return !entProj(x)&&(x.destino==='processo'||x.destino==='adocao')}],
     ['discovery','Discovery',function(x){return !entProj(x)&&(x.destino==='area'||x.destino==='dor')}],
-    ['ligada','Já em projeto',function(x){return !!entProj(x)}]];
+    ['ligada','Já em projeto',function(x){return !!entProj(x)}],
+    ['fora','Não vira projeto',function(x){return x.destino==='fora'}]];
   function entAreas(){
     var a=[];
     ['Toda a empresa'].concat(EMP.areas.map(function(x){return x.area}),PROJ.lista.map(function(p){return p.area}),ENT.map(function(x){return x.area}))
@@ -8125,7 +8129,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
   /* Prioridade (matriz Impacto x Esforço, a mesma das dores): só o que foi marcado na Triagem.
      O que já é parte de um projeto não se marca: é tratado dentro dele. */
   var ENT_IMP=['pouco','algum','grande','muito grande'],ENT_ESF=['dias','semanas','1–2 meses','meses'];
-  function entPodePriorizar(x){return x.destino!=='existente'}
+  function entPodePriorizar(x){return x.destino!=='existente'&&x.destino!=='fora'}
   function entPrioriza(x){return x.prio&&entPodePriorizar(x)}
   function entOrdem(){return ENT.filter(entPrioriza).sort(entCompara)}
   function entNota(x,campo,rotulos,nome,valores){
@@ -8199,7 +8203,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       if(x.urgente)c.appendChild(ce('small',null,'Urgente'));
       var tm=ce('td','ent-marca'),mk=ce('input');mk.type='checkbox';mk.checked=entPrioriza(x);mk.disabled=!entPodePriorizar(x);
       mk.setAttribute('aria-label','Priorizar '+x.texto);mk.setAttribute('data-ent-marca',x.id);
-      if(mk.disabled)mk.title='Já está em um projeto: trate dentro dele';
+      if(mk.disabled)mk.title=x.destino==='fora'?'Não vira projeto: fica só registrado':'Já está em um projeto: trate dentro dele';
       mk.addEventListener('change',function(){
         x.prio=mk.checked;entMudou();
         var n=document.querySelector('[data-ent-marca="'+x.id+'"]');if(n)n.focus();
@@ -8208,6 +8212,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
       tr.appendChild(c);tr.appendChild(ce('td',null,x.area||'—'));tr.appendChild(ce('td',null,x.quem||'—'));
       var d=ce('td',null,x.destino?ENT_DEST[x.destino]:'A classificar');
       if(p)d.appendChild(ce('small',null,'Projeto: '+nomeProj(p)));
+      else if(x.destino==='fora')d.appendChild(ce('small',null,[x.motivo,x.resposta].filter(Boolean).join(': ')));
       else if(x.destino==='dor')d.appendChild(ce('small',null,'No Discovery'+(x.area?' de '+x.area:'')));
       tr.appendChild(d);
       var ac=ce('div','ent-acoes');
@@ -8237,7 +8242,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var el=entForm.elements,v={texto:el.texto.value.trim(),area:el.area.value.trim(),quem:el.quem.value.trim(),urgente:el.urgente.checked};
     if(!v.texto){el.texto.focus();return}
     if(ENT_EDIT)Object.assign(ENT_EDIT,v);
-    else{ENT.push(Object.assign({id:novoId('e'),prio:false,risco:'',imp:'',esf:'',destino:'',proj:'',criado:new Date().toISOString()},v));ENT_FILTRO=''}
+    else{ENT.push(Object.assign({id:novoId('e'),prio:false,risco:'',imp:'',esf:'',destino:'',proj:'',motivo:'',resposta:'',criado:new Date().toISOString()},v));ENT_FILTRO=''}
     entEditar(null);entMudou();el.texto.focus();
   });
   document.querySelector('[data-ent-cancelar]').addEventListener('click',function(){entEditar(null)});
@@ -8255,7 +8260,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     });
     return sugerido;
   }
-  function entMostrarProj(){entCf.querySelector('[data-ent-proj]').hidden=entCf.elements.destino.value!=='existente'}
+  function entMostrarProj(){
+    var d=entCf.elements.destino.value;
+    entCf.querySelector('[data-ent-proj]').hidden=d!=='existente';
+    [].forEach.call(entCf.querySelectorAll('[data-ent-fora]'),function(l){l.hidden=d!=='fora'});
+  }
   function entClassificar(x){
     ENT_CLASS=x;entCf.reset();
     entDlg.querySelector('[data-ent-texto]').textContent=x.texto;
@@ -8265,20 +8274,24 @@ dialog.modal::backdrop{background:rgba(0,0,0,.6)}
     var o0=ce('option',null,'Escolha o projeto');o0.value='';sp.appendChild(o0);
     PROJ.lista.forEach(function(p){var o=ce('option',null,nomeProj(p)+(p.area?' ('+p.area+')':''));o.value=p.id;sp.appendChild(o)});
     var p=entProj(x);sp.value=p?p.id:'';
-    entCf.elements.destino.value=x.destino;
+    entCf.elements.destino.value=x.destino;entCf.elements.motivo.value=x.motivo;entCf.elements.resposta.value=x.resposta;
     entPerguntas();entMostrarProj();entDlg.showModal();
   }
   entCf.addEventListener('change',function(ev){
     if(ev.target.type==='radio'){entCf.elements.destino.value=entPerguntas();}
+    entDlg.querySelector('[data-ent-msg]').textContent='';
     entMostrarProj();
   });
   entCf.addEventListener('submit',function(ev){
     ev.preventDefault();
     var d=entCf.elements.destino.value,proj=entCf.elements.proj.value;
     if(d==='existente'&&!proj){entDlg.querySelector('[data-ent-msg]').textContent='Escolha o projeto.';return}
+    var motivo=d==='fora'?entCf.elements.motivo.value:'';
+    if(d==='fora'&&!motivo){entDlg.querySelector('[data-ent-msg]').textContent='Escolha o motivo.';return}
+    ENT_CLASS.motivo=motivo;ENT_CLASS.resposta=d==='fora'?entCf.elements.resposta.value.trim():'';
     /* dor não tem projeto; nos outros destinos o projeto já criado a partir da entrada continua ligado */
     if(d==='existente')ENT_CLASS.proj=proj;
-    else if(d===''||d==='dor'||ENT_CLASS.destino==='existente')ENT_CLASS.proj='';
+    else if(d===''||d==='dor'||d==='fora'||ENT_CLASS.destino==='existente')ENT_CLASS.proj='';
     ENT_CLASS.destino=d;entDlg.close();entMudou();
   });
   [].forEach.call(entDlg.querySelectorAll('[data-ent-fechar]'),function(b){b.addEventListener('click',function(){entDlg.close()})});
